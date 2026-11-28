@@ -843,3 +843,73 @@ img, video {
   pointer-events: none;
   clip-path: inset(50%);
 }
+
+/* ── Homepage "From first call to launch" (colourful process) ─────────── */
+@layer components {
+  .process-ambient {
+    background:
+      radial-gradient(40% 50% at 15% 30%, rgba(47, 75, 255, 0.16), transparent 70%),
+      radial-gradient(35% 45% at 45% 70%, rgba(123, 92, 255, 0.12), transparent 70%),
+      radial-gradient(35% 45% at 75% 30%, rgba(242, 107, 58, 0.11), transparent 70%),
+      radial-gradient(35% 45% at 95% 70%, rgba(22, 163, 74, 0.10), transparent 70%);
+  }
+  .process-title-gradient {
+    background: linear-gradient(90deg, #8C9CFF, #B8A6FF, #F7A27C, #4ADE80);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .process-card {
+    background:
+      radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 60%),
+      var(--color-surface-dark);
+    border: 1px solid color-mix(in srgb, var(--c1) 35%, transparent);
+    box-shadow: var(--shadow-soft);
+    transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  }
+  /* Gradient border (opacity fade on hover). */
+  .process-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--c1), var(--c2), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+    pointer-events: none;
+  }
+  .process-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--c1) 55%, transparent);
+  }
+  .process-card:hover::before { opacity: 1; }
+
+  .process-icon {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--c1) 70%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 300ms var(--ease-out);
+  }
+  .process-card:hover .process-icon { transform: scale(1.06) rotate(-4deg); }
+
+  .process-num {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c2) 55%, transparent), transparent 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .process-bar {
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+  .process-card:hover .process-bar { transform: scaleX(1); }
+  [dir="rtl"] .process-bar { transform-origin: right; }
+}
