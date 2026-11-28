@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { toneStyle } from "@/config/tones";
 import type { IconType } from "react-icons";
 import type { Accent } from "@/config/services-content";
 
@@ -22,48 +23,42 @@ export type ServiceCardProps = {
  * brightens + arrow nudges). Per-category accent color is applied to the price
  * chip, the "Learn more" arrow, the hover border, and the focus ring.
  */
-export default function ServiceCard({ href, title, description, price, accent, icon: Icon, index = 0 }: ServiceCardProps) {
-  const accentText = accent?.text ?? "text-white";
-  const hoverBorder = accent?.hoverBorder ?? "hover:border-white/20";
-  const ring = accent?.ring ?? "focus-visible:ring-primary/60";
-  const accentBg = accent?.bg ?? "bg-white/[0.06]";
-  const accentBorder = accent?.border ?? "border-white/[0.08]";
-
+// One brand tone per card (src/config/tones.ts), rotating by position so
+// neighbouring cards never share a colour. `accent` is kept in the props for
+// compatibility but no longer used.
+export default function ServiceCard({ href, title, description, price, icon: Icon, index = 0 }: ServiceCardProps) {
   return (
     <Link
       href={href}
-      style={{ ["--delay" as string]: `${Math.min(index, 6) * 60}ms` }}
-      className={`svc-card group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-surface-dark p-6 transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:p-7 ${hoverBorder} ${ring}`}
+      style={toneStyle(index, { ["--delay" as string]: `${Math.min(index, 6) * 60}ms` })}
+      className="svc-card tone-card tone-hover group relative flex h-full flex-col overflow-hidden p-6 sm:p-7"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           {Icon && (
-            <span
-              // Decorative: the heading right next to it already names the
-              // service, so announcing the glyph would just repeat it.
-              aria-hidden="true"
-              className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-transform duration-200 group-hover:scale-110 ${accentBg} ${accentBorder}`}
-            >
-              <Icon className={`h-[18px] w-[18px] ${accentText}`} />
+            // Decorative: the heading next to it already names the service.
+            <span aria-hidden="true" className="tone-icon mt-0.5 h-10 w-10 shrink-0 rounded-xl">
+              <Icon className="h-5 w-5" />
             </span>
           )}
           <h3 className="text-lg font-bold leading-snug text-white">{title}</h3>
         </div>
-        <span className={`shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[13px] font-semibold ${accentText}`}>
+        <span className="tone-label shrink-0 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 text-[13px] font-semibold">
           {price}
         </span>
       </div>
 
       {description && (
-        <p className="mb-6 line-clamp-2 text-sm leading-relaxed text-white/70">{description}</p>
+        <p className="mb-6 line-clamp-2 text-sm leading-relaxed text-white/75">{description}</p>
       )}
 
-      <span className={`mt-auto inline-flex items-center gap-1.5 text-sm font-semibold ${accentText}`}>
+      <span className="tone-label mt-auto inline-flex items-center gap-1.5 text-sm font-semibold">
         Learn more
         <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
           →
         </span>
       </span>
+      <span aria-hidden="true" className="tone-bar" />
     </Link>
   );
 }

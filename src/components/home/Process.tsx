@@ -3,6 +3,7 @@
 import { m } from "motion/react";
 import { Search, ClipboardList, Code2, Rocket } from "lucide-react";
 import { PROCESS } from "@/config/home";
+import { toneStyle } from "@/config/tones";
 
 // Section 5 — "From first call to launch". A colourful 4-step journey, one
 // brand colour per step (blue → violet → terracotta → green for launch).
@@ -11,11 +12,12 @@ import { PROCESS } from "@/config/home";
 // "draws" on scroll (scaleX, once). Brand palette only; every text colour
 // passes WCAG AA on the dark card (labels use the light "soft" tints).
 
+// Tones: majorelle, violet, terracotta, palm (green = launch).
 const STEPS = [
-  { icon: Search, from: "#2F4BFF", to: "#7085FF", label: "#8C9CFF" },
-  { icon: ClipboardList, from: "#7B5CFF", to: "#A08BFF", label: "#B8A6FF" },
-  { icon: Code2, from: "#F26B3A", to: "#F59A6E", label: "#F7A27C" },
-  { icon: Rocket, from: "#16A34A", to: "#34D399", label: "#4ADE80" },
+  { icon: Search, tone: 0 },
+  { icon: ClipboardList, tone: 1 },
+  { icon: Code2, tone: 2 },
+  { icon: Rocket, tone: 5 },
 ];
 
 export default function Process() {
@@ -41,7 +43,7 @@ export default function Process() {
             data-motion=""
             aria-hidden="true"
             className="hidden lg:block absolute top-[52px] left-[12.5%] right-[12.5%] h-[3px] origin-left rounded-full"
-            style={{ background: "linear-gradient(90deg, #2F4BFF, #7B5CFF, #F26B3A, #16A34A)" }}
+            style={{ background: "linear-gradient(90deg, #2F4BFF, #7B5CFF, #E0582A, #15803D)" }}
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "0px 0px -20% 0px" }}
@@ -59,26 +61,26 @@ export default function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
-                className="process-card group relative flex flex-col rounded-[20px] p-6 pt-7 overflow-hidden"
-                style={{ ["--c1" as string]: s.from, ["--c2" as string]: s.to }}
+                className="tone-card tone-hover group relative flex flex-col p-6 pt-7 overflow-hidden"
+                style={toneStyle(s.tone)}
               >
                 {/* Big gradient step number (decorative). */}
-                <span aria-hidden="true" className="process-num absolute top-3 right-5 font-display font-extrabold text-6xl leading-none select-none">
+                <span aria-hidden="true" className="tone-num absolute top-3 right-5 font-display font-extrabold text-6xl leading-none select-none">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <span className="process-icon relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-white">
+                <span className="tone-icon relative z-10 h-14 w-14 rounded-2xl">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
 
-                <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em]" style={{ color: s.label }}>
+                <p className="tone-label mt-6 text-xs font-bold uppercase tracking-[0.16em]">
                   Step {i + 1}
                 </p>
                 <h3 className="mt-1 font-display font-bold text-2xl text-white">{step.title}</h3>
                 <p className="mt-2 text-white/75 leading-relaxed">{step.text}</p>
 
                 {/* Bottom colour bar that grows on hover. */}
-                <span aria-hidden="true" className="process-bar absolute left-0 bottom-0 h-1 w-full" />
+                <span aria-hidden="true" className="tone-bar" />
               </m.li>
             );
           })}

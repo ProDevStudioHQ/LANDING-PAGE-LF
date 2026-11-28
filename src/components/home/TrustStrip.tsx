@@ -1,5 +1,6 @@
 import CountUp from "@/components/motion/CountUp";
 import { STATS, TECH_STACK } from "@/config/home";
+import { toneStyle } from "@/config/tones";
 
 // Section 2 — Trust strip: infinite tech marquee (pure CSS, pauses on hover,
 // static under reduced motion) + count-up stats. Stats with no real value
@@ -14,9 +15,16 @@ export default function TrustStrip() {
             <li
               key={`${t}-${i}`}
               aria-hidden={i >= TECH_STACK.length ? true : undefined}
-              className="shrink-0 px-6 text-lg font-display font-bold text-white/60 whitespace-nowrap"
+              className="shrink-0 px-2"
             >
-              {t}
+              {/* Each technology in its own brand tone (same colour on every page). */}
+              <span
+                className="tone-pill inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-display font-bold text-base whitespace-nowrap"
+                style={toneStyle(i % TECH_STACK.length)}
+              >
+                <span aria-hidden="true" className="tone-dot" />
+                <span className="tone-label">{t}</span>
+              </span>
             </li>
           ))}
         </ul>

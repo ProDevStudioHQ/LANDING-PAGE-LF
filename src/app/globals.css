@@ -461,7 +461,8 @@ img, video {
   to   { opacity: 1; transform: translateY(0); }
 }
 .svc-card {
-  animation: svcCardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  /* backwards (not both): a held end-state transform would block the hover lift. */
+  animation: svcCardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .svc-card { animation: none; opacity: 1; transform: none; }
@@ -859,7 +860,16 @@ img, video {
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .process-card {
+}
+
+
+/* ── Tones: one brand colour per card (src/config/tones.ts) ───────────────
+   Set --c1 / --c2 / --cl with toneStyle(i). Transform/opacity animations
+   only; reduced motion is handled globally. */
+@layer components {
+  .tone-card {
+    position: relative;
+    border-radius: 20px;
     background:
       radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 60%),
       var(--color-surface-dark);
@@ -867,8 +877,7 @@ img, video {
     box-shadow: var(--shadow-soft);
     transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
   }
-  /* Gradient border (opacity fade on hover). */
-  .process-card::before {
+  .tone-card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -883,33 +892,62 @@ img, video {
     transition: opacity 300ms var(--ease-out);
     pointer-events: none;
   }
-  .process-card:hover {
+  .tone-hover:hover, .tone-hover:focus-within {
     transform: translateY(-4px);
     box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--c1) 55%, transparent);
   }
-  .process-card:hover::before { opacity: 1; }
+  .tone-hover:hover::before, .tone-hover:focus-within::before { opacity: 1; }
 
-  .process-icon {
-    background: linear-gradient(135deg, var(--c1), var(--c2));
+  /* Icon tile: gradient stops at 40% toward c2 so white icons keep ≥ 3:1. */
+  .tone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--c1), color-mix(in srgb, var(--c1) 60%, var(--c2)));
     box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--c1) 70%, transparent),
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
     transition: transform 300ms var(--ease-out);
   }
-  .process-card:hover .process-icon { transform: scale(1.06) rotate(-4deg); }
+  .tone-hover:hover .tone-icon { transform: scale(1.06) rotate(-4deg); }
 
-  .process-num {
+  .tone-label { color: var(--cl); }
+  .tone-num {
     background: linear-gradient(180deg, color-mix(in srgb, var(--c2) 55%, transparent), transparent 85%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-
-  .process-bar {
+  .tone-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
     background: linear-gradient(90deg, var(--c1), var(--c2));
     transform: scaleX(0.18);
     transform-origin: left;
     transition: transform 500ms var(--ease-out);
   }
-  .process-card:hover .process-bar { transform: scaleX(1); }
-  [dir="rtl"] .process-bar { transform-origin: right; }
+  .tone-hover:hover .tone-bar { transform: scaleX(1); }
+  [dir="rtl"] .tone-bar { left: auto; right: 0; transform-origin: right; }
+
+  /* Pills / tags with a tone. */
+  .tone-pill {
+    color: #fff;
+    background: color-mix(in srgb, var(--c1) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c1) 40%, transparent);
+  }
+  .tone-pill svg { color: var(--cl); }
+  .tone-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--c2) 70%, transparent);
+  }
+}
+@layer components {
+  .tone-featured::before { opacity: 1; }
 }
