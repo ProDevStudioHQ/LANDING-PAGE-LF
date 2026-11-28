@@ -16,9 +16,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Blog — Web Design & Morocco Insights",
   description:
-    "Practical web design, CRM development, and digital strategy guides for businesses in Marrakesh, Morocco, and worldwide. Read the latest from Digital Studio LF.",
+    "Practical web design, CRM development, and digital strategy guides for businesses in Marrakech, Morocco, and worldwide. Read the latest from Digital Studio LF.",
   alternates: { canonical: "/blog" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Blog | Digital Studio LF",
@@ -109,14 +111,14 @@ export default async function BlogIndexPage() {
         }}
       />
       <Navbar />
-      <main className="relative min-h-screen blog-surface text-white">
+      <main id="main" className="relative min-h-screen blog-surface text-white">
         <section className="pt-40 pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <nav className="text-sm text-white/60 mb-8 flex gap-2">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white/70">Blog</span>
           </nav>
-          <p className="text-primary text-sm font-medium uppercase tracking-wider mb-4">Insights</p>
+          <p className="text-primary-soft text-sm font-medium uppercase tracking-wider mb-4">Insights</p>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-5">
             Web design &amp; CRM insights, guides &amp; case studies
           </h1>

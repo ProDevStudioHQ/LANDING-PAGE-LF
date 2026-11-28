@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants } from "motion/react";
 
 /* ─── Animation helpers ─────────────────────────────────────────────────── */
 export const fadeUp: Variants = {
@@ -39,7 +39,7 @@ export function FadeSection({
 /* ─── Eyebrow chip ───────────────────────────────────────────────────────── */
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/20 px-3 py-1 rounded-full mb-4">
+    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-primary-soft bg-primary/10 border border-primary/20 px-3 py-1 rounded-full mb-4">
       {children}
     </span>
   );
@@ -60,14 +60,14 @@ export function AboutSubHero({
   intro: string;
 }) {
   return (
-    <section className="pt-28 pb-4 lg:pt-36 lg:pb-8 relative overflow-hidden">
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#EF4444]/8 rounded-full blur-[140px]" />
+    <section className="pt-36 pb-4 lg:pt-44 lg:pb-8 relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/8 rounded-full blur-[140px]" />
       <div className="relative max-w-[1240px] mx-auto px-6 lg:px-12">
         <FadeSection>
           <nav aria-label="Breadcrumb" className="mb-6">
             <Link
               href="/about"
-              className="text-[13px] text-[#6B7280] hover:text-white transition-colors"
+              className="text-[13px] text-muted-dark hover:text-white transition-colors"
             >
               ← About Digital Studio LF
             </Link>
@@ -76,7 +76,7 @@ export function AboutSubHero({
           <h1 className="text-4xl lg:text-5xl font-black text-white mb-5 leading-tight">
             {title}
           </h1>
-          <p className="text-[#9CA3AF] text-lg max-w-[62ch] leading-relaxed">{intro}</p>
+          <p className="text-muted-dark text-lg max-w-[62ch] leading-relaxed">{intro}</p>
         </FadeSection>
       </div>
     </section>
@@ -89,35 +89,35 @@ export function AboutSubHero({
 export function AboutCta() {
   return (
     <section id="contact-cta" className="py-20 lg:py-28 border-t border-white/5 relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EF4444]/6 via-transparent to-transparent" />
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[#EF4444]/12 rounded-full blur-[100px]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/6 via-transparent to-transparent" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-primary/12 rounded-full blur-[100px]" />
 
       <div className="relative max-w-[1240px] mx-auto px-6 lg:px-12 text-center">
         <FadeSection>
           <h2 className="text-3xl lg:text-5xl font-black text-white mb-4 leading-tight">
             Have a project in mind?
           </h2>
-          <p className="text-[#9CA3AF] text-lg mb-10 max-w-[40ch] mx-auto">
+          <p className="text-muted-dark text-lg mb-10 max-w-[40ch] mx-auto">
             Let&apos;s talk. Free 30-minute consultation, no obligation.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#EF4444] to-[#DC2626] text-white font-bold rounded-full hover:shadow-xl hover:shadow-[#EF4444]/30 hover:scale-[1.02] transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-hover text-white font-bold rounded-full hover:shadow-xl hover:shadow-[#2F4BFF]/30 hover:scale-[1.02] transition duration-300"
             >
               Book a call →
             </Link>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 px-8 py-4 border border-white/15 text-white font-semibold rounded-full hover:bg-white/5 hover:border-white/25 transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-white/15 text-white font-semibold rounded-full hover:bg-white/5 hover:border-white/25 transition duration-300"
             >
               See our work →
             </Link>
           </div>
 
-          <p className="text-[#6B7280] text-sm">
-            Replies within 24 hours · Based in Marrakesh, working worldwide
+          <p className="text-muted-dark text-sm">
+            Replies within 24 hours · Based in Marrakech, working worldwide
           </p>
         </FadeSection>
       </div>

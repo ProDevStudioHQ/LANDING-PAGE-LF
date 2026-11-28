@@ -52,7 +52,7 @@ export default function AboutPage() {
       />
       <Navbar />
 
-      <main className="bg-black text-white overflow-x-hidden">
+      <main id="main" className="bg-ink text-white overflow-x-hidden">
         <AboutHero />
 
         <StatsStrip />
@@ -66,7 +66,7 @@ export default function AboutPage() {
               <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
                 Get to know the studio
               </h2>
-              <p className="text-[#9CA3AF] text-lg max-w-[56ch]">
+              <p className="text-muted-dark text-lg max-w-[56ch]">
                 How we work, what we build, and why clients stay. Each one is a
                 short read.
               </p>
@@ -77,16 +77,16 @@ export default function AboutPage() {
                 <Link
                   key={p.slug}
                   href={`/about/${p.slug}`}
-                  className="group flex flex-col bg-[#141417] border border-white/8 rounded-[14px] p-6 hover:bg-[#1C1C20] hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200"
+                  className="group flex flex-col bg-surface-dark border border-white/8 rounded-[14px] p-6 hover:bg-surface-raised hover:border-white/15 hover:-translate-y-0.5 transition duration-200"
                 >
                   <span className="text-2xl mb-4 leading-none" aria-hidden="true">
                     {p.emoji}
                   </span>
                   <h3 className="text-[17px] font-bold text-white mb-2">{p.label}</h3>
-                  <p className="text-[#9CA3AF] text-[14px] leading-relaxed flex-1">
+                  <p className="text-muted-dark text-[14px] leading-relaxed flex-1">
                     {p.intro}
                   </p>
-                  <span className="mt-4 text-[13px] font-semibold text-[#EF4444] inline-flex items-center gap-1.5">
+                  <span className="mt-4 text-[13px] font-semibold text-primary-soft inline-flex items-center gap-1.5">
                     Read more
                     <span className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">
                       →

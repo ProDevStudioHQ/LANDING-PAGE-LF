@@ -221,7 +221,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
 
   const mailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent("unsubscribe")}&body=${encodeURIComponent(t.mailBody)}`;
   const btn =
-    "w-full min-h-12 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+    "w-full min-h-12 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
   return (
     <div className="glass rounded-2xl border border-white/10 p-6 sm:p-8 w-full max-w-md" aria-live="polite">
@@ -265,7 +265,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t.emailPlaceholder}
-            className="w-full min-h-12 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-primary/60 mb-4"
+            className="w-full min-h-12 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/55 focus:outline-none focus:border-primary/60 mb-4"
           />
           <button type="submit" disabled={busy} aria-busy={busy} className={btn}>
             {busy ? t.sending : t.button}
@@ -282,7 +282,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
           </div>
           <h1 className="text-2xl font-black mb-2">{t.doneTitle}</h1>
           <p className="text-white/70 leading-relaxed mb-6">{t.doneBody}</p>
-          <Link href="/portfolio" className="text-sm text-white/55 hover:text-primary underline underline-offset-4">
+          <Link href="/portfolio" className="text-sm text-white/55 hover:text-primary-soft underline underline-offset-4">
             {t.softLink}
           </Link>
         </div>

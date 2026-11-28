@@ -6,6 +6,7 @@ import ServicesBrowser from "@/components/ServicesBrowser";
 import { serviceGroups } from "@/config/services";
 import { SITE_URL } from "@/config/services-content";
 import { pageGraphJson, breadcrumbNode, BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
+import { TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   // 45–60 chars for SERPs (the previous 32-char title wasted keyword space).
@@ -14,10 +15,12 @@ export const metadata: Metadata = {
     "Web design and development services in Morocco: websites, online stores, booking systems, dashboards and CRMs. Fixed prices from $250, free quote in 24h.",
   alternates: { canonical: "/services" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     title: "Our Services | Digital Studio LF",
     description:
-      "Websites, e-commerce, dashboards, CRMs, booking systems, AI automation, and more. Based in Marrakesh, serving businesses worldwide.",
+      "Websites, e-commerce, dashboards, CRMs, booking systems, AI automation, and more. Based in Marrakech, serving businesses worldwide.",
     url: `${SITE_URL}/services`,
     images: [{ url: `${SITE_URL}/images/idea-digital.png`, width: 1200, height: 630, alt: "Digital Studio LF — Services" }],
   },
@@ -39,7 +42,7 @@ const jsonLd = pageGraphJson(
     "@id": `${SERVICES_URL}#webpage`,
     name: "Web Design, Dashboards & CRM Services",
     description:
-      "Custom-built websites, e-commerce, dashboards, CRMs, booking systems, AI automation and authentication — delivered in 7–21 days by Digital Studio LF.",
+      `Custom-built websites, e-commerce, dashboards, CRMs, booking systems, AI automation and authentication — delivered in ${TIMELINE.range} by Digital Studio LF.`,
     url: SERVICES_URL,
     isPartOf: { "@id": WEBSITE_ID },
     breadcrumb: { "@id": BREADCRUMB_ID },
@@ -80,23 +83,23 @@ export default function ServicesIndexPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Navbar />
-      <main className="relative min-h-screen bg-[#0A0A0B] text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         <div className="mx-auto max-w-[1240px] px-6 lg:px-12">
           {/* Hero */}
           <section className="pt-36 pb-12 sm:pt-40 sm:pb-16">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[#8A8A93]">
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
               <Link href="/" className="transition-colors hover:text-white">
                 Home
               </Link>
               <span className="mx-2">/</span>
-              <span className="text-[#9CA3AF]">Services</span>
+              <span className="text-muted-dark">Services</span>
             </nav>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Services</p>
-            <h1 className="max-w-3xl text-4xl font-black leading-tight text-[#F5F5F5] sm:text-5xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-soft">Services</p>
+            <h1 className="max-w-3xl text-4xl font-black leading-tight text-white sm:text-5xl">
               Our Services — Websites, Dashboards, CRMs &amp; More
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#B0B0B8]">
-              Custom-built solutions delivered in 7–21 days. Pick a category to filter, choose a service to
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
+              Custom-built solutions delivered in {TIMELINE.range}. Pick a category to filter, choose a service to
               learn more, or{" "}
               <Link href="/contact" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                 get in touch
@@ -115,11 +118,11 @@ export default function ServicesIndexPage() {
             that supports the hub's target keywords (visible content, SSR). */}
         <section className="border-t border-white/[0.08]">
           <div className="mx-auto max-w-[1240px] px-6 py-20 lg:px-12">
-            <h2 className="max-w-2xl text-2xl font-black text-[#F5F5F5] sm:text-3xl">
+            <h2 className="max-w-2xl text-2xl font-black text-white sm:text-3xl">
               Custom web development, from a single landing page to a full business system
             </h2>
             <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className="space-y-5 text-[17px] leading-relaxed text-[#B0B0B8]">
+              <div className="space-y-5 text-[17px] leading-relaxed text-white/70">
                 <p>
                   Every service above is built custom — designed around your business,
                   your customers, and your goals, not adapted from a purchased template.
@@ -131,7 +134,7 @@ export default function ServicesIndexPage() {
                   <strong className="font-semibold text-white/80">Websites & e-commerce:</strong>{" "}
                   from high-converting landing pages and full business websites to online
                   stores, marketplaces, and subscription platforms. Every build ships with
-                  on-page SEO, mobile-first responsive design, and pages optimised to load
+                  on-page SEO, mobile-first responsive design, and pages optimized to load
                   in under 2 seconds.
                 </p>
                 <p>
@@ -147,16 +150,16 @@ export default function ServicesIndexPage() {
                   routine work runs itself.
                 </p>
               </div>
-              <div className="space-y-5 text-[17px] leading-relaxed text-[#B0B0B8]">
+              <div className="space-y-5 text-[17px] leading-relaxed text-white/70">
                 <p>
                   <strong className="font-semibold text-white/80">Fixed prices, real timelines.</strong>{" "}
                   Every project gets a written proposal with a fixed price and a fixed
-                  delivery window of 7–21 days depending on scope. Starter projects ship
+                  delivery window of {TIMELINE.range} depending on scope. Starter projects ship
                   in about a week; larger systems in about three. You always know what
                   you&apos;re paying and when you&apos;re launching.
                 </p>
                 <p>
-                  <strong className="font-semibold text-white/80">Built in Marrakesh, delivered worldwide.</strong>{" "}
+                  <strong className="font-semibold text-white/80">Built in Marrakech, delivered worldwide.</strong>{" "}
                   We serve businesses across Morocco — riads, hotels, restaurants, travel
                   agencies, real estate — and startups and agencies in Europe and North
                   America. Full project delivery in English, French, or Arabic, with
@@ -182,18 +185,18 @@ export default function ServicesIndexPage() {
         </section>
 
         {/* Bottom CTA band */}
-        <section className="relative overflow-hidden border-t border-white/[0.08] bg-[#0A0A0B]">
+        <section className="relative overflow-hidden border-t border-white/[0.08] bg-ink">
           <div className="absolute inset-0" aria-hidden="true">
             <div className="absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
           </div>
           <div className="relative mx-auto max-w-[1240px] px-6 py-20 text-center lg:px-12">
-            <h2 className="text-2xl font-black text-[#F5F5F5] sm:text-3xl">Not sure which service you need?</h2>
-            <p className="mx-auto mt-3 max-w-xl text-[#B0B0B8]">
+            <h2 className="text-2xl font-black text-white sm:text-3xl">Not sure which service you need?</h2>
+            <p className="mx-auto mt-3 max-w-xl text-white/70">
               Book a free 30-minute consultation and we&apos;ll help you scope the right solution — no commitment.
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-dark px-8 py-4 font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-dark px-8 py-4 font-bold text-white transition duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               Book a free consultation
               <span aria-hidden="true">→</span>

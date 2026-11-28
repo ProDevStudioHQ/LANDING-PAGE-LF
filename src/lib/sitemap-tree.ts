@@ -7,7 +7,7 @@ export type SiteNode = {
   id: string;
   label: string;
   href?: string;
-  // Visual category — drives the node colour in the graph.
+  // Visual category — drives the node color in the graph.
   group:
     | "root"
     | "core"

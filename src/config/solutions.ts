@@ -1,3 +1,4 @@
+import { frPackagePrice } from "@/config/pricing";
 // Sector solution pages (/fr/solutions/*) — content source of truth.
 //
 // Part 6 of the SOP forbids template-fill pages: "if you could swap 'riad' for
@@ -226,9 +227,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Riad",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Présentation du riad et des chambres",
           "Galerie photo optimisée",
@@ -241,9 +240,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation Directe",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Tout le site vitrine, plus :",
           "Moteur de réservation avec calendrier",
@@ -256,9 +253,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Toute la réservation directe, plus :",
           "Plusieurs établissements",
@@ -401,9 +396,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Hôtel",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Pages par catégorie de chambre",
           "Galeries et équipements",
@@ -416,9 +409,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation Directe",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le site vitrine, plus :",
           "Moteur multi-chambres",
@@ -431,9 +422,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "25 000 MAD",
-        priceUsd: "$2 500",
-        delay: "35–60 jours",
+        ...frPackagePrice(2500),
         items: [
           "Toute la réservation directe, plus :",
           "Plusieurs établissements",
@@ -566,9 +555,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Restaurant",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Menu en ligne complet",
           "Photos et ambiance",
@@ -581,9 +568,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation de Table",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Tout le site vitrine, plus :",
           "Réservation avec créneaux",
@@ -596,9 +581,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Restaurant & Commande",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Toute la réservation, plus :",
           "Commande en ligne",
@@ -731,9 +714,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Agence",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Jusqu'à 10 circuits détaillés",
           "Formulaire de devis qualifiant",
@@ -746,9 +727,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Catalogue & Réservation",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le site vitrine, plus :",
           "Circuits illimités",
@@ -761,9 +740,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "25 000 MAD",
-        priceUsd: "$2 500",
-        delay: "35–60 jours",
+        ...frPackagePrice(2500),
         items: [
           "Tout le catalogue, plus :",
           "Espace agent et revendeurs",
@@ -897,9 +874,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Spa",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Carte des soins complète",
           "Galerie photo",
@@ -912,9 +887,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation en Ligne",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Tout le site vitrine, plus :",
           "Réservation par soin et créneau",
@@ -927,9 +900,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Spa & Forfaits",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Toute la réservation, plus :",
           "Bons cadeaux vendus en ligne",
@@ -1061,9 +1032,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Agence",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Jusqu'à 30 biens en ligne",
           "Recherche par critères",
@@ -1076,9 +1045,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Portail d'Annonces",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le site vitrine, plus :",
           "Biens illimités",
@@ -1091,9 +1058,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "25 000 MAD",
-        priceUsd: "$2 500",
-        delay: "35–60 jours",
+        ...frPackagePrice(2500),
         items: [
           "Tout le portail, plus :",
           "Espace propriétaires et mandants",
@@ -1229,9 +1194,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Location",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Catalogue de la flotte",
           "Tarifs par durée",
@@ -1244,9 +1207,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation en Ligne",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le site vitrine, plus :",
           "Disponibilités en temps réel",
@@ -1259,9 +1220,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "25 000 MAD",
-        priceUsd: "$2 500",
-        delay: "35–60 jours",
+        ...frPackagePrice(2500),
         items: [
           "Toute la réservation, plus :",
           "Gestion de flotte et entretiens",
@@ -1400,9 +1359,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Cabinet",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Présentation du cabinet et de l'équipe",
           "Pages par type de soin",
@@ -1415,9 +1372,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Rendez-vous en Ligne",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Tout le site vitrine, plus :",
           "Prise de rendez-vous par motif",
@@ -1430,9 +1385,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Sur Mesure",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le rendez-vous en ligne, plus :",
           "Espace patient sécurisé",
@@ -1568,9 +1521,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Landing Page Salle",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Présentation de la salle",
           "Formules et tarifs",
@@ -1583,9 +1534,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Abonnements en Ligne",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Toute la landing page, plus :",
           "Vente d'abonnements en ligne",
@@ -1598,9 +1547,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tous les abonnements, plus :",
           "Réservation de cours à places limitées",
@@ -1738,9 +1685,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Vitrine Artisan",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Présentation de l'atelier",
           "Galerie de pièces",
@@ -1753,9 +1698,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Boutique en Ligne",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Toute la vitrine, plus :",
           "Catalogue avec variantes",
@@ -1768,9 +1711,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Boutique Internationale",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Toute la boutique, plus :",
           "Multi-devises (MAD / EUR / USD)",
@@ -1909,9 +1850,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Cabinet",
-        priceMad: "2 500 MAD",
-        priceUsd: "$250",
-        delay: "7–14 jours",
+        ...frPackagePrice(250),
         items: [
           "Présentation du cabinet",
           "Jusqu'à 5 domaines d'intervention",
@@ -1924,9 +1863,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Complet",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Tout le site vitrine, plus :",
           "Domaines illimités",
@@ -1939,9 +1876,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Sur Mesure",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le cabinet complet, plus :",
           "Espace client sécurisé",
@@ -2072,9 +2007,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine École",
-        priceMad: "7 000 MAD",
-        priceUsd: "$700",
-        delay: "14–21 jours",
+        ...frPackagePrice(700),
         items: [
           "Une page par programme",
           "Équipe pédagogique",
@@ -2087,9 +2020,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Inscription en Ligne",
-        priceMad: "12 000 MAD",
-        priceUsd: "$1 200",
-        delay: "21–35 jours",
+        ...frPackagePrice(1200),
         items: [
           "Tout le site vitrine, plus :",
           "Inscription complète en ligne",
@@ -2102,9 +2033,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Portail Élèves",
-        priceMad: "25 000 MAD",
-        priceUsd: "$2 500",
-        delay: "35–60 jours",
+        ...frPackagePrice(2500),
         items: [
           "Toute l'inscription, plus :",
           "Espace élèves et parents",

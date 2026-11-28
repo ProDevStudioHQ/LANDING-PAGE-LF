@@ -5,6 +5,7 @@ import { solutions, solutionHref } from "@/config/solutions";
 import { getPortfolioList, getNewsList, getProductsList } from "@/lib/crm-content";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import { publicBlogSlug } from "@/config/blog-slugs";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 const SITE_URL = "https://digitalstudiolf.online";
 
@@ -80,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // "…online/" here stated a different string for the same page in two
     // artifacts crawlers read side by side.
     // Homepage title and H1 changed for the brand fix (seo-fixes-2026-10).
-    { url: SITE_URL, lastModified: "2026-10-16" },
+    { url: SITE_URL, lastModified: "2026-11-28" },
     { url: `${SITE_URL}/about`, lastModified: LAST_UPDATED },
     // About hub + one page per topic (from config)
     ...aboutPages.map((p) => ({
@@ -89,6 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${SITE_URL}/contact`, lastModified: LAST_UPDATED },
     { url: `${SITE_URL}/faq`, lastModified: LAST_UPDATED },
+    { url: `${SITE_URL}/pricing`, lastModified: "2026-11-28" },
     // The human-readable sitemap page. It builds and is linked from the footer,
     // but was missing from the XML — it is a legitimate indexable hub page.
     { url: `${SITE_URL}/sitemap`, lastModified: LAST_UPDATED },
@@ -141,10 +143,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Merge, de-duplicating by URL (CRM slugs may overlap static blog slugs during
   // migration). First occurrence wins (static dates are intentional).
+  // Translated pages also list their hreflang alternates (same map the pages
+  // use), so Google can pair EN/FR versions straight from the sitemap.
   const seen = new Set<string>();
-  return [...staticEntries, ...crmPortfolio, ...crmNews, ...crmProducts].filter((e) => {
-    if (seen.has(e.url)) return false;
-    seen.add(e.url);
-    return true;
-  });
+  return [...staticEntries, ...crmPortfolio, ...crmNews, ...crmProducts]
+    .filter((e) => {
+      if (seen.has(e.url)) return false;
+      seen.add(e.url);
+      return true;
+    })
+    .map((e) => {
+      const languages = hreflangFor(e.url.slice(SITE_URL.length) || "/");
+      if (!languages) return e;
+      return {
+        ...e,
+        alternates: {
+          languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, `${SITE_URL}${v}`])),
+        },
+      };
+    });
 }

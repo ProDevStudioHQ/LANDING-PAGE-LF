@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 
 /* ─── Service tiles data ─────────────────────────────────────────────────── */
@@ -65,7 +65,7 @@ export default function OurExpertiseSection() {
           <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
             Services we deliver
           </h2>
-          <p className="text-[#9CA3AF] text-lg max-w-[50ch]">
+          <p className="text-muted-dark text-lg max-w-[50ch]">
             Modern websites and custom systems built to grow your business —
             not just look good.
           </p>
@@ -82,17 +82,17 @@ export default function OurExpertiseSection() {
             <motion.div
               key={s.name}
               variants={fadeUp}
-              className={`group relative bg-[#141417] border rounded-[14px] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1C1C20] ${
+              className={`group relative bg-surface-dark border rounded-[14px] p-6 transition duration-200 hover:-translate-y-0.5 hover:bg-surface-raised ${
                 s.featured
-                  ? "border-white/15 hover:border-white/25 hover:shadow-lg hover:shadow-[#EF4444]/8"
+                  ? "border-white/15 hover:border-white/25 hover:shadow-lg hover:shadow-[#2F4BFF]/8"
                   : "border-white/8 hover:border-white/15"
               }`}
             >
-              <div className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/15 text-[#EF4444]">
+              <div className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 border border-primary/15 text-primary-soft">
                 {s.icon}
               </div>
               <h3 className="text-[17px] font-bold text-white mb-1.5">{s.name}</h3>
-              <p className="text-[#9CA3AF] text-[13px] leading-relaxed">{s.desc}</p>
+              <p className="text-muted-dark text-[13px] leading-relaxed">{s.desc}</p>
             </motion.div>
           ))}
         </motion.div>

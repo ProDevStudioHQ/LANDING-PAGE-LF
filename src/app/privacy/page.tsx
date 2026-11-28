@@ -1,22 +1,20 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy — How We Handle Your Data",
   description:
     "How Digital Studio LF collects, uses, and protects your data — contact details, analytics, cookies, and your privacy rights explained clearly.",
-  // Must be explicit: the root layout sets `alternates.canonical: "/"`, which
-  // pages inherit unless they override it. Without this, /privacy told Google it
-  // *was* the homepage.
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPolicy() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-black">
+      <main id="main" className="min-h-screen bg-ink">
         {/* Header */}
         <section className="section-padding relative overflow-hidden pt-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
@@ -93,7 +91,7 @@ export default function PrivacyPolicy() {
                 <h2 className="text-2xl font-bold text-white mb-3">Contact Us</h2>
                 <p>
                   If you have questions about this Privacy Policy or our privacy practices, please contact us at{" "}
-                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary hover:text-primary-dark">
+                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary-soft hover:text-primary-dark">
                     Email Us
                   </a>
                 </p>

@@ -1,4 +1,5 @@
 // About navigation config — the single source of truth for the /about section.
+import { TIMELINE } from "@/config/pricing";
 //
 // Everything downstream reads this list: the navbar dropdown, the teaser cards
 // on the /about hub, and the sitemap. Adding a page here means creating the
@@ -30,7 +31,7 @@ export const aboutPages: AboutPage[] = [
       "Who we are, where we work, and the standard we hold every project to — senior-level work delivered fast, without the agency overhead.",
     seoTitle: "Our Approach — How Digital Studio LF Builds Websites",
     seoDescription:
-      "A Marrakesh web development studio built on craft and results. Direct working relationships, fixed pricing, and delivery in 7–21 days. Free consultation.",
+      `A Marrakech web development studio built on craft and results. Direct working relationships, fixed pricing, and delivery in ${TIMELINE.range}. Free consultation.`,
   },
   {
     slug: "how-we-work",
@@ -54,7 +55,7 @@ export const aboutPages: AboutPage[] = [
       "Modern websites and custom systems built to grow your business — websites, landing pages, dashboards, and CRM platforms.",
     seoTitle: "Our Expertise — Websites, Dashboards & CRM Systems",
     seoDescription:
-      "Custom websites, high-converting landing pages, admin dashboards, and CRM systems built with a modern, scalable stack. Delivered in 7–21 days from Marrakesh.",
+      `Custom websites, high-converting landing pages, admin dashboards, and CRM systems built with a modern, scalable stack. Delivered in ${TIMELINE.range} from Marrakech.`,
   },
   {
     slug: "why-choose-us",
@@ -66,7 +67,7 @@ export const aboutPages: AboutPage[] = [
       "No agency layers between you and the people building your product. Direct communication, fast delivery, a modern stack, and honest pricing.",
     seoTitle: "Why Choose Us — Direct, Fast and Honest Web Development",
     seoDescription:
-      "Work directly with the founder building your project. Replies within 24 hours, fixed pricing agreed upfront, and delivery in 7–21 days. Based in Marrakesh.",
+      `Work directly with the founder building your project. Replies within 24 hours, fixed pricing agreed upfront, and delivery in ${TIMELINE.range}. Based in Marrakech.`,
   },
   {
     slug: "our-technologies",
@@ -78,7 +79,7 @@ export const aboutPages: AboutPage[] = [
       "The frontend, backend, database, and automation tools behind every project we ship. Modern, fast, and built to last.",
     seoTitle: "Our Technologies — The Modern Web Stack We Build On",
     seoDescription:
-      "Next.js, React, Node.js, Laravel, PostgreSQL, Supabase and more — the modern stack behind every website and system we deliver. Built in Marrakesh.",
+      "Next.js, React, Node.js, Laravel, PostgreSQL, Supabase and more — the modern stack behind every website and system we deliver. Built in Marrakech.",
   },
   {
     slug: "global-clients",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import StartLanding from "@/components/start/StartLanding";
 import { loadStartData } from "@/lib/start-page";
+import { TIMELINE } from "@/config/pricing";
 
 // Landing page for cold-email traffic. noindex and not in the sitemap: it is
 // for email visitors, and in search it would compete with the service pages.
@@ -8,7 +9,7 @@ import { loadStartData } from "@/lib/start-page";
 export const metadata: Metadata = {
   title: { absolute: "Websites & CRMs for Moroccan Businesses | Digital Studio LF" },
   description:
-    "Websites, booking systems and CRMs that bring Moroccan businesses more clients. Delivered in 7–21 days at a fixed price. See our work and get a free quote.",
+    `Websites, booking systems and CRMs that bring Moroccan businesses more clients. Delivered in ${TIMELINE.range} at a fixed price. See our work and get a free quote.`,
   robots: { index: false, follow: true },
   alternates: {
     canonical: "/start",

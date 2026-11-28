@@ -69,7 +69,7 @@ const solutionPosts: Record<string, PostLink[]> = {
   "site-web-restaurant-marrakech": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimisations concrètes",
+      label: "Référencement local : 7 optimizations concrètes",
     },
     {
       slug: "landing-page-vs-website-morocco",
@@ -79,7 +79,7 @@ const solutionPosts: Record<string, PostLink[]> = {
   "site-web-spa-marrakech": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimisations concrètes",
+      label: "Référencement local : 7 optimizations concrètes",
     },
     {
       slug: "landing-page-mistakes-avoid-errors",
@@ -103,13 +103,13 @@ const solutionPosts: Record<string, PostLink[]> = {
     },
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimisations concrètes",
+      label: "Référencement local : 7 optimizations concrètes",
     },
   ],
   "site-web-dentiste-maroc": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimisations concrètes",
+      label: "Référencement local : 7 optimizations concrètes",
     },
     {
       slug: "on-page-seo-beginner-morocco",
@@ -133,7 +133,7 @@ const solutionPosts: Record<string, PostLink[]> = {
     },
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimisations concrètes",
+      label: "Référencement local : 7 optimizations concrètes",
     },
   ],
   "site-web-artisan-maroc": [
@@ -186,7 +186,7 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
   "real-estate-websites": [
     {
       href: "/fr/solutions/site-web-agence-immobiliere-maroc",
-      label: "Sites web pour agences immobilieres au Maroc",
+      label: "Real estate agency websites in Morocco",
     },
     {
       href: "/blog/crm-systems-cost-timeline-morocco",
@@ -200,7 +200,7 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
     },
     {
       href: "/fr/solutions/site-web-avocat-maroc",
-      label: "Sites web pour cabinets d'avocats au Maroc",
+      label: "Law firm websites in Morocco",
     },
   ],
   "hotel-riad-websites": [
@@ -220,7 +220,7 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
     },
     {
       href: "/fr/solutions/site-web-hotel-maroc",
-      label: "Sites web pour hotels au Maroc",
+      label: "Hotel websites in Morocco",
     },
   ],
   "tour-reservations": [

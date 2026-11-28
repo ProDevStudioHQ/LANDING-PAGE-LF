@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     "Hire a remote web developer for your startup: MVPs, landing pages, dashboards & SaaS interfaces delivered fast. Trusted by founders worldwide.",
   alternates: { canonical: "/web-developer-for-startups" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Remote Web Developer for Startups | Digital Studio LF",
@@ -48,7 +50,7 @@ const serviceSchema = {
   mainEntityOfPage: { "@id": webPageId(PATH) },
   name: "Remote Web Development for Startups",
   // Reference the one business entity by @id instead of restating it — the
-  // inline copy here also spelled the city "Marrakesh" where the sitewide
+  // inline copy here also spelled the city "Marrakech" where the sitewide
   // #business node says "Marrakech", splitting the NAP across two entities.
   provider: { "@id": "https://digitalstudiolf.online/#business" },
   description:
@@ -141,7 +143,7 @@ export default function StartupDeveloperPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, serviceSchema, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -149,7 +151,7 @@ export default function StartupDeveloperPage() {
             <span>/</span>
             <span className="text-white/70">Web Developer for Startups</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Remote Development
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -162,13 +164,13 @@ export default function StartupDeveloperPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Start a Project
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               See All Services →
             </Link>
@@ -201,7 +203,7 @@ export default function StartupDeveloperPage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {deliverables.map((d) => (
-              <div key={d.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition-all duration-300">
+              <div key={d.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300">
                 <div className="text-3xl mb-4">{d.icon}</div>
                 <h3 className="text-lg font-bold mb-2">{d.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{d.desc}</p>

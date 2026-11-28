@@ -24,11 +24,11 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "portfolio-websites": [
     {
       heading: "Make the work the hero, not the layout",
-      body: "A portfolio website design should disappear behind your projects. We build fast, image-first galleries where typography, spacing, and interaction all serve one goal: keeping the visitor's eye on your work. Photographers get full-bleed galleries and lightboxes tuned for high-resolution images; designers and studios get case-study layouts that tell the story behind each project — the brief, the process, the result. Because creative buyers judge quickly, we obsess over load speed: images are served as optimised WebP with lazy-loading, so a gallery stays razor-sharp while pages still open in under two seconds on mobile.",
+      body: "A portfolio website design should disappear behind your projects. We build fast, image-first galleries where typography, spacing, and interaction all serve one goal: keeping the visitor's eye on your work. Photographers get full-bleed galleries and lightboxes tuned for high-resolution images; designers and studios get case-study layouts that tell the story behind each project — the brief, the process, the result. Because creative buyers judge quickly, we obsess over load speed: images are served as optimized WebP with lazy-loading, so a gallery stays razor-sharp while pages still open in under two seconds on mobile.",
     },
     {
       heading: "Update it yourself, and get found",
-      body: "New work is only valuable if you can publish it easily. We can wire your portfolio to a simple CMS so adding a project is a two-minute job — upload, caption, publish — no developer required. On the SEO side, each project page gets clean, descriptive markup and image alt text, which helps your work surface in Google Images and search for your name and niche. Whether you're an architect, illustrator, developer, or creative agency, the site is built to convert a browsing visitor into an enquiry, with clear contact points on every project and an obvious path to work with you.",
+      body: "New work is only valuable if you can publish it easily. We can wire your portfolio to a simple CMS so adding a project is a two-minute job — upload, caption, publish — no developer required. On the SEO side, each project page gets clean, descriptive markup and image alt text, which helps your work surface in Google Images and search for your name and niche. Whether you're an architect, illustrator, developer, or creative agency, the site is built to convert a browsing visitor into an inquiry, with clear contact points on every project and an obvious path to work with you.",
     },
   ],
   "restaurant-websites": [
@@ -38,7 +38,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     },
     {
       heading: "Local SEO and mobile speed that fill quiet nights",
-      body: "Ranking locally is about more than keywords. We set up your site with LocalBusiness structured data, consistent name-address-phone details, and fast, mobile-first pages so you compete in the local pack and map results. Photography-heavy sections are optimised so your dishes look irresistible without slowing the page. For groups with multiple locations, or a café that also does events and catering, we structure the site so each offering has its own clear, rankable page. Everything is editable, so updating a seasonal menu or holiday hours never means calling a developer.",
+      body: "Ranking locally is about more than keywords. We set up your site with LocalBusiness structured data, consistent name-address-phone details, and fast, mobile-first pages so you compete in the local pack and map results. Photography-heavy sections are optimized so your dishes look irresistible without slowing the page. For groups with multiple locations, or a café that also does events and catering, we structure the site so each offering has its own clear, rankable page. Everything is editable, so updating a seasonal menu or holiday hours never means calling a developer.",
     },
   ],
   "hotel-riad-websites": [
@@ -48,7 +48,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     },
     {
       heading: "Built for riads, boutique hotels, and international guests",
-      body: "Riads and boutique properties sell an experience, so the site has to feel like the place — considered photography, calm layouts, and the practical details international travellers need. We support English, French, and Arabic with proper hreflang, so a guest in Paris and a guest in London each land on the right version. Room pages, availability, rates, and policies are all structured clearly, and we can integrate the booking engine or channel manager you already use. The goal is a website that converts dreamers into confirmed reservations while giving you full ownership of your rates, your calendar, and your guest data.",
+      body: "Riads and boutique properties sell an experience, so the site has to feel like the place — considered photography, calm layouts, and the practical details international travelers need. We support English, French, and Arabic with proper hreflang, so a guest in Paris and a guest in London each land on the right version. Room pages, availability, rates, and policies are all structured clearly, and we can integrate the booking engine or channel manager you already use. The goal is a website that converts dreamers into confirmed reservations while giving you full ownership of your rates, your calendar, and your guest data.",
     },
   ],
   "real-estate-websites": [
@@ -58,7 +58,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     },
     {
       heading: "Turn interest into qualified leads",
-      body: "Traffic is only useful if it becomes contacts. We place lead-capture forms and enquiry buttons where intent is highest — on each property, on saved searches, and on the contact page — and wire them straight to your inbox or CRM so no enquiry goes cold. Optional features like viewing-request scheduling, mortgage or price calculators, and neighbourhood guides keep serious buyers engaged and coming back. Whether you're an individual agent, a growing agency, or a developer marketing a new project, the site is engineered to generate and organise the leads that actually close.",
+      body: "Traffic is only useful if it becomes contacts. We place lead-capture forms and inquiry buttons where intent is highest — on each property, on saved searches, and on the contact page — and wire them straight to your inbox or CRM so no inquiry goes cold. Optional features like viewing-request scheduling, mortgage or price calculators, and neighbourhood guides keep serious buyers engaged and coming back. Whether you're an individual agent, a growing agency, or a developer marketing a new project, the site is engineered to generate and organize the leads that actually close.",
     },
   ],
   "medical-websites": [
@@ -84,7 +84,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "educational-websites": [
     {
       heading: "Present programs clearly, enroll students online",
-      body: "Whether you're a school, a private tutor, or a course creator, your website has to do two things well: explain what you teach clearly, and make signing up easy. Our educational website development gives each program or course its own structured page — curriculum, outcomes, schedule, and price — so prospective students and parents can evaluate the fit without emailing you first. Clear calls to action move interested visitors toward enrollment or enquiry, and the whole site is fast and mobile-first because families and learners overwhelmingly browse on phones.",
+      body: "Whether you're a school, a private tutor, or a course creator, your website has to do two things well: explain what you teach clearly, and make signing up easy. Our educational website development gives each program or course its own structured page — curriculum, outcomes, schedule, and price — so prospective students and parents can evaluate the fit without emailing you first. Clear calls to action move interested visitors toward enrollment or inquiry, and the whole site is fast and mobile-first because families and learners overwhelmingly browse on phones.",
     },
     {
       heading: "Portals and content you can manage yourself",
@@ -94,11 +94,11 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "online-stores": [
     {
       heading: "A store engineered to sell, not just to exist",
-      body: "Plenty of online stores look fine and still convert poorly, usually because the path from product to paid is slower or more confusing than it should be. Our online store development focuses relentlessly on that path: fast product pages, clear imagery and descriptions, an obvious add-to-cart, and a short, trustworthy checkout. Speed is treated as a feature, because every extra second of load time measurably costs sales on mobile. The result is a storefront built around conversion, not just catalogue.",
+      body: "Plenty of online stores look fine and still convert poorly, usually because the path from product to paid is slower or more confusing than it should be. Our online store development focuses relentlessly on that path: fast product pages, clear imagery and descriptions, an obvious add-to-cart, and a short, trustworthy checkout. Speed is treated as a feature, because every extra second of load time measurably costs sales on mobile. The result is a storefront built around conversion, not just catalog.",
     },
     {
       heading: "Inventory, payments, and room to grow",
-      body: "Behind the storefront you get the tools to actually run the shop: product and inventory management, secure payment integration, and order handling that doesn't require technical skill. We structure product data cleanly so your items are eligible for rich results and easier to find in search, and we build in the upsell and cross-sell moments that lift average order value. Whether you're launching your first store or replacing a slow, dated one, the platform is built to scale with your catalogue and your traffic — and you keep full ownership of the store and its data.",
+      body: "Behind the storefront you get the tools to actually run the shop: product and inventory management, secure payment integration, and order handling that doesn't require technical skill. We structure product data cleanly so your items are eligible for rich results and easier to find in search, and we build in the upsell and cross-sell moments that lift average order value. Whether you're launching your first store or replacing a slow, dated one, the platform is built to scale with your catalog and your traffic — and you keep full ownership of the store and its data.",
     },
   ],
   "multi-vendor-marketplaces": [
@@ -164,10 +164,10 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "employee-portals": [
     {
       heading: "One place for everything your team needs",
-      body: "When policies live in inboxes, forms live in shared drives, and announcements get lost in chat, employees waste time and things slip. An employee portal centralises it: documents, HR forms, company announcements, schedules, and internal tools behind a single secure login. Our employee portal development builds an intranet shaped to how your organisation actually works, so staff find what they need in seconds instead of asking around — and onboarding a new hire means pointing them to one place rather than a dozen.",
+      body: "When policies live in inboxes, forms live in shared drives, and announcements get lost in chat, employees waste time and things slip. An employee portal centralises it: documents, HR forms, company announcements, schedules, and internal tools behind a single secure login. Our employee portal development builds an intranet shaped to how your organization actually works, so staff find what they need in seconds instead of asking around — and onboarding a new hire means pointing them to one place rather than a dozen.",
     },
     {
-      heading: "Secure access, structured for real organisations",
+      heading: "Secure access, structured for real organizations",
       body: "Different roles need different things, so we build role-based access that shows each employee the tools and information relevant to them, and keeps sensitive material restricted appropriately. The portal is responsive, so staff can reach it from the office, home, or the field, and it integrates with your existing HR and internal systems so records stay consistent. Whether you're a growing company formalising its internal tooling or an established firm replacing a clunky intranet, the portal is built to scale with your headcount and to make internal communication measurably smoother.",
     },
   ],
@@ -194,11 +194,11 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "lead-management": [
     {
       heading: "Stop losing leads to the gaps",
-      body: "Leads slip away in the gaps — the enquiry that lands in an inbox no one checks, the follow-up nobody remembers, the promising contact with no clear next step. A lead management system closes those gaps by capturing every lead in one place and giving each a clear owner, status, and next action. Our lead management development wires your website forms, ads, and other sources straight into the system, so a new enquiry is logged and assigned the moment it arrives, not whenever someone happens to notice.",
+      body: "Leads slip away in the gaps — the inquiry that lands in an inbox no one checks, the follow-up nobody remembers, the promising contact with no clear next step. A lead management system closes those gaps by capturing every lead in one place and giving each a clear owner, status, and next action. Our lead management development wires your website forms, ads, and other sources straight into the system, so a new inquiry is logged and assigned the moment it arrives, not whenever someone happens to notice.",
     },
     {
       heading: "Follow up faster, convert more",
-      body: "Speed and consistency win deals. We build in lead scoring and status tracking so your team focuses on the hottest prospects first, automated reminders so follow-ups actually happen, and a pipeline view that shows exactly where every lead stands. Reporting reveals which sources produce real customers, so you can spend your marketing budget where it pays off. Integrated with your CRM and communication tools, the system turns a chaotic stream of enquiries into an organised, measurable process — one where more of the leads you already generate turn into paying clients.",
+      body: "Speed and consistency win deals. We build in lead scoring and status tracking so your team focuses on the hottest prospects first, automated reminders so follow-ups actually happen, and a pipeline view that shows exactly where every lead stands. Reporting reveals which sources produce real customers, so you can spend your marketing budget where it pays off. Integrated with your CRM and communication tools, the system turns a chaotic stream of inquiries into an organized, measurable process — one where more of the leads you already generate turn into paying clients.",
     },
   ],
   "project-management": [
@@ -224,7 +224,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "hr-systems": [
     {
       heading: "Bring HR out of spreadsheets and inboxes",
-      body: "As a team grows, managing people on spreadsheets and email quietly becomes a liability — records go out of date, leave requests get lost, and onboarding is reinvented every time. A custom HR system centralises employee records, leave and attendance, and the everyday HR workflows into one secure place. Our HR system development shapes it around your actual policies and structure, so it supports how your organisation really runs rather than forcing you into a rigid off-the-shelf model.",
+      body: "As a team grows, managing people on spreadsheets and email quietly becomes a liability — records go out of date, leave requests get lost, and onboarding is reinvented every time. A custom HR system centralises employee records, leave and attendance, and the everyday HR workflows into one secure place. Our HR system development shapes it around your actual policies and structure, so it supports how your organization really runs rather than forcing you into a rigid off-the-shelf model.",
     },
     {
       heading: "Secure, self-service, and built to grow",
@@ -248,17 +248,17 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     },
     {
       heading: "Fewer no-shows, less admin",
-      body: "We build in the features that make self-booking reliable: real-time availability so double-bookings can't happen, automated confirmation and reminder messages that measurably cut no-shows, and easy rescheduling so a change doesn't become a phone call. The system can integrate with your existing calendar and take deposits or payments at booking where that helps. Whether you run a clinic, a salon, a studio, or a professional service, the result is a fuller, better-organised schedule, fewer gaps from no-shows, and hours of manual booking admin removed from your team's week.",
+      body: "We build in the features that make self-booking reliable: real-time availability so double-bookings can't happen, automated confirmation and reminder messages that measurably cut no-shows, and easy rescheduling so a change doesn't become a phone call. The system can integrate with your existing calendar and take deposits or payments at booking where that helps. Whether you run a clinic, a salon, a studio, or a professional service, the result is a fuller, better-organized schedule, fewer gaps from no-shows, and hours of manual booking admin removed from your team's week.",
     },
   ],
   "tour-reservations": [
     {
       heading: "Sell excursions online instead of over WhatsApp",
-      body: "Most tour operators still take bookings through a mix of WhatsApp messages, phone calls, and a spreadsheet someone updates by hand — which works right up until two agents sell the same seat on the same morning departure. Our tour reservation system development replaces that with a proper catalogue: each tour gets its own page with the itinerary, duration, languages, meeting point, and what is included, and each departure carries real capacity that decreases as seats sell. Travellers see genuine availability and book themselves, in their own language, at whatever hour they happen to be planning. You stop losing the enquiry that arrived at 2am from another timezone, and you stop apologising for a double-sold seat.",
+      body: "Most tour operators still take bookings through a mix of WhatsApp messages, phone calls, and a spreadsheet someone updates by hand — which works right up until two agents sell the same seat on the same morning departure. Our tour reservation system development replaces that with a proper catalog: each tour gets its own page with the itinerary, duration, languages, meeting point, and what is included, and each departure carries real capacity that decreases as seats sell. Travelers see genuine availability and book themselves, in their own language, at whatever hour they happen to be planning. You stop losing the inquiry that arrived at 2am from another timezone, and you stop apologising for a double-sold seat.",
     },
     {
       heading: "Built around how tour operators actually run",
-      body: "A tour business is not a shop. Capacity is shared across guides, vehicles, and seasons, and a single excursion may run daily in summer and twice a week in winter. We model that properly: per-departure capacity, seasonal schedules, private versus shared pricing, and guide or vehicle assignment, so you can see at a glance what is committed on any given day. Payments can be taken in full or as a deposit, in the currencies your clients actually use, and every booking lands in one place with contact details, party size, and special requests attached. Multilingual support is standard, because a Marrakesh operator sells to French, English, and Spanish travellers in the same week.",
+      body: "A tour business is not a shop. Capacity is shared across guides, vehicles, and seasons, and a single excursion may run daily in summer and twice a week in winter. We model that properly: per-departure capacity, seasonal schedules, private versus shared pricing, and guide or vehicle assignment, so you can see at a glance what is committed on any given day. Payments can be taken in full or as a deposit, in the currencies your clients actually use, and every booking lands in one place with contact details, party size, and special requests attached. Multilingual support is standard, because a Marrakech operator sells to French, English, and Spanish travelers in the same week.",
     },
   ],
   "restaurant-reservations": [
@@ -274,7 +274,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "event-booking": [
     {
       heading: "Stop paying per-ticket fees on your own audience",
-      body: "Third-party ticketing platforms take a cut of every ticket and keep the attendee data that should be yours. For an organiser running events regularly, that is a recurring tax on an audience you built yourself. Our event booking platform development gives you your own ticketing: tiered pricing, early-bird windows, capacity limits, and promo codes, all under your brand and on your domain. Payments settle to your account, attendee records stay in your system, and the mailing list you accumulate across events belongs to you — which means the next event starts with an audience instead of an ad budget.",
+      body: "Third-party ticketing platforms take a cut of every ticket and keep the attendee data that should be yours. For an organizer running events regularly, that is a recurring tax on an audience you built yourself. Our event booking platform development gives you your own ticketing: tiered pricing, early-bird windows, capacity limits, and promo codes, all under your brand and on your domain. Payments settle to your account, attendee records stay in your system, and the mailing list you accumulate across events belongs to you — which means the next event starts with an audience instead of an ad budget.",
     },
     {
       heading: "From ticket sale to door check-in",
@@ -287,8 +287,8 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       body: "A generic chatbot that improvises answers about your pricing is worse than no chatbot at all. Our AI chatbot development for business starts from your own material — service pages, pricing, policies, and the questions your team answers a dozen times a week — and constrains the assistant to that. It answers what it actually knows, in the languages your clients use, and says so plainly when a question falls outside its scope. That distinction is the whole difference between a tool that deflects routine questions and one that generates problems for your team to clean up later.",
     },
     {
-      heading: "Capture the enquiry, then hand it over cleanly",
-      body: "Most enquiries arrive outside working hours, and most people will not wait until morning. The assistant handles routine questions immediately, and when a conversation shows real intent it qualifies the lead — budget, timeline, what they are trying to build — and writes that straight into your CRM, so a salesperson picks up a warm, contextual conversation instead of a cold hello. When a human is needed, the handoff carries the full transcript, so the client never has to repeat themselves. We deploy on your website and on WhatsApp, and the conversation analytics show what people genuinely ask, which tends to be the most useful content brief you will get all year.",
+      heading: "Capture the inquiry, then hand it over cleanly",
+      body: "Most inquiries arrive outside working hours, and most people will not wait until morning. The assistant handles routine questions immediately, and when a conversation shows real intent it qualifies the lead — budget, timeline, what they are trying to build — and writes that straight into your CRM, so a salesperson picks up a warm, contextual conversation instead of a cold hello. When a human is needed, the handoff carries the full transcript, so the client never has to repeat themselves. We deploy on your website and on WhatsApp, and the conversation analytics show what people genuinely ask, which tends to be the most useful content brief you will get all year.",
     },
   ],
   "whatsapp-automation": [
@@ -314,21 +314,21 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "ai-crm": [
     {
       heading: "Point your team at the deals that will actually close",
-      body: "A CRM full of leads is not the same as a CRM that tells you anything. Once the pipeline holds a few hundred records, the constraint stops being lead volume and becomes attention: which twenty of these deserve a call today. Our AI-powered CRM development adds lead scoring trained on your own closed-won and closed-lost history rather than a generic template, so the ranking reflects what genuinely converts in your business. Reps open the CRM to a prioritised shortlist instead of a wall of equally weighted names, which is the single change that most reliably lifts a small sales team's output.",
+      body: "A CRM full of leads is not the same as a CRM that tells you anything. Once the pipeline holds a few hundred records, the constraint stops being lead volume and becomes attention: which twenty of these deserve a call today. Our AI-powered CRM development adds lead scoring trained on your own closed-won and closed-lost history rather than a generic template, so the ranking reflects what genuinely converts in your business. Reps open the CRM to a prioritized shortlist instead of a wall of equally weighted names, which is the single change that most reliably lifts a small sales team's output.",
     },
     {
       heading: "Scoring, segmentation, and a pipeline that forecasts",
-      body: "Around the scoring sits the rest of what makes it useful. Smart segmentation groups contacts by behaviour and fit rather than by tags someone applied inconsistently two years ago. AI-assisted outreach drafts the follow-up in your voice, so a rep edits rather than starting from a blank page. Predictive pipeline analysis flags deals that have gone quiet and estimates where the quarter actually lands, based on how comparable deals behaved rather than on optimism. Automated follow-ups keep the routine cadence running in the background. The result is a system that concentrates limited selling hours where they produce revenue.",
+      body: "Around the scoring sits the rest of what makes it useful. Smart segmentation groups contacts by behavior and fit rather than by tags someone applied inconsistently two years ago. AI-assisted outreach drafts the follow-up in your voice, so a rep edits rather than starting from a blank page. Predictive pipeline analysis flags deals that have gone quiet and estimates where the quarter actually lands, based on how comparable deals behaved rather than on optimism. Automated follow-ups keep the routine cadence running in the background. The result is a system that concentrates limited selling hours where they produce revenue.",
     },
   ],
   "email-automation": [
     {
       heading: "Sequences that keep selling after the first email",
-      body: "A single broadcast to your whole list is close to the least effective thing you can do with email. Most people are not ready on the day you happen to send, and one message gives them no second chance. Our email marketing automation setup replaces that with sequences: a welcome series that introduces the business over several days, a nurture track for leads who enquired but did not buy, and a re-engagement path for a list that has gone cold. Each runs continuously in the background, so someone who subscribes today receives the same considered sequence as someone who subscribed last March.",
+      body: "A single broadcast to your whole list is close to the least effective thing you can do with email. Most people are not ready on the day you happen to send, and one message gives them no second chance. Our email marketing automation setup replaces that with sequences: a welcome series that introduces the business over several days, a nurture track for leads who inquired but did not buy, and a re-engagement path for a list that has gone cold. Each runs continuously in the background, so someone who subscribes today receives the same considered sequence as someone who subscribed last March.",
     },
     {
-      heading: "Triggered by behaviour, segmented by intent",
-      body: "The messages that perform are the ones tied to something the person just did. Abandoned-cart recovery, a follow-up after a pricing page visit, a check-in when a trial is about to lapse — these convert several times better than anything sent on a calendar, because the timing is the relevance. We set up behaviour-based triggers across your store or CRM, segment the list so the right message reaches the right group instead of blanketing everyone, and build branded templates that render correctly in the clients your audience actually uses. Reporting shows opens, clicks, and revenue per sequence, so you can tell which ones earn their place and retire the ones that do not.",
+      heading: "Triggered by behavior, segmented by intent",
+      body: "The messages that perform are the ones tied to something the person just did. Abandoned-cart recovery, a follow-up after a pricing page visit, a check-in when a trial is about to lapse — these convert several times better than anything sent on a calendar, because the timing is the relevance. We set up behavior-based triggers across your store or CRM, segment the list so the right message reaches the right group instead of blanketing everyone, and build branded templates that render correctly in the clients your audience actually uses. Reporting shows opens, clicks, and revenue per sequence, so you can tell which ones earn their place and retire the ones that do not.",
     },
   ],
   "user-portals": [
@@ -337,7 +337,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       body: "When every document, invoice, and status update goes out as an email attachment, clients cannot find anything and your team spends its week re-sending files. Our custom user portal development gives each client a branded space behind a secure login where the current state of their account is simply there: their details, their history, their documents, their next steps. It removes an entire category of routine email from your team's day, and it makes the business feel considerably more substantial than a competitor operating out of an inbox.",
     },
     {
-      heading: "Personalised, permissioned, and built to grow",
+      heading: "Personalized, permissioned, and built to grow",
       body: "A portal is only useful if what each person sees is genuinely theirs. We build role and permission logic properly, so a client sees their own records, a team member sees their assigned set, and an administrator sees everything — with the boundaries enforced on the server rather than merely hidden in the interface. The dashboard is tailored to what your users need first, whether that is an order history, a project status, a set of downloadable files, or a renewal date. Notifications keep people informed without email threads. Because it is built on your own stack rather than a closed platform, the portal can grow into billing, messaging, or self-service as the business does.",
     },
   ],
@@ -347,8 +347,8 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       body: "Every other feature can ship imperfect and be improved next sprint. Authentication cannot — a flaw there exposes every account at once, and the reputational cost arrives all on the same day. Our secure authentication system development builds the login layer to production standards from the start: correctly hashed credentials, secure session handling, protection against the well-understood attacks on password reset and session fixation, and sensible rate limiting on the endpoints attackers actually probe. It is unglamorous work, and it is precisely the work that decides whether a breach is possible.",
     },
     {
-      heading: "2FA, SSO, and access control that matches your organisation",
-      body: "On top of the fundamentals we implement what real applications need. Two-factor and multi-factor authentication through authenticator apps or SMS, so a leaked password is not sufficient on its own. SSO and OAuth against the providers your users already have — Google, Microsoft, or an enterprise identity provider — which removes a password from the equation entirely and is frequently a procurement requirement for business customers. Role-based access control models your actual organisation rather than a flat admin-or-user split. Audit logs record who did what and when, which matters the first time you need to reconstruct an incident, and is routinely required for compliance in fintech, healthcare, and enterprise contexts.",
+      heading: "2FA, SSO, and access control that matches your organization",
+      body: "On top of the fundamentals we implement what real applications need. Two-factor and multi-factor authentication through authenticator apps or SMS, so a leaked password is not sufficient on its own. SSO and OAuth against the providers your users already have — Google, Microsoft, or an enterprise identity provider — which removes a password from the equation entirely and is frequently a procurement requirement for business customers. Role-based access control models your actual organization rather than a flat admin-or-user split. Audit logs record who did what and when, which matters the first time you need to reconstruct an incident, and is routinely required for compliance in fintech, healthcare, and enterprise contexts.",
     },
   ],
 };

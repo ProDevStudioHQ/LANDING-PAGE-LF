@@ -21,9 +21,9 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white flex items-center">
+      <main id="main" className="relative min-h-screen bg-ink text-white flex items-center">
         {/* Ambient brand glow */}
-        <div className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#EF4444]/8 rounded-full blur-[140px]" />
+        <div className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/8 rounded-full blur-[140px]" />
 
         <section className="relative w-full max-w-3xl mx-auto px-6 py-32 text-center">
           <p className="text-[88px] sm:text-[120px] font-black leading-none tracking-tight bg-gradient-to-b from-white to-white/30 bg-clip-text text-transparent">
@@ -44,7 +44,7 @@ export default function NotFound() {
                 href={link.href}
                 className="group glass rounded-xl p-5 border border-white/10 hover:border-primary/30 transition-colors"
               >
-                <span className="block font-bold mb-1 group-hover:text-primary transition-colors">
+                <span className="block font-bold mb-1 group-hover:text-primary-soft transition-colors">
                   {link.label} →
                 </span>
                 <span className="block text-white/50 text-sm">{link.desc}</span>
@@ -55,13 +55,13 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
             >
               Back to homepage →
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition duration-300"
             >
               Report a broken link →
             </Link>

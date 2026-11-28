@@ -1,12 +1,12 @@
 "use client";
 
-import { LazyMotion, MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 
-// Load only the domAnimation subset (~14 KB) instead of the full framer-motion
+// Load only the domAnimation subset (~14 KB) instead of the full motion
 // bundle (~31 KB). Features load asynchronously so they never block first paint.
 const loadFeatures = () =>
-  import("framer-motion").then((mod) => mod.domAnimation);
+  import("motion/react").then((mod) => mod.domAnimation);
 
 export default function MobileMotionGate({
   children,

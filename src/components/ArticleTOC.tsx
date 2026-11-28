@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollBehavior } from "@/lib/motion";
 
 type Heading = { id: string; text: string };
 
@@ -72,7 +73,7 @@ export default function ArticleTOC() {
         footerVisible ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <p className="text-xs uppercase tracking-wider text-white/30 mb-3 pl-[0.85rem]">
+      <p className="text-xs uppercase tracking-wider text-white/55 mb-3 pl-[0.85rem]">
         Contents
       </p>
       <nav aria-label="Table of contents">
@@ -83,7 +84,7 @@ export default function ArticleTOC() {
             className={h.id === activeId ? "is-active" : ""}
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById(h.id)?.scrollIntoView({ behavior: scrollBehavior() });
               history.replaceState(null, "", `#${h.id}`);
             }}
           >

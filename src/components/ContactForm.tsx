@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { m } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import { submitWebsiteLead } from "@/lib/lead";
+import { BUDGET_BANDS, projectTypeFromPlanParam } from "@/config/pricing";
+import { scrollBehavior } from "@/lib/motion";
 
+// The one project-inquiry form (homepage, /contact, /fr/contact).
+// 5 fields: name, email-or-WhatsApp, service, budget, message.
+// Validation (client + /api/contact), success message, honeypot spam trap,
+// and `?plan=` pre-selection (/?plan=crm#contact).
+
+// Submitted to the CRM as-is (never translated, so CRM categories stay grouped).
 const PROJECT_TYPES = [
   "Website",
   "Landing Page",
@@ -15,20 +23,7 @@ const PROJECT_TYPES = [
   "Web Application",
   "Other",
 ];
-// The buyer types their own budget in MAD instead of picking a band. Nothing
-// under this amount is accepted: it matches the cheapest price the site shows
-// (Landing Page, $150 = 1,500 MAD during the CRM promotion, $250 = 2,500 MAD
-// otherwise), so the form never refuses a price the site advertises. Keep in
-// step with MIN_BUDGET_MAD in src/app/api/contact/route.ts.
-const MIN_BUDGET_MAD = 1500;
 
-// Visible strings are parameterised so the French pages can render this form
-// without shipping English labels at the moment of conversion. Defaults are the
-// original English copy, so every existing caller is unchanged.
-//
-// PROJECT_TYPES values are deliberately NOT translated: they are
-// submitted to the CRM and grouped there, so translating them would fragment
-// the same category into two labels. Only their visible captions are localised.
 export type ContactFormCopy = {
   eyebrow: string;
   headingLead: string;
@@ -38,14 +33,9 @@ export type ContactFormCopy = {
   successBody: string;
   name: string;
   namePlaceholder: string;
-  email: string;
-  emailPlaceholder: string;
-  phone: string;
-  phonePlaceholder: string;
-  company: string;
-  companyPlaceholder: string;
-  business: string;
-  businessPlaceholder: string;
+  contact: string;
+  contactPlaceholder: string;
+  contactHint: string;
   projectType: string;
   budget: string;
   budgetPlaceholder: string;
@@ -55,8 +45,13 @@ export type ContactFormCopy = {
   submit: string;
   submitting: string;
   consent: string;
+  errName: string;
+  errContact: string;
+  errBudget: string;
+  errMessage: string;
   networkError: string;
   genericError: string;
+  notSure: string;
   /** Where a successful submit goes (EN /thank-you, FR /fr/thank-you). */
   thankYouPath: string;
   typeLabels?: Record<string, string>;
@@ -64,68 +59,64 @@ export type ContactFormCopy = {
 
 const EN: ContactFormCopy = {
   eyebrow: "Contact",
-  headingLead: "Tell Us About",
-  headingAccent: "Your Project",
-  intro:
-    "You don't need a technical specification. Just explain what your business does, what you need, or what problem you're trying to solve. We'll review your request and get back to you.",
-  successTitle: "Thanks — we'll review your request and get back to you.",
-  successBody: "In the meantime, check your inbox for a confirmation.",
-  name: "Name",
-  namePlaceholder: "Your name",
-  email: "Email",
-  emailPlaceholder: "you@email.com",
-  phone: "WhatsApp / phone (optional)",
-  phonePlaceholder: "+212 6 12 34 56 78",
-  company: "Business / Company",
-  companyPlaceholder: "Your business name",
-  business: "What does your business do?",
-  businessPlaceholder: "e.g. We run a car rental agency in Marrakesh",
+  headingLead: "Tell us about",
+  headingAccent: "your project",
+  intro: "No technical brief needed. Tell us what your business does and what you need. We reply within 24 hours.",
+  successTitle: "Thanks! We'll get back to you within 24 hours.",
+  successBody: "We'll reply by email or WhatsApp, whichever you gave us.",
+  name: "Your name",
+  namePlaceholder: "e.g. Sara Benali",
+  contact: "Email or WhatsApp",
+  contactPlaceholder: "you@email.com or +212 6…",
+  contactHint: "We reply where you prefer.",
   projectType: "What do you need?",
-  budget: "Your budget (MAD)",
-  budgetPlaceholder: "e.g. 15000",
-  budgetHint: "Minimum 1,500 MAD",
-  message: "Tell us more about your project",
-  messagePlaceholder:
-    "What problem are you trying to solve? What should your customers or team be able to do?",
-  submit: "Submit Project Request",
-  submitting: "Sending...",
-  consent: "By submitting, you agree to be contacted about your project. No spam.",
-  networkError: "Network error. Please try again.",
+  budget: "Budget",
+  budgetPlaceholder: "Select a range",
+  budgetHint: "USD, with the MAD equivalent.",
+  message: "Your project",
+  messagePlaceholder: "What does your business do, and what should the website or system help you with?",
+  submit: "Get my free quote",
+  submitting: "Sending…",
+  consent: "We only use your details to reply about your project. No spam.",
+  errName: "Please enter your name.",
+  errContact: "Enter a valid email or a WhatsApp number (with country code).",
+  errBudget: "Please choose a budget range.",
+  errMessage: "Please tell us a little about your project (at least 10 characters).",
+  networkError: "Network error. Please try again, or message us on WhatsApp.",
   genericError: "Something went wrong. Please try again.",
+  notSure: "Not sure yet",
   thankYouPath: "/thank-you",
-  typeLabels: { "Web Application": "Custom Web Application", Other: "Not sure yet / Other" },
+  typeLabels: { "Web Application": "Custom web application", Other: "Not sure yet / Other" },
 };
 
 export const CONTACT_FORM_FR: ContactFormCopy = {
   eyebrow: "Contact",
   headingLead: "Parlons de",
   headingAccent: "votre projet",
-  intro: "Décrivez-nous votre projet — nous répondons sous 24 heures.",
-  successTitle: "Merci — nous vous répondons sous 24 heures.",
-  successBody: "En attendant, vérifiez votre boîte mail : une confirmation vous a été envoyée.",
-  name: "Nom",
-  namePlaceholder: "Votre nom",
-  email: "E-mail",
-  emailPlaceholder: "vous@email.com",
-  phone: "WhatsApp / téléphone (facultatif)",
-  phonePlaceholder: "+212 6 12 34 56 78",
-  company: "Entreprise",
-  companyPlaceholder: "Nom de votre entreprise",
-  business: "Que fait votre entreprise ?",
-  businessPlaceholder: "ex. Nous gérons une agence de location de voitures à Marrakech",
+  intro: "Pas besoin de cahier des charges. Dites-nous ce que fait votre entreprise et ce dont vous avez besoin. Réponse sous 24 heures.",
+  successTitle: "Merci ! Nous vous répondons sous 24 heures.",
+  successBody: "Nous vous répondrons par e-mail ou WhatsApp, selon ce que vous avez indiqué.",
+  name: "Votre nom",
+  namePlaceholder: "ex. Sara Benali",
+  contact: "E-mail ou WhatsApp",
+  contactPlaceholder: "vous@email.com ou +212 6…",
+  contactHint: "Nous répondons là où vous préférez.",
   projectType: "De quoi avez-vous besoin ?",
-  budget: "Votre budget (MAD)",
-  budgetPlaceholder: "ex. 15000",
-  budgetHint: "Minimum 1 500 MAD",
-  message: "Message",
-  messagePlaceholder:
-    "Parlez-nous de votre projet, de vos délais et de ce que vous attendez du résultat.",
-  submit: "Envoyer le message",
-  submitting: "Envoi en cours...",
-  consent:
-    "En envoyant ce formulaire, vous acceptez d'être recontacté au sujet de votre projet. Pas de spam.",
-  networkError: "Erreur réseau. Veuillez réessayer.",
+  budget: "Budget",
+  budgetPlaceholder: "Choisissez une fourchette",
+  budgetHint: "En USD, avec l'équivalent en MAD.",
+  message: "Votre projet",
+  messagePlaceholder: "Que fait votre entreprise, et en quoi le site ou l'outil doit-il vous aider ?",
+  submit: "Recevoir mon devis gratuit",
+  submitting: "Envoi en cours…",
+  consent: "Vos coordonnées servent uniquement à vous répondre. Pas de spam.",
+  errName: "Indiquez votre nom.",
+  errContact: "Indiquez un e-mail valide ou un numéro WhatsApp (avec l'indicatif).",
+  errBudget: "Choisissez une fourchette de budget.",
+  errMessage: "Décrivez votre projet en quelques mots (10 caractères minimum).",
+  networkError: "Erreur réseau. Réessayez, ou écrivez-nous sur WhatsApp.",
   genericError: "Une erreur est survenue. Veuillez réessayer.",
+  notSure: "Je ne sais pas encore",
   thankYouPath: "/fr/thank-you",
   typeLabels: {
     "Landing Page": "Landing page",
@@ -139,59 +130,84 @@ export const CONTACT_FORM_FR: ContactFormCopy = {
   },
 };
 
-export default function ContactForm({ copy = EN }: { copy?: ContactFormCopy } = {}) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [company, setCompany] = useState("");
-  const [business, setBusiness] = useState("");
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** "you@x.com" → email; "+212 6 12 34 56 78" → phone; anything else → null. */
+function parseContact(v: string): { email: string; phone: string } | null {
+  const t = v.trim();
+  if (t.includes("@")) return EMAIL_RE.test(t) ? { email: t, phone: "" } : null;
+  const digits = t.replace(/\D/g, "");
+  return digits.length >= 8 && /^[\d+()\s.-]+$/.test(t) ? { email: "", phone: t } : null;
+}
+
+type Errors = Partial<Record<"name" | "contact" | "budget" | "message", string>>;
+
+export default function ContactForm({
+  copy = EN,
+  heading = true,
+}: {
+  copy?: ContactFormCopy;
+  /** false = form card only (the parent section provides id="contact" and the title). */
+  heading?: boolean;
+} = {}) {
+  const uid = useId();
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0]);
-  const [budget, setBudget] = useState("");
-  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const router = useRouter();
 
-  // Pre-fill projectType from URL hash, e.g. #contact?plan=Dashboard.
-  // The browser reads that whole fragment as the id "contact?plan=Dashboard",
-  // which matches nothing, so the scroll to the form has to be done here.
+  // Pre-select the service from the URL: /?plan=crm#contact (canonical).
+  // The legacy "#contact?plan=CRM" form is still read so old links work.
   useEffect(() => {
-    const applyHash = () => {
-      const hash = window.location.hash;
-      const m = hash.match(/plan=([^&]+)/);
-      if (m) {
-        const decoded = decodeURIComponent(m[1]);
-        const match = PROJECT_TYPES.find(
-          (p) => p.toLowerCase() === decoded.toLowerCase(),
-        );
-        if (match) setProjectType(match);
-      }
-      if (hash.startsWith("#contact?")) {
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const applyPlan = () => {
+      const { search, hash } = window.location;
+      const fromQuery = new URLSearchParams(search).get("plan");
+      const fromHash = hash.match(/plan=([^&]+)/)?.[1];
+      const raw = fromQuery ?? (fromHash ? decodeURIComponent(fromHash) : null);
+      const type = projectTypeFromPlanParam(raw);
+      const match = type && PROJECT_TYPES.find((p) => p.toLowerCase() === type.toLowerCase());
+      if (match) setProjectType(match);
+      if (raw && (hash === "#contact" || hash.startsWith("#contact?"))) {
+        document.getElementById("contact")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       }
     };
-    applyHash();
-    window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
+    applyPlan();
+    window.addEventListener("hashchange", applyPlan);
+    window.addEventListener("plan-change", applyPlan);
+    return () => {
+      window.removeEventListener("hashchange", applyPlan);
+      window.removeEventListener("plan-change", applyPlan);
+    };
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "loading") return;
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get("name") || "").trim();
+    const contactRaw = String(fd.get("contact") || "");
+    const budget = String(fd.get("budget") || "");
+    const message = String(fd.get("message") || "").trim();
+    const website = String(fd.get("website") || ""); // honeypot
+
+    const contact = parseContact(contactRaw);
+    const next: Errors = {};
+    if (!name) next.name = copy.errName;
+    if (!contact) next.contact = copy.errContact;
+    if (!budget) next.budget = copy.errBudget;
+    if (message.length < 10) next.message = copy.errMessage;
+    setErrors(next);
+    if (Object.keys(next).length) {
+      const first = Object.keys(next)[0];
+      document.getElementById(`${uid}-${first}`)?.focus();
+      return;
+    }
+
     setStatus("loading");
     setErrorMsg("");
-
     const result = await submitWebsiteLead(
-      {
-        name,
-        email,
-        phone,
-        company,
-        business,
-        projectType,
-        budget: `${Number(budget).toLocaleString("en-US")} MAD`,
-        message,
-      },
+      { name, email: contact!.email, phone: contact!.phone, projectType, budget, message, website },
       "contact",
     );
     if (!result.ok) {
@@ -199,221 +215,167 @@ export default function ContactForm({ copy = EN }: { copy?: ContactFormCopy } = 
       setStatus("error");
       return;
     }
-    // The in-place success message stays as a fallback while the next page loads.
     setStatus("success");
     router.push(copy.thankYouPath);
   };
 
+  const field =
+    "w-full min-h-12 px-4 py-3 rounded-xl bg-white/[0.05] border text-white placeholder:text-white/55 focus:outline-none focus:border-primary-soft focus:bg-white/[0.07] transition-colors";
+  const border = (k: keyof Errors) => (errors[k] ? "border-red-400" : "border-white/15");
+  const err = (k: keyof Errors) =>
+    errors[k] ? (
+      <p id={`${uid}-${k}-err`} className="mt-1.5 text-sm text-red-300" role="alert">
+        {errors[k]}
+      </p>
+    ) : null;
+  const described = (k: keyof Errors, hint?: string) =>
+    [errors[k] && `${uid}-${k}-err`, hint].filter(Boolean).join(" ") || undefined;
+
+  const card =
+    status === "success" ? (
+      <div className="card p-8 sm:p-10 text-center" role="status">
+        <CheckCircle2 className="w-12 h-12 text-success mx-auto mb-4" aria-hidden="true" />
+        <p className="text-white text-xl font-semibold mb-2">{copy.successTitle}</p>
+        <p className="text-white/70">{copy.successBody}</p>
+      </div>
+    ) : (
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="card p-6 sm:p-8 grid gap-5 text-left"
+        data-form-id="contact"
+        data-clarity-mask="true"
+        data-mcp-tool="contact_inquiry"
+        data-mcp-description="Project inquiry form: name, email or WhatsApp number, service needed, budget range, project description. Get a fixed-price quote from Digital Studio LF within 24 hours."
+      >
+        {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+        <div aria-hidden="true" className="hp-field">
+          <label htmlFor={`${uid}-website`}>Website</label>
+          <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-name`}>{copy.name}</label>
+            <input
+              id={`${uid}-name`}
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              maxLength={120}
+              placeholder={copy.namePlaceholder}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={described("name")}
+              className={`${field} ${border("name")}`}
+              data-mcp-field="name"
+            />
+            {err("name")}
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-contact`}>{copy.contact}</label>
+            <input
+              id={`${uid}-contact`}
+              name="contact"
+              type="text"
+              required
+              inputMode="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder={copy.contactPlaceholder}
+              aria-invalid={Boolean(errors.contact)}
+              aria-describedby={described("contact", `${uid}-contact-hint`)}
+              className={`${field} ${border("contact")}`}
+              data-mcp-field="email_or_whatsapp"
+            />
+            <p id={`${uid}-contact-hint`} className="mt-1.5 text-xs text-white/60">{copy.contactHint}</p>
+            {err("contact")}
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-type`}>{copy.projectType}</label>
+            <select
+              id={`${uid}-type`}
+              name="projectType"
+              value={projectType}
+              onChange={(e) => setProjectType(e.target.value)}
+              className={`${field} border-white/15`}
+              data-mcp-field="projectType"
+            >
+              {PROJECT_TYPES.map((p) => (
+                <option key={p} value={p} className="bg-ink">
+                  {copy.typeLabels?.[p] ?? p}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-budget`}>{copy.budget}</label>
+            <select
+              id={`${uid}-budget`}
+              name="budget"
+              required
+              defaultValue=""
+              aria-invalid={Boolean(errors.budget)}
+              aria-describedby={described("budget", `${uid}-budget-hint`)}
+              className={`${field} ${border("budget")}`}
+              data-mcp-field="budget"
+            >
+              <option value="" disabled className="bg-ink">{copy.budgetPlaceholder}</option>
+              {BUDGET_BANDS.map((b) => (
+                <option key={b.value} value={b.value} className="bg-ink">
+                  {b.mad ? `${b.usd}  (${b.mad})` : copy.notSure}
+                </option>
+              ))}
+            </select>
+            <p id={`${uid}-budget-hint`} className="mt-1.5 text-xs text-white/60">{copy.budgetHint}</p>
+            {err("budget")}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-message`}>{copy.message}</label>
+          <textarea
+            id={`${uid}-message`}
+            name="message"
+            required
+            rows={4}
+            maxLength={5000}
+            placeholder={copy.messagePlaceholder}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={described("message")}
+            className={`${field} ${border("message")} resize-y`}
+            data-mcp-field="message"
+          />
+          {err("message")}
+        </div>
+
+        {errorMsg && (
+          <p className="text-red-300 text-sm" role="alert">{errorMsg}</p>
+        )}
+
+        <button type="submit" disabled={status === "loading"} className="btn btn-primary btn-lg btn-block">
+          <span>{status === "loading" ? copy.submitting : copy.submit}</span>
+        </button>
+        <p className="text-white/60 text-xs text-center">{copy.consent}</p>
+      </form>
+    );
+
+  if (!heading) return card;
+
   return (
-    <section
-      id="contact"
-      data-clarity-mask="true"
-      className="section-padding relative scroll-mt-24"
-    >
+    <section id="contact" className="section-padding relative scroll-mt-24">
       <div className="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10"
-        >
-          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary text-sm font-medium mb-4">
-            {copy.eyebrow}
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+        <div className="text-center mb-10">
+          <p className="tag tag-primary mb-4">{copy.eyebrow}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
             {copy.headingLead} <span className="gradient-text">{copy.headingAccent}</span>
           </h2>
-          <p className="text-white/50 text-lg">
-            {copy.intro}
-          </p>
-        </m.div>
-
-        {status === "success" ? (
-          <div className="glass rounded-2xl p-10 text-center border border-emerald-500/20">
-            <div className="text-5xl mb-4">✓</div>
-            <p className="text-white text-xl font-semibold mb-2">
-              {copy.successTitle}
-            </p>
-            <p className="text-white/60 text-sm">
-              {copy.successBody}
-            </p>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="glass rounded-2xl p-6 sm:p-8 space-y-5"
-            data-form-id="contact"
-            data-mcp-tool="contact_inquiry"
-            data-mcp-description="Project inquiry form — submit name, email, business name, what the business does, what they need, budget, and project details to get a quote from Digital Studio LF."
-          >
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-name">
-                {copy.name}
-              </label>
-              <input
-                id="cf-name"
-                name="name"
-                type="text"
-                required
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                placeholder={copy.namePlaceholder}
-                data-mcp-field="name"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-email">
-                {copy.email}
-              </label>
-              <input
-                id="cf-email"
-                name="email"
-                type="email"
-                required
-                inputMode="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                placeholder={copy.emailPlaceholder}
-                data-mcp-field="email"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-phone">
-                {copy.phone}
-              </label>
-              <input
-                id="cf-phone"
-                name="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                maxLength={40}
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                placeholder={copy.phonePlaceholder}
-                data-mcp-field="phone"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-company">
-                {copy.company}
-              </label>
-              <input
-                id="cf-company"
-                name="company"
-                type="text"
-                autoComplete="organization"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                placeholder={copy.companyPlaceholder}
-                data-mcp-field="company"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-business">
-                {copy.business}
-              </label>
-              <input
-                id="cf-business"
-                name="business"
-                type="text"
-                value={business}
-                onChange={(e) => setBusiness(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                placeholder={copy.businessPlaceholder}
-                data-mcp-field="business"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm text-white/70 mb-2" htmlFor="cf-type">
-                  {copy.projectType}
-                </label>
-                <select
-                  id="cf-type"
-                  name="projectType"
-                  value={projectType}
-                  onChange={(e) => setProjectType(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-primary/50"
-                  data-mcp-field="projectType"
-                >
-                  {PROJECT_TYPES.map((p) => (
-                    <option key={p} value={p} className="bg-black">
-                      {copy.typeLabels?.[p] ?? p}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm text-white/70 mb-2" htmlFor="cf-budget">
-                  {copy.budget}
-                </label>
-                <input
-                  id="cf-budget"
-                  name="budget"
-                  type="number"
-                  required
-                  inputMode="numeric"
-                  min={MIN_BUDGET_MAD}
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  aria-describedby="cf-budget-hint"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50"
-                  placeholder={copy.budgetPlaceholder}
-                  data-mcp-field="budget"
-                />
-                <p id="cf-budget-hint" className="text-white/50 text-xs mt-1.5">
-                  {copy.budgetHint}
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm text-white/70 mb-2" htmlFor="cf-msg">
-                {copy.message}
-              </label>
-              <textarea
-                id="cf-msg"
-                name="message"
-                required
-                rows={5}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/45 focus:outline-none focus:border-primary/50 resize-none"
-                placeholder={copy.messagePlaceholder}
-                data-mcp-field="message"
-              />
-            </div>
-
-            {errorMsg && (
-              <p className="text-red-400 text-sm" role="alert">{errorMsg}</p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full px-8 py-3.5 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:hover:scale-100"
-            >
-              {status === "loading" ? copy.submitting : copy.submit}
-            </button>
-
-            <p className="text-white/55 text-xs text-center">
-              {copy.consent}
-            </p>
-          </form>
-        )}
+          <p className="text-white/70 text-lg">{copy.intro}</p>
+        </div>
+        {card}
       </div>
     </section>
   );

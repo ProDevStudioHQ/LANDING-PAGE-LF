@@ -1,18 +1,9 @@
-// French route segment. The root layout renders a static <html lang="en"> so
-// that every page can be statically prerendered (which lets beasties inline
-// critical CSS). For /fr/* routes we correct the document language to "fr" with
-// a tiny inline script that runs before first paint — no layout shift, no FOUC,
-// and JS-rendering crawlers (Googlebot) see lang="fr". Language targeting for
-// non-JS crawlers is handled by the hreflang tags.
+import LocaleRoot from "@/components/LocaleRoot";
+
+// French route segment: lang="fr" in the server HTML (wrapper) and on <html>
+// (pre-paint script). See LocaleRoot for why the root layout stays static.
+// An Arabic segment (src/app/ar/layout.tsx) uses the same component with
+// locale="ar", which adds dir="rtl" and the Arabic font.
 export default function FrLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang="fr"`,
-        }}
-      />
-      {children}
-    </>
-  );
+  return <LocaleRoot locale="fr">{children}</LocaleRoot>;
 }

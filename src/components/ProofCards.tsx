@@ -37,7 +37,7 @@ export function ProofCards({
             key={p.slug}
             href={`/portfolio/${p.slug}`}
             data-cta="proof_card"
-            className="group glass rounded-2xl overflow-hidden border border-white/10 hover:border-primary/30 transition-all duration-300 flex flex-col"
+            className="group glass rounded-2xl overflow-hidden border border-white/10 hover:border-primary/30 transition duration-300 flex flex-col"
           >
             {img && (
               <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
@@ -54,7 +54,7 @@ export function ProofCards({
             <div className="p-5 flex flex-col flex-1">
               <div className="flex flex-wrap gap-2 mb-3">
                 {industry && (
-                  <span className="px-2.5 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-medium">
+                  <span className="px-2.5 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary-soft text-xs font-medium">
                     {industry}
                   </span>
                 )}
@@ -67,9 +67,9 @@ export function ProofCards({
                   {isConceptProject(p) ? t.concept : `${t.client}: ${p.client_name}`}
                 </span>
               </div>
-              <h3 className="text-base font-bold text-white group-hover:text-primary transition-colors mb-1.5">{p.title}</h3>
+              <h3 className="text-base font-bold text-white group-hover:text-primary-soft transition-colors mb-1.5">{p.title}</h3>
               {line && <p className="text-white/60 text-sm leading-relaxed line-clamp-2">{line}</p>}
-              <span className="mt-auto pt-4 text-sm font-semibold text-primary">
+              <span className="mt-auto pt-4 text-sm font-semibold text-primary-soft">
                 {t.view} <span aria-hidden="true">→</span>
               </span>
             </div>
@@ -94,7 +94,7 @@ export function TestimonialSlot({ className = "" }: { className?: string }) {
         {q.projectSlug && (
           <>
             {" · "}
-            <Link href={`/portfolio/${q.projectSlug}`} className="text-primary hover:underline">
+            <Link href={`/portfolio/${q.projectSlug}`} className="text-primary-soft hover:underline">
               Case study
             </Link>
           </>

@@ -43,7 +43,7 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="relative pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
           <div
             className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[min(600px,100vw)] h-[260px] bg-primary/10 rounded-full blur-[130px]"
@@ -59,7 +59,7 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
           <ol className="relative space-y-4 mb-12">
             {t.steps.map((s, i) => (
               <li key={s.h} className="glass rounded-2xl border border-white/10 p-5 flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary font-black">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-soft font-black">
                   {i + 1}
                 </span>
                 <div>
@@ -73,7 +73,7 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
             <Link
               href="/portfolio"
               data-cta="thankyou_portfolio"
-              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all"
+              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition"
             >
               {t.portfolio}
             </Link>
@@ -81,14 +81,14 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition-all"
+              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition"
             >
               {t.whatsapp}
             </a>
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

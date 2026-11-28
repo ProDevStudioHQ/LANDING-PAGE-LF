@@ -15,6 +15,8 @@ export type LeadFields = {
   projectType?: string;
   budget?: string;
   message?: string;
+  /** Honeypot value (must stay empty for real visitors). */
+  website?: string;
 };
 
 export async function submitWebsiteLead(
@@ -50,6 +52,6 @@ export async function submitWebsiteLead(
     page: window.location.pathname,
     utm_campaign: utm.utm_campaign || "(none)",
   });
-  void identifyVisitor(fields.email);
+  if (fields.email) void identifyVisitor(fields.email);
   return { ok: true };
 }

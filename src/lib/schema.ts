@@ -1,3 +1,4 @@
+import { PLANS } from "@/config/pricing";
 // Centralized JSON-LD graph builder.
 //
 // One connected @graph per page, with stable @id references so Google sees a
@@ -42,10 +43,22 @@ export const LEGAL_IDS: { label: string; value: string }[] = [
   // { label: "Auto-entrepreneur", value: "000000" },
 ];
 
-// The single business identity (most specific type). Merges what used to be
-// three separate nodes: Organization + LocalBusiness + ProfessionalService.
+// Offer with a "from" price taken from the one pricing config.
+function offerFrom(name: string, fromUsd: number | null) {
+  return {
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name },
+    ...(fromUsd != null
+      ? { priceSpecification: { "@type": "PriceSpecification", minPrice: fromUsd, priceCurrency: "USD" } }
+      : {}),
+  };
+}
+
+// The single business identity. One node typed Organization + LocalBusiness +
+// ProfessionalService, so the organization and the local business are the same
+// entity (a separate Organization node would split the entity in two).
 export const businessNode = {
-  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
   "@id": BUSINESS_ID,
   name: "Digital Studio LF",
   url: SITE_URL,
@@ -64,8 +77,8 @@ export const businessNode = {
   // that matches GBP is what local ranking compares.
   address: {
     "@type": "PostalAddress",
-    // "Marrakech" (not "Marrakesh") everywhere in structured data: it matches
-    // the official region name and the FR keyword set the site targets.
+    // "Marrakech" everywhere (never "Marrakesh"): it matches the official
+    // region name, the Google Business Profile and the FR keyword set.
     addressLocality: "Marrakech",
     addressRegion: "Marrakech-Safi",
     addressCountry: "MA",
@@ -118,10 +131,11 @@ export const businessNode = {
     "@type": "OfferCatalog",
     name: "Web Development Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing Page Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Website Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Admin Dashboard Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom CRM Development" } },
+      offerFrom("Landing Page Development", PLANS.landing.fromUsd),
+      offerFrom("Business Website Development", PLANS.website.fromUsd),
+      offerFrom("E-commerce Website Development", PLANS.ecommerce.fromUsd),
+      offerFrom("Admin Dashboard Development", PLANS.dashboard.fromUsd),
+      offerFrom("Custom CRM Development", PLANS.crm.fromUsd),
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Authentication System Development" } },
     ],
   },

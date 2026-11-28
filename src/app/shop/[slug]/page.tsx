@@ -69,6 +69,8 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/shop/${slug}` },
     openGraph: {
+      locale: "en_US",
+      siteName: "Digital Studio LF",
       type: "website",
       title: { absolute: item.title },
       description,
@@ -220,7 +222,7 @@ export default async function ProductDetailPage({
         }}
       />
       <Navbar />
-      <main className="relative min-h-screen blog-surface text-white">
+      <main id="main" className="relative min-h-screen blog-surface text-white">
         <div className="pt-32 sm:pt-40 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <nav className="text-sm text-white/60 mb-6 flex gap-2 flex-wrap items-center" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -269,7 +271,7 @@ export default async function ProductDetailPage({
                 href={buy.href}
                 {...(buy.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={`flex w-full items-center justify-center gap-2 py-4 rounded-full font-bold text-base text-white transition-colors ${
-                  buy.etsy ? "bg-[#F1641E] hover:bg-[#d9561a]" : "bg-primary hover:bg-primary-dark"
+                  buy.etsy ? "bg-accent-deep hover:bg-accent" : "bg-primary hover:bg-primary-dark"
                 }`}
               >
                 {buy.label}
@@ -352,7 +354,7 @@ export default async function ProductDetailPage({
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-14 h-14 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0">
                     <svg width="16" height="26" viewBox="0 0 18 28" fill="none" aria-hidden="true">
-                      <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#EF4444" />
+                      <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#2F4BFF" />
                     </svg>
                   </div>
                   <div>
@@ -379,8 +381,8 @@ export default async function ProductDetailPage({
                   </a>
                 </div>
                 <p className="text-sm text-white/55 mt-4">
-                  Need it customised for your business?{" "}
-                  <Link href="/contact" className="text-white underline underline-offset-2 hover:text-primary">
+                  Need it customized for your business?{" "}
+                  <Link href="/contact" className="text-white underline underline-offset-2 hover:text-primary-soft">
                     Ask for a custom version
                   </Link>
                   .

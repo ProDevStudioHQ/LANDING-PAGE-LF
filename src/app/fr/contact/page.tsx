@@ -94,7 +94,7 @@ export default function ContactFrPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="pt-40 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
           <nav aria-label="Fil d'Ariane" className="text-sm text-white/60 mb-8 flex justify-center gap-2">
             <Link href="/fr/solutions" className="hover:text-white transition-colors">
@@ -103,7 +103,7 @@ export default function ContactFrPage() {
             <span aria-hidden="true">/</span>
             <span className="text-white/70">Contact</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Devis gratuit — sans engagement
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -122,11 +122,11 @@ export default function ContactFrPage() {
               const inner = (
                 <>
                   <div className="text-2xl mb-3" aria-hidden="true">{c.icon}</div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/40 mb-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/55 mb-1.5">
                     {c.label}
                   </p>
                   <p className="text-white font-semibold mb-2 break-words">{c.value}</p>
-                  <p className="text-white/45 text-sm leading-relaxed">{c.note}</p>
+                  <p className="text-white/55 text-sm leading-relaxed">{c.note}</p>
                 </>
               );
               return c.href ? (
@@ -136,7 +136,7 @@ export default function ContactFrPage() {
                   {...(c.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer nofollow" }
                     : {})}
-                  className="glass rounded-2xl p-6 border border-white/10 hover:border-primary/25 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  className="glass rounded-2xl p-6 border border-white/10 hover:border-primary/25 transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                   {inner}
                 </a>
@@ -152,20 +152,20 @@ export default function ContactFrPage() {
         <ContactForm copy={CONTACT_FORM_FR} />
 
         <section className="pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-          <p className="text-white/40 text-sm">
+          <p className="text-white/55 text-sm">
             Vous cherchez un site pour un métier précis ?{" "}
-            <Link href="/fr/solutions" className="text-primary hover:underline">
+            <Link href="/fr/solutions" className="text-primary-soft hover:underline">
               Voir les solutions par secteur
             </Link>{" "}
             ou{" "}
-            <Link href="/fr/prix-creation-site-web-maroc" className="text-primary hover:underline">
+            <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
               consulter les prix
             </Link>
             .
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

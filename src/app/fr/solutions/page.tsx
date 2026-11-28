@@ -55,12 +55,12 @@ export default function SolutionsHubPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav aria-label="Fil d'Ariane" className="text-sm text-white/60 mb-8 flex justify-center gap-2">
             <span className="text-white/70">Solutions</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Par Secteur
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -77,7 +77,7 @@ export default function SolutionsHubPage() {
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           {solutionsByGroup().map((g) => (
             <div key={g.group} className="mb-14 last:mb-0">
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/35 mb-5">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 mb-5">
                 {g.group}
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -85,13 +85,13 @@ export default function SolutionsHubPage() {
                   <Link
                     key={s.slug}
                     href={solutionHref(s.slug)}
-                    className="group flex flex-col glass rounded-2xl p-7 border border-white/10 hover:border-primary/25 hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="group flex flex-col glass rounded-2xl p-7 border border-white/10 hover:border-primary/25 hover:-translate-y-0.5 transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     <div className="text-3xl mb-4" aria-hidden="true">{s.navEmoji}</div>
                     <h3 className="text-xl font-bold mb-1.5">{s.navLabel}</h3>
-                    <p className="text-primary/80 text-[13px] font-medium mb-3">{s.navNote}</p>
+                    <p className="text-primary-soft/80 text-[13px] font-medium mb-3">{s.navNote}</p>
                     <p className="text-white/50 text-sm leading-relaxed flex-1">{s.promise}</p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-primary text-[13px] font-semibold">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-primary-soft text-[13px] font-semibold">
                       À partir de {s.packages[0].priceMad}
                       <span className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                     </span>
@@ -113,13 +113,13 @@ export default function SolutionsHubPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/fr/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-all duration-300 shadow-lg shadow-primary/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                   Parlons-en
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                   Tous nos services →
                 </Link>
@@ -128,7 +128,7 @@ export default function SolutionsHubPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

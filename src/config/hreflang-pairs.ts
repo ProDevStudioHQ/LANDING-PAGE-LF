@@ -1,3 +1,6 @@
+import { hreflangAlternates } from "@/config/i18n";
+import { BLOG_HREFLANG_FR } from "@/config/blog-slugs";
+
 // English service page  <->  French sector page covering the same offer.
 //
 // The French /fr/solutions/* pages were built without English twins, and the
@@ -6,11 +9,16 @@
 // treating them as two unrelated pages. Both routes read this one map, so a
 // pair can never be declared on one side only.
 //
-// The two static pairs (web-design-morocco, web-design-marrakech, and the
-// price guide) declare their alternates in their own page files.
+// The ONE map of EN <-> FR translations. Pages declare hreflang with
+// hreflangFor(path) and the XML sitemap lists the same alternates, so the two
+// can never disagree.
 const EN_TO_FR: Record<string, string> = {
+  "/web-design-morocco": "/fr/creation-site-web-maroc",
+  "/web-design-marrakech": "/fr/agence-web-marrakech",
   "/services/real-estate-websites": "/fr/solutions/site-web-agence-immobiliere-maroc",
   "/services/hotel-riad-websites": "/fr/solutions/site-web-riad-marrakech",
+  // Blog posts with a French counterpart.
+  ...Object.fromEntries(Object.entries(BLOG_HREFLANG_FR).map(([slug, fr]) => [`/blog/${slug}`, fr])),
 };
 
 const FR_TO_EN = Object.fromEntries(Object.entries(EN_TO_FR).map(([en, fr]) => [fr, en]));
@@ -19,5 +27,7 @@ const FR_TO_EN = Object.fromEntries(Object.entries(EN_TO_FR).map(([en, fr]) => [
 export function hreflangFor(path: string): Record<string, string> | undefined {
   const en = EN_TO_FR[path] ? path : FR_TO_EN[path];
   if (!en) return undefined;
-  return { en, fr: EN_TO_FR[en], "x-default": en };
+  // Add `ar: "/ar/..."` here once an Arabic twin exists; unpublished locales
+  // are dropped automatically (src/config/i18n.ts).
+  return hreflangAlternates({ en, fr: EN_TO_FR[en] });
 }

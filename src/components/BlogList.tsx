@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import { FiLayout, FiDatabase, FiMapPin, FiBookOpen, FiArrowRight } from "react-icons/fi";
+import { TIMELINE } from "@/config/pricing";
 
 export type Post = {
   slug: string;
@@ -19,7 +20,7 @@ export type Post = {
 };
 
 // Per-category cover treatment — a vibrant gradient + icon stands in for a
-// cover photo (the posts have no images), giving the grid the colourful
+// cover photo (the posts have no images), giving the grid the colorful
 // magazine look while staying on-brand.
 const CATEGORY_META: Record<string, { grad: string; Icon: IconType }> = {
   "Web Design": { grad: "from-fuchsia-600 via-purple-600 to-indigo-700", Icon: FiLayout },
@@ -43,7 +44,7 @@ function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] hover:border-primary/40 hover:bg-white/[0.04] transition-all duration-300"
+      className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] hover:border-primary/40 hover:bg-white/[0.04] transition duration-300"
     >
       {/* Cover — real image when available, otherwise a category gradient */}
       <div className={`relative h-44 overflow-hidden ${showImage ? "bg-white/5" : `bg-gradient-to-br ${grad}`}`}>
@@ -72,18 +73,18 @@ function PostCard({ post }: { post: Post }) {
 
       {/* Body */}
       <div className="flex flex-col flex-1 p-5">
-        <h2 className="text-lg font-bold leading-snug mb-2 group-hover:text-primary transition-colors">
+        <h2 className="text-lg font-bold leading-snug mb-2 group-hover:text-primary-soft transition-colors">
           {post.title}
         </h2>
         <p className="text-white/50 text-sm leading-relaxed line-clamp-2 mb-4">{post.desc}</p>
         <div className="mt-auto flex items-center gap-3 pt-3 border-t border-white/5">
           <span
-            className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary text-xs font-black flex-shrink-0"
+            className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-soft text-xs font-black flex-shrink-0"
             aria-hidden="true"
           >
             LF
           </span>
-          <div className="text-xs text-white/45 leading-tight">
+          <div className="text-xs text-white/55 leading-tight">
             <p className="text-white/70 font-medium">Digital Studio LF</p>
             <p>
               <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.read} read
@@ -100,11 +101,11 @@ function PostCard({ post }: { post: Post }) {
 function PromoBand() {
   const cards = [
     { title: "Free Strategy Call", desc: "Tell us your goals — get a clear plan, no obligation.", href: "/contact", cta: "Book a call" },
-    { title: "Custom Websites", desc: "Fast, SEO-focused sites built in 7–21 days.", href: "/services/business-websites", cta: "See the service" },
+    { title: "Custom Websites", desc: `Fast, SEO-focused sites built in ${TIMELINE.range}.`, href: "/services/business-websites", cta: "See the service" },
     { title: "Custom CRM Systems", desc: "Own your data with a system built around your workflow.", href: "/services/crm-systems", cta: "Explore CRM" },
   ];
   return (
-    <div className="my-12 rounded-3xl bg-[#0E0E12] border border-white/10 p-7 sm:p-10">
+    <div className="my-12 rounded-3xl bg-ink border border-white/10 p-7 sm:p-10">
       <h2 className="text-2xl sm:text-3xl font-black text-center mb-2">
         Level up your digital presence
       </h2>
@@ -116,7 +117,7 @@ function PromoBand() {
           <div key={c.title} className="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col">
             <h3 className="font-bold mb-1">{c.title}</h3>
             <p className="text-white/50 text-sm leading-relaxed mb-4 flex-1">{c.desc}</p>
-            <Link href={c.href} className="text-primary text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+            <Link href={c.href} className="text-primary-soft text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition">
               {c.cta} <FiArrowRight size={14} />
             </Link>
           </div>
@@ -179,7 +180,7 @@ export default function BlogList({ posts }: { posts: Post[] }) {
           <PromoBand />
         </>
       ) : (
-        <p className="text-white/40 text-center py-16">More articles coming soon.</p>
+        <p className="text-white/55 text-center py-16">More articles coming soon.</p>
       )}
     </>
   );

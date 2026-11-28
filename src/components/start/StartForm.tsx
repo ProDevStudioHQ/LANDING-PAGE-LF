@@ -60,7 +60,7 @@ const COPY = {
 };
 
 const input =
-  "w-full min-h-12 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-primary/60";
+  "w-full min-h-12 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/55 focus:outline-none focus:border-primary/60";
 
 export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en" | "fr"; defaultNeed?: string }) {
   const t = COPY[locale];
@@ -121,7 +121,7 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
         <label htmlFor="st-need" className="block text-sm text-white/70 mb-1.5">{t.need}</label>
         <select id="st-need" name="projectType" value={need} onChange={(e) => setNeed(e.target.value)} className={input}>
           {NEEDS.map((n) => (
-            <option key={n} value={n} className="bg-black">{t.needs[n]}</option>
+            <option key={n} value={n} className="bg-ink">{t.needs[n]}</option>
           ))}
         </select>
       </div>
@@ -130,7 +130,7 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
         type="submit"
         disabled={busy}
         aria-busy={busy}
-        className="w-full min-h-12 px-8 py-3.5 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full min-h-12 px-8 py-3.5 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/25 transition disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {busy ? t.sending : t.submit}
       </button>

@@ -1,21 +1,20 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Cookie Policy — What We Set and Why",
   description:
     "Which cookies Digital Studio LF sets, what each one does, how long it lasts, and how to control or disable them in your browser. Update your choices anytime.",
-  // Explicit override — the root layout's `alternates.canonical: "/"` is
-  // otherwise inherited and points this page at the homepage.
-  alternates: { canonical: "/cookies" },
-};
+  path: "/cookies",
+});
 
 export default function CookiePolicy() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-black">
+      <main id="main" className="min-h-screen bg-ink">
         {/* Header */}
         <section className="section-padding relative overflow-hidden pt-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
@@ -98,7 +97,7 @@ export default function CookiePolicy() {
                 <h2 className="text-2xl font-bold text-white mb-3">Contact Us</h2>
                 <p>
                   If you have questions about our cookie policy or practices, please contact us at{" "}
-                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary hover:text-primary-dark">
+                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary-soft hover:text-primary-dark">
                     Email Us
                   </a>
                 </p>

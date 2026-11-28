@@ -19,7 +19,7 @@ export const revalidate = 300;
 
 const SITE_URL = "https://digitalstudiolf.online";
 
-// Async so the catalogue can gate indexability: an empty storefront linked from
+// Async so the catalog can gate indexability: an empty storefront linked from
 // every page in the site is a thin-content signal, and this one currently
 // renders zero products. Index it only once the CRM actually returns stock.
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,6 +43,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? { index: true, follow: true }
       : { index: false, follow: true },
     openGraph: {
+      locale: "en_US",
+      siteName: "Digital Studio LF",
       type: "website",
       title: "Shop | Digital Studio LF",
       description: "Templates, tools, and downloadable digital products.",
@@ -77,7 +79,7 @@ export default async function ShopPage() {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     breadcrumb: { "@id": `${SITE_URL}/shop#breadcrumb` },
     inLanguage: "en",
-    // Omit the ItemList entirely when the catalogue is empty. Declaring
+    // Omit the ItemList entirely when the catalog is empty. Declaring
     // `numberOfItems: 0` with an empty array is a positive assertion that the
     // page lists nothing — worse than saying nothing at all.
     ...(items.length > 0
@@ -131,7 +133,7 @@ export default async function ShopPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(collectionSchema, breadcrumbSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen blog-surface text-white overflow-x-hidden">
+      <main id="main" className="relative min-h-screen blog-surface text-white overflow-x-hidden">
         {/* Hero */}
         <section className="relative pt-36 sm:pt-40 pb-12 px-4 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.14),transparent_65%)]" />
@@ -161,7 +163,7 @@ export default async function ShopPage() {
                 href={ETSY_SHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#F1641E] hover:bg-[#d9561a] text-white font-semibold transition-colors self-start lg:self-end"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent-deep hover:bg-accent text-white font-semibold transition-colors self-start lg:self-end"
               >
                 Visit our Etsy shop
                 <HiOutlineArrowTopRightOnSquare className="w-4 h-4" aria-hidden="true" />
@@ -190,7 +192,7 @@ export default async function ShopPage() {
           ) : (
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] py-20 text-center">
               <p className="text-white/70 text-lg mb-2">New digital products are coming soon.</p>
-              <p className="text-white/45 text-sm">Meanwhile, browse what&apos;s live on our Etsy shop.</p>
+              <p className="text-white/55 text-sm">Meanwhile, browse what&apos;s live on our Etsy shop.</p>
             </div>
           )}
           </div>
@@ -211,7 +213,7 @@ export default async function ShopPage() {
           </div>
         </section>
 
-        {/* About the products (kept for search: describes the catalogue in text) */}
+        {/* About the products (kept for search: describes the catalog in text) */}
         <section className="px-4 sm:px-6 lg:px-8 pb-24">
           <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">

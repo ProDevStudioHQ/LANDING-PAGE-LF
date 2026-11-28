@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
+import { TIMELINE } from "@/config/pricing";
 
 /* ─── Method / process data ──────────────────────────────────────────────── */
 const methodPhases = [
@@ -48,8 +49,8 @@ function MethodAccordion() {
             variants={fadeUp}
             className={`rounded-[14px] border transition-colors duration-200 ${
               isOpen
-                ? "bg-[#1C1C20] border-[#EF4444]/30"
-                : "bg-[#141417] border-white/8 hover:border-white/15"
+                ? "bg-surface-raised border-primary/30"
+                : "bg-surface-dark border-white/8 hover:border-white/15"
             }`}
           >
             <button
@@ -62,7 +63,7 @@ function MethodAccordion() {
             >
               <span
                 className={`text-[15px] font-black tabular-nums transition-colors ${
-                  isOpen ? "text-[#EF4444]" : "text-white/30"
+                  isOpen ? "text-primary-soft" : "text-white/55"
                 }`}
               >
                 {phase.step}
@@ -72,7 +73,7 @@ function MethodAccordion() {
               </span>
               <svg
                 className={`w-5 h-5 flex-shrink-0 text-white/50 transition-transform duration-300 ${
-                  isOpen ? "rotate-180 text-[#EF4444]" : ""
+                  isOpen ? "rotate-180 text-primary-soft" : ""
                 }`}
                 viewBox="0 0 24 24"
                 fill="none"
@@ -93,17 +94,16 @@ function MethodAccordion() {
                   role="region"
                   aria-labelledby={btnId}
                   key="content"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
                 >
                   <div className="px-5 sm:px-6 pb-6 pl-[52px] sm:pl-[60px]">
-                    <p className="text-[#9CA3AF] text-[15px] leading-relaxed max-w-[60ch] mb-5">
+                    <p className="text-muted-dark text-[15px] leading-relaxed max-w-[60ch] mb-5">
                       {phase.body}
                     </p>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B7280] mb-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-dark mb-3">
                       Deliverables
                     </p>
                     <ul className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ function MethodAccordion() {
                           key={d}
                           className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/8 rounded-full px-3.5 py-1.5 text-[13px] text-white/80"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" aria-hidden="true" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
                           {d}
                         </li>
                       ))}
@@ -139,7 +139,7 @@ export default function HowWeWorkSection() {
             <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
               The four phases
             </h2>
-            <p className="text-[#9CA3AF] text-lg max-w-[58ch]">
+            <p className="text-muted-dark text-lg max-w-[58ch]">
               A clear 4-phase approach, so you always know what happens next
               and what you are paying for.
             </p>
@@ -170,7 +170,7 @@ export default function HowWeWorkSection() {
           {/* Desktop: horizontal / Mobile: vertical */}
           <div className="relative">
             {/* Connector line — the ONE accent element of this section */}
-            <div className="hidden lg:block absolute top-[22px] left-[calc(12.5%-1px)] right-[calc(12.5%-1px)] h-px bg-gradient-to-r from-transparent via-[#EF4444]/40 to-transparent" />
+            <div className="hidden lg:block absolute top-[22px] left-[calc(12.5%-1px)] right-[calc(12.5%-1px)] h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
             <motion.div
               variants={staggerContainer}
@@ -193,7 +193,7 @@ export default function HowWeWorkSection() {
                 {
                   num: "03",
                   title: "Build phase",
-                  desc: "We build in 7–21 days depending on scope. Direct WhatsApp/email access — no project managers, no delays.",
+                  desc: `We build in ${TIMELINE.range} depending on scope. Direct WhatsApp/email access — no project managers, no delays.`,
                 },
                 {
                   num: "04",
@@ -210,7 +210,7 @@ export default function HowWeWorkSection() {
                     <div className="lg:hidden flex-1 h-px bg-white/8" />
                   </div>
                   <h3 className="text-[17px] font-bold text-white mb-2">{step.title}</h3>
-                  <p className="text-[#9CA3AF] text-[14px] leading-relaxed">{step.desc}</p>
+                  <p className="text-muted-dark text-[14px] leading-relaxed">{step.desc}</p>
                 </motion.div>
               ))}
             </motion.div>

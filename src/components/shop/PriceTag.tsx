@@ -15,7 +15,7 @@ export default function PriceTag({ info, size = "md" }: { info: PriceInfo; size?
           {info.current}
         </span>
         {info.original && (
-          <span className={`text-white/45 line-through decoration-white/40 ${big ? "text-xl" : "text-sm sm:text-base"}`}>
+          <span className={`text-white/55 line-through decoration-white/40 ${big ? "text-xl" : "text-sm sm:text-base"}`}>
             <span className="sr-only">Was </span>
             {info.original}
           </span>

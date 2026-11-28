@@ -4,13 +4,14 @@ import Footer from "@/components/Footer";
 import SitemapGraph from "@/components/SitemapGraph";
 import { siteTree, type SiteNode } from "@/lib/sitemap-tree";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Site Map of Services, Portfolio & Blog",
   description:
     "Interactive visual sitemap of Digital Studio LF — explore every page: services, portfolio, blog, shop and more. Browse the entire site structure on one page.",
-  alternates: { canonical: "/sitemap" },
-};
+  path: "/sitemap",
+});
 
 // Flatten the tree into grouped link lists for the SEO/no-JS fallback below the
 // interactive graph.
@@ -22,7 +23,7 @@ export default function SitemapPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-black">
+      <main id="main" className="min-h-screen bg-ink">
         <section className="relative overflow-hidden pt-24 pb-6">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -46,7 +47,7 @@ export default function SitemapPage() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {topGroups().map((group) => (
               <div key={group.id}>
-                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary-soft">
                   {group.href ? (
                     <Link href={group.href} className="hover:underline">
                       {group.label}

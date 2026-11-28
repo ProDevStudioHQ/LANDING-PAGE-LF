@@ -10,11 +10,12 @@ import ArticleCTA from "@/components/ArticleCTA";
 import { solutionsForPost } from "@/config/content-links";
 import ArticleCover from "@/components/ArticleCover";
 import { getNewsPost } from "@/lib/crm-content";
-import { BLOG_HREFLANG_FR, BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
+import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
 import { BLOG_SEO, blogHeading, blogLanguage } from "@/config/blog-seo";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import WebsitePriceSummary from "@/components/WebsitePriceSummary";
 import { isRealPersonName, pageGraphJson } from "@/lib/schema";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 // ISR rather than force-dynamic. The old setting made every article render
 // per-request and ship `Cache-Control: private, no-cache, no-store` — public
@@ -68,18 +69,12 @@ export async function generateMetadata({
     alternates: {
       canonical: post.canonical_url || `/blog/${slug}`,
       // Reciprocal with the French page's own alternates.
-      ...(BLOG_HREFLANG_FR[slug]
-        ? {
-            languages: {
-              en: `/blog/${slug}`,
-              fr: BLOG_HREFLANG_FR[slug],
-              "x-default": `/blog/${slug}`,
-            },
-          }
-        : {}),
+      ...(hreflangFor(`/blog/${slug}`) ? { languages: hreflangFor(`/blog/${slug}`) } : {}),
     },
     robots: post.noindex ? { index: false, follow: false } : undefined,
     openGraph: {
+      locale: "en_US",
+      siteName: "Digital Studio LF",
       title: { absolute: title },
       description,
       url: `${SITE_URL}/blog/${slug}`,
@@ -241,7 +236,7 @@ export default async function BlogPostPage({
       <Navbar />
       <ReadingProgress />
       <ArticleTOC />
-      <main className="relative min-h-screen blog-surface text-white">
+      <main id="main" className="relative min-h-screen blog-surface text-white">
         <article lang={lang} className="pt-40 pb-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
           <nav className="text-sm text-white/60 mb-8 flex gap-2 flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -252,12 +247,12 @@ export default async function BlogPostPage({
           </nav>
 
           {post.category_name && (
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
               {post.category_name}
             </span>
           )}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 leading-tight">{heading}</h1>
-          <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-white/40 text-sm mb-10">
+          <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-white/55 text-sm mb-10">
             {post.author_display_name && <span>{post.author_display_name}</span>}
             {post.published_at && (
               <>
@@ -312,9 +307,9 @@ export default async function BlogPostPage({
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="group inline-flex items-start gap-2.5 text-white/75 hover:text-primary transition-colors"
+                      className="group inline-flex items-start gap-2.5 text-white/75 hover:text-primary-soft transition-colors"
                     >
-                      <span className="text-primary mt-0.5 flex-shrink-0" aria-hidden="true">→</span>
+                      <span className="text-primary-soft mt-0.5 flex-shrink-0" aria-hidden="true">→</span>
                       <span>{l.label}</span>
                     </Link>
                   </li>
@@ -330,7 +325,7 @@ export default async function BlogPostPage({
               <h2 className="text-xl font-black mb-6">Keep reading</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {related.map((r) => (
-                  <Link key={r.slug} href={`/blog/${publicBlogSlug(r.slug)}`} className="glass rounded-xl p-4 border border-white/10 hover:border-primary/30 transition-all text-sm text-white/70 hover:text-primary">
+                  <Link key={r.slug} href={`/blog/${publicBlogSlug(r.slug)}`} className="glass rounded-xl p-4 border border-white/10 hover:border-primary/30 transition text-sm text-white/70 hover:text-primary-soft">
                     {blogHeading(publicBlogSlug(r.slug), r.title)} →
                   </Link>
                 ))}

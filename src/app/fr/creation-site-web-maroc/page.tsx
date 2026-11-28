@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 export const metadata: Metadata = {
   title: "Création Site Web Maroc — Agence Web",
@@ -10,11 +11,7 @@ export const metadata: Metadata = {
     "Agence web au Maroc : création de sites vitrines, landing pages et CRM sur mesure pour entreprises marocaines. Devis gratuit sous 24h. Studio basé à Marrakech.",
   alternates: {
     canonical: "/fr/creation-site-web-maroc",
-    languages: {
-      en: "/web-design-morocco",
-      fr: "/fr/creation-site-web-maroc",
-      "x-default": "/web-design-morocco",
-    },
+    languages: hreflangFor("/fr/creation-site-web-maroc"),
   },
   openGraph: {
     type: "website",
@@ -126,7 +123,7 @@ export default function CreationSiteWebMarocPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -134,7 +131,7 @@ export default function CreationSiteWebMarocPage() {
             <span>/</span>
             <span className="text-white/70">Création Site Web Maroc</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Agence Web — Marrakech, Maroc
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -144,19 +141,19 @@ export default function CreationSiteWebMarocPage() {
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
             Votre agence web à Marrakech pour la création de sites professionnels au Maroc. Sites vitrines, landing pages, e-commerce, CRM sur mesure — livrés en 7 à 21 jours.
           </p>
-          <p className="text-white/40 text-base max-w-xl mx-auto mb-10">
+          <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
             Support en français, anglais et arabe. Devis gratuit sous 24 heures.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Demander un Devis Gratuit
             </Link>
             <Link
               href="/web-design-morocco"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               Version Anglaise →
             </Link>
@@ -191,7 +188,7 @@ export default function CreationSiteWebMarocPage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
-              <div key={s.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition-all duration-300">
+              <div key={s.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300">
                 <div className="text-3xl mb-4">{s.icon}</div>
                 <h3 className="text-lg font-bold mb-2">{s.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{s.desc}</p>
@@ -214,7 +211,7 @@ export default function CreationSiteWebMarocPage() {
               { step: "05", title: "Support Continu", desc: "Nous restons disponibles après la livraison pour les modifications, les mises à jour de contenu, et le support technique." },
             ].map((item) => (
               <div key={item.step} className="glass rounded-xl p-6 border border-white/10 flex gap-5">
-                <div className="text-primary/40 font-black text-2xl flex-shrink-0 w-10">{item.step}</div>
+                <div className="text-primary-soft/40 font-black text-2xl flex-shrink-0 w-10">{item.step}</div>
                 <div>
                   <h3 className="font-bold text-white mb-1">{item.title}</h3>
                   <p className="text-white/50 text-sm leading-relaxed">{item.desc}</p>
@@ -262,13 +259,13 @@ export default function CreationSiteWebMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/prix-creation-site-web-maroc"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-all duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
               >
                 Voir le Guide des Prix 2026 →
               </Link>
               <Link
                 href="/fr/creation-site-ecommerce-maroc"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/15 text-white/75 font-semibold hover:border-white/30 hover:text-white transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/15 text-white/75 font-semibold hover:border-white/30 hover:text-white transition duration-300"
               >
                 Création de site e-commerce →
               </Link>
@@ -299,13 +296,13 @@ export default function CreationSiteWebMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-all duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
               >
                 Obtenir un Devis Gratuit
               </Link>
               <Link
                 href="/fr/agence-web-marrakech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition-all duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
               >
                 Agence Web Marrakech →
               </Link>
@@ -313,7 +310,7 @@ export default function CreationSiteWebMarocPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

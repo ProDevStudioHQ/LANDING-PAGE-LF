@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
+import { isValidBudget } from "@/config/pricing";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const TO_EMAIL = "digitalstudiolf@gmail.com";
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 const SITE_URL = "https://digitalstudiolf.online";
 
-// Lowest budget the forms accept. Matches the cheapest price the site shows:
-// the Landing Page plan, $150 (1,500 MAD) while the CRM promotion runs, $250
-// (2,500 MAD) otherwise. The floor stays at the promotional price so a buyer
-// who saw "$150" can always submit.
-const MIN_BUDGET_MAD = 1500;
+// Budget must be one of the bands from src/config/pricing.ts (same list the
+// contact form renders), so the form and the API can never disagree.
 
 // The one lead pipeline for every website form (/contact, /fr/contact, the
 // homepage form, /start). formId tells them apart in the CRM note and email.
@@ -109,24 +107,31 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
+  // Honeypot: real visitors never see or fill "website". Bots that do get a
+  // normal-looking success response, and nothing is stored or emailed.
+  if (str(body.website, 200)) {
+    return NextResponse.json({ ok: true });
+  }
+
   const name = str(body.name, 120);
   const email = str(body.email, 254);
-  // Message is required by the /contact form itself, but /start asks for
+  const rawPhone = str(body.phone, 40).replace(/[^\d+()\s.-]/g, "");
+  // Either an email or a WhatsApp/phone number is required (the homepage form
+  // has one "Email or WhatsApp" field). Message is optional: /start asks for
   // "what you need" (projectType) instead of free text.
-  if (!name || !email) {
+  if (!name || (!email && !rawPhone)) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
-  const budget = str(body.budget, 40);
-  // The contact form sends a buyer-typed budget like "12,000 MAD". The footer
-  // newsletter and /start post without one, so an empty budget is allowed.
-  if (budget) {
-    const amount = Number(budget.replace(/[^\d]/g, ""));
-    if (!amount || amount < MIN_BUDGET_MAD) {
-      return NextResponse.json({ error: "Minimum budget is 1,500 MAD" }, { status: 400 });
-    }
+  if (!email && rawPhone.replace(/\D/g, "").length < 8) {
+    return NextResponse.json({ error: "Invalid phone number" }, { status: 400 });
+  }
+  const budget = str(body.budget, 60);
+  // Empty is allowed: the footer newsletter and /start post without a budget.
+  if (!isValidBudget(budget)) {
+    return NextResponse.json({ error: "Please choose a budget range" }, { status: 400 });
   }
 
   // Only our own pages are accepted as pageUrl; anything else falls back.
@@ -136,7 +141,7 @@ export async function POST(req: Request) {
   const payload: Payload = {
     name,
     email,
-    phone: str(body.phone, 40).replace(/[^\d+()\s.-]/g, ""),
+    phone: rawPhone,
     company: str(body.company, 160),
     business: str(body.business, 300),
     projectType: str(body.projectType, 60),

@@ -23,7 +23,7 @@ type Positioned = {
 
 type Edge = { x1: number; y1: number; x2: number; y2: number };
 
-// Tidy left-to-right tree layout: leaves stack vertically, parents centre on
+// Tidy left-to-right tree layout: leaves stack vertically, parents center on
 // their children. Computed once (the tree is static).
 function layoutTree(root: SiteNode) {
   const nodes: Positioned[] = [];
@@ -56,7 +56,7 @@ function layoutTree(root: SiteNode) {
   return { nodes, edges, width: maxX + PAD * 2, height: maxY + PAD * 2 };
 }
 
-// Group → colour. Kept in sync with SiteNode["group"].
+// Group → color. Kept in sync with SiteNode["group"].
 const GROUP_STYLES: Record<SiteNode["group"], { fill: string; stroke: string; text: string }> = {
   root: { fill: "#f59e0b", stroke: "#fbbf24", text: "#1a1205" },
   services: { fill: "#1e3a8a", stroke: "#3b82f6", text: "#dbeafe" },
@@ -107,7 +107,7 @@ export default function SitemapGraph() {
 
   const clamp = (s: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
 
-  // Zoom around a focal point (keeps the point under the cursor/centre fixed).
+  // Zoom around a focal point (keeps the point under the cursor/center fixed).
   const zoomAround = useCallback((factor: number, fx?: number, fy?: number) => {
     setView((v) => {
       const el = containerRef.current;
@@ -188,7 +188,7 @@ export default function SitemapGraph() {
         ))}
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 text-[11px] text-white/35">
+      <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 text-[11px] text-white/55">
         Drag to pan · scroll to zoom · click a node to open the page
       </div>
 

@@ -63,7 +63,7 @@ export default function ShareButtons({ title, label = "Share this article" }: { 
                 nativeShare();
               }
             }}
-            className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:border-primary/30 hover:text-primary transition-colors"
+            className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:border-primary/30 hover:text-primary-soft transition-colors"
           >
             {l.label}
           </a>
@@ -71,7 +71,7 @@ export default function ShareButtons({ title, label = "Share this article" }: { 
         <button
           type="button"
           onClick={copy}
-          className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:border-primary/30 hover:text-primary transition-colors"
+          className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:border-primary/30 hover:text-primary-soft transition-colors"
         >
           {copied ? "Copied!" : "Copy link"}
         </button>

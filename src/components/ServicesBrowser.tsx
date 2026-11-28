@@ -80,7 +80,7 @@ const CATEGORY_META: Record<string, { nav: string; description: string; bg: stri
   },
   "Niche Solutions": {
     nav: "Niche",
-    description: "Specialised solutions for travel, startups, and the Moroccan market.",
+    description: "Specialized solutions for travel, startups, and the Moroccan market.",
     bg: "bg-indigo-950/40",
     border: "border-indigo-700/40",
     text: "text-indigo-200",
@@ -114,7 +114,7 @@ export default function ServicesBrowser() {
       {/* Sticky category filter — click a pill to show only that category */}
       <nav
         aria-label="Filter services by category"
-        className="sticky top-[4.5rem] z-30 -mx-6 border-b border-white/[0.06] bg-[#0A0A0B]/95 px-6 py-3 backdrop-blur-lg lg:top-[4.75rem]"
+        className="sticky top-[4.5rem] z-30 -mx-6 border-b border-white/[0.06] bg-ink/95 px-6 py-3 backdrop-blur-lg lg:top-[4.75rem]"
       >
         <ul className="no-scrollbar mx-auto flex max-w-[1240px] gap-2 overflow-x-auto">
           {filters.map((f) => {
@@ -165,7 +165,7 @@ export default function ServicesBrowser() {
                 </div>
                 <h2 className="sr-only">{group.title}</h2>
                 {meta?.description && (
-                  <p className="max-w-2xl text-sm leading-relaxed text-[#B0B0B8] sm:text-[15px]">
+                  <p className="max-w-2xl text-sm leading-relaxed text-white/70 sm:text-[15px]">
                     {meta.description}
                   </p>
                 )}

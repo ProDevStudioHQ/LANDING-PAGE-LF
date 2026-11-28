@@ -19,17 +19,19 @@ import {
 const PATH = "/website-redesign";
 const NAME = "Website Redesign";
 const DESCRIPTION =
-  "Website redesign for small businesses in Morocco. Keep your rankings, fix what is losing you enquiries, and relaunch in 14–28 days. Fixed price, free audit.";
+  "Website redesign for small businesses in Morocco. Keep your rankings, fix what is losing you inquiries, and relaunch in 14–28 days. Fixed price, free audit.";
 
 export const metadata: Metadata = {
   title: { absolute: "Website Redesign in Morocco | Digital Studio LF" },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     title: "Website Redesign for Small Business — Digital Studio LF",
     description:
-      "Redesign an outdated site without losing the rankings you already have. Fixed price, 14–28 days, based in Marrakesh.",
+      "Redesign an outdated site without losing the rankings you already have. Fixed price, 14–28 days, based in Marrakech.",
     url: `${SITE_URL}${PATH}`,
     images: [`${SITE_URL}/images/og-home.jpg`],
   },
@@ -119,7 +121,7 @@ const signs = [
     body: "Businesses change faster than their websites. If the services listed are two years out of date, the site is actively misinforming buyers.",
   },
   {
-    title: "It gets visitors but no enquiries",
+    title: "It gets visitors but no inquiries",
     body: "Traffic without contact is usually a structural problem — no clear call to action, a form nobody can find, or a page that never says what happens next.",
   },
   {
@@ -133,7 +135,7 @@ export default function WebsiteRedesignPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* HERO */}
         <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <nav aria-label="Breadcrumb" className="text-sm text-white/60 mb-8">
@@ -142,27 +144,27 @@ export default function WebsiteRedesignPage() {
             <span className="text-white/70">Website Redesign</span>
           </nav>
           <div className="max-w-4xl">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-semibold uppercase tracking-widest mb-5">
+            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-xs font-semibold uppercase tracking-widest mb-5">
               Redesign & rebuild
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
               Website redesign for small businesses in Morocco
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-8 max-w-2xl">
-              A website redesign should fix what is losing you enquiries without throwing away the
+              A website redesign should fix what is losing you inquiries without throwing away the
               search rankings you have spent years earning. We rebuild small business websites in
-              Marrakesh and across Morocco — fast, mobile-first, and migrated properly.
+              Marrakech and across Morocco — fast, mobile-first, and migrated properly.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
               >
                 Get a free site review →
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition duration-300"
               >
                 See our work →
               </Link>
@@ -177,7 +179,7 @@ export default function WebsiteRedesignPage() {
             <p>
               A website redesign is a rebuild of an existing site that keeps what is working and
               replaces what is not. That usually means new design and new front-end code, a
-              structure organised around what visitors actually came for, and a migration plan that
+              structure organized around what visitors actually came for, and a migration plan that
               protects the URLs already earning you traffic.
             </p>
             <p>
@@ -205,7 +207,7 @@ export default function WebsiteRedesignPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {signs.map((s) => (
               <div key={s.title} className="glass rounded-xl p-6 border border-white/10">
-                <h3 className="text-primary font-bold mb-2">{s.title}</h3>
+                <h3 className="text-primary-soft font-bold mb-2">{s.title}</h3>
                 <p className="text-white/55 text-sm leading-relaxed">{s.body}</p>
               </div>
             ))}
@@ -225,14 +227,14 @@ export default function WebsiteRedesignPage() {
             </p>
             <p>
               If you have no site at all, this is not the page you want — a{" "}
-              <Link href="/services/business-websites" className="text-primary hover:underline">
+              <Link href="/services/business-websites" className="text-primary-soft hover:underline">
                 new business website
               </Link>{" "}
               is a cleaner and usually cheaper starting point, with no migration to plan around.
             </p>
             <p>
               If the redesign is also the moment you add French or Arabic, say so early. Building{" "}
-              <Link href="/multilingual-website-design" className="text-primary hover:underline">
+              <Link href="/multilingual-website-design" className="text-primary-soft hover:underline">
                 multilingual from the start
               </Link>{" "}
               is far less work than retrofitting a second language later, and it changes the URL
@@ -252,7 +254,7 @@ export default function WebsiteRedesignPage() {
               { step: "04", title: "Migrate & measure", desc: "Redirects go live with the site. We watch Search Console and page speed after launch, not just before." },
             ].map((s) => (
               <div key={s.step} className="glass rounded-xl p-6 border border-white/10">
-                <span className="text-4xl font-black text-primary opacity-30 mb-3 block">{s.step}</span>
+                <span className="text-4xl font-black text-primary-soft opacity-30 mb-3 block">{s.step}</span>
                 <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{s.desc}</p>
               </div>
@@ -290,7 +292,7 @@ export default function WebsiteRedesignPage() {
               <details key={question} className="group glass rounded-xl border border-white/10 overflow-hidden">
                 <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none text-white font-semibold">
                   {question}
-                  <span className="shrink-0 transition-transform group-open:rotate-45 text-primary" aria-hidden="true">+</span>
+                  <span className="shrink-0 transition-transform group-open:rotate-45 text-primary-soft" aria-hidden="true">+</span>
                 </summary>
                 <p className="px-6 pb-5 text-white/55 text-[15px] leading-relaxed">{answer}</p>
               </details>
@@ -306,18 +308,18 @@ export default function WebsiteRedesignPage() {
             </h2>
             <p className="text-white/55 text-lg mb-8 max-w-2xl mx-auto">
               We will tell you what is actually wrong with it and what a rebuild would involve —
-              free, and with no obligation to hire us. Fixed price, 14–28 days, based in Marrakesh.
+              free, and with no obligation to hire us. Fixed price, 14–28 days, based in Marrakech.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
               >
                 Get a free site review →
               </Link>
               <Link
                 href="/web-design-morocco"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition duration-300"
               >
                 Web design in Morocco →
               </Link>

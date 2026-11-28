@@ -2,7 +2,7 @@
 // keyed by PUBLIC slug (src/config/blog-slugs.ts).
 //
 // The CRM's old 60-character save cap cut several titles mid-word ("…Boost
-// Marrakesh Reser", "…for Moroccan Busi"), and on some posts the article
+// Marrakech Reser", "…for Moroccan Busi"), and on some posts the article
 // heading itself was saved truncated, so the H1 ended mid-word too. Those are
 // fixed here so they cannot regress on the next CRM sync, and a few titles on
 // pages that already rank were rewritten for click-through (seo-fixes-2026-10).
@@ -31,11 +31,11 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
   },
   "direct-booking-landing-page-riads": {
     title: "Direct Booking Landing Page for Riads in Marrakech",
-    heading: "Direct Booking Landing Page for Riads: Boost Marrakesh Reservations",
+    heading: "Direct Booking Landing Page for Riads: Boost Marrakech Reservations",
   },
   "bilingual-booking-portal-riads-marrakesh": {
     title: "Bilingual Booking Portal for Riads in Marrakech: Guide",
-    heading: "Bilingual Booking Portal for Riads in Marrakesh: Step-by-Step Guide",
+    heading: "Bilingual Booking Portal for Riads in Marrakech: Step-by-Step Guide",
   },
   "multilingual-riad-website-morocco-seo": {
     title: "Multilingual Riad Website in Morocco: SEO Best Practices",

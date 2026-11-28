@@ -6,10 +6,11 @@ import ContactForm from "@/components/ContactForm";
 import { ProofCards, TestimonialSlot } from "@/components/ProofCards";
 import { getPortfolioList } from "@/lib/crm-content";
 import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER, BUSINESS_PHONE, pageGraphJson } from "@/lib/schema";
+import { TIMELINE } from "@/config/pricing";
 
 const SITE_URL = "https://digitalstudiolf.online";
 const EMAILS = [
-  { label: "General enquiries", address: "hello@digitalstudiolf.online" },
+  { label: "General inquiries", address: "hello@digitalstudiolf.online" },
   { label: "Contact", address: "contact@digitalstudiolf.online" },
   { label: "Help", address: "help@digitalstudiolf.online" },
   { label: "Team", address: "team@digitalstudiolf.online" },
@@ -31,10 +32,12 @@ export const metadata: Metadata = {
     "Contact Digital Studio LF, a web designer in Marrakech, by WhatsApp, email or form. We reply within 24 hours. Free quote for your website in 24h.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     title: "Contact a Web Designer in Marrakech | Digital Studio LF",
     description:
-      "Free 30-min consultation. Based in Marrakesh, working worldwide. WhatsApp, email, or the form — replies within 24 hours.",
+      "Free 30-min consultation. Based in Marrakech, working worldwide. WhatsApp, email, or the form — replies within 24 hours.",
     url: `${SITE_URL}/contact`,
     images: [{ url: `${SITE_URL}/images/idea-digital.png`, width: 1200, height: 630, alt: "Contact Digital Studio LF" }],
   },
@@ -81,9 +84,9 @@ export default async function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pageGraphJson(contactPageSchema, breadcrumbSchema) }} />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero — centered, enterprise-style */}
-        <section className="pt-28 sm:pt-40 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+        <section className="pt-36 sm:pt-44 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
           <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[130px]" aria-hidden="true" />
           <nav aria-label="Breadcrumb" className="relative text-sm text-white/60 mb-6 sm:mb-10">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -91,7 +94,7 @@ export default async function ContactPage() {
             <span className="text-white/70">Contact</span>
           </nav>
           <div className="relative text-center max-w-3xl mx-auto">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
               Contact us
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5 sm:mb-6">
@@ -99,7 +102,7 @@ export default async function ContactPage() {
             </h1>
             <p className="text-white/60 text-lg sm:text-xl leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto">
               Talk directly to the person who will build your project. Free 30-minute consultation —
-              based in Marrakesh, working worldwide in English, French, and Arabic.
+              based in Marrakech, working worldwide in English, French, and Arabic.
             </p>
             {/* Tap-friendly contact row — above the fold on mobile (48px targets). */}
             <div data-section="contact_hero" className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto mb-8">
@@ -154,7 +157,7 @@ export default async function ContactPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="group glass rounded-2xl p-7 border border-white/10 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300"
+                className="group glass rounded-2xl p-7 border border-white/10 hover:border-emerald-500/40 hover:-translate-y-0.5 transition duration-300"
               >
                 <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 text-xl mb-5" aria-hidden="true">✆</span>
                 <h2 className="text-lg font-bold mb-1.5 group-hover:text-emerald-400 transition-colors">Talk to sales</h2>
@@ -168,23 +171,23 @@ export default async function ContactPage() {
             )}
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="group glass rounded-2xl p-7 border border-white/10 hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300"
+              className="group glass rounded-2xl p-7 border border-white/10 hover:border-primary/40 hover:-translate-y-0.5 transition duration-300"
             >
-              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 text-primary text-xl mb-5" aria-hidden="true">🛟</span>
-              <h2 className="text-lg font-bold mb-1.5 group-hover:text-primary transition-colors">Get support</h2>
+              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 text-primary-soft text-xl mb-5" aria-hidden="true">🛟</span>
+              <h2 className="text-lg font-bold mb-1.5 group-hover:text-primary-soft transition-colors">Get support</h2>
               <p className="text-white/50 text-sm leading-relaxed mb-4">
                 Existing client? Reach the founder who built your project for fixes, updates, and maintenance.
               </p>
-              <span className="text-primary text-sm font-semibold inline-flex items-center gap-1.5">
+              <span className="text-primary-soft text-sm font-semibold inline-flex items-center gap-1.5">
                 {SUPPORT_EMAIL} <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
               </span>
             </a>
             <a
               href={`mailto:${PRIMARY_EMAIL}`}
-              className="group glass rounded-2xl p-7 border border-white/10 hover:border-white/30 hover:-translate-y-0.5 transition-all duration-300 sm:col-span-2 lg:col-span-1"
+              className="group glass rounded-2xl p-7 border border-white/10 hover:border-white/30 hover:-translate-y-0.5 transition duration-300 sm:col-span-2 lg:col-span-1"
             >
               <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-white/80 text-xl mb-5" aria-hidden="true">✉</span>
-              <h2 className="text-lg font-bold mb-1.5 group-hover:text-white transition-colors">General enquiries</h2>
+              <h2 className="text-lg font-bold mb-1.5 group-hover:text-white transition-colors">General inquiries</h2>
               <p className="text-white/50 text-sm leading-relaxed mb-4">
                 Partnerships, press, careers, or anything else — we read and answer every message.
               </p>
@@ -202,7 +205,7 @@ export default async function ContactPage() {
           <section data-section="contact_proof" className="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
               <h2 className="text-2xl sm:text-3xl font-black">Recent work</h2>
-              <Link href="/portfolio" className="text-primary text-sm font-semibold hover:underline">
+              <Link href="/portfolio" className="text-primary-soft text-sm font-semibold hover:underline">
                 See the full portfolio →
               </Link>
             </div>
@@ -232,7 +235,7 @@ export default async function ContactPage() {
                 <dl className="space-y-4">
                   {[
                     // Address display must match the schema's addressLocality and the
-                    // future GBP listing byte-for-byte — it read "Marrakesh, Marrakech-Safi",
+                    // future GBP listing byte-for-byte — it read "Marrakech, Marrakech-Safi",
                     // mixing both spellings of one city in a single address line.
                     { label: "Office", value: "Marrakech, Marrakech-Safi, Morocco" },
                     { label: "Hours", value: "Monday – Friday · 09:00 – 18:00 (GMT+1)" },
@@ -248,7 +251,7 @@ export default async function ContactPage() {
                       <dt className="text-[11px] uppercase tracking-wider text-white/55 font-medium mb-0.5">{label}</dt>
                       <dd className="text-[15px] text-white/85 font-medium">
                         {href ? (
-                          <a href={href} className="hover:text-primary transition-colors">
+                          <a href={href} className="hover:text-primary-soft transition-colors">
                             {value}
                           </a>
                         ) : (
@@ -262,7 +265,7 @@ export default async function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=31.6295,-7.9811"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-primary text-sm font-semibold hover:underline"
+                  className="mt-6 inline-flex items-center gap-2 text-primary-soft text-sm font-semibold hover:underline"
                 >
                   View on Google Maps <span aria-hidden="true">→</span>
                 </a>
@@ -276,7 +279,7 @@ export default async function ContactPage() {
                   {EMAILS.map((e) => (
                     <li key={e.address} className="flex items-baseline justify-between gap-3">
                       <span className="text-white/55 text-xs whitespace-nowrap">{e.label}</span>
-                      <a href={`mailto:${e.address}`} className="text-white/75 text-sm font-medium hover:text-primary transition-colors truncate">
+                      <a href={`mailto:${e.address}`} className="text-white/75 text-sm font-medium hover:text-primary-soft transition-colors truncate">
                         {e.address}
                       </a>
                     </li>
@@ -286,8 +289,8 @@ export default async function ContactPage() {
 
               <div className="glass rounded-2xl p-7 border border-primary/20 bg-primary/[0.04]">
                 <p className="text-white/85 text-sm leading-relaxed">
-                  <span className="text-primary font-bold">No middlemen.</span> Your message goes
-                  straight to the founder building your project — not a call centre or ticket queue.
+                  <span className="text-primary-soft font-bold">No middlemen.</span> Your message goes
+                  straight to the founder building your project — not a call center or ticket queue.
                 </p>
               </div>
             </aside>
@@ -323,11 +326,11 @@ export default async function ContactPage() {
               {
                 step: "04",
                 title: "We start building",
-                desc: "Once you approve, we begin. Most projects ship in 7–21 days, with direct WhatsApp and email access the whole way through.",
+                desc: `Once you approve, we begin. Most projects ship in ${TIMELINE.range}, with direct WhatsApp and email access the whole way through.`,
               },
             ].map((s) => (
               <div key={s.step} className="glass rounded-xl p-6 border border-white/10">
-                <span className="text-primary text-2xl font-black">{s.step}</span>
+                <span className="text-primary-soft text-2xl font-black">{s.step}</span>
                 <h3 className="text-white font-bold mt-3 mb-2">{s.title}</h3>
                 <p className="text-white/55 text-sm leading-relaxed">{s.desc}</p>
               </div>
@@ -354,7 +357,7 @@ export default async function ContactPage() {
                   "Your rough budget and ideal launch date, if you have one.",
                 ].map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true">✓</span>
+                    <span className="text-primary-soft flex-shrink-0 mt-0.5" aria-hidden="true">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -368,7 +371,7 @@ export default async function ContactPage() {
             <div>
               <h2 className="text-2xl sm:text-3xl font-black mb-5">Who We Work With</h2>
               <p className="text-white/55 leading-relaxed mb-5">
-                We&apos;re a Marrakesh-based web design and development studio serving clients both
+                We&apos;re a Marrakech-based web design and development studio serving clients both
                 locally in Morocco and internationally across Europe and North America. Whether
                 you&apos;re a local business making your first move online or a startup scaling fast,
                 we&apos;ve likely built something similar:

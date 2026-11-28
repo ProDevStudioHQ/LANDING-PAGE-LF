@@ -50,7 +50,7 @@ export default function NewsletterCTA({
         <p className="text-white/50 mb-7">{description}</p>
 
         {status === "done" ? (
-          <p className="text-primary font-semibold">Thanks — you&apos;re on the list. 🎉</p>
+          <p className="text-primary-soft font-semibold">Thanks — you&apos;re on the list. 🎉</p>
         ) : (
           <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <input
@@ -78,7 +78,7 @@ export default function NewsletterCTA({
           <p className="text-red-400 text-sm mt-3">Please enter a valid email and try again.</p>
         )}
         {status !== "done" && (
-          <p className="text-white/40 text-xs mt-4">
+          <p className="text-white/55 text-xs mt-4">
             Unsubscribe any time with one reply. See our{" "}
             <Link href="/privacy" className="underline hover:text-white/70">privacy policy</Link>.
           </p>

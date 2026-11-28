@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     "Web design in Morocco, answered: website prices, timelines, languages, hosting, SEO and support. Read the FAQ before you ask Digital Studio LF for a quote.",
   alternates: { canonical: "/faq" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Frequently Asked Questions — Digital Studio LF",
@@ -44,7 +46,7 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <nav className="text-sm text-white/60 mb-8">
@@ -52,7 +54,7 @@ export default function FaqPage() {
             <span className="mx-2">/</span>
             <span className="text-white/70">FAQ</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary-soft text-sm font-medium mb-5">
             FAQ
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
@@ -93,13 +95,13 @@ export default function FaqPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-[1.03] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-[1.03] transition duration-300"
             >
               Get in touch →
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition duration-300"
             >
               See all services
             </Link>

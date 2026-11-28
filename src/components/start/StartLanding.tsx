@@ -6,7 +6,9 @@ import { ProofCards, TestimonialSlot } from "@/components/ProofCards";
 import type { PortfolioItem } from "@/lib/crm-content";
 import type { TierOverride } from "@/components/PricingPlansSection";
 import { offerPrice } from "@/lib/pricing-tiers";
+import { PLANS } from "@/config/pricing";
 import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER } from "@/lib/schema";
+import { TIMELINE } from "@/config/pricing";
 
 // Cold-email landing page (/start, /fr/start). Visitors from a cold email do
 // not know the studio yet, so the order is: outcome → proof → offer → ask.
@@ -18,9 +20,9 @@ type Locale = "en" | "fr";
 
 // Built-in plans, base USD price and CRM tier key — same as PricingPlansSection.
 const OFFERS = [
-  { key: "landing_page", baseUsd: 250 },
-  { key: "website", baseUsd: 700 },
-  { key: "crm_system", baseUsd: 2500 },
+  { key: "landing_page", baseUsd: PLANS.landing.fromUsd! },
+  { key: "website", baseUsd: PLANS.website.fromUsd! },
+  { key: "crm_system", baseUsd: PLANS.crm.fromUsd! },
 ] as const;
 
 const COPY = {
@@ -28,7 +30,7 @@ const COPY = {
     eyebrow: "Web studio in Marrakech",
     h1a: "Websites and CRMs that bring Moroccan businesses",
     h1b: "more clients",
-    lead: "We design and build websites, booking systems and CRMs for businesses in Morocco. Most projects are delivered in 7–21 days, at a fixed price agreed in writing.",
+    lead: `We design and build websites, booking systems and CRMs for businesses in Morocco. Most projects are delivered in ${TIMELINE.range}, at a fixed price agreed in writing.`,
     seeWork: "See our work",
     whatsapp: "Chat on WhatsApp",
     waText: "Hi Digital Studio LF, I saw your email and I'd like to talk about a project.",
@@ -45,7 +47,7 @@ const COPY = {
     offers: {
       landing_page: {
         name: "Landing page",
-        desc: "One focused page that turns visitors into enquiries.",
+        desc: "One focused page that turns visitors into inquiries.",
         points: ["Custom design for your brand", "Mobile-first, fast loading", "WhatsApp & contact form built in"],
       },
       website: {
@@ -80,7 +82,7 @@ const COPY = {
       },
       {
         q: "How long does it take?",
-        a: "Most projects are delivered in 7–21 days. A landing page takes about a week; larger builds such as a CRM take longer, and the timeline is fixed in your proposal.",
+        a: `Most projects are delivered in ${TIMELINE.range}. A landing page takes about a week; larger builds such as a CRM take longer, and the timeline is fixed in your proposal.`,
       },
       {
         q: "Which languages do you work in?",
@@ -181,15 +183,15 @@ export default function StartLanding({
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
-        <section className="relative pt-28 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <section className="relative pt-36 sm:pt-44 pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
           <div
             className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[min(640px,100vw)] h-[300px] bg-primary/10 rounded-full blur-[130px]"
             aria-hidden="true"
           />
           <div className="relative">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
               {t.eyebrow}
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-6">
@@ -200,7 +202,7 @@ export default function StartLanding({
               <a
                 href="#work"
                 data-cta="start_hero_work"
-                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all"
+                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition"
               >
                 {t.seeWork}
               </a>
@@ -209,7 +211,7 @@ export default function StartLanding({
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 data-cta="start_hero_whatsapp"
-                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition-all"
+                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition"
               >
                 {t.whatsapp}
               </a>
@@ -232,7 +234,7 @@ export default function StartLanding({
               <h2 className="text-3xl sm:text-4xl font-black mb-2">{t.workTitle}</h2>
               <p className="text-white/55 max-w-2xl">{t.workNote}</p>
             </div>
-            <Link href="/portfolio" className="text-primary font-semibold text-sm hover:underline whitespace-nowrap">
+            <Link href="/portfolio" className="text-primary-soft font-semibold text-sm hover:underline whitespace-nowrap">
               {t.allWork}
             </Link>
           </div>
@@ -271,7 +273,7 @@ export default function StartLanding({
                   <ul className="space-y-2 mb-6 text-sm text-white/70">
                     {c.points.map((pt) => (
                       <li key={pt} className="flex gap-2">
-                        <span className="text-primary" aria-hidden="true">✓</span>
+                        <span className="text-primary-soft" aria-hidden="true">✓</span>
                         {pt}
                       </li>
                     ))}
@@ -279,7 +281,7 @@ export default function StartLanding({
                   <a
                     href="#form"
                     data-cta={`start_offer_${o.key}`}
-                    className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 px-6 py-3 font-semibold text-white hover:border-primary/50 hover:text-primary transition-colors"
+                    className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 px-6 py-3 font-semibold text-white hover:border-primary/50 hover:text-primary-soft transition-colors"
                   >
                     {t.quote}
                   </a>
@@ -299,7 +301,7 @@ export default function StartLanding({
               <p className="text-xl font-bold mb-1">{t.shopTitle}</p>
               <p className="text-white/60 text-sm">{t.shopText}</p>
             </div>
-            <span className="text-primary font-semibold whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+            <span className="text-primary-soft font-semibold whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
               {t.shopCta}
             </span>
           </Link>
@@ -319,7 +321,7 @@ export default function StartLanding({
               <ol className="space-y-3 mb-8">
                 {t.steps.map((s, i) => (
                   <li key={s} className="flex gap-3 text-white/75">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary text-sm font-bold">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-soft text-sm font-bold">
                       {i + 1}
                     </span>
                     <span className="pt-0.5">{s}</span>
@@ -347,7 +349,7 @@ export default function StartLanding({
               <details key={q} className="group glass rounded-xl border border-white/10 p-5 open:border-primary/25">
                 <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold">
                   {q}
-                  <span className="text-primary text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="text-primary-soft text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
                 <p className="mt-3 text-white/65 leading-relaxed">{a}</p>
               </details>
@@ -355,7 +357,7 @@ export default function StartLanding({
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale={locale} />
 
       {/* Sticky mobile bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 md:hidden border-t border-white/10 bg-black/90 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">

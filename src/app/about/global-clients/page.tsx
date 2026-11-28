@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: page.seoDescription,
   alternates: { canonical: `/about/${page.slug}` },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     title: page.seoTitle,
     description: page.seoDescription,
@@ -29,7 +31,7 @@ export default function GlobalClientsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSubPageSchema(page)) }}
       />
       <Navbar />
-      <main className="bg-black text-white overflow-x-hidden">
+      <main id="main" className="bg-ink text-white overflow-x-hidden">
         <AboutSubHero eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
         <GlobalClientsSection />
         <AboutCta />

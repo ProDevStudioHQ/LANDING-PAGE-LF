@@ -93,7 +93,7 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
             className="bg-white/[0.05] border border-white/10 rounded-full px-4 py-2 text-white focus:outline-none focus:border-white/30"
           >
             {SORTS.map((s) => (
-              <option key={s.id} value={s.id} className="bg-[#0B0B0C]">
+              <option key={s.id} value={s.id} className="bg-ink">
                 {s.label}
               </option>
             ))}
@@ -107,7 +107,7 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
           <Link
             key={p.slug}
             href={`/shop/${p.slug}`}
-            className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-white/25 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40 transition-all duration-300"
+            className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-white/25 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40 transition duration-300"
           >
             <div className="relative aspect-square bg-white/5 overflow-hidden">
               {p.image && (

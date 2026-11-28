@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 export const metadata: Metadata = {
   // absolute: the " | Digital Studio LF" template suffix would push this past 80 chars.
@@ -14,11 +15,7 @@ export const metadata: Metadata = {
     // Paired with the English price guide (a CRM blog post published at
     // /blog/website-cost-morocco). Reciprocal: the blog page emits the same set
     // from BLOG_HREFLANG_FR in src/config/blog-slugs.ts.
-    languages: {
-      en: "/blog/website-cost-morocco",
-      fr: "/fr/prix-creation-site-web-maroc",
-      "x-default": "/blog/website-cost-morocco",
-    },
+    languages: hreflangFor("/fr/prix-creation-site-web-maroc"),
   },
   openGraph: {
     type: "website",
@@ -153,7 +150,7 @@ export default function PrixCreationSiteWebMarocPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <nav className="text-sm text-white/60 mb-8 flex gap-2 flex-wrap">
@@ -163,7 +160,7 @@ export default function PrixCreationSiteWebMarocPage() {
             <span>/</span>
             <span className="text-white/70">Prix</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Guide des Tarifs 2026
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -178,13 +175,13 @@ export default function PrixCreationSiteWebMarocPage() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Obtenir un Devis Gratuit sous 24h
             </Link>
             <Link
               href="/fr/creation-site-web-maroc"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               Nos Services de Création Web
             </Link>
@@ -201,7 +198,7 @@ export default function PrixCreationSiteWebMarocPage() {
           <div className="overflow-x-auto glass rounded-2xl border border-white/10">
             <table className="w-full text-left text-sm min-w-[640px]">
               <thead>
-                <tr className="border-b border-white/10 text-white/40 uppercase tracking-wider text-xs">
+                <tr className="border-b border-white/10 text-white/55 uppercase tracking-wider text-xs">
                   <th className="p-5">Type de site</th>
                   <th className="p-5">Prix du marché</th>
                   <th className="p-5">Notre tarif</th>
@@ -212,17 +209,17 @@ export default function PrixCreationSiteWebMarocPage() {
                 {pricingRows.map((row) => (
                   <tr key={row.type} className="border-b border-white/5 last:border-0">
                     <td className="p-5 font-semibold">
-                      <Link href={row.href} className="hover:text-primary transition-colors">{row.type}</Link>
+                      <Link href={row.href} className="hover:text-primary-soft transition-colors">{row.type}</Link>
                     </td>
                     <td className="p-5 text-white/60">{row.market}</td>
-                    <td className="p-5 text-primary font-semibold">{row.our}</td>
+                    <td className="p-5 text-primary-soft font-semibold">{row.our}</td>
                     <td className="p-5 text-white/60">{row.delai}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-white/40 text-sm mt-4">
+          <p className="text-white/55 text-sm mt-4">
             Tous nos tarifs incluent : design sur mesure, version mobile, fondations SEO, formulaire de contact,
             mise en ligne, et 30 jours de support gratuit après livraison.
           </p>
@@ -256,7 +253,7 @@ export default function PrixCreationSiteWebMarocPage() {
             {comparison.map((c) => (
               <div key={c.title} className="glass rounded-xl p-6 border border-white/10">
                 <h3 className="font-bold text-lg mb-1">{c.title}</h3>
-                <p className="text-primary font-semibold text-sm mb-4">{c.price}</p>
+                <p className="text-primary-soft font-semibold text-sm mb-4">{c.price}</p>
                 <p className="text-white/60 text-sm mb-2"><span className="text-emerald-400">✓</span> {c.pros}</p>
                 <p className="text-white/60 text-sm"><span className="text-rose-400">✗</span> {c.cons}</p>
               </div>
@@ -302,13 +299,13 @@ export default function PrixCreationSiteWebMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-all duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
               >
                 Demander mon Devis Gratuit
               </Link>
               <Link
                 href="/fr/agence-web-marrakech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition-all duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
               >
                 Notre Agence à Marrakech →
               </Link>
@@ -316,7 +313,7 @@ export default function PrixCreationSiteWebMarocPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

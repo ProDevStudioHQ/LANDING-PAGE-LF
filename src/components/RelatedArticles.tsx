@@ -41,7 +41,7 @@ export default async function RelatedArticles({
           <Link
             key={l.href}
             href={l.href}
-            className="glass rounded-xl p-4 border border-white/10 hover:border-primary/30 transition-all duration-300 text-sm text-white/70 hover:text-primary"
+            className="glass rounded-xl p-4 border border-white/10 hover:border-primary/30 transition duration-300 text-sm text-white/70 hover:text-primary-soft"
           >
             {l.label} →
           </Link>

@@ -23,7 +23,7 @@ export default function ExpandableDescription({
           <p className="whitespace-pre-line text-white/75 text-[15px] leading-relaxed">{text}</p>
         )}
         {!open && (
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0B0C] to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink to-transparent pointer-events-none" />
         )}
       </div>
       <button

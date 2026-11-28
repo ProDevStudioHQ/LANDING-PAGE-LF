@@ -6,11 +6,13 @@ export const metadata: Metadata = {
     "Meet Digital Studio LF, a web design and development agency in Marrakech building custom websites, dashboards and CRMs for clients in Morocco and abroad.",
   alternates: { canonical: "/about" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "About Digital Studio LF | Web Agency in Marrakech",
     description:
-      "A Marrakesh-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
+      "A Marrakech-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
     url: "https://digitalstudiolf.online/about",
   },
   // Mirrors openGraph. Without its own block the page inherited the root
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Digital Studio LF | Web Agency in Marrakech",
     description:
-      "A Marrakesh-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
+      "A Marrakech-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
   },
 };

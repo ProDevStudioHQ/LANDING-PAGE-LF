@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     "Web design portfolio from Morocco: real estate, restaurant, e-commerce and CRM projects built by Digital Studio LF in Marrakech. See the work, then get a quote.",
   alternates: { canonical: "/portfolio" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Web Design Portfolio | Digital Studio LF",
@@ -104,7 +106,7 @@ export default async function PortfolioPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -112,7 +114,7 @@ export default async function PortfolioPage() {
             <span>/</span>
             <span className="text-white/70">Portfolio</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Our Work
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
@@ -121,7 +123,7 @@ export default async function PortfolioPage() {
           <p className="text-white/55 text-lg max-w-2xl mx-auto leading-relaxed mb-4">
             Custom websites, dashboards, CRM systems, and landing pages for businesses in Morocco and worldwide.
           </p>
-          <p className="text-white/35 text-sm max-w-xl mx-auto">
+          <p className="text-white/55 text-sm max-w-xl mx-auto">
             Projects marked <span className="text-white/60 font-medium">Concept</span> are
             studio projects built to show what we can do. Client projects name the client.
           </p>
@@ -147,7 +149,7 @@ export default async function PortfolioPage() {
                   <Fragment key={p.slug}>
                   <Link
                     href={`/portfolio/${p.slug}`}
-                    className="group glass rounded-2xl overflow-hidden border border-white/10 hover:border-primary/30 transition-all duration-300 flex flex-col"
+                    className="group glass rounded-2xl overflow-hidden border border-white/10 hover:border-primary/30 transition duration-300 flex flex-col"
                   >
                     {img && (
                       <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
@@ -164,7 +166,7 @@ export default async function PortfolioPage() {
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex flex-wrap gap-2 mb-3">
                         {category && (
-                          <span className="inline-block px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-medium">
+                          <span className="inline-block px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary-soft text-xs font-medium">
                             {category}
                           </span>
                         )}
@@ -178,7 +180,7 @@ export default async function PortfolioPage() {
                           </span>
                         )}
                       </div>
-                      <h2 className="text-lg font-bold mb-2 text-white group-hover:text-primary transition-colors">{p.title}</h2>
+                      <h2 className="text-lg font-bold mb-2 text-white group-hover:text-primary-soft transition-colors">{p.title}</h2>
                       {(p.short_description || p.subtitle) && (
                         <p className="text-white/50 text-sm leading-relaxed mb-4 line-clamp-3">
                           {p.short_description || p.subtitle}
@@ -210,7 +212,7 @@ export default async function PortfolioPage() {
               })}
             </div>
           ) : (
-            <p className="text-white/40 text-center py-20">New projects are coming soon.</p>
+            <p className="text-white/55 text-center py-20">New projects are coming soon.</p>
           )}
         </section>
 
@@ -224,7 +226,7 @@ export default async function PortfolioPage() {
             <Link href="/#contact" className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:scale-[1.03] transition-transform">
               Start your project
             </Link>
-            <Link href="/services" className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition-all">
+            <Link href="/services" className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition">
               See pricing & services
             </Link>
           </div>

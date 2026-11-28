@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { m, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "motion/react";
 import { FaCheck } from "react-icons/fa6";
 import { getKnownEmail, submitLead } from "@/lib/crm";
+import { PLANS, MAD_PER_USD, formatUsd, usdToMad, contactHref, type PlanKey } from "@/config/pricing";
+import { BOOKING_URL } from "@/config/site";
 
 // Must match ContactForm's PROJECT_TYPES. "E-commerce" is checked before
 // "Website" would ever be, and used to be missing, so the E-Commerce Store
@@ -23,10 +25,11 @@ import {
   HiOutlineSquares2X2,
   HiOutlineArrowRight,
   HiOutlineBolt,
-  HiOutlineEnvelope,
+  HiOutlineCalendarDays,
   HiOutlineShoppingCart,
 } from "react-icons/hi2";
 import type { IconType } from "react-icons";
+import { scrollBehavior } from "@/lib/motion";
 
 type Category = "all" | "starter" | "growth" | "enterprise";
 
@@ -61,8 +64,6 @@ const PLAN_TIER_KEY: Record<string, string> = {
 };
 
 const BUILT_IN_TIER_KEYS = new Set(Object.values(PLAN_TIER_KEY));
-// Same USD→MAD ratio every built-in plan uses ($250 → 2,500 MAD).
-const MAD_PER_USD = 10;
 
 const BADGE_COLOR: Record<string, string> = {
   red: "bg-red-500/15 text-red-300 border-red-500/30",
@@ -100,6 +101,8 @@ type Plan = {
   ctaHref?: string;
   // Set for services added in the CRM (no built-in card).
   tierKey?: string;
+  // Set for built-in plans (key into src/config/pricing.ts).
+  planKey?: PlanKey;
 };
 
 /* A card for a service added in the CRM "Services & Prices" page. */
@@ -124,13 +127,22 @@ function planFromTier(t: TierOverride): Plan {
   };
 }
 
+/* Name + price fields of a built-in plan, read from the one pricing config. */
+function fromConfig(key: PlanKey): Pick<Plan, "name" | "oldPrice" | "price" | "priceValue" | "priceMad"> & { planKey: PlanKey } {
+  const p = PLANS[key];
+  return {
+    planKey: key,
+    name: p.name,
+    oldPrice: "",
+    price: p.fromUsd == null ? "Custom Quote" : formatUsd(p.fromUsd),
+    priceValue: p.fromUsd ?? 0,
+    priceMad: p.fromUsd == null ? null : usdToMad(p.fromUsd),
+  };
+}
+
 const pricingPlans: Plan[] = [
   {
-    name: "Landing Page",
-    oldPrice: "$500",
-    price: "$250",
-    priceValue: 250,
-    priceMad: 2500,
+    ...fromConfig("landing"),
     description: "Starting from",
     icon: HiOutlineBolt,
     category: "starter",
@@ -148,11 +160,7 @@ const pricingPlans: Plan[] = [
     highlighted: false,
   },
   {
-    name: "Website",
-    oldPrice: "$1,400",
-    price: "$700",
-    priceValue: 700,
-    priceMad: 7000,
+    ...fromConfig("website"),
     description: "Starting from",
     icon: HiOutlineGlobeAlt,
     category: "growth",
@@ -176,16 +184,12 @@ const pricingPlans: Plan[] = [
     // but the pricing table had no e-commerce tier, so a visitor arriving from
     // any of those found no matching plan. Priced to match the 7 000 MAD entry
     // already quoted on the French page.
-    name: "E-Commerce Store",
-    oldPrice: "$1,400",
-    price: "$700",
-    priceValue: 700,
-    priceMad: 7000,
+    ...fromConfig("ecommerce"),
     description: "Starting from",
     icon: HiOutlineShoppingCart,
     category: "growth",
     features: [
-      "Product catalogue with variants",
+      "Product catalog with variants",
       "Cash on delivery + card payment",
       "Stock management & alerts",
       "Carrier integration and tracking",
@@ -198,11 +202,7 @@ const pricingPlans: Plan[] = [
     highlighted: false,
   },
   {
-    name: "Dashboard",
-    oldPrice: "$2,400",
-    price: "$1,200",
-    priceValue: 1200,
-    priceMad: 12000,
+    ...fromConfig("dashboard"),
     description: "Starting from",
     icon: HiOutlineChartBarSquare,
     category: "growth",
@@ -221,11 +221,7 @@ const pricingPlans: Plan[] = [
     highlighted: false,
   },
   {
-    name: "CRM System",
-    oldPrice: "$5,000",
-    price: "$2,500",
-    priceValue: 2500,
-    priceMad: 25000,
+    ...fromConfig("crm"),
     description: "Starting from",
     icon: HiOutlineUserGroup,
     category: "growth",
@@ -244,11 +240,7 @@ const pricingPlans: Plan[] = [
     highlighted: false,
   },
   {
-    name: "Enterprise Solutions",
-    oldPrice: "",
-    price: "Custom Quote",
-    priceValue: 10000,
-    priceMad: null,
+    ...fromConfig("enterprise"),
     description: "Custom Quote",
     icon: HiOutlineBuildingOffice2,
     category: "enterprise",
@@ -267,7 +259,7 @@ const pricingPlans: Plan[] = [
     accentColor: "orange",
     highlighted: false,
     ctaLabel: "Book a Strategy Call",
-    ctaHref: "mailto:hello@digitalstudiolf.online",
+    ctaHref: BOOKING_URL,
   },
 ];
 
@@ -359,8 +351,11 @@ export default function PricingPlansSection({
       .map(planFromTier),
   ];
 
-  // Overlay active CRM promotions onto the plans.
+  // Built-in plans take their price ONLY from src/config/pricing.ts — CRM sale
+  // prices and "LIMITED TIME" badges are ignored for them (owner decision,
+  // 28 Nov 2026). Only services added in the CRM use the CRM price.
   const effectivePlans: DisplayPlan[] = basePlans.map((plan) => {
+    if (plan.planKey) return plan;
     const ov = overrides[plan.tierKey ?? PLAN_TIER_KEY[plan.name]];
     if (!ov) return plan;
     // Enterprise stays contact-only: never change its number, badge only.
@@ -416,18 +411,22 @@ export default function PricingPlansSection({
       });
     }
 
-    window.history.replaceState(
-      null,
-      "",
-      `#contact?plan=${encodeURIComponent(projectType)}`
-    );
-    // replaceState never fires hashchange, so ContactForm (which pre-selects
-    // the plan from the hash) has to be told explicitly. Without this the
-    // form scrolled into view still showing the default project type.
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    // Canonical form: /?plan=xxx#contact (the old "#contact?plan=xxx" made the
+    // browser look for an element with id "contact?plan=xxx"). replaceState
+    // never fires an event, so ContactForm is told explicitly.
+    // No contact form on this page (e.g. /pricing): go to the homepage form.
+    if (!document.getElementById("contact")) {
+      window.location.assign(contactHref(plan.planKey));
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("plan", plan.planKey ?? projectType);
+    url.hash = "contact";
+    window.history.replaceState(null, "", url.toString());
+    window.dispatchEvent(new Event("plan-change"));
     setTimeout(() => {
       document.getElementById("contact")?.scrollIntoView({
-        behavior: "smooth",
+        behavior: scrollBehavior(),
         block: "start",
       });
     }, 50);
@@ -449,13 +448,13 @@ export default function PricingPlansSection({
 
       <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
+        <m.div data-motion=""
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-8"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary-soft text-sm font-medium mb-4">
             Pricing
           </span>
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
@@ -470,11 +469,11 @@ export default function PricingPlansSection({
               (seo-fixes-2026-10). */}
           <p className="text-white/50 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed mt-3">
             See every option on{" "}
-            <Link href="/web-design-morocco" className="text-primary hover:underline">web design in Morocco</Link>
+            <Link href="/web-design-morocco" className="text-primary-soft hover:underline">web design in Morocco</Link>
             , small-business packages for{" "}
-            <Link href="/web-design-marrakech" className="text-primary hover:underline">web design in Marrakech</Link>
+            <Link href="/web-design-marrakech" className="text-primary-soft hover:underline">web design in Marrakech</Link>
             , or the full{" "}
-            <Link href="/blog/website-cost-morocco" className="text-primary hover:underline">website price guide for Morocco</Link>
+            <Link href="/blog/website-cost-morocco" className="text-primary-soft hover:underline">website price guide for Morocco</Link>
             .
           </p>
 
@@ -489,48 +488,16 @@ export default function PricingPlansSection({
                 key={label}
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-semibold text-white/60"
               >
-                <FaCheck className="w-3 h-3 text-primary flex-shrink-0" aria-hidden="true" />
+                <FaCheck className="w-3 h-3 text-primary-soft flex-shrink-0" aria-hidden="true" />
                 {label}
               </span>
             ))}
           </div>
         </m.div>
 
-        {/* Launch Offer Banner */}
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="flex justify-center mb-10"
-        >
-          <div
-            style={{
-              background: "linear-gradient(90deg, #5B2C87, #0EA5A4)",
-              borderRadius: "10px",
-              padding: "14px 24px",
-              maxWidth: "700px",
-              width: "100%",
-              textAlign: "center",
-            }}
-          >
-            <p
-              style={{
-                color: "#fff",
-                fontWeight: 600,
-                fontSize: "15px",
-                margin: 0,
-              }}
-              className="text-[13px] sm:text-[15px]"
-            >
-              Free 30-min consultation — no commitment.
-            </p>
-          </div>
-        </m.div>
-
         {/* Category Filter Tabs */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
+        <m.div data-motion=""
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
@@ -543,7 +510,7 @@ export default function PricingPlansSection({
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`group relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                className={`group relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition duration-300 ${
                   isActive
                     ? "bg-primary text-white shadow-lg shadow-primary/30"
                     : "bg-white/[0.04] text-white/70 border border-white/10 hover:bg-white/[0.08] hover:text-white hover:border-white/20"
@@ -580,7 +547,7 @@ export default function PricingPlansSection({
                 <m.div
                   layout
                   key={plan.tierKey ?? plan.name}
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 16, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -20, scale: 0.95 }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
@@ -593,7 +560,7 @@ export default function PricingPlansSection({
 
                   {/* Featured badge */}
                   {plan.highlighted && (
-                    <m.div
+                    <m.div data-motion=""
                       initial={{ y: -10, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       transition={{ delay: i * 0.07 + 0.2 }}
@@ -606,7 +573,7 @@ export default function PricingPlansSection({
 
                   {/* Card */}
                   <div
-                    className={`relative w-full rounded-[20px] flex flex-col transition-all duration-400 ease-out overflow-hidden ${
+                    className={`relative w-full rounded-[20px] flex flex-col transition duration-400 ease-out overflow-hidden ${
                       plan.highlighted
                         ? "bg-gradient-to-b from-white/[0.08] to-white/[0.03] border border-violet-500/30 shadow-2xl shadow-violet-500/[0.08]"
                         : "bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/[0.07] hover:border-white/[0.15] hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-white/[0.04]"
@@ -640,7 +607,7 @@ export default function PricingPlansSection({
                       </div>
 
                       {/* Plan Name */}
-                      <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/40 mb-3">
+                      <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/55 mb-3">
                         {plan.name}
                       </p>
 
@@ -648,7 +615,7 @@ export default function PricingPlansSection({
                           CRM promotion replaces the figure with the sale price. */}
                       <div className="mb-6">
                         {plan.priceMad != null && (
-                          <p className="text-[11px] text-white/45 mb-1">Starting from</p>
+                          <p className="text-[11px] text-white/55 mb-1">Starting from</p>
                         )}
                         <p
                           className={`text-2xl sm:text-3xl font-black leading-tight tracking-tight ${
@@ -657,20 +624,14 @@ export default function PricingPlansSection({
                               : "text-white"
                           }`}
                         >
-                          {plan.priceMad == null
-                            ? "Custom Quote"
-                            : plan.onSale
-                              ? plan.price
-                              : `${plan.priceMad.toLocaleString("en-US")} MAD`}
+                          {plan.priceMad == null ? "Custom Quote" : plan.price}
                         </p>
                         {plan.priceMad != null && (
-                          <p className="text-xs text-white/45 mt-1">
-                            {plan.onSale && plan.oldPrice ? (
+                          <p className="text-xs text-white/55 mt-1">
+                            {plan.onSale && plan.oldPrice && (
                               <span className="line-through mr-2">{plan.oldPrice}</span>
-                            ) : (
-                              <>≈ {plan.price} · </>
                             )}
-                            fixed in writing
+                            ≈ {plan.priceMad.toLocaleString("en-US")} MAD · fixed in writing
                           </p>
                         )}
                       </div>
@@ -682,7 +643,7 @@ export default function PricingPlansSection({
                       <div
                         className={`mb-5 p-3 rounded-xl bg-white/[0.03] ring-1 ${accent.ring}`}
                       >
-                        <p className="text-[9px] font-bold text-white/30 tracking-[0.2em] uppercase mb-1">
+                        <p className="text-[9px] font-bold text-white/55 tracking-[0.2em] uppercase mb-1">
                           Best for
                         </p>
                         <p className="text-[12px] sm:text-[13px] leading-relaxed text-white/60">
@@ -692,7 +653,7 @@ export default function PricingPlansSection({
 
                       {/* Features list */}
                       <div className="mb-7 flex-1">
-                        <p className="text-[9px] font-bold text-white/30 uppercase mb-3.5 tracking-[0.2em]">
+                        <p className="text-[9px] font-bold text-white/55 uppercase mb-3.5 tracking-[0.2em]">
                           Includes
                         </p>
                         <ul className="space-y-2">
@@ -716,6 +677,8 @@ export default function PricingPlansSection({
                       {plan.ctaHref ? (
                         <m.a
                           href={plan.ctaHref}
+                          target={plan.ctaHref.startsWith("http") ? "_blank" : undefined}
+                          rel={plan.ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
                           // Fallback must match the visible span exactly ("Choose
                           // Plan", not "Choose"): WCAG 2.5.3 requires the
                           // accessible name to contain the visible label, so a
@@ -724,9 +687,9 @@ export default function PricingPlansSection({
                           aria-label={`${plan.ctaLabel ?? "Choose Plan"} — ${plan.name} plan`}
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ y: 0, scale: 0.98 }}
-                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition-all duration-300 cursor-pointer inline-flex items-center justify-center gap-2 bg-gradient-to-r ${plan.color} text-white shadow-lg hover:shadow-xl hover:opacity-90`}
+                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 bg-gradient-to-r ${plan.color} text-white shadow-lg hover:shadow-xl hover:opacity-90`}
                         >
-                          <HiOutlineEnvelope className="w-4 h-4" />
+                          <HiOutlineCalendarDays className="w-4 h-4" aria-hidden="true" />
                           <span>{plan.ctaLabel ?? "Choose Plan"}</span>
                         </m.a>
                       ) : (
@@ -736,7 +699,7 @@ export default function PricingPlansSection({
                           aria-label={`Choose Plan — ${plan.name}`}
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ y: 0, scale: 0.98 }}
-                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition-all duration-300 cursor-pointer inline-flex items-center justify-center gap-2 ${
+                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 ${
                             plan.highlighted
                               ? `bg-gradient-to-r ${plan.color} text-white shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/30`
                               : "bg-white/[0.05] text-white/80 border border-white/[0.08] hover:bg-white/[0.1] hover:text-white hover:border-white/20"
@@ -755,12 +718,12 @@ export default function PricingPlansSection({
         </m.div>
 
         {/* What's Not Included — transparency note */}
-        <m.p
+        <m.p data-motion=""
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-center italic text-white/40 text-[13px] max-w-[700px] mx-auto mb-16 leading-relaxed"
+          className="text-center italic text-white/55 text-[13px] max-w-[700px] mx-auto mb-16 leading-relaxed"
         >
           Note: All packages include 30 days of free post-launch support for bug
           fixes. Hosting, domain, and third-party tool fees are not included.
@@ -769,12 +732,12 @@ export default function PricingPlansSection({
         </m.p>
 
         {/* Closing CTA Section */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
+        <m.div data-motion=""
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="rounded-[20px] bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/[0.08] p-8 md:p-12 text-center hover:border-white/[0.15] transition-all duration-400"
+          className="rounded-[20px] bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/[0.08] p-8 md:p-12 text-center hover:border-white/[0.15] transition duration-400"
         >
           <h3 className="text-3xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-white mb-6">
             Flexible &amp; Tailored
@@ -788,17 +751,19 @@ export default function PricingPlansSection({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               title="Request a quote"
-              className="px-8 md:px-10 py-3 md:py-4 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300 text-sm sm:text-base md:text-lg"
+              className="px-8 md:px-10 py-3 md:py-4 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-500/25 transition duration-300 text-sm sm:text-base md:text-lg"
             >
               Request a Quote
-            </a>
+            </Link>
             <a
-              href="#contact"
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               title="Book a free consultation"
-              className="px-8 md:px-10 py-3 md:py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/8 hover:border-white/40 transition-all duration-300 text-sm sm:text-base md:text-lg"
+              className="px-8 md:px-10 py-3 md:py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/8 hover:border-white/40 transition duration-300 text-sm sm:text-base md:text-lg"
             >
               Free Consultation
             </a>

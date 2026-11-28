@@ -1,6 +1,7 @@
 "use client";
 
 import { FadeSection, Eyebrow } from "./shared";
+import { TIMELINE } from "@/config/pricing";
 
 export default function OurApproachSection() {
   return (
@@ -15,9 +16,9 @@ export default function OurApproachSection() {
               A studio built on craft and results
             </h2>
 
-            <div className="space-y-6 text-[#9CA3AF] text-[17px] leading-[1.75] max-w-[65ch]">
+            <div className="space-y-6 text-muted-dark text-[17px] leading-[1.75] max-w-[65ch]">
               <p>
-                Digital Studio LF is a web development studio based in Marrakesh, Morocco.
+                Digital Studio LF is a web development studio based in Marrakech, Morocco.
                 We design and build custom websites, landing pages, admin dashboards, CRM
                 systems, and automation workflows for businesses that are serious about their
                 digital presence — work that&apos;s engineered to <em className="text-white/70 not-italic font-medium">perform</em>, not just to look good.
@@ -32,7 +33,7 @@ export default function OurApproachSection() {
               <p>
                 We work direct — no project managers, no account executives, no one between you
                 and the people building your product. You get transparent fixed pricing, a clear
-                timeline, and delivery in 7–21 days depending on scope. That&apos;s the studio we
+                timeline, and delivery in {TIMELINE.range} depending on scope. That&apos;s the studio we
                 set out to build: senior-level work, delivered fast, without the agency overhead.
               </p>
             </div>
@@ -41,8 +42,8 @@ export default function OurApproachSection() {
           {/* Right — at a glance card (40%) */}
           <FadeSection className="lg:max-w-[36%] w-full" delay={0.15}>
             <div className="lg:sticky lg:top-28">
-              <div className="bg-[#141417] border border-white/8 rounded-[14px] p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B7280] mb-5">
+              <div className="bg-surface-dark border border-white/8 rounded-[14px] p-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-dark mb-5">
                   At a glance
                 </p>
                 <dl className="space-y-4">
@@ -54,7 +55,7 @@ export default function OurApproachSection() {
                     { label: "Response time", value: "Within 24 hours" },
                   ].map(({ label, value }) => (
                     <div key={label} className="flex flex-col gap-0.5">
-                      <dt className="text-[11px] uppercase tracking-[0.08em] text-[#6B7280] font-medium">
+                      <dt className="text-[11px] uppercase tracking-[0.08em] text-muted-dark font-medium">
                         {label}
                       </dt>
                       <dd className="text-[15px] text-white font-medium">{value}</dd>

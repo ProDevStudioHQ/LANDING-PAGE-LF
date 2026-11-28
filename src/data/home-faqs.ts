@@ -1,10 +1,11 @@
 // Homepage FAQ content — shared by the FAQ section UI and the FAQPage JSON-LD.
+import { TIMELINE } from "@/config/pricing";
 // Plain module (no "use client") so it can be imported by server components too.
 export const faqs = [
   {
     question: "How long does it take to build a website?",
     answer:
-      "Our standard timeline is 7–21 days depending on the package. Starter packages are delivered in 7 days, Professional in 14 days, and Enterprise projects in 21 days. Rush delivery is available for an additional fee.",
+      TIMELINE.faqAnswer,
   },
   {
     question: "How much does a website cost in Morocco?",
@@ -12,9 +13,9 @@ export const faqs = [
       "Our packages start from affordable fixed prices with no hidden fees. We offer Starter, Professional, and Enterprise tiers to suit different budgets. Contact us for a free custom quote tailored to your project.",
   },
   {
-    question: "Do you build websites for riads and hotels in Marrakesh?",
+    question: "Do you build websites for riads and hotels in Marrakech?",
     answer:
-      "Yes. We build booking websites, showcase sites, and reservation systems for riads, hotels, and hospitality businesses in Marrakesh and across Morocco — with multilingual support in English, French, and Arabic.",
+      "Yes. We build booking websites, showcase sites, and reservation systems for riads, hotels, and hospitality businesses in Marrakech and across Morocco — with multilingual support in English, French, and Arabic.",
   },
   {
     question: "Can you build websites in French for Moroccan clients?",

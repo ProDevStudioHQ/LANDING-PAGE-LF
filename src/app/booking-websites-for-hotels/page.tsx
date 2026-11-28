@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     "Custom direct booking websites for hotels, riads & boutique properties. Stop paying OTA commissions — own your reservations. Morocco & worldwide.",
   alternates: { canonical: "/booking-websites-for-hotels" },
   openGraph: {
+    locale: "en_US",
+    siteName: "Digital Studio LF",
     type: "website",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Booking Websites for Hotels & Riads | Digital Studio LF",
@@ -48,7 +50,7 @@ const serviceSchema = {
   mainEntityOfPage: { "@id": webPageId(PATH) },
   name: "Booking Website for Hotels & Riads",
   // Reference the one business entity by @id instead of restating it — the
-  // inline copy here also spelled the city "Marrakesh" where the sitewide
+  // inline copy here also spelled the city "Marrakech" where the sitewide
   // #business node says "Marrakech", splitting the NAP across two entities.
   provider: { "@id": "https://digitalstudiolf.online/#business" },
   description:
@@ -80,7 +82,7 @@ const faqSchema = {
       name: "How much does a hotel booking website cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and enquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
+        text: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and inquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
       },
     },
     {
@@ -146,7 +148,7 @@ const features = [
 const faqs = [
   {
     q: "How much does a hotel booking website cost?",
-    a: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and enquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
+    a: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and inquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
   },
   {
     q: "Can I take direct bookings without Booking.com or Airbnb?",
@@ -170,7 +172,7 @@ export default function BookingWebsitesPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, serviceSchema, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -178,7 +180,7 @@ export default function BookingWebsitesPage() {
             <span>/</span>
             <span className="text-white/70">Booking Websites for Hotels</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Hospitality Web Design
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -191,13 +193,13 @@ export default function BookingWebsitesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Get a Free Quote
             </Link>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               Read the Blog →
             </Link>
@@ -230,7 +232,7 @@ export default function BookingWebsitesPage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f) => (
-              <div key={f.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition-all duration-300">
+              <div key={f.title} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300">
                 <div className="text-3xl mb-4">{f.icon}</div>
                 <h3 className="text-lg font-bold mb-2">{f.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{f.desc}</p>
@@ -246,13 +248,13 @@ export default function BookingWebsitesPage() {
             <div className="space-y-4">
               {[
                 { title: "Morocco market expertise", desc: "We've built booking systems for riads and hotels in Marrakech. We know the French-speaking guest market, the local payment landscape, and what converts in the hospitality sector." },
-                { title: "Owned and customisable", desc: "Unlike template platforms that lock you into monthly fees and limited design, you own the code. No recurring platform fee — just hosting costs." },
+                { title: "Owned and customizable", desc: "Unlike template platforms that lock you into monthly fees and limited design, you own the code. No recurring platform fee — just hosting costs." },
                 { title: "Fast delivery", desc: "Most booking websites go live within 2–4 weeks. You don't wait months to start capturing direct reservations." },
                 { title: "Ongoing support", desc: "We stay available after launch for updates, seasonal content changes, and technical fixes. You're not on your own." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-4 items-start">
                   <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0 mt-1 flex items-center justify-center">
-                    <span className="text-primary text-xs">✓</span>
+                    <span className="text-primary-soft text-xs">✓</span>
                   </div>
                   <div>
                     <p className="font-semibold text-white">{item.title}</p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LangBadge from "@/components/ui/LangBadge";
 
 // The site's published starting prices (PricingPlansSection and the FR price
 // guide), shown on the English price guide. Keep in step with those two.
@@ -21,23 +22,23 @@ export default function WebsitePriceSummary() {
       <ul className="divide-y divide-white/5 text-sm">
         {rows.map((r) => (
           <li key={r.type} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
-            <Link href={r.href} className="text-white hover:text-primary transition-colors">
+            <Link href={r.href} className="text-white hover:text-primary-soft transition-colors">
               {r.type}
             </Link>
             <span className="text-white/70">
-              {r.price} <span className="text-white/40">· {r.time}</span>
+              {r.price} <span className="text-white/55">· {r.time}</span>
             </span>
           </li>
         ))}
       </ul>
       <p className="text-white/50 text-sm mt-5">
         See every service on our{" "}
-        <Link href="/web-design-morocco" className="text-primary hover:underline">
+        <Link href="/web-design-morocco" className="text-primary-soft hover:underline">
           web design in Morocco
         </Link>{" "}
         page, or read the{" "}
-        <Link href="/fr/prix-creation-site-web-maroc" className="text-primary hover:underline">
-          guide des prix en français
+        <Link href="/fr/prix-creation-site-web-maroc" hrefLang="fr" className="text-primary-soft hover:underline">
+          price guide in French<LangBadge />
         </Link>
         .
       </p>

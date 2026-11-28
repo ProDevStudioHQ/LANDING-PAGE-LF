@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 
 /* ─── Tech stack data ───────────────────────────────────────────────────── */
@@ -66,7 +66,7 @@ export default function OurTechnologiesSection() {
           <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
             Tools and technologies we work with
           </h2>
-          <p className="text-[#9CA3AF] text-lg">Modern, fast, and built to last.</p>
+          <p className="text-muted-dark text-lg">Modern, fast, and built to last.</p>
         </FadeSection>
 
         <motion.div
@@ -78,13 +78,13 @@ export default function OurTechnologiesSection() {
         >
           {stack.map((group) => (
             <motion.div key={group.group} variants={fadeUp} className="flex flex-wrap items-center gap-3">
-              <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6B7280] w-28 flex-shrink-0">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted-dark w-28 flex-shrink-0">
                 {group.group}
               </span>
               <div className="flex flex-wrap gap-2">
                 {group.chips.map((chip) => {
                   const colors = techColors[chip] || {
-                    bg: "bg-[#141417]",
+                    bg: "bg-surface-dark",
                     border: "border-white/8",
                     text: "text-white/75",
                   };

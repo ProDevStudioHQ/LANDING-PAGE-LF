@@ -1,21 +1,20 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service — Scope & Payment",
   description:
     "Terms of service for Digital Studio LF — project scope, payment terms, delivery timelines, revisions, intellectual property, and client responsibilities.",
-  // Explicit override — the root layout's `alternates.canonical: "/"` is
-  // otherwise inherited and points this page at the homepage.
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsOfService() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-black">
+      <main id="main" className="min-h-screen bg-ink">
         {/* Header */}
         <section className="section-padding relative overflow-hidden pt-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
@@ -94,7 +93,7 @@ export default function TermsOfService() {
                 <h2 className="text-2xl font-bold text-white mb-3">9. Contact Information</h2>
                 <p>
                   If you have any questions about these Terms of Service, please contact us at{" "}
-                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary hover:text-primary-dark">
+                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary-soft hover:text-primary-dark">
                     Email Us
                   </a>
                 </p>

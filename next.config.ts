@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
 
   experimental: {
     // Tree-shake large icon/animation packages so only used exports are bundled
-    optimizePackageImports: ["framer-motion", "react-icons"],
+    optimizePackageImports: ["motion", "lucide-react", "react-icons"],
     // Was true, to avoid a render-blocking <link rel="stylesheet"> that
     // PageSpeed had measured at ~300 ms on the LCP critical path. The premise
     // was that the stylesheet is "~16 KiB gzip, smaller than most single
@@ -223,14 +223,17 @@ const nextConfig: NextConfig = {
             // report-to directives below existed, violations went nowhere but
             // the visitor's own console, so no evidence was ever collected.
             // Reports land in src/app/api/csp-report and are logged server-side.
+            // Allowlist includes the analytics the site itself loads (GA4 + Ads
+            // via gtag, Microsoft Clarity after consent), so reports only show
+            // genuinely unexpected sources.
             key: "Content-Security-Policy-Report-Only",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://analytics.ahrefs.com",
+              "script-src 'self' 'unsafe-inline' https://analytics.ahrefs.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://crm.digitalstudiolf.online https://images.unsplash.com https://res.cloudinary.com https://getshared.com",
+              "img-src 'self' data: blob: https://crm.digitalstudiolf.online https://images.unsplash.com https://res.cloudinary.com https://getshared.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://*.doubleclick.net https://*.clarity.ms",
               "font-src 'self'",
-              "connect-src 'self' https://crm.digitalstudiolf.online https://analytics.ahrefs.com",
+              "connect-src 'self' https://crm.digitalstudiolf.online https://analytics.ahrefs.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://*.doubleclick.net https://*.clarity.ms",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self'",

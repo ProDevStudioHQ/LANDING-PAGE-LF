@@ -1,56 +1,34 @@
-import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ContactModalProvider from "@/components/ContactModalProvider";
-import BackgroundEffects from "@/components/BackgroundEffects";
-
-// SEO-critical sections: SSR on (content in initial HTML for crawlers).
-const OutcomesSection = dynamic(() => import("@/components/OutcomesSection"));
-const ServicesSection = dynamic(() => import("@/components/ServicesSection"));
-const NotSureSection = dynamic(() => import("@/components/NotSureSection"));
-const HowItWorks = dynamic(() => import("@/components/HowItWorks"));
-const TargetAudienceSection = dynamic(() => import("@/components/TargetAudienceSection"));
-const WhyChooseUs = dynamic(() => import("@/components/WhyChooseUs"));
-const BilingualSection = dynamic(() => import("@/components/BilingualSection"));
-// Original homepage sections, kept alongside the new copy. The duplicate
-// ServicesOverviewSection and BuiltBetterSection were merged into
-// ServicesSection and WhyChooseUs respectively.
-const EverySizeSection = dynamic(() => import("@/components/EverySizeSection"));
-const ReadyToBuildSection = dynamic(() => import("@/components/ReadyToBuildSection"));
-const PricingPlansSection = dynamic(() => import("@/components/PricingPlansSection"));
-const CrmTemplatesSection = dynamic(() => import("@/components/CrmTemplatesSection"));
-const FAQSection = dynamic(() => import("@/components/FAQSection"));
-const Footer = dynamic(() => import("@/components/Footer"));
-
-// Conversion sections. These are SSR like everything above: ContactForm owns the
-// id="contact" that the hero, services, pricing and CTA buttons all link to, so
-// it has to exist in the server HTML or those CTAs are dead clicks before
-// hydration. See the note in ClientOnlySections.tsx.
-const ContactForm = dynamic(() => import("@/components/ContactForm"));
-const CTASection = dynamic(() => import("@/components/CTASection"));
-const NewsletterCTA = dynamic(() => import("@/components/NewsletterCTA"));
-
-// Floating WhatsApp button only — genuinely client-only, deferred via client wrapper.
-import ClientOnlySections from "@/components/ClientOnlySections";
-
-import { getTierOverrides } from "@/lib/pricing-tiers";
-import { faqs as homepageFaqs } from "@/data/home-faqs";
 import type { Metadata } from "next";
-import { getLandingContent, getLandingFaq, getLandingSeo } from "@/lib/crm-content";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ClientOnlySections from "@/components/ClientOnlySections";
+import Hero from "@/components/home/Hero";
+import TrustStrip from "@/components/home/TrustStrip";
+import ServicesGrid from "@/components/home/ServicesGrid";
+import FeaturedWork from "@/components/home/FeaturedWork";
+import Process from "@/components/home/Process";
+import PricingPreview from "@/components/home/PricingPreview";
+import Testimonials from "@/components/home/Testimonials";
+import HomeFAQ from "@/components/home/HomeFAQ";
+import FinalCTA from "@/components/home/FinalCTA";
+import { getLandingSeo, getPortfolioList, type PortfolioItem } from "@/lib/crm-content";
 import { pageGraphJson, webPageNode } from "@/lib/schema";
+import { HOME_DESCRIPTION } from "@/config/site";
+import { HERO, FEATURED_WORK_SLUGS } from "@/config/home";
 
-// The homepage <title> and description are NOT taken from the CRM. The CRM
-// record ("Web Design Morocco | Digital Studio LF Custom Solutions" / "Web
-// Design Morocco experts…") led with a generic keyword, and the site sat at
-// position 12 for its own domain name with 0 clicks. Brand-first copy is the
-// strongest brand signal a homepage has, so it is pinned here — and mirrored
-// in the root layout defaults, which supply the OG/Twitter tags — where a CRM
-// edit cannot silently undo it. Canonical and noindex still come from the CRM.
-const HOME_TITLE = "Digital Studio LF | Web Design Agency in Marrakech, Morocco";
-const HOME_DESCRIPTION =
-  "Digital Studio LF is a web design agency in Marrakech, Morocco. Multilingual websites (FR/EN/AR), online stores and CRMs from $250. Free quote in 24h.";
+// Homepage — 9 sections, simple and fast (Step 5 rebuild):
+//  1 Hero · 2 Trust strip · 3 Services · 4 Featured work · 5 Process ·
+//  6 Pricing preview (#pricing) · 7 Testimonials (real quotes only) ·
+//  8 FAQ · 9 Final CTA + contact form (#contact) · footer.
+// Moved off the homepage: industry sectors (navbar mega-menu + /fr/solutions),
+// audiences / why-choose-us (/about/*), CRM templates and the full plan list
+// (/pricing), newsletter (footer), the bilingual showcase
+// (/multilingual-website-design).
 
-// Refresh CRM-controlled copy/SEO every 5 min (revalidation webhook is instant).
+// Brand-first title, pinned here (not CRM-editable). Canonical/noindex still
+// come from the CRM.
+const HOME_TITLE = "Digital Studio LF | Web Design Agency in Marrakech";
+
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -64,60 +42,40 @@ export async function generateMetadata(): Promise<Metadata> {
   return meta;
 }
 
-export default async function Home() {
-  // CRM-controlled content (Landing Page Brain) + pricing overrides, all SSR.
-  const [tierOverrides, content, crmFaq] = await Promise.all([
-    getTierOverrides(),
-    getLandingContent(),
-    getLandingFaq(),
-  ]);
-  const faqItems = crmFaq.length ? crmFaq.map((f) => ({ question: f.question, answer: f.answer })) : homepageFaqs;
+function pick(items: PortfolioItem[], slugs: string[], n: number): PortfolioItem[] {
+  const bySlug = new Map(items.map((i) => [i.slug, i]));
+  const chosen = slugs.map((s) => bySlug.get(s)).filter((i): i is PortfolioItem => Boolean(i));
+  for (const i of items) {
+    if (chosen.length >= n) break;
+    if (!chosen.includes(i) && (i.thumbnail_url || i.hero_image_url)) chosen.push(i);
+  }
+  return chosen.slice(0, n);
+}
 
-  // WebPage node for "/", mirroring whatever title/description actually shipped.
-  const graph = pageGraphJson(
-    webPageNode({
-      path: "",
-      name: HOME_TITLE,
-      description: HOME_DESCRIPTION,
-    }),
-  );
+export default async function Home() {
+  const { items } = await getPortfolioList("limit=50");
+  const featured = pick(items, FEATURED_WORK_SLUGS, 3);
+  const mockups = pick(items, HERO.mockupSlugs, 2);
+
+  const graph = pageGraphJson(webPageNode({ path: "", name: HOME_TITLE, description: HOME_DESCRIPTION }));
 
   return (
-    <ContactModalProvider>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
-      {/* FAQPage schema intentionally lives on /faq only, so the two pages don't
-          compete for the same FAQ rich result. The homepage keeps the visible
-          FAQ section below for users, but emits no FAQPage JSON-LD. */}
-      <BackgroundEffects />
       <Navbar />
-      <main className="relative z-10">
-        <HeroSection content={content.hero} />
-        <OutcomesSection />
-        <ServicesSection />
-        <NotSureSection />
-        <HowItWorks />
-        <EverySizeSection />
-        <TargetAudienceSection />
-        <WhyChooseUs />
-        <ReadyToBuildSection />
-        {/* Not in the new copy deck, kept for the EN/FR/AR and multilingual
-            queries the site already earns impressions for. */}
-        <BilingualSection />
-        <PricingPlansSection overrides={tierOverrides} />
-        <CrmTemplatesSection />
-        <FAQSection items={faqItems} />
-        {/* For visitors not ready to buy. Kept mid-page, away from the footer's
-            compact "Stay in the loop" form, so the two never sit together. */}
-        <NewsletterCTA
-          source="homepage"
-          title="Not ready to start a project yet?"
-          description="Get one short email a month with practical tips on websites, CRMs and getting more clients online. No spam."
-        />
-        <CTASection />
-        <ContactForm />
+      <main id="main" className="relative z-10">
+        <Hero mockups={mockups} />
+        <TrustStrip />
+        <ServicesGrid />
+        <FeaturedWork items={featured} />
+        <Process />
+        <PricingPreview />
+        <Testimonials />
+        <HomeFAQ />
+        <FinalCTA />
       </main>
       <ClientOnlySections />
       <Footer />
-    </ContactModalProvider>
+    </>
   );
 }

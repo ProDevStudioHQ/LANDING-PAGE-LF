@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { HiChevronLeft, HiChevronRight, HiXMark, HiMagnifyingGlassPlus } from "react-icons/hi2";
+import { scrollBehavior } from "@/lib/motion";
 
 type GalleryImage = { src: string; alt: string };
 
@@ -25,7 +26,7 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
   useEffect(() => {
     railRef.current
       ?.querySelector<HTMLElement>(`[data-thumb="${index}"]`)
-      ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: scrollBehavior() });
   }, [index]);
 
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
               aria-selected={i === index}
               aria-label={`Show image ${i + 1} of ${count}`}
               onClick={() => setIndex(i)}
-              className={`relative flex-shrink-0 w-16 h-16 md:w-[68px] md:h-[68px] rounded-lg overflow-hidden border-2 transition-all ${
+              className={`relative flex-shrink-0 w-16 h-16 md:w-[68px] md:h-[68px] rounded-lg overflow-hidden border-2 transition ${
                 i === index
                   ? "border-white opacity-100"
                   : "border-transparent opacity-60 hover:opacity-100"

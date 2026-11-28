@@ -1,22 +1,20 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  // Was 24 chars incl. the template suffix — too short to describe the page.
+export const metadata = pageMetadata({
   title: "GDPR Compliance & Your Data Rights",
   description:
     "How Digital Studio LF complies with the GDPR: lawful basis for processing, data retention, international transfers, and how to exercise your rights.",
-  // Explicit override — the root layout's `alternates.canonical: "/"` is
-  // otherwise inherited and points this page at the homepage.
-  alternates: { canonical: "/gdpr" },
-};
+  path: "/gdpr",
+});
 
 export default function GDPR() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-black">
+      <main id="main" className="min-h-screen bg-ink">
         {/* Header */}
         <section className="section-padding relative overflow-hidden pt-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
@@ -75,7 +73,7 @@ export default function GDPR() {
                 <h2 className="text-2xl font-bold text-white mb-3">Data Protection Officer</h2>
                 <p>
                   If you have any concerns about how we process your data or would like to exercise your GDPR rights, you can contact us at{" "}
-                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary hover:text-primary-dark">
+                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary-soft hover:text-primary-dark">
                     Email Us
 </a>
                 </p>
@@ -106,7 +104,7 @@ export default function GDPR() {
                 <h2 className="text-2xl font-bold text-white mb-3">Exercising Your Rights</h2>
                 <p className="mb-3">
                   To exercise any of your rights under GDPR, please submit a request to{" "}
-                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary hover:text-primary-dark">
+                  <a href="mailto:hello@digitalstudiolf.online" className="text-primary-soft hover:text-primary-dark">
                     Email Us
 </a>
                   . Please include:

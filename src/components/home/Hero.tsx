@@ -1,0 +1,109 @@
+import { Fragment } from "react";
+import Image from "next/image";
+import Button from "@/components/ui/Button";
+import { HERO } from "@/config/home";
+import type { PortfolioItem } from "@/lib/crm-content";
+
+// Section 1 — Hero. Server Component.
+//  - H1 words rise one by one with a CSS animation that uses TRANSFORM ONLY
+//    (never opacity), so the headline is painted immediately and LCP is not
+//    delayed.
+//  - Right: two real portfolio projects as browser mockups. The large one
+//    (likely LCP on desktop) is NOT animated; only the small one floats.
+//    On phones the mockups are hidden and `sizes` makes the browser fetch a
+//    16px placeholder instead of the full image.
+
+function shotOf(p: PortfolioItem | undefined): string | null {
+  return p?.hero_image_url || p?.thumbnail_url || null;
+}
+
+export default function Hero({ mockups }: { mockups: PortfolioItem[] }) {
+  const words = HERO.headline.split(" ");
+  const [main, second] = mockups;
+  const mainSrc = shotOf(main);
+  const secondSrc = shotOf(second) ?? mainSrc;
+
+  return (
+    <section data-section="hero" className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24">
+      {/* Background: soft brand blobs + fading grid (decorative). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-blob hero-blob-a" />
+        <div className="hero-blob hero-blob-b" />
+        <div className="absolute inset-0 bg-grid-60 opacity-60" />
+      </div>
+
+      <div className="container-site grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-10 items-center">
+        <div className="text-center lg:text-left">
+          <p className="tag tag-primary mb-6">{HERO.eyebrow}</p>
+          <h1 className="font-display font-extrabold text-[2.375rem] leading-[1.08] sm:text-5xl lg:text-[4rem] xl:text-[4.5rem] lg:leading-[1.04]">
+            {words.map((w, i) => (
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden align-bottom pb-[0.08em]">
+                  <span className="hero-rise inline-block" style={{ ["--d" as string]: `${i * 40}ms` }}>
+                    {i === words.length - 1 ? <span className="gradient-text">{w}</span> : w}
+                  </span>
+                </span>
+                {i < words.length - 1 && " "}
+              </Fragment>
+            ))}
+          </h1>
+          <p className="mt-6 text-lg sm:text-xl text-white/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">{HERO.subline}</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <Button href={HERO.primaryCta.href} size="lg">{HERO.primaryCta.label}</Button>
+            <Button href={HERO.secondaryCta.href} variant="secondary" size="lg">{HERO.secondaryCta.label}</Button>
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-white/70">
+            {HERO.trust.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+
+        {mainSrc && (
+          <div className="relative hidden md:block mx-auto w-full max-w-[560px] mb-14 lg:mb-0" aria-hidden="true">
+            {/* Browser mockup — static (LCP candidate). */}
+            <div className="relative rounded-2xl border border-white/10 bg-surface-dark shadow-[var(--shadow-lift)] overflow-hidden">
+              <div className="flex items-center gap-1.5 px-4 h-8 border-b border-white/10 bg-white/[0.03]">
+                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+              </div>
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src={mainSrc}
+                  alt=""
+                  fill
+                  fetchPriority="high"
+                  loading="eager"
+                  sizes="(max-width: 767px) 16px, (max-width: 1023px) 90vw, 600px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+            {/* Second project — smaller browser window, gentle float
+                (transform only). The CRM only has desktop screenshots, so no
+                fake phone frame. */}
+            {secondSrc && (
+              <div className="hero-float absolute -bottom-14 -right-4 lg:-right-8 w-[52%] rounded-xl border border-white/15 bg-surface-dark shadow-[var(--shadow-lift)] overflow-hidden">
+                <div className="flex items-center gap-1 px-3 h-5 border-b border-white/10 bg-white/[0.03]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
+                </div>
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={secondSrc}
+                    alt=""
+                    fill
+                    sizes="(max-width: 767px) 16px, 320px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

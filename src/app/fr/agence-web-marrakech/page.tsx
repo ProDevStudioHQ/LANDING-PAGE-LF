@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId, faqNode } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 export const metadata: Metadata = {
   title: "Agence Web à Marrakech — Sites & CRM",
@@ -15,11 +16,7 @@ export const metadata: Metadata = {
     // each language; /web-design-morocco ↔ /fr/creation-site-web-maroc keeps
     // the country intent, so the two pairs no longer compete.
     canonical: "/fr/agence-web-marrakech",
-    languages: {
-      en: "/web-design-marrakech",
-      fr: "/fr/agence-web-marrakech",
-      "x-default": "/web-design-marrakech",
-    },
+    languages: hreflangFor("/fr/agence-web-marrakech"),
   },
   openGraph: {
     type: "website",
@@ -137,7 +134,7 @@ export default function AgenceWebMarrakechPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -145,7 +142,7 @@ export default function AgenceWebMarrakechPage() {
             <span>/</span>
             <span className="text-white/70">Agence Web Marrakech</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Développeur Web — Marrakech
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -155,19 +152,19 @@ export default function AgenceWebMarrakechPage() {
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
             Création de sites web professionnels à Marrakech. Riads, hôtels, restaurants, agences de voyage — nous construisons des sites qui attirent des clients et génèrent des réservations.
           </p>
-          <p className="text-white/40 text-base max-w-xl mx-auto mb-10">
+          <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
             Basés à Marrakech. Support en français, anglais et arabe. Devis gratuit sous 24h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Demander un Devis
             </Link>
             <Link
               href="/fr/creation-site-web-maroc"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               Création Site Web Maroc →
             </Link>
@@ -202,7 +199,7 @@ export default function AgenceWebMarrakechPage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {clientTypes.map((c) => (
-              <div key={c.label} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition-all duration-300">
+              <div key={c.label} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300">
                 <div className="text-3xl mb-4">{c.icon}</div>
                 <h3 className="text-lg font-bold mb-2">{c.label}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{c.desc}</p>
@@ -223,7 +220,7 @@ export default function AgenceWebMarrakechPage() {
             ].map((item) => (
               <div key={item.title} className="flex gap-4 items-start glass rounded-xl p-6 border border-white/10">
                 <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0 mt-1 flex items-center justify-center">
-                  <span className="text-primary text-xs">✓</span>
+                  <span className="text-primary-soft text-xs">✓</span>
                 </div>
                 <div>
                   <p className="font-semibold text-white mb-1">{item.title}</p>
@@ -244,7 +241,7 @@ export default function AgenceWebMarrakechPage() {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((sv) => (
-              <Link key={sv.label} href={sv.href} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/30 transition-all duration-300">
+              <Link key={sv.label} href={sv.href} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/30 transition duration-300">
                 <h3 className="text-lg font-bold mb-2">{sv.label}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{sv.desc}</p>
               </Link>
@@ -263,7 +260,7 @@ export default function AgenceWebMarrakechPage() {
           <ul className="space-y-3 mb-6">
             {checklist.map((item) => (
               <li key={item} className="flex gap-3 items-start text-white/60 text-sm leading-relaxed">
-                <span className="text-primary mt-0.5" aria-hidden="true">✓</span>
+                <span className="text-primary-soft mt-0.5" aria-hidden="true">✓</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -271,7 +268,7 @@ export default function AgenceWebMarrakechPage() {
           <p className="text-white/60 leading-relaxed">
             Préparez un court brief (activité, clientèle, langues, fonctionnalités, budget) et comparez deux ou trois
             propositions. Notre guide détaille{" "}
-            <Link href="/blog/meilleure-agence-web-design-2026-choisir-le-bon-partenaire" className="text-primary hover:underline">
+            <Link href="/blog/meilleure-agence-web-design-2026-choisir-le-bon-partenaire" className="text-primary-soft hover:underline">
               comment choisir une agence web
             </Link>{" "}
             et les erreurs à éviter.
@@ -290,7 +287,7 @@ export default function AgenceWebMarrakechPage() {
             Nous vous aidons aussi à configurer votre fiche Google Business Profile, l&apos;outil le plus important
             pour apparaître dans la carte Google quand un client cherche une agence près de chez lui. Pour aller plus
             loin, lisez notre{" "}
-            <Link href="/blog/creation-site-web-marrakech-guide-complet" className="text-primary hover:underline">
+            <Link href="/blog/creation-site-web-marrakech-guide-complet" className="text-primary-soft hover:underline">
               guide complet de la création de site web à Marrakech
             </Link>.
           </p>
@@ -312,7 +309,7 @@ export default function AgenceWebMarrakechPage() {
             </ul>
             <p className="text-white/60 leading-relaxed">
               Le prix est fixé par écrit avant de commencer. Consultez notre{" "}
-              <Link href="/fr/prix-creation-site-web-maroc" className="text-primary hover:underline">
+              <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
                 guide des prix de création de site web au Maroc
               </Link>{" "}
               pour le détail par type de projet.
@@ -345,7 +342,7 @@ export default function AgenceWebMarrakechPage() {
           ]}
         />
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

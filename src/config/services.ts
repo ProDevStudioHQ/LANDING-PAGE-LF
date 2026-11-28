@@ -63,7 +63,7 @@ export const serviceGroups: ServiceGroup[] = [
     emoji: "🛒",
     items: [
       { label: "Online Stores", href: "/services/online-stores", live: true },
-      { label: "Multi-vendor Markets", href: "/services/multi-vendor-marketplaces", live: true },
+      { label: "Multi-vendor Marketplaces", href: "/services/multi-vendor-marketplaces", live: true },
       { label: "Subscription Sites", href: "/services/subscription-websites", live: true },
       { label: "Digital Product Stores", href: "/services/digital-product-stores", live: true },
     ],

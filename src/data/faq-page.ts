@@ -1,4 +1,5 @@
 // Categorized FAQ content for the dedicated /faq page.
+import { TIMELINE } from "@/config/pricing";
 //
 // Plain module (no "use client") so it can be imported by the server component
 // that renders both the visible Q&A and the FAQPage JSON-LD. Grouping mirrors
@@ -40,7 +41,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "How long does it take to build a website?",
         answer:
-          "Our standard timeline is 7–21 days depending on the package. Starter packages are delivered in 7 days, Professional in 14 days, and Enterprise projects in 21 days. Rush delivery is available for an additional fee.",
+          TIMELINE.faqAnswer,
       },
       {
         question: "What does the process look like from start to finish?",
@@ -88,9 +89,9 @@ export const faqCategories: FaqCategory[] = [
           "Yes. While our packages are listed in USD for consistency, we provide quotes, contracts, and invoices in MAD on request, and can arrange local payment methods for Moroccan clients alongside international options like bank transfer and card.",
       },
       {
-        question: "Do you only work with clients in Marrakesh?",
+        question: "Do you only work with clients in Marrakech?",
         answer:
-          "No — we're based in Marrakesh but work remotely with clients across all of Morocco and internationally. The entire process (discovery call, build, revisions, launch) runs over WhatsApp, email, and video, so your location makes no difference to the result.",
+          "No — we're based in Marrakech but work remotely with clients across all of Morocco and internationally. The entire process (discovery call, build, revisions, launch) runs over WhatsApp, email, and video, so your location makes no difference to the result.",
       },
     ],
   },

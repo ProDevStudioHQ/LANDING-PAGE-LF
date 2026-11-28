@@ -181,7 +181,7 @@ export default function CreationSiteEcommerceMarocPage() {
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
       />
       <Navbar />
-      <main className="relative min-h-screen bg-black text-white">
+      <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
@@ -189,7 +189,7 @@ export default function CreationSiteEcommerceMarocPage() {
             <span>/</span>
             <span className="text-white/70">Création Site E-commerce Maroc</span>
           </nav>
-          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Boutiques en Ligne — Maroc
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
@@ -201,19 +201,19 @@ export default function CreationSiteEcommerceMarocPage() {
             livraison, encaissement par carte en dirhams, et livraison avec les
             transporteurs que vous utilisez déjà.
           </p>
-          <p className="text-white/40 text-base max-w-xl mx-auto mb-10">
+          <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
             Basés à Marrakech. Prix fixes en MAD. Devis gratuit sous 24h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition-all duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Demander un Devis Gratuit
             </Link>
             <Link
               href="/fr/prix-creation-site-web-maroc"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
               Voir les Prix →
             </Link>
@@ -259,7 +259,7 @@ export default function CreationSiteEcommerceMarocPage() {
             {features.map((f) => (
               <div
                 key={f.label}
-                className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition-all duration-300"
+                className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300"
               >
                 <div className="text-3xl mb-4">{f.icon}</div>
                 <h3 className="text-lg font-bold mb-2">{f.label}</h3>
@@ -281,29 +281,29 @@ export default function CreationSiteEcommerceMarocPage() {
             {packages.map((p) => (
               <div
                 key={p.name}
-                className={`glass rounded-2xl p-7 border transition-all duration-300 ${
+                className={`glass rounded-2xl p-7 border transition duration-300 ${
                   p.featured
                     ? "border-primary/40 bg-primary/[0.04]"
                     : "border-white/10 hover:border-white/20"
                 }`}
               >
                 {p.featured && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-[11px] font-bold uppercase tracking-wider mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary-soft text-[11px] font-bold uppercase tracking-wider mb-4">
                     Le plus demandé
                   </span>
                 )}
                 <h3 className="text-xl font-bold mb-1">{p.name}</h3>
                 <div className="flex items-end gap-2 mb-1">
                   <span className="text-3xl font-black">{p.price}</span>
-                  <span className="text-white/35 text-sm mb-1">/ {p.usd}</span>
+                  <span className="text-white/55 text-sm mb-1">/ {p.usd}</span>
                 </div>
-                <p className="text-white/40 text-xs uppercase tracking-wider mb-5">
+                <p className="text-white/55 text-xs uppercase tracking-wider mb-5">
                   À partir de · {p.delay}
                 </p>
                 <ul className="space-y-2.5">
                   {p.items.map((it) => (
                     <li key={it} className="flex items-start gap-2.5 text-white/60 text-sm leading-relaxed">
-                      <span className="text-primary mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
+                      <span className="text-primary-soft mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
                       {it}
                     </li>
                   ))}
@@ -311,9 +311,9 @@ export default function CreationSiteEcommerceMarocPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-white/40 text-sm mt-8">
+          <p className="text-center text-white/55 text-sm mt-8">
             Pour le détail des prix par type de projet :{" "}
-            <Link href="/fr/prix-creation-site-web-maroc" className="text-primary hover:underline">
+            <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
               Combien coûte un site web au Maroc ?
             </Link>
           </p>
@@ -332,7 +332,7 @@ export default function CreationSiteEcommerceMarocPage() {
               >
                 <summary className="font-bold text-lg cursor-pointer list-none flex items-start justify-between gap-4">
                   {f.q}
-                  <span className="text-primary flex-shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">
+                  <span className="text-primary-soft flex-shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
@@ -355,13 +355,13 @@ export default function CreationSiteEcommerceMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-all duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
               >
                 Demander un Devis Gratuit
               </Link>
               <Link
                 href="/fr/creation-site-web-maroc"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition-all duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
               >
                 Création Site Web Maroc →
               </Link>
@@ -369,7 +369,7 @@ export default function CreationSiteEcommerceMarocPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer locale="fr" />
     </>
   );
 }

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SolutionPage from "@/components/solutions/SolutionPage";
+import InnerPage from "@/components/inner/InnerPage";
+import { solutionPageData } from "@/lib/inner-adapters";
+import { getPortfolioList } from "@/lib/crm-content";
 import { solutions, getSolution, solutionHref } from "@/config/solutions";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
 const SITE = "https://digitalstudiolf.online";
 
 type Params = { params: Promise<{ slug: string }> };
+
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -35,6 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: s.seoDescription,
       url,
       locale: "fr_MA",
+      siteName: "Digital Studio LF",
       images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     },
   };
@@ -95,7 +100,8 @@ function graphFor(slug: string) {
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
-        mainEntity: s.faqs.map((f) => ({
+        // Exactly the questions shown on the page (the template shows 5).
+        mainEntity: s.faqs.slice(0, 5).map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -119,13 +125,6 @@ export default async function SolutionSlugPage({ params }: Params) {
   const s = getSolution(slug);
   if (!s) notFound();
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(graphFor(slug)) }}
-      />
-      <SolutionPage solution={s} />
-    </>
-  );
+  const { items } = await getPortfolioList("limit=50");
+  return <InnerPage data={solutionPageData(s, { portfolio: items, jsonLd: JSON.stringify(graphFor(slug)) })} />;
 }
