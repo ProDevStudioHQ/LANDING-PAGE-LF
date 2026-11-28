@@ -10,6 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import type { NavLinkItem, NavModel } from "@/config/navigation";
 import { SERVICE_ICONS } from "@/config/service-icons-map";
+import { toneStyle } from "@/config/tones";
 import { LOCALES, PUBLISHED_LOCALES, localeOf, type Locale } from "@/config/i18n";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { ANNOUNCEMENT, isAnnouncementActive } from "@/config/announcement";
@@ -217,18 +218,18 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
               >
                 <div className="rounded-2xl border border-border-dark bg-surface-dark/95 backdrop-blur-xl shadow-[var(--shadow-lift)] p-3 grid grid-cols-[1fr_220px] gap-2">
                   <ul className="grid grid-cols-2 gap-1">
-                    {nav.services.map((s) => {
+                    {nav.services.map((s, i) => {
                       const Icon = SERVICE_ICONS[s.iconKey];
                       return (
-                        <li key={s.href}>
+                        <li key={s.href} style={toneStyle(i)}>
                           <Link
                             href={s.href}
                             hrefLang={s.lang}
                             tabIndex={megaOpen ? 0 : -1}
-                            className="group flex gap-3 rounded-xl p-3 hover:bg-white/[0.06] focus-visible:bg-white/[0.06]"
+                            className="mega-item group flex gap-3 rounded-xl p-3"
                           >
-                            <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 border border-primary/30">
-                              <Icon className="h-5 w-5 text-primary-soft" aria-hidden="true" />
+                            <span className="tone-icon mt-0.5 h-10 w-10 shrink-0 rounded-xl">
+                              <Icon className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <span>
                               <span className="block font-semibold text-white"><LinkLabel item={s} /></span>
@@ -372,9 +373,11 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
             {nav.services.map((s, i) => {
               const Icon = SERVICE_ICONS[s.iconKey];
               return (
-                <li key={s.href} className="stagger-item" style={{ ["--i" as string]: i }}>
+                <li key={s.href} className="stagger-item" style={toneStyle(i, { ["--i" as string]: i })}>
                   <Link href={s.href} hrefLang={s.lang} className="flex items-center gap-3 rounded-xl py-2.5">
-                    <Icon className="h-5 w-5 text-primary-soft shrink-0" aria-hidden="true" />
+                    <span className="tone-icon h-9 w-9 rounded-lg shrink-0">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
                     <span className="text-lg font-semibold"><LinkLabel item={s} /></span>
                   </Link>
                 </li>

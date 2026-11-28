@@ -7,6 +7,7 @@ import TrustStrip from "@/components/home/TrustStrip";
 import ServicesGrid from "@/components/home/ServicesGrid";
 import FeaturedWork from "@/components/home/FeaturedWork";
 import Process from "@/components/home/Process";
+import GrowthChart from "@/components/home/GrowthChart";
 import PricingPreview from "@/components/home/PricingPreview";
 import Testimonials from "@/components/home/Testimonials";
 import HomeFAQ from "@/components/home/HomeFAQ";
@@ -68,6 +69,7 @@ export default async function Home() {
         <TrustStrip />
         <ServicesGrid />
         <FeaturedWork items={featured} />
+        <GrowthChart />
         <Process />
         <PricingPreview />
         <Testimonials />

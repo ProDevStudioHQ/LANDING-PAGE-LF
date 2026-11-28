@@ -951,3 +951,25 @@ img, video {
 @layer components {
   .tone-featured::before { opacity: 1; }
 }
+
+/* Mega-menu items: tinted with their tone on hover/focus. */
+@layer components {
+  .mega-item { transition: background-color 200ms ease; }
+  .mega-item:hover, .mega-item:focus-visible { background: color-mix(in srgb, var(--c1) 14%, transparent); }
+  .mega-item:hover .tone-icon { transform: scale(1.06) rotate(-4deg); }
+}
+/* Growth chart: lines draw in once (stroke offset; respects reduced motion). */
+@layer components {
+  .growth-line { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .growth-line:not([stroke-dasharray]) { stroke-dasharray: 1200; animation: growth-draw 700ms var(--ease-out) both; }
+  }
+  @keyframes growth-draw { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+}
+/* Chart text: SVG user units, enlarged on phones so labels stay ~11px on screen. */
+.growth-svg text { font-size: 12px; }
+.growth-svg .growth-end { font-size: 13px; font-weight: 600; }
+@media (max-width: 640px) {
+  .growth-svg text { font-size: 22px; }
+  .growth-svg .growth-end { font-size: 22px; }
+}
