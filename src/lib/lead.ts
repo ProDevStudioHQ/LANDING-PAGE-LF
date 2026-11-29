@@ -16,6 +16,11 @@ export type LeadFields = {
   projectType?: string;
   budget?: string;
   message?: string;
+  /** /contact project-quote form only (optional everywhere). */
+  country?: string;
+  preferredContact?: string;
+  /** Precise service label; projectType stays the CRM grouping value. */
+  service?: string;
   /** Honeypot value (must stay empty for real visitors). */
   website?: string;
 };

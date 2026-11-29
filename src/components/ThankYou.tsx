@@ -12,14 +12,18 @@ const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATS
 
 const COPY = {
   en: {
-    title: "Thanks — we've got your request.",
-    lead: "Here is what happens next:",
+    title: "Thank you for contacting Digital Studio LF!",
+    lead: "Your project request has been received. We'll review your requirements and get back to you.",
     steps: [
-      { h: "Within 24 hours", p: "We read your request and reply by email or WhatsApp (Monday–Friday, 9:00–18:00 Morocco time)." },
+      { h: "Expected response: within 2 hours", p: "During working hours (Monday–Friday, 9:00–18:00 Morocco time) we reply by email, WhatsApp or phone. Requests sent outside those hours are answered the next working day — always within 24 hours." },
       { h: "Free 30-minute call", p: "In English, French or Arabic, to understand your business and what you need. No pressure." },
       { h: "Your written proposal", p: "Within 24 hours of the call: a fixed price, a fixed timeline and a clear scope." },
     ],
     portfolio: "See our work",
+    services: "Explore services",
+    servicesHref: "/services",
+    home: "Return to homepage",
+    homeHref: "/",
     whatsapp: "Can't wait? Message us on WhatsApp",
     waText: "Hi Digital Studio LF, I just sent a request on your website.",
   },
@@ -32,6 +36,10 @@ const COPY = {
       { h: "Votre proposition écrite", p: "Dans les 24 heures qui suivent l'appel : un prix fixe, un délai fixe et un périmètre clair." },
     ],
     portfolio: "Voir nos réalisations",
+    services: "Découvrir nos solutions",
+    servicesHref: "/fr/solutions",
+    home: "Retour à l'accueil",
+    homeHref: "/fr",
     whatsapp: "Pressé ? Écrivez-nous sur WhatsApp",
     waText: "Bonjour Digital Studio LF, je viens d'envoyer une demande sur votre site.",
   },
@@ -69,23 +77,27 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
               </li>
             ))}
           </ol>
-          <div className="relative flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/portfolio"
-              data-cta="thankyou_portfolio"
-              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition"
-            >
-              {t.portfolio}
-            </Link>
+          <div className="relative flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center">
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition"
+              className="btn btn-whatsapp btn-lg"
             >
               {t.whatsapp}
             </a>
+            <Link href={t.servicesHref} data-cta="thankyou_services" className="btn btn-primary btn-lg">
+              <span>{t.services}</span>
+            </Link>
+            <Link href={t.homeHref} data-cta="thankyou_home" className="btn btn-secondary btn-lg">
+              {t.home}
+            </Link>
           </div>
+          <p className="relative mt-6 text-center text-sm">
+            <Link href="/portfolio" data-cta="thankyou_portfolio" className="text-primary-soft font-semibold hover:underline">
+              {t.portfolio} →
+            </Link>
+          </p>
         </section>
       </main>
       <Footer locale={locale} />

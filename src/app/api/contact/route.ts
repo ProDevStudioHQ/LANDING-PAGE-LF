@@ -17,6 +17,9 @@ type Payload = {
   phone: string;
   company: string;
   business: string;
+  country: string;
+  preferredContact: string;
+  service: string;
   projectType: string;
   budget: string;
   message: string;
@@ -53,6 +56,9 @@ function crmMessage(p: Payload): string {
     p.formId && `Form: ${p.formId}`,
     p.company && `Business / Company: ${p.company}`,
     p.business && `What the business does: ${p.business}`,
+    p.country && `Country: ${p.country}`,
+    p.service && `Service requested: ${p.service}`,
+    p.preferredContact && `Preferred contact: ${p.preferredContact}`,
     p.phone && `WhatsApp / phone: ${p.phone}`,
     p.utmTerm && `utm_term: ${p.utmTerm}`,
     p.utmContent && `utm_content: ${p.utmContent}`,
@@ -144,6 +150,13 @@ export async function POST(req: Request) {
     phone: rawPhone,
     company: str(body.company, 160),
     business: str(body.business, 300),
+    // Optional fields from the /contact project-quote form. Older forms don't
+    // send them; preferredContact is limited to the three offered values.
+    country: str(body.country, 80),
+    preferredContact: ["WhatsApp", "Phone Call", "Email"].includes(str(body.preferredContact, 20))
+      ? str(body.preferredContact, 20)
+      : "",
+    service: str(body.service, 80),
     projectType: str(body.projectType, 60),
     budget,
     message: str(body.message, 5000),
@@ -177,7 +190,9 @@ export async function POST(req: Request) {
     <p><strong>WhatsApp / phone:</strong> ${escape(p.phone || "—")}</p>
     <p><strong>Business / Company:</strong> ${escape(p.company || "—")}</p>
     <p><strong>What the business does:</strong> ${escape(p.business || "—")}</p>
-    <p><strong>What they need:</strong> ${escape(p.projectType || "—")}</p>
+    <p><strong>Country:</strong> ${escape(p.country || "—")}</p>
+    <p><strong>What they need:</strong> ${escape(p.projectType || "—")}${p.service ? ` · ${escape(p.service)}` : ""}</p>
+    <p><strong>Preferred contact:</strong> ${escape(p.preferredContact || "—")}</p>
     <p><strong>Budget:</strong> ${escape(p.budget || "—")}</p>
     <p><strong>Form:</strong> ${escape(p.formId || "—")} · ${escape(p.pageUrl || "—")}</p>
     <p><strong>Campaign:</strong> ${escape(utm)}</p>

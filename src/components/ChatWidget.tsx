@@ -34,6 +34,9 @@ export default function ChatWidget() {
   const endRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const hidden = isQuietPath(pathname) || /^\/(fr\/)?start\/?$/.test(pathname || "");
+  // /contact has a mobile WhatsApp | Call | Email bar at the bottom edge
+  // (ContactStickyBar): lift the launcher and panel above it on mobile.
+  const aboveBar = /^\/contact\/?$/.test(pathname || "");
 
   useEffect(() => {
     // Deferred until the browser is idle: the chat is never needed for first paint.
@@ -79,14 +82,14 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen(o => !o)}
         aria-label="Open chat"
-        className="fixed bottom-5 left-5 md:left-auto md:right-5 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 transition-transform"
+        className={`fixed ${aboveBar ? "bottom-20 md:bottom-5" : "bottom-5"} left-5 md:left-auto md:right-5 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 transition-transform`}
       >
         <span className="text-2xl">{open ? "✕" : "💬"}</span>
       </button>
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-24 left-4 right-4 md:left-auto md:right-5 z-50 md:w-[92vw] max-w-sm rounded-2xl border border-white/10 bg-ink shadow-2xl flex flex-col overflow-hidden" style={{ height: "70vh", maxHeight: 560 }}>
+        <div className={`fixed ${aboveBar ? "bottom-40 md:bottom-24" : "bottom-24"} left-4 right-4 md:left-auto md:right-5 z-50 md:w-[92vw] max-w-sm rounded-2xl border border-white/10 bg-ink shadow-2xl flex flex-col overflow-hidden`} style={{ height: "70vh", maxHeight: 560 }}>
           <div className="px-4 py-3 border-b border-white/10 bg-white/5">
             <p className="font-bold text-white text-sm">Chat with us</p>
             <p className="text-[11px] text-white/55">Typically replies instantly</p>

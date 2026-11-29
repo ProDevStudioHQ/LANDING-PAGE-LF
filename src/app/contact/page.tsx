@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
+import { Check, Mail, Phone, FileText } from "lucide-react";
+import ProjectQuoteForm from "@/components/ProjectQuoteForm";
+import ContactStickyBar from "@/components/ContactStickyBar";
+import { WhatsAppIcon } from "@/components/ui/icons";
 import { ProofCards, TestimonialSlot } from "@/components/ProofCards";
 import { getPortfolioList } from "@/lib/crm-content";
 import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER, BUSINESS_PHONE, pageGraphJson } from "@/lib/schema";
 import { TIMELINE } from "@/config/pricing";
+import { RESPONSE_TIME } from "@/config/site";
+import { toneStyle } from "@/config/tones";
 
 const SITE_URL = "https://digitalstudiolf.online";
 const EMAILS = [
@@ -17,27 +22,30 @@ const EMAILS = [
   { label: "Support", address: "support@digitalstudiolf.online" },
 ];
 const PRIMARY_EMAIL = EMAILS[0].address;
-const SUPPORT_EMAIL = "support@digitalstudiolf.online";
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER;
 const WHATSAPP_URL = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20Digital%20Studio%20LF%2C%20I%27d%20like%20to%20discuss%20a%20project`
   : "";
 
+const PHONE_DISPLAY = "+212 660 762 172";
+const QUOTE_HREF = "/contact#project-form";
+
 export const metadata: Metadata = {
-  // 56 chars — leads with the focus keyword "Contact Digital Studio LF" (matches
-  // the H1), then the service/location qualifier. Uses a pipe, not an em-dash:
-  // some SEO crawlers split titles on " — " and only measure the first segment.
-  title: { absolute: "Contact a Web Designer in Marrakech | Digital Studio LF" },
+  // 58 chars — leads with "Contact Digital Studio LF", then the offer. Uses a
+  // pipe, not an em-dash: some SEO crawlers split titles on " — " and only
+  // measure the first segment.
+  title: { absolute: "Contact Digital Studio LF | Free Website & CRM Consultation" },
+  // 140 chars.
   description:
-    "Contact Digital Studio LF, a web designer in Marrakech, by WhatsApp, email or form. We reply within 24 hours. Free quote for your website in 24h.",
+    "Contact Digital Studio LF for websites, landing pages, CRM systems, dashboards and custom business solutions. Free 30-minute consultation.",
   alternates: { canonical: "/contact" },
   openGraph: {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    title: "Contact a Web Designer in Marrakech | Digital Studio LF",
+    title: "Contact Digital Studio LF | Free Website & CRM Consultation",
     description:
-      "Free 30-min consultation. Based in Marrakech, working worldwide. WhatsApp, email, or the form — replies within 24 hours.",
+      "Free 30-minute consultation. Morocco-based, serving clients worldwide. WhatsApp, phone, email or a project quote form.",
     url: `${SITE_URL}/contact`,
     images: [{ url: `${SITE_URL}/images/idea-digital.png`, width: 1200, height: 630, alt: "Contact Digital Studio LF" }],
   },
@@ -85,116 +93,131 @@ export default async function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pageGraphJson(contactPageSchema, breadcrumbSchema) }} />
       <Navbar />
       <main id="main" className="relative min-h-screen bg-ink text-white">
-        {/* Hero — centered, enterprise-style */}
+        {/* Hero — conversion-first: WhatsApp is the primary action, then call,
+            email and the project-quote form. All four sit above the fold on
+            mobile (48px+ targets). Clicks are tracked by src/lib/tracker.ts. */}
         <section className="pt-36 sm:pt-44 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
-          <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[130px]" aria-hidden="true" />
+          <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[min(600px,100vw)] h-[300px] bg-primary/10 rounded-full blur-[130px]" aria-hidden="true" />
           <nav aria-label="Breadcrumb" className="relative text-sm text-white/60 mb-6 sm:mb-10">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span className="mx-2">/</span>
             <span className="text-white/70">Contact</span>
           </nav>
           <div className="relative text-center max-w-3xl mx-auto">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
-              Contact us
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5 sm:mb-6">
-              Contact <span className="gradient-text">Digital Studio LF</span>
-            </h1>
-            <p className="text-white/60 text-lg sm:text-xl leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto">
-              Talk directly to the person who will build your project. Free 30-minute consultation —
-              based in Marrakech, working worldwide in English, French, and Arabic.
+            <p className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
+              Contact Digital Studio LF
             </p>
-            {/* Tap-friendly contact row — above the fold on mobile (48px targets). */}
-            <div data-section="contact_hero" className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto mb-8">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5 sm:mb-6">
+              Let&apos;s Build Something That <span className="gradient-text">Grows Your Business.</span>
+            </h1>
+            <p className="text-white/65 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto">
+              Need a professional website, landing page, CRM, dashboard, booking system or custom
+              business application? Tell us what you&apos;re building. We&apos;ll help you find the
+              right solution.
+            </p>
+
+            <div
+              id="contact-hero-actions"
+              data-section="contact_hero"
+              className="grid grid-cols-2 gap-3 max-w-2xl mx-auto mb-8 sm:flex sm:flex-wrap sm:justify-center"
+            >
               {WHATSAPP_URL && (
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-3 text-black text-sm sm:text-base font-semibold hover:bg-emerald-400 transition-colors"
+                  className="btn btn-whatsapp btn-lg col-span-2 sm:w-full"
                 >
-                  <span aria-hidden="true">✆</span> WhatsApp
+                  <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
                 </a>
               )}
               {BUSINESS_PHONE && (
-                <a
-                  href={`tel:${BUSINESS_PHONE}`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-3 text-white text-sm sm:text-base font-semibold hover:border-white/40 transition-colors"
-                >
-                  <span aria-hidden="true">☎</span> Call
+                <a href={`tel:${BUSINESS_PHONE}`} className="btn btn-secondary">
+                  <Phone className="h-4 w-4" aria-hidden="true" /> Call Now
                 </a>
               )}
-              <a
-                href={`mailto:${PRIMARY_EMAIL}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-3 text-white text-sm sm:text-base font-semibold hover:border-white/40 transition-colors"
-              >
-                <span aria-hidden="true">✉</span> Email
+              <a href={`mailto:${PRIMARY_EMAIL}`} className="btn btn-secondary">
+                <Mail className="h-4 w-4" aria-hidden="true" /> Send an Email
+              </a>
+              <a href={QUOTE_HREF} className="btn btn-secondary col-span-2">
+                <FileText className="h-4 w-4" aria-hidden="true" /> Request a Project Quote
               </a>
             </div>
-            {/* Trust strip */}
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-white/50">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Replies within 24 hours
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                Fixed price, agreed in writing
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-white/40" aria-hidden="true" />
-                EN · FR · AR
-              </span>
-            </div>
+
+            {/* Trust strip — service commitments only, no invented numbers. */}
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/65">
+              {[
+                "Free 30-minute consultation",
+                `${RESPONSE_TIME.working}`,
+                "Fixed-price project proposals",
+                "English, French and Arabic",
+                "Morocco-based, serving worldwide",
+              ].map((t) => (
+                <li key={t} className="inline-flex items-center gap-2">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Channel cards — segmented by intent, like enterprise contact hubs */}
-        <section className="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        {/* Direct contact cards — one channel each, one link each. */}
+        <section data-section="contact_cards" aria-labelledby="direct-contact" className="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <h2 id="direct-contact" className="sr-only">Contact us directly</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {WHATSAPP_URL && (
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="group glass rounded-2xl p-7 border border-white/10 hover:border-emerald-500/40 hover:-translate-y-0.5 transition duration-300"
-              >
-                <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 text-xl mb-5" aria-hidden="true">✆</span>
-                <h2 className="text-lg font-bold mb-1.5 group-hover:text-emerald-400 transition-colors">Talk to sales</h2>
-                <p className="text-white/50 text-sm leading-relaxed mb-4">
-                  Start a project, get a quote, or book your free consultation. WhatsApp is our fastest channel.
-                </p>
-                <span className="text-emerald-400 text-sm font-semibold inline-flex items-center gap-1.5">
-                  Chat on WhatsApp <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-                </span>
-              </a>
-            )}
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="group glass rounded-2xl p-7 border border-white/10 hover:border-primary/40 hover:-translate-y-0.5 transition duration-300"
-            >
-              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 text-primary-soft text-xl mb-5" aria-hidden="true">🛟</span>
-              <h2 className="text-lg font-bold mb-1.5 group-hover:text-primary-soft transition-colors">Get support</h2>
-              <p className="text-white/50 text-sm leading-relaxed mb-4">
-                Existing client? Reach the founder who built your project for fixes, updates, and maintenance.
-              </p>
-              <span className="text-primary-soft text-sm font-semibold inline-flex items-center gap-1.5">
-                {SUPPORT_EMAIL} <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-              </span>
-            </a>
-            <a
-              href={`mailto:${PRIMARY_EMAIL}`}
-              className="group glass rounded-2xl p-7 border border-white/10 hover:border-white/30 hover:-translate-y-0.5 transition duration-300 sm:col-span-2 lg:col-span-1"
-            >
-              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 text-white/80 text-xl mb-5" aria-hidden="true">✉</span>
-              <h2 className="text-lg font-bold mb-1.5 group-hover:text-white transition-colors">General inquiries</h2>
-              <p className="text-white/50 text-sm leading-relaxed mb-4">
-                Partnerships, press, careers, or anything else — we read and answer every message.
-              </p>
-              <span className="text-white/70 text-sm font-semibold inline-flex items-center gap-1.5">
-                {PRIMARY_EMAIL} <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-              </span>
-            </a>
+            {[
+              WHATSAPP_URL && {
+                tone: 5,
+                icon: <WhatsAppIcon className="h-6 w-6" />,
+                title: "Talk to Us on WhatsApp",
+                desc: "Get a quick answer about your website, CRM or business system project.",
+                value: PHONE_DISPLAY,
+                href: WHATSAPP_URL,
+                cta: "Start WhatsApp Conversation",
+                external: true,
+              },
+              BUSINESS_PHONE && {
+                tone: 0,
+                icon: <Phone className="h-6 w-6" aria-hidden="true" />,
+                title: "Call Digital Studio LF",
+                desc: "Speak directly with the studio about your project requirements.",
+                value: PHONE_DISPLAY,
+                href: `tel:${BUSINESS_PHONE}`,
+                cta: "Call Now",
+                external: false,
+              },
+              {
+                tone: 1,
+                icon: <Mail className="h-6 w-6" aria-hidden="true" />,
+                title: "Send Us an Email",
+                desc: "Have a detailed project brief? Send it directly to our team.",
+                value: PRIMARY_EMAIL,
+                href: `mailto:${PRIMARY_EMAIL}`,
+                cta: "Send Project Email",
+                external: false,
+              },
+            ]
+              .filter((c): c is Exclude<typeof c, "" | null | false> => Boolean(c))
+              .map((c, i, all) => (
+                <div
+                  key={c.title}
+                  className={`tone-card tone-hover flex flex-col p-7 ${all.length === 3 && i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+                  style={toneStyle(c.tone)}
+                >
+                  <span className="tone-icon w-12 h-12 rounded-xl mb-5" aria-hidden="true">{c.icon}</span>
+                  <h3 className="text-lg font-bold mb-1.5">{c.title}</h3>
+                  <p className="text-white/60 text-sm leading-relaxed mb-3">{c.desc}</p>
+                  <p className="tone-label text-[15px] font-semibold mb-6 break-all">{c.value}</p>
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
+                    className={`btn mt-auto ${i === 0 && c.tone === 5 ? "btn-whatsapp" : "btn-secondary"}`}
+                  >
+                    {c.cta} <span className="btn-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              ))}
           </div>
         </section>
 
@@ -214,16 +237,18 @@ export default async function ContactPage() {
           </section>
         )}
 
-        {/* Form + office panel */}
+        {/* Form + office panel. id="project-form" is the target of every
+            "Request a Project Quote" CTA and hides the mobile sticky bar. */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-[1fr_380px] gap-8 items-start">
-            {/* Form (feeds the CRM) */}
-            <div className="glass rounded-2xl p-6 sm:p-10 border border-white/10">
-              <h2 className="text-2xl sm:text-3xl font-black mb-2">Tell us about your project</h2>
-              <p className="text-white/50 text-sm mb-8">
-                Share a few details and we&apos;ll come back with next steps within 24 hours.
+            {/* Form (feeds the CRM through /api/contact) */}
+            <div id="project-form" data-section="contact_form" className="glass rounded-2xl p-6 sm:p-10 border border-white/10 scroll-mt-28">
+              <h2 className="text-2xl sm:text-3xl font-black mb-2">Request your free project quote</h2>
+              <p className="text-white/60 text-sm mb-8">
+                Tell us what you need. You&apos;ll get a reply with next steps and, after a short call,
+                a fixed-price proposal. {RESPONSE_TIME.working} — {RESPONSE_TIME.ceiling}.
               </p>
-              <ContactForm />
+              <ProjectQuoteForm />
             </div>
 
             {/* Office / company panel */}
@@ -310,8 +335,8 @@ export default async function ContactPage() {
             {[
               {
                 step: "01",
-                title: "We reply within 24 hours",
-                desc: "During working hours (Mo–Fr, 9:00–18:00 GMT+1) you'll hear back the same or the next working day — always within 24 hours.",
+                title: "We reply fast",
+                desc: "During working hours (Mo–Fr, 9:00–18:00 GMT+1) we reply within 2 hours. Messages sent outside those hours are answered the next working day — always within 24 hours.",
               },
               {
                 step: "02",
@@ -423,7 +448,7 @@ export default async function ContactPage() {
             {[
               {
                 q: "How quickly will you reply?",
-                a: "During working hours (Monday to Friday, 9:00–18:00 Morocco time) we reply within 24 hours, often the same day. Messages sent at weekends are answered on Monday. WhatsApp is the fastest way to reach us.",
+                a: "During working hours (Monday to Friday, 9:00–18:00 Morocco time) we reply within 2 hours. Messages sent in the evening or at weekends are answered the next working day — always within 24 hours. WhatsApp is the fastest way to reach us.",
               },
               {
                 q: "Is the consultation really free?",
@@ -447,6 +472,14 @@ export default async function ContactPage() {
         </section>
       </main>
       <Footer />
+      {/* Room for the mobile contact bar so it never covers the footer's last row. */}
+      <div className="h-20 md:hidden" aria-hidden="true" />
+      <ContactStickyBar
+        whatsappUrl={WHATSAPP_URL}
+        phone={BUSINESS_PHONE}
+        email={PRIMARY_EMAIL}
+        hideWhileVisible={["contact-hero-actions", "project-form"]}
+      />
     </>
   );
 }
