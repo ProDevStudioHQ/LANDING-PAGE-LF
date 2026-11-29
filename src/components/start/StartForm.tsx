@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { submitWebsiteLead } from "@/lib/lead";
+import { trackSelectService } from "@/lib/analytics";
 
 // The short ask on /start: four fields plus an optional WhatsApp number. The
 // CRM keys every lead on its email address (it rejects a lead without one), so
@@ -119,7 +120,10 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
       </div>
       <div>
         <label htmlFor="st-need" className="block text-sm text-white/70 mb-1.5">{t.need}</label>
-        <select id="st-need" name="projectType" value={need} onChange={(e) => setNeed(e.target.value)} className={input}>
+        <select id="st-need" name="projectType" value={need} onChange={(e) => {
+            setNeed(e.target.value);
+            trackSelectService({ service: e.target.value, formId: "start" });
+          }} className={input}>
           {NEEDS.map((n) => (
             <option key={n} value={n} className="bg-ink">{t.needs[n]}</option>
           ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InnerPage from "@/components/inner/InnerPage";
+import GaOnMount from "@/components/GaOnMount";
 import { servicePageData } from "@/lib/inner-adapters";
 import { getServiceContent } from "@/config/services-content";
 import { SERVICE_PAGES } from "@/data/service-pages";
@@ -65,5 +66,11 @@ export async function ServiceRoute({ slug }: { slug: string }) {
   const { items } = await getPortfolioList("limit=50");
   const data = servicePageData(slug, { portfolio: items, jsonLd });
   if (!data) notFound();
-  return <InnerPage data={data} />;
+  // view_service: one per service page view (key re-mounts on client navigation).
+  return (
+    <>
+      <GaOnMount key={slug} name="view_service" params={{ service_slug: slug, service_name: label }} />
+      <InnerPage data={data} />
+    </>
+  );
 }

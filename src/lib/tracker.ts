@@ -2,6 +2,14 @@
 // Sends anonymous session data to the CRM. Identifies on form submit.
 
 import { gaEvent, captureUtm } from "./ga";
+import {
+    contactLinkKind,
+    isQuoteHref,
+    trackEmailClick,
+    trackGetQuoteClick,
+    trackPhoneClick,
+    trackWhatsAppClick,
+} from "./analytics";
 
 const CRM_LEADS_URL = process.env.NEXT_PUBLIC_CRM_API_URL || "";
 // Derive base from the leads URL (".../api/public/leads" -> ".../api/public/track")
@@ -285,6 +293,22 @@ function onClick(e: MouseEvent) {
         cta,
         page: window.location.pathname,
     };
+    // Conversion clicks (src/lib/analytics.ts) go out synchronously: a link
+    // that leaves the page could otherwise unload before the idle callback.
+    // One delegated listener covers dynamically rendered links (chat handoff,
+    // CRM-driven sections) without per-component handlers.
+    const rawHref = btn.tagName === "A" ? btn.getAttribute("href") : null;
+    if (rawHref) {
+        const ctx = {
+            text: (btn.getAttribute("aria-label") || payload.text).slice(0, 100),
+            location: cta || payload.section || "page",
+        };
+        const kind = contactLinkKind(rawHref);
+        if (kind === "whatsapp") trackWhatsAppClick(rawHref, ctx);
+        else if (kind === "email") trackEmailClick(rawHref, ctx);
+        else if (kind === "phone") trackPhoneClick(rawHref, ctx);
+        else if (isQuoteHref(rawHref)) trackGetQuoteClick(rawHref, ctx);
+    }
     scheduleIdle(() => {
         sendEvent("click", payload);
         const href = payload.href || "";
@@ -301,6 +325,10 @@ function onClick(e: MouseEvent) {
                 page,
             });
         }
+        // Legacy names, kept so the series since 13 Nov stays unbroken. The SOP
+        // events above (click_whatsapp / click_email / click_phone) are the ones
+        // to mark as key events; these three can be removed once GA4 has enough
+        // history under the new names.
         if (/wa\.me|whatsapp/i.test(href)) ga("whatsapp_click", { section: location, page });
         else if (/^tel:/i.test(href)) ga("call_click", { section: location, page });
         else if (/^mailto:/i.test(href)) ga("email_click", { section: location, page });

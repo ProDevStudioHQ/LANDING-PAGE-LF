@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackFormSubmit } from "@/lib/analytics";
 import Link from "next/link";
 
 // Newsletter signup band, used on the blog and the homepage. Posts a real lead
@@ -37,7 +38,11 @@ export default function NewsletterCTA({
         }),
       });
       setStatus(res.ok ? "done" : "error");
-      if (res.ok) setEmail("");
+      if (res.ok) {
+        setEmail("");
+        // Diagnostic only — a newsletter sign-up is not counted as a lead.
+        trackFormSubmit({ formId: "newsletter_cta", formType: "newsletter" });
+      }
     } catch {
       setStatus("error");
     }

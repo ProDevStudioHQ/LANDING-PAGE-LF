@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { submitWebsiteLead } from "@/lib/lead";
+import { trackSelectService } from "@/lib/analytics";
 import { BUDGET_BANDS, projectTypeFromPlanParam } from "@/config/pricing";
 import { scrollBehavior } from "@/lib/motion";
 
@@ -300,7 +301,10 @@ export default function ContactForm({
               id={`${uid}-type`}
               name="projectType"
               value={projectType}
-              onChange={(e) => setProjectType(e.target.value)}
+              onChange={(e) => {
+                setProjectType(e.target.value);
+                trackSelectService({ service: e.target.value, formId: "contact" });
+              }}
               className={`${field} border-white/15`}
               data-mcp-field="projectType"
             >

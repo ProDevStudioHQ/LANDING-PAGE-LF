@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackFormSubmit } from "@/lib/analytics";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,6 +41,8 @@ export default function NewsletterForm({ locale = "en" }: { locale?: "en" | "fr"
         }),
       });
       if (!res.ok) throw new Error();
+      // Diagnostic only — a newsletter sign-up is not counted as a lead.
+      if (!website) trackFormSubmit({ formId: "newsletter_footer", formType: "newsletter" });
       setStatus("done");
       setMessage(c.ok);
       setEmail("");

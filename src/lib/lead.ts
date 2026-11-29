@@ -3,7 +3,8 @@
 // visit's UTMs (kept in sessionStorage, src/lib/ga.ts) and fires generate_lead
 // only after the server has answered ok.
 
-import { gaEvent, getUtm } from "./ga";
+import { getUtm } from "./ga";
+import { trackFormSubmit, trackGenerateLead } from "./analytics";
 import { identifyVisitor } from "./tracker";
 
 export type LeadFields = {
@@ -20,6 +21,23 @@ export type LeadFields = {
 };
 
 export async function submitWebsiteLead(
+  fields: LeadFields,
+  formId: string,
+): Promise<{ ok: true } | { ok: false; error: string; network?: boolean }> {
+  // One request per form at a time: a double-click or a second Enter while the
+  // first request is in flight never posts (or counts) the lead twice.
+  if (inFlight.has(formId)) return { ok: false, error: "", network: false };
+  inFlight.add(formId);
+  try {
+    return await send(fields, formId);
+  } finally {
+    inFlight.delete(formId);
+  }
+}
+
+const inFlight = new Set<string>();
+
+async function send(
   fields: LeadFields,
   formId: string,
 ): Promise<{ ok: true } | { ok: false; error: string; network?: boolean }> {
@@ -47,11 +65,11 @@ export async function submitWebsiteLead(
   const data = (await res.json().catch(() => ({}))) as { error?: string };
   if (!res.ok) return { ok: false, error: data.error || "" };
 
-  gaEvent("generate_lead", {
-    form_id: formId,
-    page: window.location.pathname,
-    utm_campaign: utm.utm_campaign || "(none)",
-  });
+  // The server answers ok to honeypot (bot) posts without storing them: not a lead.
+  if (!fields.website) {
+    trackGenerateLead({ formId, service: fields.projectType, utmCampaign: utm.utm_campaign });
+    trackFormSubmit({ formId, formType: "lead" });
+  }
   if (fields.email) void identifyVisitor(fields.email);
   return { ok: true };
 }
