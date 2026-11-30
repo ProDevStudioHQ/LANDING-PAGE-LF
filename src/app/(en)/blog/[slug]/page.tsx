@@ -14,7 +14,7 @@ import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-sl
 import { BLOG_SEO, blogHeading, blogLanguage } from "@/config/blog-seo";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import WebsitePriceSummary from "@/components/WebsitePriceSummary";
-import { isRealPersonName, pageGraphJson } from "@/lib/schema";
+import { articleAuthor, articleByline, pageGraphJson } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
 // ISR rather than force-dynamic. The old setting made every article render
@@ -141,6 +141,7 @@ export default async function BlogPostPage({
   const heading = blogHeading(slug, post.title);
   const description = BLOG_SEO[slug]?.description || post.seo_description || post.excerpt || undefined;
   const lang = blogLanguage(slug, post.language);
+  const byline = articleByline(post.author_display_name);
 
   // Every post links to the local money pages with descriptive anchors (in the
   // post's language), then to its matching sector pages. Before this, posts
@@ -175,17 +176,10 @@ export default async function BlogPostPage({
     image: post.og_image_url || post.cover_image_url || undefined,
     datePublished: post.published_at || undefined,
     dateModified: post.updated_at || post.published_at || undefined,
-    // A brand fallback must not be typed Person; the business node (rendered
-    // sitewide from the root layout) is referenced by @id instead.
-    //
-    // The guard also has to cover the CRM *supplying* the brand as the author —
-    // every post currently comes back with author_display_name "Digital Studio
-    // LF", which was being emitted as {"@type":"Person","name":"Digital Studio
-    // LF"}: a company declared as a human. Only treat the value as a Person when
-    // it is actually a different name from the business.
-    author: isRealPersonName(post.author_display_name)
-      ? { "@type": "Person", name: post.author_display_name }
-      : { "@id": `${SITE_URL}/#business` },
+    // Never the company typed as a Person: a real CRM byline → Person, the
+    // brand byline → the founder (src/config/founder.ts) once named, otherwise
+    // the business node by @id. See articleAuthor in src/lib/schema.ts.
+    author: articleAuthor(post.author_display_name),
     // @id alone is enough — the sitewide business node already carries name,
     // url and logo. Restating them here just risks them drifting apart.
     publisher: { "@id": `${SITE_URL}/#business` },
@@ -253,7 +247,14 @@ export default async function BlogPostPage({
           )}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 leading-tight">{heading}</h1>
           <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-white/55 text-sm mb-10">
-            {post.author_display_name && <span>{post.author_display_name}</span>}
+            {byline &&
+              (byline.href ? (
+                <Link href={byline.href} rel="author" className="hover:text-white transition-colors">
+                  {byline.name}
+                </Link>
+              ) : (
+                <span>{byline.name}</span>
+              ))}
             {post.published_at && (
               <>
                 <span>·</span>

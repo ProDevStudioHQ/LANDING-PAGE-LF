@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Eyebrow, fadeUp, staggerContainer } from "./shared";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { FOUNDER } from "@/lib/schema";
+import { FOUNDER, founderProfiles } from "@/config/founder";
 
 export default function AboutHero() {
   const photoRef = useRef<HTMLDivElement>(null);
@@ -67,6 +67,30 @@ export default function AboutHero() {
                   — {FOUNDER.name}, {FOUNDER.role}
                 </span>
               </motion.p>
+            )}
+
+            {/* Founder bio + public profiles (src/config/founder.ts). Renders
+                nothing until the owner supplies real details. */}
+            {FOUNDER.name && (FOUNDER.bio || founderProfiles().length > 0) && (
+              <motion.div variants={fadeUp} className="mb-8 max-w-[55ch]">
+                {FOUNDER.bio && <p className="text-white/70 text-base leading-relaxed">{FOUNDER.bio}</p>}
+                {founderProfiles().length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    {founderProfiles().map((p) => (
+                      <li key={p.url}>
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer me"
+                          className="text-primary-soft hover:text-white underline underline-offset-4 transition-colors"
+                        >
+                          {FOUNDER.name} on {p.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </motion.div>
             )}
 
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Button from "@/components/ui/Button";
 import { HERO } from "@/config/home";
 import type { PortfolioItem } from "@/lib/crm-content";
@@ -10,8 +10,53 @@ import type { PortfolioItem } from "@/lib/crm-content";
 //    delayed.
 //  - Right: two real portfolio projects as browser mockups. The large one
 //    (likely LCP on desktop) is NOT animated; only the small one floats.
-//    On phones the mockups are hidden and `sizes` makes the browser fetch a
-//    16px placeholder instead of the full image.
+//    On phones the mockups are hidden (`hidden md:block`) and download
+//    NOTHING: see DesktopOnlyImage.
+
+// 1×1 transparent GIF: what the <img> itself points at. Phones never match the
+// <source> media query, so they "load" this inline data URI — no request.
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+// Next.js-optimized image that is only fetched at md+ (≥768px).
+//
+// A plain next/image inside a `display:none` container is still downloaded:
+// the eager LCP image always (and with fetchpriority=high, competing with the
+// mobile LCP), the lazy one in some browsers. Art direction with <picture> is
+// the documented way to vary the image per viewport (getImageProps): the
+// optimized srcset sits on a <source media="(min-width: 768px)">, and the
+// fallback <img> points at an inline blank, so below 768px the browser
+// requests no image file at all. Desktop behaviour is unchanged: same
+// /_next/image URLs, same sizes, same fetchpriority.
+function DesktopOnlyImage({
+  src,
+  sizes,
+  priority = false,
+  className,
+}: {
+  src: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  const {
+    props: { srcSet, sizes: imgSizes, src: _optimizedSrc, ...imgProps },
+  } = getImageProps({
+    src,
+    alt: "",
+    fill: true,
+    sizes,
+    className,
+    ...(priority ? { fetchPriority: "high" as const, loading: "eager" as const } : {}),
+  });
+  void _optimizedSrc;
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={srcSet} sizes={imgSizes} />
+      {/* Props come from next/image getImageProps (optimizer URLs, sizing, fill styles). */}
+      <img {...imgProps} src={BLANK} alt="" />
+    </picture>
+  );
+}
 
 function shotOf(p: PortfolioItem | undefined): string | null {
   return p?.hero_image_url || p?.thumbnail_url || null;
@@ -69,13 +114,10 @@ export default function Hero({ mockups }: { mockups: PortfolioItem[] }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
               </div>
               <div className="relative aspect-[16/10]">
-                <Image
+                <DesktopOnlyImage
                   src={mainSrc}
-                  alt=""
-                  fill
-                  fetchPriority="high"
-                  loading="eager"
-                  sizes="(max-width: 767px) 16px, (max-width: 1023px) 90vw, 600px"
+                  priority
+                  sizes="(max-width: 1023px) 90vw, 600px"
                   className="object-cover object-top"
                 />
               </div>
@@ -91,13 +133,7 @@ export default function Hero({ mockups }: { mockups: PortfolioItem[] }) {
                   <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
                 </div>
                 <div className="relative aspect-[16/10]">
-                  <Image
-                    src={secondSrc}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 16px, 320px"
-                    className="object-cover object-top"
-                  />
+                  <DesktopOnlyImage src={secondSrc} sizes="320px" className="object-cover object-top" />
                 </div>
               </div>
             )}

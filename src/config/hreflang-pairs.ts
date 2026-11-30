@@ -17,6 +17,15 @@ const EN_TO_FR: Record<string, string> = {
   "/web-design-marrakech": "/fr/agence-web-marrakech",
   "/services/real-estate-websites": "/fr/solutions/site-web-agence-immobiliere-maroc",
   "/services/hotel-riad-websites": "/fr/solutions/site-web-riad-marrakech",
+  // The contact page in each language: same purpose (reach the studio), the
+  // French one written for the Moroccan market. Hreflang pairs equivalent
+  // pages, not word-for-word translations (SEO audit, 29 Nov 2026).
+  "/contact": "/fr/contact",
+  // Funnel pages (noindex). Listed here so every EN/FR pair comes from this
+  // one map instead of being hard-coded in each page.
+  "/start": "/fr/start",
+  "/thank-you": "/fr/thank-you",
+  "/unsubscribe": "/fr/unsubscribe",
   // Blog posts with a French counterpart.
   ...Object.fromEntries(Object.entries(BLOG_HREFLANG_FR).map(([slug, fr]) => [`/blog/${slug}`, fr])),
 };

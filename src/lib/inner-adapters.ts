@@ -14,7 +14,7 @@ import { furtherReadingForService } from "@/config/content-links";
 import { SERVICE_PAGES, type ServicePageData } from "@/data/service-pages";
 import { solutions, solutionHref, type Solution } from "@/config/solutions";
 import {
-  PLANS, TIMELINE, FREE_SUPPORT_DAYS, planPrice, contactHref, formatMadFr, formatUsd, type PlanKey,
+  PLANS, TIMELINE, FREE_SUPPORT_DAYS, CUSTOM_DELIVERY, deliveryClause, planPrice, contactHref, formatMadFr, formatUsd, type PlanKey,
 } from "@/config/pricing";
 import { isConceptProject, portfolioCategoryLabel, type PortfolioItem, type PortfolioDetail, type Testimonial } from "@/lib/crm-content";
 import { PORTFOLIO_METRICS, formatTimeline, goalLabel } from "@/data/portfolio-metrics";
@@ -92,7 +92,10 @@ export function servicePageData(
     .map((s) => getServiceContent(s))
     .filter((s): s is ServiceContent => Boolean(s))
     .slice(0, 3);
-  const delivery = plan ? PLANS[plan].delivery : svc?.deliveryTime ?? TIMELINE.range;
+  // Every figure comes from src/config/pricing.ts: the plan's delivery, an
+  // explicit config value on the service, or the custom-quote wording.
+  const delivery = plan ? PLANS[plan].delivery : svc?.deliveryTime ?? CUSTOM_DELIVERY.en;
+  const deliverySentence = plan || svc?.deliveryTime ? `delivered in ${delivery}` : deliveryClause(null);
   const why = svc?.differentiator ? [svc.differentiator, ...DEFAULT_WHY] : DEFAULT_WHY;
 
   return {
@@ -138,7 +141,7 @@ export function servicePageData(
     faq: (custom?.faq.length ? custom.faq : svc?.faq ?? []).slice(0, 5),
     cta: {
       title: "Ready to start your project?",
-      text: `${label}: a fixed-price quote within 24 hours, delivered in ${delivery}.`,
+      text: `${label}: a fixed-price quote within 24 hours, ${deliverySentence}.`,
       primary: { label: "Get a quote", href: plan ? contactHref(plan) : "/#contact" },
     },
     related: projects.length

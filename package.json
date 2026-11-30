@@ -11,7 +11,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "sitemap:dates": "node scripts/update-page-dates.mjs",
+    "prebuild": "node scripts/update-page-dates.mjs",
+    "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content-placeholders.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

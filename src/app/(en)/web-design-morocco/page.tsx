@@ -12,7 +12,7 @@ import {
   serviceNode,
   WHATSAPP_NUMBER,
 } from "@/lib/schema";
-import { TIMELINE } from "@/config/pricing";
+import { TIMELINE, PLANS, formatUsd, formatMadFr, type PlanKey } from "@/config/pricing";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
 // Main page for "web design morocco" (keyword cannibalization fix, Group D).
@@ -61,12 +61,18 @@ export const metadata: Metadata = {
 
 // Published package prices (PricingPlansSection, FR price guide).
 const pricing = [
-  { type: "Landing page", price: "from $250", mad: "≈ 2 500 MAD", time: "about 7 days", href: "/services/landing-pages" },
-  { type: "Business website (5–7 pages)", price: "from $700", mad: "≈ 7 000 MAD", time: "10–14 days", href: "/services/business-websites" },
-  { type: "Online store", price: "from $700", mad: "≈ 7 000 MAD", time: "2–4 weeks", href: "/services/online-stores" },
-  { type: "Admin dashboard", price: "from $1,200", mad: "≈ 12 000 MAD", time: "3–5 weeks", href: "/services/admin-dashboards" },
-  { type: "Custom CRM", price: "from $2,500", mad: "≈ 25 000 MAD", time: "4–8 weeks", href: "/services/crm-systems" },
-];
+  { plan: "landing", type: "Landing page", href: "/services/landing-pages" },
+  { plan: "website", type: "Business website (5–7 pages)", href: "/services/business-websites" },
+  { plan: "ecommerce", type: "Online store", href: "/services/online-stores" },
+  { plan: "dashboard", type: "Admin dashboard", href: "/services/admin-dashboards" },
+  { plan: "crm", type: "Custom CRM", href: "/services/crm-systems" },
+].map(({ plan, ...row }) => ({
+  ...row,
+  // Price and delivery from the one pricing config (src/config/pricing.ts).
+  price: `from ${formatUsd(PLANS[plan as PlanKey].fromUsd!)}`,
+  mad: `≈ ${formatMadFr(PLANS[plan as PlanKey].fromUsd!)}`,
+  time: PLANS[plan as PlanKey].delivery,
+}));
 
 const faqs = [
   {

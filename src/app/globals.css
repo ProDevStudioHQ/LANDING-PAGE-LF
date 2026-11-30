@@ -580,6 +580,14 @@ img, video {
 }
 .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 5px var(--color-primary); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+/* Very small phones (< 360px, e.g. iPhone SE 1st gen / small Androids): a
+   nowrap label wider than its button was clipped by `overflow: hidden`
+   ("Start WhatsApp Conver…", "Send an Em…" on /contact at 320px). Let labels
+   wrap between words instead; buttons keep their min-height tap target.
+   Widths ≥ 360px are unchanged. */
+@media (max-width: 359.98px) {
+  .btn { white-space: normal; text-align: center; line-height: 1.25; padding-inline: 1rem; }
+}
 .btn-sm { min-height: 40px; padding: 0 1.125rem; font-size: 0.875rem; }
 .btn-lg { min-height: 56px; padding: 0 2rem; font-size: 1rem; }
 .btn-block { width: 100%; }

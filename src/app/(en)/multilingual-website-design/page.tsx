@@ -19,7 +19,7 @@ import {
 const PATH = "/multilingual-website-design";
 const NAME = "Multilingual Website Design";
 const DESCRIPTION =
-  "Multilingual website design in Morocco: Arabic (RTL), French and English on one site, each language indexed by Google. Built in Marrakech in 14–28 days.";
+  "Multilingual website design in Morocco: Arabic (RTL), French and English on one site, each language indexed by Google. Built in Marrakech at a fixed price.";
 
 export const metadata: Metadata = {
   // absolute: the layout's " | Digital Studio LF" suffix would push this past 60.
@@ -312,7 +312,7 @@ export default function MultilingualWebsiteDesignPage() {
             </p>
             <p>
               Pricing is fixed before work starts, quoted in USD or MAD, and agreed against a page
-              list rather than an hourly estimate. Typical delivery is 14–28 days depending on scope.
+              list rather than an hourly estimate. The delivery timeline is agreed in the same written proposal.
               Send us the pages you need and we will come back within 24 hours with a fixed number.
             </p>
             {/* TODO: confirm with owner — is there a specific per-language uplift

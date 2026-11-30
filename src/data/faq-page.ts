@@ -1,5 +1,5 @@
 // Categorized FAQ content for the dedicated /faq page.
-import { TIMELINE } from "@/config/pricing";
+import { TIMELINE, PLANS, MAD_PER_USD, priceInline } from "@/config/pricing";
 //
 // Plain module (no "use client") so it can be imported by the server component
 // that renders both the visible Q&A and the FAQPage JSON-LD. Grouping mirrors
@@ -21,7 +21,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "How much does a website cost?",
         answer:
-          "Our packages start from fixed prices with no hidden fees: from $250 for a landing page, $700 for a full business website, and $1,200 for an admin dashboard. We provide quotes in MAD (Moroccan Dirham) on request, plus custom quotes for larger projects.",
+          `Our packages start from fixed prices with no hidden fees: from ${priceInline(PLANS.landing.fromUsd!)} for a landing page, ${priceInline(PLANS.website.fromUsd!)} for a full business website, and ${priceInline(PLANS.dashboard.fromUsd!)} for an admin dashboard. Larger projects get a custom quote.`,
       },
       {
         question: "Do you offer custom packages?",
@@ -86,7 +86,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Can you provide quotes and invoices in Moroccan Dirham (MAD)?",
         answer:
-          "Yes. While our packages are listed in USD for consistency, we provide quotes, contracts, and invoices in MAD on request, and can arrange local payment methods for Moroccan clients alongside international options like bank transfer and card.",
+          `Yes. Our English pages show prices in USD with the MAD equivalent next to them (fixed rate: 1 USD = ${MAD_PER_USD} MAD); our French pages show MAD first. We provide quotes, contracts, and invoices in MAD on request, and can arrange local payment methods for Moroccan clients alongside international options like bank transfer and card.`,
       },
       {
         question: "Do you only work with clients in Marrakech?",

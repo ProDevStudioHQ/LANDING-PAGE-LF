@@ -12,6 +12,7 @@ import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER, BUSINESS_PHONE, pageGraphJs
 import { TIMELINE } from "@/config/pricing";
 import { RESPONSE_TIME } from "@/config/site";
 import { toneStyle } from "@/config/tones";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 const SITE_URL = "https://digitalstudiolf.online";
 const EMAILS = [
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   // 140 chars.
   description:
     "Contact Digital Studio LF for websites, landing pages, CRM systems, dashboards and custom business solutions. Free 30-minute consultation.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact", languages: hreflangFor("/contact") },
   openGraph: {
     locale: "en_US",
     siteName: "Digital Studio LF",

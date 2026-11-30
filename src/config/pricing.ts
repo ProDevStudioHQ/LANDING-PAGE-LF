@@ -25,24 +25,26 @@ export type PlanConfig = {
   fromUsd: number | null;
   /** Typical delivery, human readable. */
   delivery: string;
+  /** Same delivery in French. */
+  deliveryFr: string;
   /** CRM service_tier key (only used to read the CRM "show_on_landing" switch). */
   tierKey: string;
 };
 
 export const PLANS: Record<PlanKey, PlanConfig> = {
-  landing: { key: "landing", name: "Landing Page", projectType: "Landing Page", fromUsd: 250, delivery: "about 7 days", tierKey: "landing_page" },
-  website: { key: "website", name: "Website", projectType: "Website", fromUsd: 700, delivery: "about 14 days", tierKey: "website" },
-  ecommerce: { key: "ecommerce", name: "E-Commerce Store", projectType: "E-commerce", fromUsd: 700, delivery: "about 14–21 days", tierKey: "ecommerce" },
-  dashboard: { key: "dashboard", name: "Dashboard", projectType: "Dashboard", fromUsd: 1200, delivery: "about 14 days", tierKey: "dashboard" },
-  crm: { key: "crm", name: "CRM System", projectType: "CRM", fromUsd: 2500, delivery: "about 21 days", tierKey: "crm_system" },
-  enterprise: { key: "enterprise", name: "Enterprise Solutions", projectType: "Web Application", fromUsd: null, delivery: "scoped per project", tierKey: "enterprise" },
+  landing: { key: "landing", name: "Landing Page", projectType: "Landing Page", fromUsd: 250, delivery: "about 7 days", deliveryFr: "environ 7 jours", tierKey: "landing_page" },
+  website: { key: "website", name: "Website", projectType: "Website", fromUsd: 700, delivery: "about 14 days", deliveryFr: "environ 14 jours", tierKey: "website" },
+  ecommerce: { key: "ecommerce", name: "E-Commerce Store", projectType: "E-commerce", fromUsd: 700, delivery: "about 14–21 days", deliveryFr: "environ 14 à 21 jours", tierKey: "ecommerce" },
+  dashboard: { key: "dashboard", name: "Dashboard", projectType: "Dashboard", fromUsd: 1200, delivery: "about 14 days", deliveryFr: "environ 14 jours", tierKey: "dashboard" },
+  crm: { key: "crm", name: "CRM System", projectType: "CRM", fromUsd: 2500, delivery: "about 21 days", deliveryFr: "environ 21 jours", tierKey: "crm_system" },
+  enterprise: { key: "enterprise", name: "Enterprise Solutions", projectType: "Web Application", fromUsd: null, delivery: "scoped per project", deliveryFr: "défini selon le projet", tierKey: "enterprise" },
 };
 
 /** French delivery wording per price tier (same tiers as the plans above). */
 export function deliveryFrForUsd(usd: number): string {
-  if (usd <= (PLANS.landing.fromUsd ?? 0)) return "environ 7 jours";
-  if (usd <= (PLANS.website.fromUsd ?? 0)) return "environ 14 jours";
-  return "environ 21 jours";
+  if (usd <= (PLANS.landing.fromUsd ?? 0)) return PLANS.landing.deliveryFr;
+  if (usd <= (PLANS.website.fromUsd ?? 0)) return PLANS.website.deliveryFr;
+  return PLANS.crm.deliveryFr;
 }
 
 /** Price + delay of a French sector-page package, from its USD starting price. */
@@ -73,10 +75,47 @@ export const TIMELINE = {
   range: "7–21 days",
   /** French: "7 à 21 jours" */
   rangeFr: "7 à 21 jours",
-  /** One-sentence answer used by the FAQ (EN). */
+  /**
+   * FAQ answer (EN). Built from PLANS so each plan has ONE delivery value.
+   * (It used to say "dashboard … about 21 days" while PLANS.dashboard said
+   * "about 14 days" — the owner must confirm which is right; change PLANS.)
+   */
   faqAnswer:
-    "Most projects are delivered in 7–21 days. A landing page takes about 7 days, a business website about 14 days, and larger builds such as an online store, dashboard or CRM about 21 days. The exact timeline is fixed in your written proposal before we start.",
+    `Most projects are delivered in 7–21 days. A landing page takes ${PLANS.landing.delivery}, a business website ${PLANS.website.delivery}, an online store ${PLANS.ecommerce.delivery}, a dashboard ${PLANS.dashboard.delivery} and a CRM ${PLANS.crm.delivery}. Larger custom builds are scoped individually. The exact timeline is fixed in your written proposal before we start.`,
+  /** Same answer in French. */
+  faqAnswerFr:
+    `La plupart des projets sont livrés en 7 à 21 jours. Une landing page est livrée en ${PLANS.landing.deliveryFr}, un site vitrine en ${PLANS.website.deliveryFr}, un site e-commerce en ${PLANS.ecommerce.deliveryFr}, un dashboard en ${PLANS.dashboard.deliveryFr} et un CRM en ${PLANS.crm.deliveryFr}. Les projets plus complexes sont chiffrés au cas par cas. Le délai exact est fixé dans votre devis écrit avant le début du projet.`,
 } as const;
+
+// ── Delivery for services without a plan ("Custom quote") ───────────────
+// Services that have no `plan` (price shown as "Custom quote") have NO
+// confirmed standard timeline: the site used to quote invented-looking ranges
+// for them (7–10, 21–35, 28–45, 28–60 days…) that contradicted TIMELINE above.
+// Until the owner confirms a figure, they say the timeline is fixed in the
+// written proposal. To publish a real figure, give the service a `plan` (or
+// replace this wording) here — not in page copy.
+export const CUSTOM_DELIVERY = {
+  /** Short value, e.g. the "Timeline" fact on a service page. */
+  en: "Set in your written proposal",
+  fr: "Fixé dans votre devis écrit",
+  /** Clause after a comma: "a fixed-price quote within 24 hours, <clause>." */
+  clauseEn: "with the timeline set in your written proposal",
+  clauseFr: "avec un délai fixé dans votre devis écrit",
+  /** Full FAQ answer. */
+  faqEn: "It depends on the scope. We agree the exact timeline in your written proposal before any work starts.",
+  faqFr: "Cela dépend du périmètre. Le délai exact est fixé dans votre devis écrit avant le début du projet.",
+} as const;
+
+/** Delivery value for a service: its plan's delivery, or the custom-quote wording. */
+export function deliveryFor(plan?: PlanKey | null, locale: "en" | "fr" = "en"): string {
+  if (plan) return locale === "fr" ? PLANS[plan].deliveryFr : PLANS[plan].delivery;
+  return locale === "fr" ? CUSTOM_DELIVERY.fr : CUSTOM_DELIVERY.en;
+}
+
+/** "delivered in about 14 days" / "with the timeline set in your written proposal". */
+export function deliveryClause(plan?: PlanKey | null): string {
+  return plan ? `delivered in ${PLANS[plan].delivery}` : CUSTOM_DELIVERY.clauseEn;
+}
 
 // ── Promotion (optional) ───────────────────────────────────────────────
 // A promotion is shown ONLY in the announcement bar, and only until `endsOn`.
@@ -115,6 +154,11 @@ export function priceParts(usd: number | null): { usd: string; mad: string } | n
 export function priceLabel(usd: number | null): string {
   const p = priceParts(usd);
   return p ? `${p.usd} · ${p.mad}` : "Custom quote";
+}
+
+/** Inline prose form: "$250 (≈ 2,500 MAD)". */
+export function priceInline(usd: number): string {
+  return `${formatUsd(usd)} (≈ ${formatMad(usd)})`;
 }
 
 export function planPrice(key: PlanKey): { usd: string; mad: string } | null {

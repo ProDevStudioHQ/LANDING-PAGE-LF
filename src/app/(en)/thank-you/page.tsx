@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ThankYou from "@/components/ThankYou";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 export const metadata: Metadata = {
   title: { absolute: "Thank You | Digital Studio LF" },
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   alternates: {
     canonical: "/thank-you",
-    languages: { en: "/thank-you", fr: "/fr/thank-you", "x-default": "/thank-you" },
+    languages: hreflangFor("/thank-you"),
   },
 };
 

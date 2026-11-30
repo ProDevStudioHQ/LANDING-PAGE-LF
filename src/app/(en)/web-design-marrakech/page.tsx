@@ -13,6 +13,9 @@ import {
   WHATSAPP_NUMBER,
 } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
+import { PLANS, TIMELINE, formatUsd, formatMadFr } from "@/config/pricing";
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The English twin of /fr/agence-web-marrakech (seo-fixes-2026-10).
 //
@@ -25,7 +28,7 @@ const PATH = "/web-design-marrakech";
 
 const TITLE = "Web Design Marrakech for Small Business | Digital Studio LF";
 const DESCRIPTION =
-  "Affordable web design in Marrakech for small businesses: custom websites in English, French & Arabic from $250, fixed price, delivered in 7–14 days.";
+  `Affordable web design in Marrakech for small businesses: custom websites in English, French & Arabic from ${formatUsd(PLANS.landing.fromUsd!)}, fixed price, delivered in ${TIMELINE.range}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -58,25 +61,25 @@ export const metadata: Metadata = {
 const packages = [
   {
     name: "Landing page",
-    price: "$250",
-    mad: "≈ 2 500 MAD",
-    time: "About 7 days",
+    price: formatUsd(PLANS.landing.fromUsd!),
+    mad: `≈ ${formatMadFr(PLANS.landing.fromUsd!)}`,
+    time: capitalize(PLANS.landing.delivery),
     desc: "One focused page for one offer: a riad, a menu and reservations, a service or a campaign. WhatsApp button and contact form included.",
     href: "/services/landing-pages",
   },
   {
     name: "Business website",
-    price: "$700",
-    mad: "≈ 7 000 MAD",
-    time: "10–14 days",
+    price: formatUsd(PLANS.website.fromUsd!),
+    mad: `≈ ${formatMadFr(PLANS.website.fromUsd!)}`,
+    time: capitalize(PLANS.website.delivery),
     desc: "A full 5–7 page site for a small business: services, about, gallery, contact, local SEO and Google Business Profile guidance.",
     href: "/services/business-websites",
   },
   {
     name: "Dashboard or booking system",
-    price: "from $1,200",
-    mad: "≈ 12 000 MAD",
-    time: "3–5 weeks",
+    price: `from ${formatUsd(PLANS.dashboard.fromUsd!)}`,
+    mad: `≈ ${formatMadFr(PLANS.dashboard.fromUsd!)}`,
+    time: capitalize(PLANS.dashboard.delivery),
     desc: "When the site has to do work: direct bookings, an admin dashboard, a client area or a link to your CRM.",
     href: "/services/admin-dashboards",
   },
@@ -105,7 +108,7 @@ const faqs = [
   {
     question: "How long does it take to build a small-business website?",
     answer:
-      "A landing page takes about 7 days and a full business website 10–14 days. Booking systems, dashboards and CRMs take 3–8 weeks depending on scope.",
+      `A landing page takes ${PLANS.landing.delivery} and a full business website ${PLANS.website.delivery}. A dashboard takes ${PLANS.dashboard.delivery} and a CRM ${PLANS.crm.delivery}. Booking systems and other custom builds are scoped individually, with the timeline fixed in your written proposal.`,
   },
   {
     question: "Can my website be in English, French and Arabic?",

@@ -1,4 +1,5 @@
 import { PLANS } from "@/config/pricing";
+import { FOUNDER, FOUNDER_ID, founderIsPublished, founderPersonNode } from "@/config/founder";
 // Centralized JSON-LD graph builder.
 //
 // One connected @graph per page, with stable @id references so Google sees a
@@ -17,22 +18,10 @@ export const BUSINESS_PHONE: string | null = "+212660762172";
 export const WHATSAPP_NUMBER = "212660762172";
 export const ETSY_SHOP_URL = "https://www.etsy.com/shop/DigitalStudioLF";
 
-// The person behind the studio, shown on /about. The site sells "direct
-// communication with the person building your project", so this should name
-// that person. TODO(owner): fill in the real name, a photo under
-// /public/images and a short story. While `name` is null the About page keeps
-// the brand mark and nothing invented ships.
-export const FOUNDER: {
-  name: string | null;
-  role: string;
-  photo: string | null;
-  story: string | null;
-} = {
-  name: null,
-  role: "Founder & lead developer",
-  photo: null,
-  story: null,
-};
+// The person behind the studio lives in src/config/founder.ts (owner input
+// required; nothing is published until a real name is filled in). Re-exported
+// here for existing imports.
+export { FOUNDER };
 
 // Moroccan legal identifiers, printed in the footer for B2B trust.
 // TODO(owner): fill in only the ones that exist (e.g. ICE and the
@@ -111,6 +100,9 @@ export const businessNode = {
   // Facebook, Instagram and Behance/Dribbble profiles once they exist and link
   // back to this site. Only real profiles that name this business belong here.
   sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`],
+  // Links the business to its founder's Person node once src/config/founder.ts
+  // has a real name (absent until then).
+  ...(founderIsPublished() ? { founder: { "@id": FOUNDER_ID } } : {}),
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -298,8 +290,33 @@ export function isRealPersonName(name?: string | null): name is string {
 export function baseGraphJson() {
   return JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": [businessNode, websiteNode],
+    "@graph": [businessNode, websiteNode, ...[founderPersonNode(BUSINESS_ID)].filter(Boolean)],
   });
+}
+
+/**
+ * BlogPosting.author for a CRM byline:
+ *  - a real person's name from the CRM → that Person;
+ *  - the brand (or no byline) → the founder's Person node once
+ *    src/config/founder.ts is filled in, otherwise the business by @id.
+ * Never types the company as a Person.
+ */
+export function articleAuthor(crmAuthor?: string | null): Record<string, unknown> {
+  const founder = founderIsPublished() ? founderPersonNode(BUSINESS_ID) : null;
+  if (isRealPersonName(crmAuthor)) {
+    if (founder && crmAuthor.trim().toLowerCase() === String(founder.name).toLowerCase()) {
+      return { "@id": FOUNDER_ID };
+    }
+    return { "@type": "Person", name: crmAuthor };
+  }
+  return founder ? { "@id": FOUNDER_ID } : { "@id": BUSINESS_ID };
+}
+
+/** Visible byline for a CRM post (same rules as articleAuthor). */
+export function articleByline(crmAuthor?: string | null): { name: string; href?: string } | null {
+  if (isRealPersonName(crmAuthor)) return { name: crmAuthor };
+  if (founderIsPublished()) return { name: FOUNDER.name!, href: "/about" };
+  return crmAuthor ? { name: crmAuthor } : null;
 }
 
 // Page-specific nodes only (breadcrumb, service, article, faq, webpage). These

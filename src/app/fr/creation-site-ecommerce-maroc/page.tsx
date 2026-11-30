@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
+import { PLANS, CUSTOM_DELIVERY } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création Site E-commerce Maroc",
@@ -130,7 +131,7 @@ const packages = [
     name: "Boutique Essentielle",
     price: "7 000 MAD",
     usd: "$700",
-    delay: "14–21 jours",
+    delay: PLANS.ecommerce.deliveryFr,
     items: [
       "Jusqu'à 50 produits",
       "Paiement à la livraison",
@@ -145,7 +146,7 @@ const packages = [
     name: "Boutique Complète",
     price: "12 000 MAD",
     usd: "$1 200",
-    delay: "21–30 jours",
+    delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout l'essentiel, plus :",
       "Paiement par carte (CMI / Payzone)",
@@ -160,7 +161,7 @@ const packages = [
     name: "Plateforme Sur Mesure",
     price: "25 000 MAD",
     usd: "$2 500",
-    delay: "35–60 jours",
+    delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout la boutique complète, plus :",
       "Multi-vendeurs ou multi-boutiques",

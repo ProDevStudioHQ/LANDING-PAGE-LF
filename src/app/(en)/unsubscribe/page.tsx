@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import UnsubscribePage from "@/components/UnsubscribePage";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 // Cold emails link here as /unsubscribe?t=TOKEN (and, before tokens existed,
 // /unsubscribe or /unsubscribe?email=…). Not in the sitemap; noindex, nofollow.
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: {
     canonical: "/unsubscribe",
-    languages: { en: "/unsubscribe", fr: "/fr/unsubscribe", "x-default": "/unsubscribe" },
+    languages: hreflangFor("/unsubscribe"),
   },
 };
 

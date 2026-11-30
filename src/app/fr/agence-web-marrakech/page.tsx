@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId, faqNode } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
 import { hreflangFor } from "@/config/hreflang-pairs";
+import { PLANS, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Agence Web à Marrakech — Sites & CRM",
@@ -79,7 +80,7 @@ const faqs = [
   },
   {
     q: "Combien de temps faut-il pour créer un site web ?",
-    a: "Une landing page est livrée en 7 jours environ, un site vitrine en 10 à 14 jours, et un projet sur mesure (réservation, dashboard, CRM) en 3 à 8 semaines selon le périmètre.",
+    a: TIMELINE.faqAnswerFr,
   },
   {
     q: "Travaillez-vous avec des clients touristiques (riads, hôtels, guides) ?",
@@ -214,7 +215,7 @@ export default function AgenceWebMarrakechPage() {
           <div className="space-y-4">
             {[
               { title: "Connaissance du marché local", desc: "Nous sommes à Marrakech. Nous connaissons les habitudes de recherche de vos clients — en français, en anglais, et en arabe. Votre site sera référencé pour les vraies requêtes de votre marché." },
-              { title: "Livraison rapide", desc: "Un site vitrine ou une landing page livré en 7 à 14 jours. Pas de mois d'attente. Vous avez une visibilité en ligne rapidement." },
+              { title: "Livraison rapide", desc: `Une landing page livrée en ${PLANS.landing.deliveryFr}, un site vitrine en ${PLANS.website.deliveryFr}. Pas de mois d'attente. Vous avez une visibilité en ligne rapidement.` },
               { title: "Code sur mesure, vous en êtes propriétaire", desc: "Pas de Wix, pas de WordPress sur-pluginé. Votre site est développé proprement avec les technologies modernes. Vous en êtes propriétaire — pas verrouillé dans un abonnement." },
               { title: "Multilingue natif", desc: "Français, anglais, arabe — ou les trois en même temps. Pour Marrakech, le multilinguisme n'est pas une option, c'est une nécessité." },
             ].map((item) => (

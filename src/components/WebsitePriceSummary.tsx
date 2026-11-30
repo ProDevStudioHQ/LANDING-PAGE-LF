@@ -1,15 +1,21 @@
 import Link from "next/link";
 import LangBadge from "@/components/ui/LangBadge";
+import { PLANS, formatUsd, formatMadFr, type PlanKey } from "@/config/pricing";
 
 // The site's published starting prices (PricingPlansSection and the FR price
 // guide), shown on the English price guide. Keep in step with those two.
-const rows = [
-  { type: "Landing page", price: "from 2 500 MAD ($250)", time: "about 7 days", href: "/services/landing-pages" },
-  { type: "Business website (5–7 pages)", price: "from 7 000 MAD ($700)", time: "10–14 days", href: "/services/business-websites" },
-  { type: "Online store", price: "from 7 000 MAD ($700)", time: "2–4 weeks", href: "/services/online-stores" },
-  { type: "Admin dashboard", price: "from 12 000 MAD ($1,200)", time: "3–5 weeks", href: "/services/admin-dashboards" },
-  { type: "Custom CRM", price: "from 25 000 MAD ($2,500)", time: "4–8 weeks", href: "/services/crm-systems" },
-];
+// Prices and delivery come from src/config/pricing.ts.
+const rows = ([
+  { plan: "landing", type: "Landing page", href: "/services/landing-pages" },
+  { plan: "website", type: "Business website (5–7 pages)", href: "/services/business-websites" },
+  { plan: "ecommerce", type: "Online store", href: "/services/online-stores" },
+  { plan: "dashboard", type: "Admin dashboard", href: "/services/admin-dashboards" },
+  { plan: "crm", type: "Custom CRM", href: "/services/crm-systems" },
+] as { plan: PlanKey; type: string; href: string }[]).map(({ plan, ...row }) => ({
+  ...row,
+  price: `from ${formatMadFr(PLANS[plan].fromUsd!)} (${formatUsd(PLANS[plan].fromUsd!)})`,
+  time: PLANS[plan].delivery,
+}));
 
 export default function WebsitePriceSummary() {
   return (

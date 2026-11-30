@@ -99,7 +99,7 @@ const COPY = {
     eyebrow: "Studio web à Marrakech",
     h1a: "Des sites web et des CRM qui apportent aux entreprises marocaines",
     h1b: "plus de clients",
-    lead: "Nous concevons et développons des sites web, des systèmes de réservation et des CRM pour les entreprises au Maroc. La plupart des projets sont livrés en 7 à 21 jours, à un prix fixe convenu par écrit.",
+    lead: `Nous concevons et développons des sites web, des systèmes de réservation et des CRM pour les entreprises au Maroc. La plupart des projets sont livrés en ${TIMELINE.rangeFr}, à un prix fixe convenu par écrit.`,
     seeWork: "Voir nos réalisations",
     whatsapp: "Discuter sur WhatsApp",
     waText: "Bonjour Digital Studio LF, j'ai reçu votre e-mail et je souhaite parler d'un projet.",
@@ -151,7 +151,7 @@ const COPY = {
       },
       {
         q: "Combien de temps faut-il ?",
-        a: "La plupart des projets sont livrés en 7 à 21 jours. Une landing page prend environ une semaine ; les projets plus importants comme un CRM prennent plus de temps, et le délai est fixé dans votre proposition.",
+        a: `La plupart des projets sont livrés en ${TIMELINE.rangeFr}. Une landing page prend environ une semaine ; les projets plus importants comme un CRM prennent plus de temps, et le délai est fixé dans votre proposition.`,
       },
       {
         q: "Dans quelles langues travaillez-vous ?",

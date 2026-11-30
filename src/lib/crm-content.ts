@@ -11,6 +11,8 @@
 //  - next: { revalidate: 300 } on every fetch (matches the CRM's 5-min TTL).
 // ─────────────────────────────────────────────────────────────────────────
 
+import { guardPublishedHtml, stripPlaceholdersFromText } from "./content-guard";
+
 const CRM_BASE = "https://crm.digitalstudiolf.online";
 const REVALIDATE = 300; // seconds — matches CRM s-maxage
 
@@ -259,11 +261,25 @@ export async function getPortfolioItem(
 
 // ── News / Blog ──────────────────────────────────────────────────────────
 
+// Every post passes through the placeholder guard (src/lib/content-guard.ts)
+// here, at the one place blog content enters the site, so no page, list,
+// related-posts block or feed can render a CRM drafting prompt such as
+// "[YOUR EXPERIENCE: …]". Placeholders are removed (never replaced) and the
+// body check logs a server warning naming the post, so it can be fixed in the
+// CRM. `npm run check:content` lists every live occurrence.
+function guardPostSummary<T extends NewsPost>(p: T): T {
+  return {
+    ...p,
+    title: stripPlaceholdersFromText(p.title),
+    excerpt: p.excerpt && stripPlaceholdersFromText(p.excerpt),
+  };
+}
+
 export async function getNewsList(params?: string): Promise<PaginatedResponse<NewsPost>> {
   const data = await getJson(`/api/public/news${qs(params)}`);
   // News list uses `posts` as the array key — normalize to `items`.
   if (!data || !Array.isArray(data.posts)) return emptyPage<NewsPost>(9);
-  const items = data.posts as NewsPost[];
+  const items = (data.posts as NewsPost[]).map(guardPostSummary);
   return {
     items,
     total: Number(data.total) || items.length,
@@ -313,9 +329,15 @@ export async function getNewsPost(
 ): Promise<{ post: NewsDetail; related: NewsPost[] } | null> {
   const data = await getJson(`/api/public/news/${encodeURIComponent(slug)}`);
   if (!data || !data.post) return null;
+  const post = data.post as NewsDetail;
   return {
-    post: data.post as NewsDetail,
-    related: Array.isArray(data.related) ? (data.related as NewsPost[]) : [],
+    post: {
+      ...guardPostSummary(post),
+      content_html: guardPublishedHtml(post.content_html ?? "", `blog post "${post.slug}"`),
+      seo_title: post.seo_title && stripPlaceholdersFromText(post.seo_title),
+      seo_description: post.seo_description && stripPlaceholdersFromText(post.seo_description),
+    },
+    related: Array.isArray(data.related) ? (data.related as NewsPost[]).map(guardPostSummary) : [],
   };
 }
 

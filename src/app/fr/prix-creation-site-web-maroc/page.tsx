@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
+import { PLANS, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   // absolute: the " | Digital Studio LF" template suffix would push this past 80 chars.
@@ -76,7 +77,7 @@ const faqs = [
   },
   {
     q: "Combien de temps faut-il pour créer un site web ?",
-    a: "Une landing page est livrée en 7 jours, un site vitrine en 10 à 14 jours, un e-commerce en 3 à 4 semaines, et un CRM sur mesure en 4 à 8 semaines. Nous fixons le délai dans le devis et nous nous y tenons.",
+    a: TIMELINE.faqAnswerFr,
   },
   {
     q: "Proposez-vous un paiement en plusieurs fois ?",
@@ -96,14 +97,14 @@ const faqSchema = {
 
 // Market price ranges (what businesses actually pay in Morocco in 2026) vs our fixed offers.
 const pricingRows = [
-  { type: "Landing page", market: "2 000 – 5 000 MAD", our: "dès 2 500 MAD ($250)", delai: "7 jours", href: "/services/landing-pages" },
-  { type: "Site vitrine (5–8 pages)", market: "5 000 – 15 000 MAD", our: "dès 7 000 MAD ($700)", delai: "10–14 jours", href: "/services/business-websites" },
+  { type: "Landing page", market: "2 000 – 5 000 MAD", our: "dès 2 500 MAD ($250)", delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
+  { type: "Site vitrine (5–8 pages)", market: "5 000 – 15 000 MAD", our: "dès 7 000 MAD ($700)", delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
   // These two were "sur devis" until the sector pages published real prices.
   // A quote-on-request row next to five priced rows reads as the expensive one.
-  { type: "Site de réservation (riad / hôtel)", market: "8 000 – 25 000 MAD", our: "dès 2 500 MAD ($250)", delai: "7–21 jours", href: "/fr/solutions/site-web-riad-marrakech" },
-  { type: "Site e-commerce", market: "10 000 – 40 000 MAD", our: "dès 7 000 MAD ($700)", delai: "2–4 semaines", href: "/fr/creation-site-ecommerce-maroc" },
-  { type: "Dashboard / admin sur mesure", market: "12 000 – 35 000 MAD", our: "dès 12 000 MAD ($1 200)", delai: "3–5 semaines", href: "/services/admin-dashboards" },
-  { type: "CRM sur mesure", market: "20 000 – 60 000 MAD", our: "dès 25 000 MAD ($2 500)", delai: "4–8 semaines", href: "/services/crm-systems" },
+  { type: "Site de réservation (riad / hôtel)", market: "8 000 – 25 000 MAD", our: "dès 2 500 MAD ($250)", delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
+  { type: "Site e-commerce", market: "10 000 – 40 000 MAD", our: "dès 7 000 MAD ($700)", delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
+  { type: "Dashboard / admin sur mesure", market: "12 000 – 35 000 MAD", our: "dès 12 000 MAD ($1 200)", delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
+  { type: "CRM sur mesure", market: "20 000 – 60 000 MAD", our: "dès 25 000 MAD ($2 500)", delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
 ];
 
 const factors = [

@@ -1,4 +1,4 @@
-import { frPackagePrice } from "@/config/pricing";
+import { frPackagePrice, TIMELINE } from "@/config/pricing";
 // Sector solution pages (/fr/solutions/*) — content source of truth.
 //
 // Part 6 of the SOP forbids template-fill pages: "if you could swap 'riad' for
@@ -219,7 +219,7 @@ export const solutions: Solution[] = [
     },
 
     processIntro:
-      "De la première conversation à la mise en ligne, en 7 à 21 jours selon la formule.",
+      `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr} selon la formule.`,
     process: SHARED_PROCESS("votre riad, votre clientèle et votre taux d'occupation actuel"),
 
     pricingIntro:
@@ -285,7 +285,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour un site vitrine, 14 à 21 jours avec moteur de réservation et paiement. Le délai est convenu à l'avance et tenu.",
+        a: delayAnswer("Le délai est convenu à l'avance et tenu."),
       },
       {
         q: "Qui gère le site après la livraison ?",
@@ -386,7 +386,7 @@ export const solutions: Solution[] = [
     },
 
     processIntro:
-      "De la première conversation à la mise en ligne, en 14 à 35 jours selon la formule.",
+      `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr} selon la formule.`,
     process: SHARED_PROCESS(
       "votre établissement, vos catégories de chambres et votre répartition actuelle entre direct et plateformes"
     ),
@@ -454,7 +454,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "14 à 21 jours pour un site vitrine, 21 à 35 jours avec moteur de réservation. Le délai dépend surtout de la rapidité à laquelle vous nous fournissez photos et descriptifs de chambres.",
+        a: delayAnswer("Le délai dépend surtout de la rapidité à laquelle vous nous fournissez photos et descriptifs de chambres."),
       },
       {
         q: "Qui gère le site après la livraison ?",
@@ -548,7 +548,7 @@ export const solutions: Solution[] = [
       title: "Dar Zahra — Modern Moroccan Restaurant",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 7 à 21 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre restaurant, votre carte et le profil de votre clientèle"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -617,7 +617,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour un site vitrine avec menu, 14 à 21 jours avec réservation. Le délai dépend surtout de la disponibilité de vos photos et de votre carte à jour.",
+        a: delayAnswer("Le délai dépend surtout de la disponibilité de vos photos et de votre carte à jour."),
       },
     ],
 
@@ -707,7 +707,7 @@ export const solutions: Solution[] = [
       title: "Atlas Mountains Adventures",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 14 à 35 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre agence, vos circuits phares et vos marchés d'origine"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -776,7 +776,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "14 à 21 jours pour un site vitrine, 21 à 35 jours pour un catalogue avec réservation. Le délai dépend surtout du temps que vous mettez à nous fournir les descriptifs de circuits.",
+        a: delayAnswer("Le délai dépend surtout du temps que vous mettez à nous fournir les descriptifs de circuits."),
       },
     ],
 
@@ -867,7 +867,7 @@ export const solutions: Solution[] = [
         "Projet du secteur voisin — pas un spa. Ce qu'il partage avec le vôtre : une réservation par créneaux, des disponibilités à jour et une clientèle qui réserve avant d'arriver.",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 7 à 21 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre établissement, votre carte de soins et votre nombre de cabines"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -936,7 +936,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour un site vitrine, 14 à 21 jours avec réservation en ligne. Le délai dépend surtout de la disponibilité de vos photos et de votre carte de soins à jour.",
+        a: delayAnswer("Le délai dépend surtout de la disponibilité de vos photos et de votre carte de soins à jour."),
       },
     ],
 
@@ -1025,7 +1025,7 @@ export const solutions: Solution[] = [
       title: "Dar Atlas Immobilier",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 14 à 35 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre agence, votre portefeuille de biens et vos quartiers de prédilection"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -1094,7 +1094,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "14 à 21 jours pour un site vitrine, 21 à 35 jours pour un portail complet. Le délai dépend surtout du temps nécessaire pour rassembler photos et descriptifs de biens.",
+        a: delayAnswer("Le délai dépend surtout du temps nécessaire pour rassembler photos et descriptifs de biens."),
       },
     ],
 
@@ -1187,7 +1187,7 @@ export const solutions: Solution[] = [
       title: "AURUM — Luxury & Exotic Car Rental",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 14 à 35 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre agence, la taille de votre flotte et vos lieux de prise en charge"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -1256,7 +1256,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "14 à 21 jours pour un site vitrine, 21 à 35 jours avec réservation en ligne. Le délai dépend surtout de la disponibilité des photos de votre flotte.",
+        a: delayAnswer("Le délai dépend surtout de la disponibilité des photos de votre flotte."),
       },
     ],
 
@@ -1352,7 +1352,7 @@ export const solutions: Solution[] = [
         "Projet du secteur voisin — un opticien, pas un cabinet dentaire. Même logique : une profession de santé, une clientèle locale, et une prise de contact qui doit inspirer confiance avant tout.",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 7 à 21 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre cabinet, vos spécialités et l'organisation de votre secrétariat"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -1514,7 +1514,7 @@ export const solutions: Solution[] = [
       title: "Gym Landing Page Morocco",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 7 à 21 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre salle, vos formules d'abonnement et vos cours collectifs"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -1583,7 +1583,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour une landing page, 14 à 21 jours avec les abonnements en ligne. Le délai dépend surtout de vos photos et de votre grille tarifaire à jour.",
+        a: delayAnswer("Le délai dépend surtout de vos photos et de votre grille tarifaire à jour."),
       },
     ],
 
@@ -1747,7 +1747,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour une vitrine, 14 à 21 jours pour une boutique. Le délai dépend surtout de la qualité et du nombre de photos de vos pièces.",
+        a: delayAnswer("Le délai dépend surtout de la qualité et du nombre de photos de vos pièces."),
       },
     ],
 
@@ -1843,7 +1843,7 @@ export const solutions: Solution[] = [
         "Projet du secteur voisin — un opticien, pas un cabinet d'avocat. Le point commun : une profession réglementée, une clientèle locale, et un site dont le rôle est d'inspirer confiance avant de vendre quoi que ce soit.",
     },
 
-    processIntro: "De la première conversation à la mise en ligne, en 7 à 21 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre cabinet, vos domaines d'intervention et votre clientèle type"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -1912,7 +1912,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "7 à 14 jours pour un site vitrine, 14 à 21 jours pour un cabinet complet. Le délai dépend surtout du temps nécessaire pour rédiger et valider les textes de vos domaines d'intervention.",
+        a: delayAnswer("Le délai dépend surtout du temps nécessaire pour rédiger et valider les textes de vos domaines d'intervention."),
       },
     ],
 
@@ -2000,7 +2000,7 @@ export const solutions: Solution[] = [
       },
     ],
 
-    processIntro: "De la première conversation à la mise en ligne, en 14 à 35 jours.",
+    processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
     process: SHARED_PROCESS("votre établissement, vos programmes et votre calendrier d'inscription"),
 
     pricingIntro: "Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.",
@@ -2069,7 +2069,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Combien de temps pour créer le site ?",
-        a: "14 à 21 jours pour un site vitrine, 21 à 35 jours avec l'inscription en ligne. Le délai dépend surtout du temps nécessaire pour rassembler et valider les descriptifs de programmes.",
+        a: delayAnswer("Le délai dépend surtout du temps nécessaire pour rassembler et valider les descriptifs de programmes."),
       },
     ],
 
@@ -2083,6 +2083,25 @@ export const solutions: Solution[] = [
     ],
   },
 ];
+
+// The "Combien de temps ?" answer on each sector page is built from that
+// page's own packages, so the FAQ can never quote a delay the package cards
+// (frPackagePrice → src/config/pricing.ts) don't show. Previously the FAQ said
+// e.g. "21 à 35 jours" next to packages priced at "environ 21 jours".
+// delayAnswer() marks the answer while the array literal above is evaluated;
+// it is a hoisted function declaration (a const prefix would still be in its
+// temporal dead zone at that point).
+function delayAnswer(note: string): string {
+  return "\u0000delay:" + note;
+}
+const DELAY_MARK = delayAnswer("");
+for (const sol of solutions) {
+  for (const f of sol.faqs) {
+    if (!f.a.startsWith(DELAY_MARK)) continue;
+    const list = sol.packages.map((p) => `« ${p.name} » : ${p.delay}`).join(", ");
+    f.a = `Selon la formule — ${list}. ${f.a.slice(DELAY_MARK.length)}`;
+  }
+}
 
 export function getSolution(slug: string): Solution | undefined {
   return solutions.find((s) => s.slug === slug);

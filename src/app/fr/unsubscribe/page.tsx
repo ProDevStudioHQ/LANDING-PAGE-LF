@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import UnsubscribePage from "@/components/UnsubscribePage";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 export const metadata: Metadata = {
   title: { absolute: "Se désabonner | Digital Studio LF" },
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: {
     canonical: "/fr/unsubscribe",
-    languages: { en: "/unsubscribe", fr: "/fr/unsubscribe", "x-default": "/unsubscribe" },
+    languages: hreflangFor("/fr/unsubscribe"),
   },
 };
 

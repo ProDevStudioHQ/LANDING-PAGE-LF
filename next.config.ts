@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
     // (optimizeCss/beasties was tried before either of these and never applies
     // to the App Router — prerendered HTML kept the blocking <link> regardless.)
     inlineCss: false,
+    // The app has two root layouts — src/app/(en)/layout.tsx (<html lang="en">)
+    // and src/app/fr/layout.tsx (<html lang="fr">) — so there is no single
+    // layout to compose the 404 for unmatched URLs from. src/app/global-not-found.tsx
+    // renders it instead (still a real 404 status + noindex).
+    globalNotFound: true,
   },
 
   images: {

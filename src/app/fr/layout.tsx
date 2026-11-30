@@ -1,9 +1,12 @@
-import LocaleRoot from "@/components/LocaleRoot";
+import RootShell from "@/components/RootShell";
+import { rootMetadata, rootViewport } from "@/lib/root-metadata";
 
-// French route segment: lang="fr" in the server HTML (wrapper) and on <html>
-// (pre-paint script). See LocaleRoot for why the root layout stays static.
-// An Arabic segment (src/app/ar/layout.tsx) uses the same component with
-// locale="ar", which adds dir="rtl" and the Arabic font.
-export default function FrLayout({ children }: { children: React.ReactNode }) {
-  return <LocaleRoot locale="fr">{children}</LocaleRoot>;
+// Root layout for /fr/*. It renders <html lang="fr"> in the server HTML
+// (previously the document said lang="en" and a client script patched it).
+// Shares the document shell with the English root layout (src/components/RootShell.tsx).
+export const metadata = rootMetadata("fr");
+export const viewport = rootViewport;
+
+export default function FrenchRootLayout({ children }: { children: React.ReactNode }) {
+  return <RootShell locale="fr">{children}</RootShell>;
 }

@@ -12,6 +12,7 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
+import { TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Direct Booking Sites for Hotels & Riads",
@@ -106,7 +107,7 @@ const faqSchema = {
       name: "How long does it take to build a hotel booking website?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A complete hotel booking website typically takes 2–4 weeks from design approval to launch. We start with a brief, design the look, code the booking system, connect payment, and test thoroughly before going live.",
+        text: "The timeline depends on the number of rooms, languages and the payment setup, and is fixed in your written proposal before any work starts. We start with a brief, design the look, code the booking system, connect payment, and test thoroughly before going live.",
       },
     },
   ],
@@ -160,7 +161,7 @@ const faqs = [
   },
   {
     q: "How long does it take to build a hotel booking website?",
-    a: "A complete hotel booking website typically takes 2–4 weeks from design approval to launch. We start with a brief, design the look, code the booking system, connect payment, and test thoroughly before going live.",
+    a: "The timeline depends on the number of rooms, languages and the payment setup, and is fixed in your written proposal before any work starts. We start with a brief, design the look, code the booking system, connect payment, and test thoroughly before going live.",
   },
 ];
 
@@ -249,7 +250,7 @@ export default function BookingWebsitesPage() {
               {[
                 { title: "Morocco market expertise", desc: "We've built booking systems for riads and hotels in Marrakech. We know the French-speaking guest market, the local payment landscape, and what converts in the hospitality sector." },
                 { title: "Owned and customizable", desc: "Unlike template platforms that lock you into monthly fees and limited design, you own the code. No recurring platform fee — just hosting costs." },
-                { title: "Fast delivery", desc: "Most booking websites go live within 2–4 weeks. You don't wait months to start capturing direct reservations." },
+                { title: "Fast delivery", desc: `Most of our projects are delivered in ${TIMELINE.range}, and your booking site's exact timeline is agreed in writing before we start. You don't wait months to start capturing direct reservations.` },
                 { title: "Ongoing support", desc: "We stay available after launch for updates, seasonal content changes, and technical fixes. You're not on your own." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-4 items-start">

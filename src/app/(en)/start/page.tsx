@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import StartLanding from "@/components/start/StartLanding";
 import { loadStartData } from "@/lib/start-page";
 import { TIMELINE } from "@/config/pricing";
+import { hreflangFor } from "@/config/hreflang-pairs";
 
 // Landing page for cold-email traffic. noindex and not in the sitemap: it is
 // for email visitors, and in search it would compete with the service pages.
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   alternates: {
     canonical: "/start",
-    languages: { en: "/start", fr: "/fr/start", "x-default": "/start" },
+    languages: hreflangFor("/start"),
   },
 };
 

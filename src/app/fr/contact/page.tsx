@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm, { CONTACT_FORM_FR } from "@/components/ContactForm";
+import { hreflangFor } from "@/config/hreflang-pairs";
 import {
   WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER,
   pageGraphJson,
@@ -20,10 +21,10 @@ export const metadata: Metadata = {
   description:
     "Contactez Digital Studio LF à Marrakech : devis gratuit sous 24h pour votre site web. Français, anglais et arabe. Réponse sous 24 heures.",
   alternates: {
-    // No hreflang pair: /contact is not a translation of this page — it carries
-    // different copy for a different market. Declaring them as alternates would
-    // tell Google two distinct pages are the same page.
     canonical: "/fr/contact",
+    // Paired with /contact (src/config/hreflang-pairs.ts): both are the
+    // studio's contact page, each written for its own language audience.
+    languages: hreflangFor("/fr/contact"),
   },
   openGraph: {
     type: "website",

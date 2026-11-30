@@ -19,7 +19,7 @@ import {
 const PATH = "/website-redesign";
 const NAME = "Website Redesign";
 const DESCRIPTION =
-  "Website redesign for small businesses in Morocco. Keep your rankings, fix what is losing you inquiries, and relaunch in 14–28 days. Fixed price, free audit.";
+  "Website redesign for small businesses in Morocco. Keep your rankings, fix what is losing you inquiries, and relaunch on a timeline agreed in writing. Fixed price, free audit.";
 
 export const metadata: Metadata = {
   title: { absolute: "Website Redesign in Morocco | Digital Studio LF" },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Website Redesign for Small Business — Digital Studio LF",
     description:
-      "Redesign an outdated site without losing the rankings you already have. Fixed price, 14–28 days, based in Marrakech.",
+      "Redesign an outdated site without losing the rankings you already have. Fixed price and timeline agreed in writing, based in Marrakech.",
     url: `${SITE_URL}${PATH}`,
     images: [`${SITE_URL}/images/og-home.jpg`],
   },
@@ -60,7 +60,7 @@ const faqs = [
   {
     question: "How long does a redesign take?",
     answer:
-      "Typically 14–28 days from the point the content is settled, depending on how many pages exist and whether new copy is being written. We agree the timeline in writing before starting and give you a weekly check-in against it.",
+      "It depends on how many pages exist and whether new copy is being written. We agree the timeline in writing before starting and give you a weekly check-in against it.",
   },
   {
     question: "What does a website redesign cost?",
@@ -308,7 +308,7 @@ export default function WebsiteRedesignPage() {
             </h2>
             <p className="text-white/55 text-lg mb-8 max-w-2xl mx-auto">
               We will tell you what is actually wrong with it and what a rebuild would involve —
-              free, and with no obligation to hire us. Fixed price, 14–28 days, based in Marrakech.
+              free, and with no obligation to hire us. Fixed price and timeline agreed in writing, based in Marrakech.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

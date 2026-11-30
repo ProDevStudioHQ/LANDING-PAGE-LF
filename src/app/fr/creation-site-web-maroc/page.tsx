@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
+import { TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création Site Web Maroc — Agence Web",
@@ -33,7 +34,7 @@ const webPage = webPageNode({
   path: PATH,
   name: "Création Site Web Maroc",
   description:
-    "Création de sites web au Maroc : sites vitrines, landing pages et sites sur mesure, livrés en 14 jours avec un prix fixé par écrit.",
+    `Création de sites web au Maroc : sites vitrines, landing pages et sites sur mesure, livrés en ${TIMELINE.rangeFr} avec un prix fixé par écrit.`,
   inLanguage: "fr",
   breadcrumb: true,
   mainEntity: faqId(PATH),
@@ -81,7 +82,7 @@ const faqSchema = {
       name: "Quel est le délai pour créer un site web ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Un site vitrine ou une landing page est généralement livré en 7 à 14 jours ouvrables. Un projet plus complexe (e-commerce, CRM, dashboard) prend 3 à 6 semaines. Nous vous donnons un planning précis avant de commencer.",
+        text: TIMELINE.faqAnswerFr,
       },
     },
   ],
@@ -111,7 +112,7 @@ const faqs = [
   },
   {
     q: "Quel est le délai pour créer un site web ?",
-    a: "Un site vitrine ou une landing page est généralement livré en 7 à 14 jours ouvrables. Un projet plus complexe (e-commerce, CRM, dashboard) prend 3 à 6 semaines. Nous vous donnons un planning précis avant de commencer.",
+    a: TIMELINE.faqAnswerFr,
   },
 ];
 
@@ -139,7 +140,7 @@ export default function CreationSiteWebMarocPage() {
             <span className="gradient-text">Maroc</span>
           </h1>
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
-            Votre agence web à Marrakech pour la création de sites professionnels au Maroc. Sites vitrines, landing pages, e-commerce, CRM sur mesure — livrés en 7 à 21 jours.
+            Votre agence web à Marrakech pour la création de sites professionnels au Maroc. Sites vitrines, landing pages, e-commerce, CRM sur mesure — livrés en {TIMELINE.rangeFr}.
           </p>
           <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
             Support en français, anglais et arabe. Devis gratuit sous 24 heures.
