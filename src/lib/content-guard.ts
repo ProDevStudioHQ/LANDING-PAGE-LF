@@ -69,7 +69,17 @@ export const PLACEHOLDER_RULES: PlaceholderRule[] = [
     id: "upper-marker",
     description: "Uppercase drafting marker in running text (TODO, FIXME, TBD, PLACEHOLDER, XXX)",
     // Case-sensitive on purpose: "todo list" in prose is not a marker.
-    pattern: /\b(?:TODO|FIXME|TBD|PLACEHOLDER|XXX)\b/g,
+    pattern: /\b(?:TODO|FIXME|TBD|PLACEHOLDER|XXX)\b(?!-)/g,
+    strip: false,
+  },
+  {
+    id: "ai-prompt",
+    description: "Instruction or note addressed to the writer, not the reader",
+    // Report only. Same list as the CRM publish check
+    // (DIGITALSTUDIOLF-CRM-main/lib/services/news/draftingGuard.ts), which blocks
+    // publishing on any of these; keep the two in step.
+    pattern:
+      /\b(?:AI cannot provide (?:it|this)|only you can (?:provide|add)|as an AI(?: language model)?|this is the E-E-A-T signal|note to (?:self|writer|editor)|here is (?:a|the|your) (?:draft|revised|rewritten) (?:post|article|version))\b/gi,
     strip: false,
   },
   {
