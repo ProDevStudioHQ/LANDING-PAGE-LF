@@ -168,7 +168,9 @@ export function breadcrumbNode(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      item: `${SITE_URL}${it.path}`,
+      // Home is always the bare origin, matching the homepage canonical
+      // (some callers pass "/" and others "").
+      item: `${SITE_URL}${it.path === "/" ? "" : it.path}`,
     })),
   };
 }
@@ -249,13 +251,19 @@ export function serviceNode(opts: {
     mainEntityOfPage: { "@id": webPageId(opts.path) },
     provider: { "@id": BUSINESS_ID },
     areaServed: [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
-    ...(opts.price
+    // The page shows a "from" price, so the offer states a minimum, not an
+    // exact price (an exact `price` claimed every project costs exactly that).
+    // Same shape as offerFrom() in the business catalog.
+    ...(opts.price && Number.isFinite(Number(opts.price))
       ? {
           offers: {
             "@type": "Offer",
-            priceCurrency: "USD",
-            price: opts.price,
             url: `${SITE_URL}${opts.path}`,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: Number(opts.price),
+              priceCurrency: "USD",
+            },
           },
         }
       : {}),

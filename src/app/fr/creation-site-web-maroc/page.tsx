@@ -153,10 +153,10 @@ export default function CreationSiteWebMarocPage() {
               Demander un Devis Gratuit
             </Link>
             <Link
-              href="/web-design-morocco"
+              href="/fr/prix-creation-site-web-maroc"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
             >
-              Version Anglaise →
+              Voir les tarifs →
             </Link>
           </div>
         </section>

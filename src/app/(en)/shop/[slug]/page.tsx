@@ -133,23 +133,35 @@ export default async function ProductDetailPage({
   // ItemList entry on /shop referred to an entity that did not exist here, and
   // nothing typed the URL as a page.
   const PRODUCT_URL = `${SITE_URL}/shop/${item.slug}`;
+  // CRM descriptions open with a decorative emoji ("🚀 …"); structured data
+  // gets plain text.
+  const schemaDescription = (item.short_description || item.public_description || "")
+    .replace(/^[\p{Extended_Pictographic}️‍\s]+/u, "")
+    .trim();
+  // Never fall back to 0: a missing price would declare the product free.
+  const schemaPrice = item.promotion?.discounted_price ?? item.price ?? null;
   const productSchema = {
     "@type": "Product",
     "@id": `${PRODUCT_URL}#product`,
     url: PRODUCT_URL,
     mainEntityOfPage: { "@id": `${PRODUCT_URL}#webpage` },
     name: item.title,
-    description: item.short_description || item.public_description || undefined,
+    description: schemaDescription || undefined,
     image: item.main_image_url || undefined,
-    category: item.category || undefined,
+    // Human label ("Dashboard template"), not the CRM slug ("dashboard_template").
+    category: categoryLabel(item.category) || undefined,
     brand: { "@id": "https://digitalstudiolf.online/#business" },
-    offers: {
-      "@type": "Offer",
-      price: item.promotion?.discounted_price ?? item.price ?? 0,
-      priceCurrency: item.currency || "USD",
-      availability: "https://schema.org/InStock",
-      url: PRODUCT_URL,
-    },
+    ...(schemaPrice != null
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: schemaPrice,
+            priceCurrency: item.currency || "USD",
+            availability: "https://schema.org/InStock",
+            url: PRODUCT_URL,
+          },
+        }
+      : {}),
   };
   const webPageSchema = {
     "@type": "ItemPage",

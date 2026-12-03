@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageSchema from "@/components/PageSchema";
 import SitemapGraph from "@/components/SitemapGraph";
 import { siteTree, type SiteNode } from "@/lib/sitemap-tree";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -24,6 +25,7 @@ export default function SitemapPage() {
     <>
       <Navbar />
       <main id="main" className="min-h-screen bg-ink">
+        <PageSchema path="/sitemap" type="CollectionPage" name={metadata.title} description={metadata.description} />
         <section className="relative overflow-hidden pt-24 pb-6">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

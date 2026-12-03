@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageSchema from "@/components/PageSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PricingPlansSection from "@/components/PricingPlansSection";
 import CrmTemplatesSection from "@/components/CrmTemplatesSection";
@@ -25,6 +26,7 @@ export default async function PricingPage() {
     <>
       <Navbar />
       <main id="main" className="relative pt-36 sm:pt-44">
+        <PageSchema path="/pricing" type="WebPage" name={metadata.title} description={metadata.description} />
         <div className="container-site">
           <Breadcrumbs items={[{ name: "Home", path: "" }, { name: "Pricing", path: "/pricing" }]} />
           <h1 className="mt-6 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl max-w-3xl">

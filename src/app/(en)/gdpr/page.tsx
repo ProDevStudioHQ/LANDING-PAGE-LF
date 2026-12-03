@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageSchema from "@/components/PageSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,6 +16,7 @@ export default function GDPR() {
     <>
       <Navbar />
       <main id="main" className="min-h-screen bg-ink">
+        <PageSchema path="/gdpr" type="WebPage" name={metadata.title} description={metadata.description} />
         {/* Header */}
         <section className="section-padding relative overflow-hidden pt-20">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />

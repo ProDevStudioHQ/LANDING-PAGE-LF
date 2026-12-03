@@ -58,11 +58,8 @@ const serviceSchema = {
     "Custom direct booking websites for independent hotels, riads, and boutique properties. Includes availability calendar, secure payment integration, multi-language support, and reservation management dashboard.",
   areaServed: [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
   serviceType: "Web Development",
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "USD",
-    description: "Custom booking website — contact for pricing",
-  },
+  // No `offers`: the booking build is a custom quote, and an Offer with a
+  // currency but no price is an incomplete offer to validators.
 };
 
 const breadcrumbSchema = {

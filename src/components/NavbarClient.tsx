@@ -280,7 +280,9 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            <ul className="hidden sm:flex items-center rounded-full border border-border-dark p-0.5" aria-label={copy.language}>
+            {/* Visible on phones too: the menu panel also has it, but only
+                after opening and scrolling (SEO/UX audit 2026-12-03). */}
+            <ul className="flex items-center rounded-full border border-border-dark p-0.5" aria-label={copy.language}>
               {PUBLISHED_LOCALES.map((l) => (
                 <li key={l.code}>
                   <Link

@@ -58,6 +58,10 @@ export default function RootShell({
         {/* WebMCP manifest — helps AI agents discover tools and form endpoints */}
         <link rel="mcp" type="application/json" href="/.well-known/mcp.json" />
 
+        {/* Plain-text site summary for LLM crawlers (public/llms.txt); linked so
+            it is discoverable from any page, not only by guessing the path. */}
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+
         {/* Inline JSON-LD base graph (business + website identity) — one connected
             @graph site-wide. Page-specific nodes are emitted per page and link to
             these via @id. Must be in SSR HTML so Googlebot reads it without JS. */}
