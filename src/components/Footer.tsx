@@ -11,7 +11,8 @@ import { CONTACT_EMAIL, whatsappHref } from "@/config/site";
 import { BUSINESS_PHONE, ETSY_SHOP_URL, LEGAL_IDS } from "@/lib/schema";
 
 // Site footer (Server Component; only the newsletter field is client-side).
-// 4 columns max: Services · Company · Local pages · Legal. Dark background.
+// Card layout: contact cards, then brand + newsletter and the 4 link groups
+// (Services · Company · Local pages · Legal) each in its own card.
 // The full service directory stays in the HTML (collapsed) so every service
 // page keeps a sitewide internal link — no SEO loss from the simpler layout.
 
@@ -84,6 +85,8 @@ function columns(locale: FooterLocale): { title: string; links: FooterLink[] }[]
 }
 
 const linkCls = "text-white/70 hover:text-white transition-colors";
+/** One look for every footer block: each group sits in its own card. */
+const cardCls = "rounded-2xl border border-white/10 bg-white/[0.03] p-6";
 
 function FooterAnchor({ l }: { l: FooterLink }) {
   if (l.external) {
@@ -172,8 +175,8 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
         </ul>
 
         {/* 2. Brand + links */}
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_2fr]">
-          <div className="max-w-sm">
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_2fr]">
+          <div className={`${cardCls} flex flex-col`}>
             <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
               <svg width="16" height="26" viewBox="0 0 18 28" aria-hidden="true">
                 <defs>
@@ -202,15 +205,15 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
                 </li>
               ))}
             </ul>
-            <div className="mt-8 rounded-2xl border border-border-dark bg-white/[0.03] p-4">
+            <div className="mt-6 border-t border-white/10 pt-6 lg:mt-auto">
               <NewsletterForm locale={locale} />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid gap-4 sm:grid-cols-2">
             {columns(locale).map((col, i) => (
-              <nav key={col.title} aria-label={col.title} style={toneStyle(i)}>
-                <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
+              <nav key={col.title} aria-label={col.title} style={toneStyle(i)} className={cardCls}>
+                <h2 className="mb-4 flex items-center gap-2 border-b border-white/10 pb-3 text-sm font-bold uppercase tracking-[0.12em] text-white">
                   <span aria-hidden="true" className="tone-dot" />
                   {col.title}
                 </h2>
@@ -227,7 +230,7 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
         </div>
 
         {/* 3. Full service directory — collapsed, still crawlable. */}
-        <details className="group mt-12 border-t border-border-dark pt-6">
+        <details className={`group mt-4 ${cardCls} py-5`}>
           <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-white/75 hover:text-white [&::-webkit-details-marker]:hidden">
             {fr ? "Tous les services (en anglais)" : "All services"}
             <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -251,7 +254,7 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
         </details>
 
         {/* 4. Bottom bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border-dark pt-6 text-white/65 text-[13px]">
+        <div className={`mt-4 ${cardCls} flex flex-col items-center justify-between gap-3 py-4 text-[13px] text-white/70 sm:flex-row`}>
           <p>© {year} Digital Studio LF. {fr ? "Tous droits réservés." : "All rights reserved."}</p>
           {LEGAL_IDS.length > 0 && <p>{LEGAL_IDS.map((id) => `${id.label}: ${id.value}`).join(" · ")}</p>}
           <a href="#main" className="inline-flex items-center gap-1.5 hover:text-white">

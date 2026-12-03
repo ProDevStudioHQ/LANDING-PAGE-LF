@@ -4,7 +4,7 @@
 
 import { RefreshCw } from "lucide-react";
 import { CORE_SERVICES, type CoreService } from "@/config/navigation";
-import { PLANS, TIMELINE, FREE_SUPPORT_DAYS, priceLabel } from "@/config/pricing";
+import { TIMELINE, FREE_SUPPORT_DAYS } from "@/config/pricing";
 
 // ── 1 Hero ──────────────────────────────────────────────────────────────
 export const HERO = {
@@ -77,10 +77,19 @@ export const HOME_SERVICES: CoreService[] = [
     TODO(proof): put real client projects first, with problem → what we did →
     result (real numbers only). Concepts stay labelled "Concept". */
 export const FEATURED_WORK_SLUGS = [
-  "atlas-mountains-adventures",
-  "powerfuel-nutrition-morocco",
-  "dar-atlas-immobilier",
+  "gym-landing-page-morocco",
+  "aurum-luxury-exotic-car-rental-website",
+  "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience",
 ];
+
+/** Display extras for the showcase bands. `name` replaces a CRM title that is
+    really a tagline (the sneaker store). `accent` tints the band. No result
+    numbers: these are concepts (SOP rule 2). */
+export const FEATURED_WORK_DISPLAY: Record<string, { name?: string; accent: string }> = {
+  "gym-landing-page-morocco": { name: "Gym Landing Page", accent: "#F26B3A" },
+  "aurum-luxury-exotic-car-rental-website": { name: "AURUM", accent: "#C9A44C" },
+  "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience": { name: "Sneaker Store", accent: "#7B5CFF" },
+};
 
 // ── 5 Industries we know ────────────────────────────────────────────────
 /** Existing industry pages. `lang: "fr"` = the page is in French only. */
@@ -117,7 +126,7 @@ export const WHY_US = [
 export const HOME_FAQ = [
   {
     question: "How much does a website cost?",
-    answer: `Fixed prices, agreed in writing before we start: landing pages from ${priceLabel(PLANS.landing.fromUsd)}, business websites from ${priceLabel(PLANS.website.fromUsd)}, online stores from ${priceLabel(PLANS.ecommerce.fromUsd)}, dashboards from ${priceLabel(PLANS.dashboard.fromUsd)} and custom CRMs from ${priceLabel(PLANS.crm.fromUsd)}. Your exact price depends on scope and is in your proposal.`,
+    answer: "Every project gets a fixed price, agreed in writing before we start. The price depends on the pages and features you need, so we quote after a free call about your project. No hidden fees.",
   },
   { question: "How long does it take?", answer: TIMELINE.faqAnswer },
   {

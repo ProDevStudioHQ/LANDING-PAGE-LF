@@ -1,5 +1,5 @@
 // Homepage FAQ content — shared by the FAQ section UI and the FAQPage JSON-LD.
-import { TIMELINE, PLANS, priceInline } from "@/config/pricing";
+import { TIMELINE } from "@/config/pricing";
 // Plain module (no "use client") so it can be imported by server components too.
 export const faqs = [
   {
@@ -10,7 +10,7 @@ export const faqs = [
   {
     question: "How much does a website cost in Morocco?",
     answer:
-      `Our packages start from fixed prices with no hidden fees: from ${priceInline(PLANS.landing.fromUsd!)} for a landing page and ${priceInline(PLANS.website.fromUsd!)} for a business website. Larger projects get a free custom quote tailored to the scope.`,
+      "Every project gets a fixed price, agreed in writing before we start. The price depends on the pages and features you need, so we quote after a free call about your project. No hidden fees.",
   },
   {
     question: "Do you build websites for riads and hotels in Marrakech?",

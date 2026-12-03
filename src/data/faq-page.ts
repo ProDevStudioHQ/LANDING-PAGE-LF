@@ -1,5 +1,5 @@
 // Categorized FAQ content for the dedicated /faq page.
-import { TIMELINE, PLANS, MAD_PER_USD, priceInline } from "@/config/pricing";
+import { TIMELINE } from "@/config/pricing";
 //
 // Plain module (no "use client") so it can be imported by the server component
 // that renders both the visible Q&A and the FAQPage JSON-LD. Grouping mirrors
@@ -21,7 +21,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "How much does a website cost?",
         answer:
-          `Our packages start from fixed prices with no hidden fees: from ${priceInline(PLANS.landing.fromUsd!)} for a landing page, ${priceInline(PLANS.website.fromUsd!)} for a full business website, and ${priceInline(PLANS.dashboard.fromUsd!)} for an admin dashboard. Larger projects get a custom quote.`,
+          "Every project gets a fixed price, agreed in writing before we start. The price depends on the pages and features you need, so we quote after a free call about your project. No hidden fees.",
       },
       {
         question: "Do you offer custom packages?",
@@ -86,7 +86,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Can you provide quotes and invoices in Moroccan Dirham (MAD)?",
         answer:
-          `Yes. Our English pages show prices in USD with the MAD equivalent next to them (fixed rate: 1 USD = ${MAD_PER_USD} MAD); our French pages show MAD first. We provide quotes, contracts, and invoices in MAD on request, and can arrange local payment methods for Moroccan clients alongside international options like bank transfer and card.`,
+          "Yes. We provide quotes, contracts, and invoices in MAD on request, and can arrange local payment methods for Moroccan clients alongside international options like bank transfer and card.",
       },
       {
         question: "Do you only work with clients in Marrakech?",
