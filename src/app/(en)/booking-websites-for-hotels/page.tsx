@@ -12,7 +12,7 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
-import { TIMELINE } from "@/config/pricing";
+import { madFrOf, TIMELINE, usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Direct Booking Sites for Hotels & Riads",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Booking Websites for Hotels & Riads | Digital Studio LF",
     description:
-      "Custom direct booking websites for hotels and riads. Stop paying 15–25% OTA commissions. Own your reservations.",
+      "Custom direct booking websites for hotels and riads. Take reservations on your own site. Own your guest relationships.",
     url: "https://digitalstudiolf.online/booking-websites-for-hotels",
   },
 };
@@ -80,7 +80,7 @@ const faqSchema = {
       name: "How much does a hotel booking website cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and inquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
+        text: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
       },
     },
     {
@@ -88,7 +88,7 @@ const faqSchema = {
       name: "Can I take direct bookings without Booking.com or Airbnb?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. A direct booking website lets guests reserve and pay without going through any OTA. You keep 100% of the revenue instead of paying 15–25% commission per reservation. The site integrates a secure payment gateway (Stripe, PayPal, or local options) and sends automated confirmation emails.",
+        text: "Yes. A direct booking website lets guests reserve and pay without going through any OTA. Direct reservations carry no OTA commission. The site integrates a secure payment gateway (Stripe, PayPal, or local options) and sends automated confirmation emails.",
       },
     },
     {
@@ -138,7 +138,7 @@ const features = [
   },
   {
     title: "Mobile-first Design",
-    desc: "Over 65% of hotel searches happen on mobile. Your site loads fast and books beautifully on any screen.",
+    desc: "Many guests book from a phone. Your site loads fast and books cleanly on any screen.",
     icon: "📱",
   },
 ];
@@ -146,11 +146,11 @@ const features = [
 const faqs = [
   {
     q: "How much does a hotel booking website cost?",
-    a: "A custom booking website starts at $250 (2 500 MAD) for a showcase site with a gallery and inquiry form, and $700 (7 000 MAD) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to $2,500 (25 000 MAD). Prices are fixed in writing before we start.",
+    a: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
   },
   {
     q: "Can I take direct bookings without Booking.com or Airbnb?",
-    a: "Yes. A direct booking website lets guests reserve and pay without going through any OTA. You keep 100% of the revenue instead of paying 15–25% commission per reservation. The site integrates a secure payment gateway (Stripe, PayPal, or local options) and sends automated confirmation emails.",
+    a: "Yes. A direct booking website lets guests reserve and pay without going through any OTA. Direct reservations carry no OTA commission. The site integrates a secure payment gateway (Stripe, PayPal, or local options) and sends automated confirmation emails.",
   },
   {
     q: "Do you build booking websites for riads in Marrakech?",
@@ -186,7 +186,7 @@ export default function BookingWebsitesPage() {
             <span className="gradient-text">Hotels & Riads</span>
           </h1>
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Stop giving 15–25% of every reservation to Booking.com or Airbnb. A custom direct booking website puts you in control — more revenue, more guest relationships, zero commission.
+            Give guests who already know you a way to book with you directly. A custom direct booking website puts you in control of your reservations and your guest relationships.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -207,9 +207,9 @@ export default function BookingWebsitesPage() {
         {/* OTA commission problem */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">The OTA Commission Problem</h2>
+            <h2 className="text-2xl sm:text-3xl font-black mb-4">Why Direct Bookings Matter</h2>
             <p className="text-white/60 leading-relaxed mb-4">
-              Booking.com charges 15–25% per reservation. Airbnb takes 3–5% from hosts plus 14% from guests. For a riad or boutique hotel doing $5,000/month in bookings, that&apos;s $750–$1,250 leaving your business every single month — money that belongs to you.
+              Every booking that comes through a third-party platform carries that platform&apos;s commission. Check your own statements to see what it costs you each month — a direct booking website lets the guests who already found you book without it.
             </p>
             <p className="text-white/60 leading-relaxed mb-4">
               OTAs also own the guest relationship. They control the review system, the messaging, and the data. When a guest books through an OTA, you receive a booking — not a loyal customer. You don&apos;t have their email, you can&apos;t market to them again, and they&apos;ll book through the OTA next time too.

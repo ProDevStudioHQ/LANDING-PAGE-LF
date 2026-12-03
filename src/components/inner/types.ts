@@ -4,6 +4,7 @@
 // Every section is optional except hero/meta/cta; empty sections don't render.
 
 import type { Crumb } from "@/components/Breadcrumbs";
+import type { HeroNeed } from "@/components/home/HeroQuoteForm";
 
 export type InnerLocale = "en" | "fr";
 export type Cta = { label: string; href: string };
@@ -45,6 +46,9 @@ export type InnerPageData = {
     liveUrl?: string;
     /** rel for the live link (nofollow for third-party domains). */
     liveRel?: string;
+    /** Industry pages: the short quote form replaces the hero image, with
+        this service pre-selected (src/config/industries.ts). */
+    quote?: { need: HeroNeed; formId: string };
   };
   /** Up to 4 info cards. */
   meta: { label: string; value: string; icon: MetaIcon }[];
@@ -71,6 +75,10 @@ export type InnerPageData = {
   faq?: { question: string; answer: string }[];
   cta: { title: string; text: string; primary: Cta; whatsappText?: string };
   related?: { heading: string; note?: string; items: { title: string; href: string; image?: string; meta?: string }[] };
+  /** "Example pages we'd build" (industry pages). */
+  examplePages?: { heading: string; intro?: string; items: string[] };
+  /** Related industries (industry pages: 2 links). */
+  siblings?: { heading: string; items: { label: string; href: string; text?: string }[] };
   /** Small list of further-reading links (e.g. blog guides). */
   links?: { heading: string; items: { label: string; href: string; lang?: "en" | "fr" }[] };
 };

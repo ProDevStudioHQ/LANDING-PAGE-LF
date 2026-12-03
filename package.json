@@ -13,7 +13,8 @@
     "lint": "eslint",
     "indexnow": "node scripts/indexnow.mjs",
     "sitemap:dates": "node scripts/update-page-dates.mjs",
-    "prebuild": "node scripts/update-page-dates.mjs",
+    "prices:sync": "node scripts/sync-crm-prices.mjs",
+    "prebuild": "node scripts/sync-crm-prices.mjs && node scripts/update-page-dates.mjs",
     "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content-placeholders.mjs"
   },
   "dependencies": {

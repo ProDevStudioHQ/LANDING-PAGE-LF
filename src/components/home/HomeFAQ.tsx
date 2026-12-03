@@ -3,10 +3,11 @@ import { Plus } from "lucide-react";
 import SectionHeader from "@/components/home/SectionHeader";
 import { HOME_FAQ } from "@/config/home";
 
-// Section 8 — 5 key questions. Native <details> accordion: works without JS,
-// keyboard accessible, answers are in the HTML for crawlers. The answer fades
-// in (opacity/transform). FAQPage JSON-LD lives on /faq only, so the two pages
-// don't compete for the same rich result.
+// Section 8 — the 6 questions people ask before buying (price, timeline, what
+// to provide, hosting, changes, payment). Native <details> accordion: works
+// without JS, keyboard accessible, answers in the HTML for crawlers. The same
+// HOME_FAQ list feeds the FAQPage node in the homepage JSON-LD (page.tsx), so
+// the visible text and the schema can't drift apart.
 export default function HomeFAQ() {
   return (
     <section aria-labelledby="faq-title" className="section-padding">

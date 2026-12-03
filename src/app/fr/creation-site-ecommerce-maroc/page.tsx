@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
-import { PLANS, CUSTOM_DELIVERY } from "@/config/pricing";
+import { CUSTOM_DELIVERY, madFrOf, PLANS, usdFrOf, usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création Site E-commerce Maroc",
@@ -59,7 +59,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "Combien coûte la création d'un site e-commerce au Maroc ?",
-    a: "Une boutique en ligne simple démarre à 7 000 MAD. Une boutique complète avec paiement en ligne, gestion de stock et tableau de bord démarre à 12 000 MAD. Une plateforme sur mesure (multi-vendeurs, abonnements, logistique intégrée) démarre à 25 000 MAD. Le prix est fixé par écrit avant de commencer.",
+    a: `Une boutique en ligne simple démarre à ${madFrOf("website")}. Une boutique complète avec paiement en ligne, gestion de stock et tableau de bord démarre à ${madFrOf("dashboard")}. Une plateforme sur mesure (multi-vendeurs, abonnements, logistique intégrée) démarre à ${madFrOf("crm")}. Le prix est fixé par écrit avant de commencer.`,
   },
   {
     q: "Le paiement à la livraison est-il possible ?",
@@ -129,8 +129,8 @@ const features = [
 const packages = [
   {
     name: "Boutique Essentielle",
-    price: "7 000 MAD",
-    usd: "$700",
+    price: `${madFrOf("website")}`,
+    usd: `${usdOf("website")}`,
     delay: PLANS.ecommerce.deliveryFr,
     items: [
       "Jusqu'à 50 produits",
@@ -144,8 +144,8 @@ const packages = [
   },
   {
     name: "Boutique Complète",
-    price: "12 000 MAD",
-    usd: "$1 200",
+    price: `${madFrOf("dashboard")}`,
+    usd: `${usdFrOf("dashboard")}`,
     delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout l'essentiel, plus :",
@@ -159,8 +159,8 @@ const packages = [
   },
   {
     name: "Plateforme Sur Mesure",
-    price: "25 000 MAD",
-    usd: "$2 500",
+    price: `${madFrOf("crm")}`,
+    usd: `${usdFrOf("crm")}`,
     delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout la boutique complète, plus :",

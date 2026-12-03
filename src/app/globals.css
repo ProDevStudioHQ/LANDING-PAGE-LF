@@ -792,7 +792,7 @@ img, video {
 @layer components {
   /* H1 words rise (transform only: the text is painted at once, LCP-safe). */
   @keyframes hero-rise { from { transform: translateY(0.45em); } to { transform: none; } }
-  .hero-rise { animation: hero-rise 450ms var(--ease-out) var(--d, 0ms) both; } /* 7 words: ends ≤ 690ms */
+  .hero-rise { animation: hero-rise 450ms var(--ease-out) var(--d, 0ms) both; } /* 9 words: ends ≤ 770ms (transform only, never delays LCP) */
 
   .hero-blob {
     position: absolute;

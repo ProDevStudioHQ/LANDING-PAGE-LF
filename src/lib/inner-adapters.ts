@@ -18,6 +18,57 @@ import {
 } from "@/config/pricing";
 import { isConceptProject, portfolioCategoryLabel, type PortfolioItem, type PortfolioDetail, type Testimonial } from "@/lib/crm-content";
 import { PORTFOLIO_METRICS, formatTimeline, goalLabel } from "@/data/portfolio-metrics";
+import { FR_EXTRA_NEEDS, industryByKey, industryByPath } from "@/config/industries";
+
+// ── Industry pages (src/config/industries.ts) ─────────────────────────────
+// Layered on top of the EN service / FR solution data: the hero quote form with
+// the industry's service pre-selected, the industry's real problem as the hero
+// line, "Example pages we'd build", and 2 related industries. The CTA band
+// sends people back to the form. Pages that are not industries are unchanged.
+export function withIndustry(data: InnerPageData): InnerPageData {
+  const fr = data.locale === "fr";
+  const ind = industryByPath(data.path);
+  const extraNeed = FR_EXTRA_NEEDS[data.path];
+  if (!ind && !extraNeed) return data;
+  const formId = ind ? `industry-${ind.key}` : `industry-${data.path.split("/").pop()}`;
+  const out: InnerPageData = {
+    ...data,
+    hero: { ...data.hero, quote: { need: ind?.need ?? extraNeed!, formId } },
+    cta: { ...data.cta, primary: { label: data.cta.primary.label, href: "#contact" } },
+  };
+  out.packages = data.packages
+    ? { ...data.packages, items: data.packages.items.map((p) => ({ ...p, cta: { ...p.cta, href: "#contact" } })) }
+    : undefined;
+  if (!ind) return out;
+
+  // Hero: the real problem first; the previous lines move down so no copy is lost.
+  const previous = [data.hero.subtitle, ...(data.hero.paragraphs ?? [])].filter((x): x is string => Boolean(x));
+  out.hero = { ...out.hero, subtitle: ind.problem[fr ? "fr" : "en"], paragraphs: previous.slice(0, 1) };
+  if (previous.length > 1) {
+    out.overview = { paragraphs: [...previous.slice(1), ...(data.overview?.paragraphs ?? [])] };
+  }
+  out.examplePages = {
+    heading: fr ? "Exemples de pages que nous créerions" : "Example pages we'd build",
+    intro: fr
+      ? "Un point de départ, ajusté à votre établissement lors de l'appel gratuit."
+      : "A starting point, adjusted to your business on the free call.",
+    items: ind.examples[fr ? "fr" : "en"],
+  };
+  // FR solution pages listed related sectors in the "related" block; the 2
+  // chosen here replace them, and that block keeps only the portfolio project.
+  if (fr && data.related) {
+    const projects = data.related.items.filter((r) => r.href.startsWith("/portfolio/"));
+    out.related = projects.length ? { ...data.related, heading: "Un projet du studio", items: projects } : undefined;
+  }
+  out.siblings = {
+    heading: fr ? "Secteurs proches" : "Related industries",
+    items: ind.related.map((k) => {
+      const r = industryByKey(k);
+      return { label: r.label[fr ? "fr" : "en"], href: fr ? r.frPath : r.enPath, text: r.short[fr ? "fr" : "en"] };
+    }),
+  };
+  return out;
+}
 
 /** The stack actually used on our projects (see portfolio tech stacks). */
 const DEFAULT_TECH = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"];
@@ -58,7 +109,7 @@ function relatedProjects(items: PortfolioItem[]) {
     title: p.title,
     href: `/portfolio/${p.slug}`,
     image: p.thumbnail_url || p.hero_image_url || undefined,
-    meta: `${portfolioCategoryLabel(p.category) ?? "Project"}${isConceptProject(p) ? " · Concept project" : ""}`,
+    meta: `${portfolioCategoryLabel(p.category) ?? "Project"}${isConceptProject(p) ? " · Concept" : ""}`,
   }));
 }
 
@@ -98,7 +149,7 @@ export function servicePageData(
   const deliverySentence = plan || svc?.deliveryTime ? `delivered in ${delivery}` : deliveryClause(null);
   const why = svc?.differentiator ? [svc.differentiator, ...DEFAULT_WHY] : DEFAULT_WHY;
 
-  return {
+  return withIndustry({
     locale: "en",
     path,
     jsonLd: opts.jsonLd,
@@ -152,7 +203,7 @@ export function servicePageData(
     links: reading.length
       ? { heading: "Related guides", items: reading.map((r) => ({ label: r.label, href: r.href, lang: r.href.startsWith("/fr") ? "fr" : undefined })) }
       : undefined,
-  };
+  });
 }
 
 // ── French industry (solution) pages ─────────────────────────────────────
@@ -169,7 +220,7 @@ export function solutionPageData(
     .filter((x): x is Solution => Boolean(x))
     .slice(0, 3);
 
-  return {
+  return withIndustry({
     locale: "fr",
     path,
     jsonLd: opts.jsonLd,
@@ -232,14 +283,14 @@ export function solutionPageData(
           heading: "Un projet réalisé",
           note: s.featuredProject?.adjacent,
           items: [
-            { title: project.title, href: `/portfolio/${project.slug}`, image: project.thumbnail_url || project.hero_image_url || undefined, meta: "Projet (en anglais)" },
+            { title: project.title, href: `/portfolio/${project.slug}`, image: project.thumbnail_url || project.hero_image_url || undefined, meta: isConceptProject(project) ? "Concept · projet présenté en anglais" : "Projet (en anglais)" },
             ...related.map((r) => ({ title: r.navLabel, href: solutionHref(r.slug), meta: r.navNote })),
           ],
         }
       : related.length
         ? { heading: "Secteurs proches", items: related.map((r) => ({ title: r.navLabel, href: solutionHref(r.slug), meta: r.navNote })) }
         : undefined,
-  };
+  });
 }
 
 // ── Portfolio ───────────────────────────────────────────────────────────

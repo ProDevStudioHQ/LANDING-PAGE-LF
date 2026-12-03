@@ -1,3 +1,4 @@
+import { madFrOf } from "@/config/pricing";
 // SERP title, meta description and on-page heading overrides for CRM blog posts,
 // keyed by PUBLIC slug (src/config/blog-slugs.ts).
 //
@@ -21,7 +22,7 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
   "website-cost-morocco": {
     title: "Website Cost in Morocco (2026): What Affects the Price",
     description:
-      "How much does a website cost in Morocco? Our published prices from 2 500 MAD, the factors that change the price, and how to get an accurate fixed quote.",
+      `How much does a website cost in Morocco? Our published prices from ${madFrOf("landing")}, the factors that change the price, and how to get an accurate fixed quote.`,
     heading: "Website Cost in Morocco: What Affects the Price",
   },
   "on-page-seo-beginner-morocco": {

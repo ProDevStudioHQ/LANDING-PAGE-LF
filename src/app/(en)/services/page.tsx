@@ -6,13 +6,13 @@ import ServicesBrowser from "@/components/ServicesBrowser";
 import { serviceGroups } from "@/config/services";
 import { SITE_URL } from "@/config/services-content";
 import { pageGraphJson, breadcrumbNode, BUSINESS_ID, WEBSITE_ID } from "@/lib/schema";
-import { TIMELINE } from "@/config/pricing";
+import { TIMELINE, usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   // 45–60 chars for SERPs (the previous 32-char title wasted keyword space).
   title: { absolute: "Web Design Services in Morocco | Digital Studio LF" },
   description:
-    "Web design and development services in Morocco: websites, online stores, booking systems, dashboards and CRMs. Fixed prices from $250, free quote in 24h.",
+    `Web design and development services in Morocco: websites, online stores, booking systems, dashboards and CRMs. Fixed prices from ${usdOf("landing")}, free quote in 24h.`,
   alternates: { canonical: "/services" },
   openGraph: {
     locale: "en_US",

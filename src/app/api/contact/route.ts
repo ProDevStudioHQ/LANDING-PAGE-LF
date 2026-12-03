@@ -6,8 +6,44 @@ const TO_EMAIL = "digitalstudiolf@gmail.com";
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 const SITE_URL = "https://digitalstudiolf.online";
 
-// Budget must be one of the bands from src/config/pricing.ts (same list the
-// contact form renders), so the form and the API can never disagree.
+// Budget is free text the visitor types (any amount, any currency), capped at
+// BUDGET_MAX_LENGTH by isValidBudget in src/config/pricing.ts.
+
+// Rate limit: at most RATE_MAX accepted posts per IP per RATE_WINDOW_MS.
+// In memory, so it is per server process — enough for one Node instance and
+// a first line against form spam (the honeypot and timing check are the others).
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (!v.some((t) => now - t < RATE_WINDOW_MS)) hits.delete(k);
+  }
+  return false;
+}
+
+function clientIp(req: Request): string {
+  const h = req.headers;
+  return (
+    h.get("cf-connecting-ip") ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    h.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
+// Forms that send elapsedMs (time from render to submit) and come in faster
+// than this were filled by a script: answered ok, not stored, like the honeypot.
+const MIN_FILL_MS = 2500;
 
 // The one lead pipeline for every website form (/contact, /fr/contact, the
 // homepage form, /start). formId tells them apart in the CRM note and email.
@@ -24,6 +60,9 @@ type Payload = {
   budget: string;
   message: string;
   formId: string;
+  language: string;
+  start: string;
+  currentSite: string;
   pageUrl: string;
   referrer: string;
   utmSource: string;
@@ -54,10 +93,13 @@ const CRM_LEADS_URL =
 function crmMessage(p: Payload): string {
   const lines = [
     p.formId && `Form: ${p.formId}`,
+    p.language && `Language: ${p.language}`,
     p.company && `Business / Company: ${p.company}`,
     p.business && `What the business does: ${p.business}`,
     p.country && `Country: ${p.country}`,
     p.service && `Service requested: ${p.service}`,
+    p.start && `Wants to start: ${p.start}`,
+    p.currentSite && `Current website: ${p.currentSite}`,
     p.preferredContact && `Preferred contact: ${p.preferredContact}`,
     p.phone && `WhatsApp / phone: ${p.phone}`,
     p.utmTerm && `utm_term: ${p.utmTerm}`,
@@ -118,6 +160,15 @@ export async function POST(req: Request) {
   if (str(body.website, 200)) {
     return NextResponse.json({ ok: true });
   }
+  if (typeof body.elapsedMs === "number" && body.elapsedMs >= 0 && body.elapsedMs < MIN_FILL_MS) {
+    return NextResponse.json({ ok: true });
+  }
+  if (rateLimited(clientIp(req))) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a few minutes, or message us on WhatsApp" },
+      { status: 429, headers: { "Retry-After": String(RATE_WINDOW_MS / 1000) } },
+    );
+  }
 
   const name = str(body.name, 120);
   const email = str(body.email, 254);
@@ -137,7 +188,7 @@ export async function POST(req: Request) {
   const budget = str(body.budget, 60);
   // Empty is allowed: the footer newsletter and /start post without a budget.
   if (!isValidBudget(budget)) {
-    return NextResponse.json({ error: "Please choose a budget range" }, { status: 400 });
+    return NextResponse.json({ error: "Budget is too long" }, { status: 400 });
   }
 
   // Only our own pages are accepted as pageUrl; anything else falls back.
@@ -161,6 +212,9 @@ export async function POST(req: Request) {
     budget,
     message: str(body.message, 5000),
     formId: str(body.formId, 40).replace(/[^\w-]/g, ""),
+    start: str(body.start, 40),
+    currentSite: str(body.currentSite, 200),
+    language: ["en", "fr", "ar"].includes(str(body.language, 5)) ? str(body.language, 5) : "",
     pageUrl,
     referrer: str(body.referrer, 500),
     utmSource: str(body.utmSource, 100),
@@ -192,9 +246,11 @@ export async function POST(req: Request) {
     <p><strong>What the business does:</strong> ${escape(p.business || "—")}</p>
     <p><strong>Country:</strong> ${escape(p.country || "—")}</p>
     <p><strong>What they need:</strong> ${escape(p.projectType || "—")}${p.service ? ` · ${escape(p.service)}` : ""}</p>
+    <p><strong>Wants to start:</strong> ${escape(p.start || "—")}</p>
+    <p><strong>Current website:</strong> ${escape(p.currentSite || "—")}</p>
     <p><strong>Preferred contact:</strong> ${escape(p.preferredContact || "—")}</p>
     <p><strong>Budget:</strong> ${escape(p.budget || "—")}</p>
-    <p><strong>Form:</strong> ${escape(p.formId || "—")} · ${escape(p.pageUrl || "—")}</p>
+    <p><strong>Form:</strong> ${escape(p.formId || "—")}${p.language ? ` (${escape(p.language)})` : ""} · ${escape(p.pageUrl || "—")}</p>
     <p><strong>Campaign:</strong> ${escape(utm)}</p>
     <p><strong>Project details:</strong></p>
     <p>${escape(p.message || "—").replace(/\n/g, "<br>")}</p>

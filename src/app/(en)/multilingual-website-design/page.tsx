@@ -11,6 +11,7 @@ import {
   faqNode,
   SITE_URL,
 } from "@/lib/schema";
+import { usdOf } from "@/config/pricing";
 
 // Built for two Search Console queries the site already gets impressions for but
 // had no page to answer: "arabic french website design agency" and "multilingual
@@ -74,7 +75,7 @@ const faqs = [
   {
     question: "What does a multilingual website cost?",
     answer:
-      "A multilingual build starts from the same base as a standard business website — from $700 — with the additional cost driven by how much content is duplicated per language. We give a fixed quote within 24 hours of seeing your page list.",
+      `A multilingual build starts from the same base as a standard business website — from ${usdOf("website")} — with the additional cost driven by how much content is duplicated per language. We give a fixed quote within 24 hours of seeing your page list.`,
   },
   {
     question: "Will the wrong language show up in Google?",
@@ -306,7 +307,7 @@ export default function MultilingualWebsiteDesignPage() {
               <Link href="/services/business-websites" className="text-primary-soft hover:underline">
                 business website
               </Link>{" "}
-              — from $700 — and rises with the amount of content that has to exist in each language.
+              — from {usdOf("website")} — and rises with the amount of content that has to exist in each language.
               Two languages across a small page set is a modest addition; three languages across
               thirty pages is a larger project.
             </p>

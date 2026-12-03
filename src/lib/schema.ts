@@ -239,6 +239,8 @@ export function serviceNode(opts: {
   path: string;
   price?: string | null; // numeric string, e.g. "250"
   keywords?: string[];
+  /** City pages: where the service is delivered (default: Morocco + worldwide). */
+  areaServed?: object[];
 }) {
   return {
     "@type": "Service",
@@ -250,7 +252,7 @@ export function serviceNode(opts: {
     url: `${SITE_URL}${opts.path}`,
     mainEntityOfPage: { "@id": webPageId(opts.path) },
     provider: { "@id": BUSINESS_ID },
-    areaServed: [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
+    areaServed: opts.areaServed ?? [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
     // The page shows a "from" price, so the offer states a minimum, not an
     // exact price (an exact `price` claimed every project costs exactly that).
     // Same shape as offerFrom() in the business catalog.

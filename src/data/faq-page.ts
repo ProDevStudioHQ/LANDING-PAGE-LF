@@ -101,12 +101,12 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Do you provide ongoing support and maintenance?",
         answer:
-          "Yes. Every package includes 30 days of free post-launch support for bug fixes and minor adjustments. After that, we offer monthly maintenance plans starting at $99/month covering updates, security patches, and minor edits.",
+          "Yes. Every package includes 30 days of free post-launch support for bug fixes and minor adjustments. After that, changes are quoted as a small fixed-price job when you need them. There is no monthly plan.",
       },
       {
         question: "What happens if something breaks after launch?",
         answer:
-          "During the first 30 days, any bug or issue is fixed free of charge. Beyond that window, fixes are covered under a monthly maintenance plan, or handled on request. You always have a direct line to the founder who built your site.",
+          "During the first 30 days, any bug or issue is fixed free of charge. Beyond that window, fixes are handled on request and quoted before any work starts. You always have a direct line to the founder who built your site.",
       },
     ],
   },

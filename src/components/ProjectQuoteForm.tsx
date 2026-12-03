@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { submitWebsiteLead } from "@/lib/lead";
 import { trackSelectService } from "@/lib/analytics";
-import { BUDGET_BANDS, projectTypeFromPlanParam } from "@/config/pricing";
+import { BUDGET_MAX_LENGTH, projectTypeFromPlanParam } from "@/config/pricing";
 import { whatsappHref } from "@/config/site";
 
 // The project-quote form on /contact (the homepage and /fr/contact keep the
@@ -120,6 +120,7 @@ export default function ProjectQuoteForm() {
         budget: get("budget"),
         message,
         preferredContact: preferred,
+        language: "en",
         website: String(fd.get("website") || ""), // honeypot
       },
       "contact",
@@ -253,21 +254,15 @@ export default function ProjectQuoteForm() {
       </div>
 
       <div>
-        <label className={labelCls} htmlFor={`${uid}-budget`}>Estimated budget{optional}</label>
-        <select
-          id={`${uid}-budget`} name="budget" defaultValue=""
+        <label className={labelCls} htmlFor={`${uid}-budget`}>Your budget{optional}</label>
+        <input
+          id={`${uid}-budget`} name="budget" type="text" maxLength={BUDGET_MAX_LENGTH}
+          placeholder="Your budget in MAD or €, or “not sure”"
           aria-describedby={`${uid}-budget-hint`}
           className={`${field} ${border()}`} data-mcp-field="budget"
-        >
-          <option value="" className="bg-ink">Select a range</option>
-          {BUDGET_BANDS.map((b) => (
-            <option key={b.value} value={b.value} className="bg-ink">
-              {b.mad ? `${b.usd}  (${b.mad})` : "Need a recommendation"}
-            </option>
-          ))}
-        </select>
+        />
         <p id={`${uid}-budget-hint`} className="mt-1.5 text-xs text-white/60">
-          USD, with the MAD equivalent. Projects start at {BUDGET_BANDS[0].usd.split(" ")[0]}.
+          Any amount, in any currency.
         </p>
       </div>
 

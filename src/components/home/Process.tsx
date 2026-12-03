@@ -1,23 +1,24 @@
 "use client";
 
 import { m } from "motion/react";
-import { Search, ClipboardList, Code2, Rocket } from "lucide-react";
+import { PhoneCall, FileText, PenTool, Rocket, MessageCircle } from "lucide-react";
 import { PROCESS } from "@/config/home";
 import { toneStyle } from "@/config/tones";
 
-// Section 5 — "From first call to launch". A colourful 4-step journey, one
-// brand colour per step (blue → violet → terracotta → green for launch).
+// Section 6 — "How we work". A colourful 5-step journey (config/home.ts
+// PROCESS), one brand colour per step (blue → violet → terracotta → green).
 // Each card: gradient icon tile with glow, big gradient step number, soft
 // coloured light at the top, gradient border on hover. The connecting line
 // "draws" on scroll (scaleX, once). Brand palette only; every text colour
 // passes WCAG AA on the dark card (labels use the light "soft" tints).
 
-// Tones: majorelle, violet, terracotta, palm (green = launch).
+// Tones: majorelle, violet, terracotta, palm (green = launch), then majorelle.
 const STEPS = [
-  { icon: Search, tone: 0 },
-  { icon: ClipboardList, tone: 1 },
-  { icon: Code2, tone: 2 },
+  { icon: PhoneCall, tone: 0 },
+  { icon: FileText, tone: 1 },
+  { icon: PenTool, tone: 2 },
   { icon: Rocket, tone: 5 },
+  { icon: MessageCircle, tone: 0 },
 ];
 
 export default function Process() {
@@ -33,16 +34,16 @@ export default function Process() {
             From first call to <span className="process-title-gradient">launch</span>
           </h2>
           <p className="mt-4 text-lg text-white/70 max-w-xl">
-            Four clear steps, one fixed price, and you always know what happens next.
+            Five clear steps, one fixed price, and you always know what happens next.
           </p>
         </div>
 
-        <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Colour line linking the four icons (desktop). */}
+        <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Colour line linking the five icons (desktop). */}
           <m.div
             data-motion=""
             aria-hidden="true"
-            className="hidden lg:block absolute top-[52px] left-[12.5%] right-[12.5%] h-[3px] origin-left rounded-full"
+            className="hidden lg:block absolute top-[52px] left-[10%] right-[10%] h-[3px] origin-left rounded-full"
             style={{ background: "linear-gradient(90deg, #2F4BFF, #7B5CFF, #E0582A, #15803D)" }}
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
@@ -76,7 +77,7 @@ export default function Process() {
                 <p className="tone-label mt-6 text-xs font-bold uppercase tracking-[0.16em]">
                   Step {i + 1}
                 </p>
-                <h3 className="mt-1 font-display font-bold text-2xl text-white">{step.title}</h3>
+                <h3 className="mt-1 font-display font-bold text-xl text-white">{step.title}</h3>
                 <p className="mt-2 text-white/75 leading-relaxed">{step.text}</p>
 
                 {/* Bottom colour bar that grows on hover. */}

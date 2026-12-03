@@ -1,4 +1,4 @@
-import { frPackagePrice, TIMELINE } from "@/config/pricing";
+import { frPackagePrice, madFrNumOf, madFrOf, TIMELINE } from "@/config/pricing";
 // Sector solution pages (/fr/solutions/*) — content source of truth.
 //
 // Part 6 of the SOP forbids template-fill pages: "if you could swap 'riad' for
@@ -154,7 +154,7 @@ export const solutions: Solution[] = [
     problems: [
       {
         title: "La commission OTA ronge la marge",
-        desc: "Booking et Expedia prélèvent une part significative de chaque réservation — souvent 15 à 18 %. Sur une basse saison déjà tendue, c'est la différence entre un mois rentable et un mois blanc.",
+        desc: "Booking et Expedia prélèvent une commission sur chaque réservation. Sur une basse saison déjà tendue, c'est la différence entre un mois rentable et un mois blanc.",
       },
       {
         title: "Les voyageurs vous trouvent sur Instagram, sans pouvoir réserver",
@@ -227,7 +227,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Riad",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Présentation du riad et des chambres",
           "Galerie photo optimisée",
@@ -240,7 +240,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation Directe",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Tout le site vitrine, plus :",
           "Moteur de réservation avec calendrier",
@@ -253,7 +253,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Toute la réservation directe, plus :",
           "Plusieurs établissements",
@@ -269,7 +269,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un riad ?",
-        a: "Entre 2 500 et 12 000 MAD selon les fonctionnalités. Un site vitrine avec galerie et formulaire démarre à 2 500 MAD ; un site avec moteur de réservation et acompte en ligne démarre à 7 000 MAD. Le prix est fixé par écrit avant le début du projet.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")} selon les fonctionnalités. Un site vitrine avec galerie et formulaire démarre à ${madFrOf("landing")} ; un site avec moteur de réservation et acompte en ligne démarre à ${madFrOf("website")}. Le prix est fixé par écrit avant le début du projet.`,
       },
       {
         q: "Puis-je recevoir des réservations directes sans Booking.com ?",
@@ -289,7 +289,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Qui gère le site après la livraison ?",
-        a: "Vous, si vous le souhaitez : nous vous formons à modifier les textes, les photos et les tarifs vous-même. Les 30 premiers jours d'ajustements sont inclus. Au-delà, vous pouvez souscrire une maintenance mensuelle ou nous solliciter à la demande.",
+        a: "Vous, si vous le souhaitez : nous vous formons à modifier les textes, les photos et les tarifs vous-même. Les 30 premiers jours d'ajustements sont inclus. Au-delà, nous intervenons à la demande, sur devis, sans abonnement.",
       },
       {
         q: "Mes photos sont très lourdes. Le site sera-t-il lent ?",
@@ -396,7 +396,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Hôtel",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Pages par catégorie de chambre",
           "Galeries et équipements",
@@ -409,7 +409,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation Directe",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le site vitrine, plus :",
           "Moteur multi-chambres",
@@ -422,7 +422,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(2500),
+        ...frPackagePrice("crm"),
         items: [
           "Toute la réservation directe, plus :",
           "Plusieurs établissements",
@@ -438,7 +438,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un hôtel au Maroc ?",
-        a: "Entre 7 000 et 25 000 MAD selon la taille de l'établissement et les fonctionnalités. Un site vitrine avec pages par catégorie démarre à 7 000 MAD ; un site avec moteur de réservation et tarification saisonnière démarre à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("website")} et ${madFrOf("crm")} selon la taille de l'établissement et les fonctionnalités. Un site vitrine avec pages par catégorie démarre à ${madFrOf("website")} ; un site avec moteur de réservation et tarification saisonnière démarre à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Le site peut-il gérer plusieurs catégories de chambres ?",
@@ -458,7 +458,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Qui gère le site après la livraison ?",
-        a: "Vous, après une formation incluse à la prise en main. Les 30 premiers jours d'ajustements sont couverts. Au-delà, une maintenance mensuelle est disponible, ou une intervention à la demande.",
+        a: "Vous, après une formation incluse à la prise en main. Les 30 premiers jours d'ajustements sont couverts. Au-delà, nous intervenons à la demande, sur devis, sans abonnement.",
       },
     ],
 
@@ -555,7 +555,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Restaurant",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Menu en ligne complet",
           "Photos et ambiance",
@@ -568,7 +568,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation de Table",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Tout le site vitrine, plus :",
           "Réservation avec créneaux",
@@ -581,7 +581,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Restaurant & Commande",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Toute la réservation, plus :",
           "Commande en ligne",
@@ -597,7 +597,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un restaurant à Marrakech ?",
-        a: "Entre 2 500 et 12 000 MAD. Un site vitrine avec menu en ligne, photos et bouton WhatsApp démarre à 2 500 MAD ; la réservation de table démarre à 7 000 MAD ; la commande en ligne avec paiement à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Un site vitrine avec menu en ligne, photos et bouton WhatsApp démarre à ${madFrOf("landing")} ; la réservation de table démarre à ${madFrOf("website")} ; la commande en ligne avec paiement à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Puis-je mettre à jour ma carte moi-même ?",
@@ -609,11 +609,11 @@ export const solutions: Solution[] = [
       },
       {
         q: "Le site gère-t-il la réservation de table ?",
-        a: "Oui, à partir de la formule à 7 000 MAD : créneaux horaires, nombre de couverts, confirmation automatique et rappel par email la veille pour limiter les no-shows. Le client peut aussi réserver par WhatsApp s'il préfère.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")} : créneaux horaires, nombre de couverts, confirmation automatique et rappel par email la veille pour limiter les no-shows. Le client peut aussi réserver par WhatsApp s'il préfère.`,
       },
       {
         q: "Et la livraison ou la commande en ligne ?",
-        a: "Disponible dans la formule à 12 000 MAD, avec paiement en ligne ou paiement à la livraison, zones de livraison et frais par zone. Vous gardez la main sur vos commandes plutôt que de dépendre uniquement d'une plateforme qui prélève une commission.",
+        a: `Disponible dans la formule à ${madFrOf("dashboard")}, avec paiement en ligne ou paiement à la livraison, zones de livraison et frais par zone. Vous gardez la main sur vos commandes plutôt que de dépendre uniquement d'une plateforme qui prélève une commission.`,
       },
       {
         q: "Combien de temps pour créer le site ?",
@@ -714,7 +714,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Agence",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Jusqu'à 10 circuits détaillés",
           "Formulaire de devis qualifiant",
@@ -727,7 +727,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Catalogue & Réservation",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le site vitrine, plus :",
           "Circuits illimités",
@@ -740,7 +740,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(2500),
+        ...frPackagePrice("crm"),
         items: [
           "Tout le catalogue, plus :",
           "Espace agent et revendeurs",
@@ -756,11 +756,11 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour une agence de voyage au Maroc ?",
-        a: "Entre 7 000 et 25 000 MAD. Un site vitrine avec dix circuits détaillés et formulaire de devis démarre à 7 000 MAD ; un catalogue illimité avec réservation en ligne démarre à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("website")} et ${madFrOf("crm")}. Un site vitrine avec dix circuits détaillés et formulaire de devis démarre à ${madFrOf("website")} ; un catalogue illimité avec réservation en ligne démarre à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Puis-je vendre mes excursions directement en ligne ?",
-        a: "Oui, à partir de la formule à 12 000 MAD, pour les produits à date et prix fixes. Le voyageur réserve et verse un acompte sans passer par une plateforme. Pour les circuits sur mesure, le formulaire de devis reste plus adapté — on ne réserve pas un voyage privé de dix jours comme un billet.",
+        a: `Oui, à partir de la formule à ${madFrOf("dashboard")}, pour les produits à date et prix fixes. Le voyageur réserve et verse un acompte sans passer par une plateforme. Pour les circuits sur mesure, le formulaire de devis reste plus adapté — on ne réserve pas un voyage privé de dix jours comme un billet.`,
       },
       {
         q: "Comment recevoir des demandes mieux qualifiées ?",
@@ -874,7 +874,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Spa",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Carte des soins complète",
           "Galerie photo",
@@ -887,7 +887,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation en Ligne",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Tout le site vitrine, plus :",
           "Réservation par soin et créneau",
@@ -900,7 +900,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Spa & Forfaits",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Toute la réservation, plus :",
           "Bons cadeaux vendus en ligne",
@@ -916,15 +916,15 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un spa à Marrakech ?",
-        a: "Entre 2 500 et 12 000 MAD. Un site vitrine avec carte des soins et galerie démarre à 2 500 MAD ; la réservation en ligne avec planning de cabines démarre à 7 000 MAD ; les bons cadeaux et forfaits à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Un site vitrine avec carte des soins et galerie démarre à ${madFrOf("landing")} ; la réservation en ligne avec planning de cabines démarre à ${madFrOf("website")} ; les bons cadeaux et forfaits à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Le site gère-t-il les disponibilités par cabine ?",
-        a: "Oui, à partir de la formule à 7 000 MAD. Les créneaux proposés tiennent compte du nombre de cabines et des praticiennes présentes, ce qui rend les doubles réservations impossibles. C'est la principale source d'erreurs sur un carnet papier.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")}. Les créneaux proposés tiennent compte du nombre de cabines et des praticiennes présentes, ce qui rend les doubles réservations impossibles. C'est la principale source d'erreurs sur un carnet papier.`,
       },
       {
         q: "Puis-je vendre des bons cadeaux en ligne ?",
-        a: "Oui, dans la formule à 12 000 MAD. Le client achète, reçoit un bon avec code unique, et vous le validez à l'arrivée. C'est un revenu encaissé à l'avance, indépendant du remplissage du jour — particulièrement utile en basse saison.",
+        a: `Oui, dans la formule à ${madFrOf("dashboard")}. Le client achète, reçoit un bon avec code unique, et vous le validez à l'arrivée. C'est un revenu encaissé à l'avance, indépendant du remplissage du jour — particulièrement utile en basse saison.`,
       },
       {
         q: "Mes clients étrangers pourront-ils réserver avant d'arriver au Maroc ?",
@@ -1032,7 +1032,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Agence",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Jusqu'à 30 biens en ligne",
           "Recherche par critères",
@@ -1045,7 +1045,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Portail d'Annonces",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le site vitrine, plus :",
           "Biens illimités",
@@ -1058,7 +1058,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(2500),
+        ...frPackagePrice("crm"),
         items: [
           "Tout le portail, plus :",
           "Espace propriétaires et mandants",
@@ -1074,7 +1074,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour une agence immobilière au Maroc ?",
-        a: "Entre 7 000 et 25 000 MAD. Un site vitrine avec 30 biens et recherche par critères démarre à 7 000 MAD ; un portail d'annonces illimitées avec espace de gestion démarre à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("website")} et ${madFrOf("crm")}. Un site vitrine avec 30 biens et recherche par critères démarre à ${madFrOf("website")} ; un portail d'annonces illimitées avec espace de gestion démarre à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Puis-je ajouter et retirer des biens moi-même ?",
@@ -1090,7 +1090,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Puis-je gérer plusieurs agents ou plusieurs agences ?",
-        a: "Oui, dans la formule sur mesure à 25 000 MAD : chaque agent gère son portefeuille, avec des droits séparés et des statistiques par agent ou par agence.",
+        a: `Oui, dans la formule sur mesure à ${madFrOf("crm")} : chaque agent gère son portefeuille, avec des droits séparés et des statistiques par agent ou par agence.`,
       },
       {
         q: "Combien de temps pour créer le site ?",
@@ -1194,7 +1194,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Location",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Catalogue de la flotte",
           "Tarifs par durée",
@@ -1207,7 +1207,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Réservation en Ligne",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le site vitrine, plus :",
           "Disponibilités en temps réel",
@@ -1220,7 +1220,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(2500),
+        ...frPackagePrice("crm"),
         items: [
           "Toute la réservation, plus :",
           "Gestion de flotte et entretiens",
@@ -1236,11 +1236,11 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour une agence de location de voiture au Maroc ?",
-        a: "Entre 7 000 et 25 000 MAD. Un site vitrine avec catalogue de flotte et tarifs démarre à 7 000 MAD ; la réservation en ligne avec disponibilités en temps réel démarre à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("website")} et ${madFrOf("crm")}. Un site vitrine avec catalogue de flotte et tarifs démarre à ${madFrOf("website")} ; la réservation en ligne avec disponibilités en temps réel démarre à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Le site connaît-il la disponibilité réelle de mes véhicules ?",
-        a: "Oui, à partir de la formule à 12 000 MAD. Chaque véhicule a son calendrier : dès qu'il est loué, il disparaît des résultats pour ces dates. Cela supprime l'aller-retour où vous proposez un véhicule que vous n'avez plus.",
+        a: `Oui, à partir de la formule à ${madFrOf("dashboard")}. Chaque véhicule a son calendrier : dès qu'il est loué, il disparaît des résultats pour ces dates. Cela supprime l'aller-retour où vous proposez un véhicule que vous n'avez plus.`,
       },
       {
         q: "Puis-je proposer la livraison à l'aéroport ?",
@@ -1359,7 +1359,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Cabinet",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Présentation du cabinet et de l'équipe",
           "Pages par type de soin",
@@ -1372,7 +1372,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Rendez-vous en Ligne",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Tout le site vitrine, plus :",
           "Prise de rendez-vous par motif",
@@ -1385,7 +1385,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Sur Mesure",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le rendez-vous en ligne, plus :",
           "Espace patient sécurisé",
@@ -1401,7 +1401,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un cabinet dentaire au Maroc ?",
-        a: "Entre 2 500 et 12 000 MAD. Un site vitrine avec présentation des soins, horaires et fiche Google démarre à 2 500 MAD ; la prise de rendez-vous en ligne avec agenda par praticien démarre à 7 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Un site vitrine avec présentation des soins, horaires et fiche Google démarre à ${madFrOf("landing")} ; la prise de rendez-vous en ligne avec agenda par praticien démarre à ${madFrOf("website")}.`,
       },
       {
         q: "La publicité est-elle autorisée pour un dentiste au Maroc ?",
@@ -1409,7 +1409,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Les patients peuvent-ils prendre rendez-vous en ligne ?",
-        a: "Oui, à partir de la formule à 7 000 MAD. Le patient choisit un motif de consultation et un créneau réellement disponible, et reçoit confirmation et rappel automatiques. C'est ce qui réduit le plus les appels pendant vos consultations.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")}. Le patient choisit un motif de consultation et un créneau réellement disponible, et reçoit confirmation et rappel automatiques. C'est ce qui réduit le plus les appels pendant vos consultations.`,
       },
       {
         q: "Comment apparaître sur « dentiste près de moi » ?",
@@ -1417,7 +1417,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Le site peut-il gérer plusieurs praticiens ?",
-        a: "Oui, avec un agenda par praticien à partir de la formule à 7 000 MAD, et une gestion multi-cabinets dans la formule à 12 000 MAD.",
+        a: `Oui, avec un agenda par praticien à partir de la formule à ${madFrOf("website")}, et une gestion multi-cabinets dans la formule à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Les données des patients sont-elles protégées ?",
@@ -1521,7 +1521,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Landing Page Salle",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Présentation de la salle",
           "Formules et tarifs",
@@ -1534,7 +1534,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Abonnements en Ligne",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Toute la landing page, plus :",
           "Vente d'abonnements en ligne",
@@ -1547,7 +1547,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Plateforme Sur Mesure",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tous les abonnements, plus :",
           "Réservation de cours à places limitées",
@@ -1563,11 +1563,11 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour une salle de sport au Maroc ?",
-        a: "Entre 2 500 et 12 000 MAD. Une landing page avec formules, tarifs et planning démarre à 2 500 MAD ; la vente d'abonnements en ligne avec espace membre démarre à 7 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Une landing page avec formules, tarifs et planning démarre à ${madFrOf("landing")} ; la vente d'abonnements en ligne avec espace membre démarre à ${madFrOf("website")}.`,
       },
       {
         q: "Puis-je vendre des abonnements directement en ligne ?",
-        a: "Oui, à partir de la formule à 7 000 MAD, avec paiement complet ou acompte à l'inscription. C'est ce qui capte le prospect décidé un dimanche soir, qui autrement attendra lundi et changera d'avis.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")}, avec paiement complet ou acompte à l'inscription. C'est ce qui capte le prospect décidé un dimanche soir, qui autrement attendra lundi et changera d'avis.`,
       },
       {
         q: "Comment mettre à jour le planning des cours ?",
@@ -1575,11 +1575,11 @@ export const solutions: Solution[] = [
       },
       {
         q: "Les membres peuvent-ils réserver une place en cours collectif ?",
-        a: "Oui, dans la formule à 12 000 MAD, avec un nombre de places par créneau. C'est utile dès que vos cours affichent complet et que vous devez gérer des listes d'attente.",
+        a: `Oui, dans la formule à ${madFrOf("dashboard")}, avec un nombre de places par créneau. C'est utile dès que vos cours affichent complet et que vous devez gérer des listes d'attente.`,
       },
       {
         q: "Le site relance-t-il les abonnements qui expirent ?",
-        a: "Oui, à partir de la formule à 7 000 MAD : un rappel automatique part avant l'échéance. Réactiver un membre existant coûte nettement moins cher que d'en recruter un nouveau, et c'est la fonction la plus rentable de la formule.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")} : un rappel automatique part avant l'échéance. Réactiver un membre existant coûte nettement moins cher que d'en recruter un nouveau, et c'est la fonction la plus rentable de la formule.`,
       },
       {
         q: "Combien de temps pour créer le site ?",
@@ -1685,7 +1685,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Vitrine Artisan",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Présentation de l'atelier",
           "Galerie de pièces",
@@ -1698,7 +1698,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Boutique en Ligne",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Toute la vitrine, plus :",
           "Catalogue avec variantes",
@@ -1711,7 +1711,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Boutique Internationale",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Toute la boutique, plus :",
           "Multi-devises (MAD / EUR / USD)",
@@ -1727,7 +1727,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un artisan au Maroc ?",
-        a: "Entre 2 500 et 12 000 MAD. Une vitrine avec galerie et demande de devis démarre à 2 500 MAD ; une boutique en ligne avec paiement démarre à 7 000 MAD ; la vente internationale multi-devises à 12 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Une vitrine avec galerie et demande de devis démarre à ${madFrOf("landing")} ; une boutique en ligne avec paiement démarre à ${madFrOf("website")} ; la vente internationale multi-devises à ${madFrOf("dashboard")}.`,
       },
       {
         q: "Puis-je vendre à l'étranger depuis le Maroc ?",
@@ -1850,7 +1850,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine Cabinet",
-        ...frPackagePrice(250),
+        ...frPackagePrice("landing"),
         items: [
           "Présentation du cabinet",
           "Jusqu'à 5 domaines d'intervention",
@@ -1863,7 +1863,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Complet",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Tout le site vitrine, plus :",
           "Domaines illimités",
@@ -1876,7 +1876,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Cabinet Sur Mesure",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le cabinet complet, plus :",
           "Espace client sécurisé",
@@ -1892,7 +1892,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour un cabinet d'avocat au Maroc ?",
-        a: "Entre 2 500 et 12 000 MAD. Un site vitrine avec cinq domaines d'intervention et présentation des associés démarre à 2 500 MAD ; un cabinet complet avec prise de rendez-vous et publications démarre à 7 000 MAD.",
+        a: `Entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")}. Un site vitrine avec cinq domaines d'intervention et présentation des associés démarre à ${madFrOf("landing")} ; un cabinet complet avec prise de rendez-vous et publications démarre à ${madFrOf("website")}.`,
       },
       {
         q: "La publicité est-elle autorisée pour un avocat au Maroc ?",
@@ -1904,11 +1904,11 @@ export const solutions: Solution[] = [
       },
       {
         q: "Le site peut-il accueillir un espace client ?",
-        a: "Oui, dans la formule sur mesure à 12 000 MAD : accès authentifié, partage de documents et suivi de dossier. L'architecture et les règles de conservation sont définies avec vous avant tout développement, compte tenu du secret professionnel.",
+        a: `Oui, dans la formule sur mesure à ${madFrOf("dashboard")} : accès authentifié, partage de documents et suivi de dossier. L'architecture et les règles de conservation sont définies avec vous avant tout développement, compte tenu du secret professionnel.`,
       },
       {
         q: "Puis-je publier des articles juridiques ?",
-        a: "Oui, à partir de la formule à 7 000 MAD. C'est un levier efficace pour ce métier : un article utile sur une question fréquente attire précisément les clients concernés, et démontre votre compétence mieux qu'une page de présentation.",
+        a: `Oui, à partir de la formule à ${madFrOf("website")}. C'est un levier efficace pour ce métier : un article utile sur une question fréquente attire précisément les clients concernés, et démontre votre compétence mieux qu'une page de présentation.`,
       },
       {
         q: "Combien de temps pour créer le site ?",
@@ -2007,7 +2007,7 @@ export const solutions: Solution[] = [
     packages: [
       {
         name: "Site Vitrine École",
-        ...frPackagePrice(700),
+        ...frPackagePrice("website"),
         items: [
           "Une page par programme",
           "Équipe pédagogique",
@@ -2020,7 +2020,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Inscription en Ligne",
-        ...frPackagePrice(1200),
+        ...frPackagePrice("dashboard"),
         items: [
           "Tout le site vitrine, plus :",
           "Inscription complète en ligne",
@@ -2033,7 +2033,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Portail Élèves",
-        ...frPackagePrice(2500),
+        ...frPackagePrice("crm"),
         items: [
           "Toute l'inscription, plus :",
           "Espace élèves et parents",
@@ -2049,11 +2049,11 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Combien coûte un site web pour une école au Maroc ?",
-        a: "Entre 7 000 et 25 000 MAD. Un site vitrine avec une page par programme et préinscription démarre à 7 000 MAD ; l'inscription complète en ligne avec dépôt de pièces démarre à 12 000 MAD ; un portail élèves à 25 000 MAD.",
+        a: `Entre ${madFrNumOf("website")} et ${madFrOf("crm")}. Un site vitrine avec une page par programme et préinscription démarre à ${madFrOf("website")} ; l'inscription complète en ligne avec dépôt de pièces démarre à ${madFrOf("dashboard")} ; un portail élèves à ${madFrOf("crm")}.`,
       },
       {
         q: "Les familles peuvent-elles s'inscrire entièrement en ligne ?",
-        a: "Oui, à partir de la formule à 12 000 MAD : formulaire complet, dépôt des pièces justificatives et paiement des frais d'inscription ou d'un acompte. Cela supprime les déplacements qui font abandonner les dossiers en période de rentrée.",
+        a: `Oui, à partir de la formule à ${madFrOf("dashboard")} : formulaire complet, dépôt des pièces justificatives et paiement des frais d'inscription ou d'un acompte. Cela supprime les déplacements qui font abandonner les dossiers en période de rentrée.`,
       },
       {
         q: "Pourquoi une page par programme ?",
@@ -2061,7 +2061,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Peut-on avoir un espace pour les élèves et les parents ?",
-        a: "Oui, dans la formule portail à 25 000 MAD : accès sécurisé aux supports, emplois du temps, annonces et suivi. Les accès sont séparés entre élèves, parents et enseignants.",
+        a: `Oui, dans la formule portail à ${madFrOf("crm")} : accès sécurisé aux supports, emplois du temps, annonces et suivi. Les accès sont séparés entre élèves, parents et enseignants.`,
       },
       {
         q: "Pouvons-nous mettre à jour les programmes nous-mêmes ?",

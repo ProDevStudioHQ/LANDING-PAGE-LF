@@ -44,7 +44,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "hotel-riad-websites": [
     {
       heading: "Own your bookings — and stop paying commission",
-      body: "Every reservation that comes through Booking.com or Expedia costs you 15–25% in commission and hands the guest relationship to a third party. A direct-booking hotel and riad website design flips that: guests find you, book with you, and become your contacts, not the OTA's. We build fast, visual sites that capture the atmosphere of your property and guide visitors from browsing rooms to confirming a stay, with a booking flow that works as smoothly on a phone as on a laptop. The commission you save on even a handful of direct bookings a month typically pays for the site many times over.",
+      body: "Every reservation that comes through Booking.com or Expedia costs you a commission and hands the guest relationship to a third party. A direct-booking hotel and riad website design flips that: guests find you, book with you, and become your contacts, not the OTA's. We build fast, visual sites that capture the atmosphere of your property and guide visitors from browsing rooms to confirming a stay, with a booking flow that works as smoothly on a phone as on a laptop. The commission you save on even a handful of direct bookings a month typically pays for the site many times over.",
     },
     {
       heading: "Built for riads, boutique hotels, and international guests",
@@ -234,7 +234,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "hotel-booking-systems": [
     {
       heading: "Take direct bookings and keep the commission",
-      body: "A hotel booking system built into your own website lets guests check availability, choose a room, and confirm a stay directly with you — no OTA commission, no lost guest relationship. Our hotel booking system development builds real-time availability, rate management, and a smooth reservation flow that works as well on a phone as on a desktop. Every direct booking is one you don't pay 15–25% commission on, so for most properties the system pays for itself quickly and then keeps paying.",
+      body: "A hotel booking system built into your own website lets guests check availability, choose a room, and confirm a stay directly with you — no OTA commission, no lost guest relationship. Our hotel booking system development builds real-time availability, rate management, and a smooth reservation flow that works as well on a phone as on a desktop. Every direct booking is one you don't pay an OTA commission on.",
     },
     {
       heading: "Manage rates, availability, and guests in one place",

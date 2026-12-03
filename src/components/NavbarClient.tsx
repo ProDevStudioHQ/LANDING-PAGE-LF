@@ -279,10 +279,10 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
           </ul>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {/* Visible on phones too: the menu panel also has it, but only
                 after opening and scrolling (SEO/UX audit 2026-12-03). */}
-            <ul className="flex items-center rounded-full border border-border-dark p-0.5" aria-label={copy.language}>
+            <ul className="flex shrink-0 items-center rounded-full border border-border-dark p-0.5" aria-label={copy.language}>
               {PUBLISHED_LOCALES.map((l) => (
                 <li key={l.code}>
                   <Link
@@ -291,7 +291,7 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
                     lang={l.code}
                     title={l.nativeName}
                     aria-current={l.code === locale ? "true" : undefined}
-                    className={`inline-flex h-8 min-w-9 items-center justify-center rounded-full px-2 text-xs font-bold ${
+                    className={`inline-flex h-8 min-w-9 items-center justify-center whitespace-nowrap rounded-full px-2 text-xs font-bold ${
                       l.code === locale ? "bg-white text-ink" : "text-white/75 hover:text-white"
                     }`}
                   >
@@ -306,7 +306,7 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
               rel="noopener noreferrer"
               aria-label={copy.whatsapp}
               title={copy.whatsapp}
-              className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full text-whatsapp hover:bg-white/[0.08]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-whatsapp hover:bg-white/[0.08]"
             >
               <WhatsAppIcon className="h-5 w-5" />
             </a>

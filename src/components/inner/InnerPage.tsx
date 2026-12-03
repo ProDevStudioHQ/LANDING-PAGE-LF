@@ -14,6 +14,7 @@ import Card, { CardMedia } from "@/components/ui/Card";
 import Reveal from "@/components/motion/Reveal";
 import CountUp from "@/components/motion/CountUp";
 import Gallery from "@/components/inner/Gallery";
+import HeroQuoteForm from "@/components/home/HeroQuoteForm";
 import { INNER_LABELS } from "@/components/inner/labels";
 import type { InnerPageData, MetaIcon, ResultItem, StoryCard, StoryIcon } from "@/components/inner/types";
 import { whatsappHref } from "@/config/site";
@@ -163,8 +164,8 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
           </div>
           <div className="container-site">
             <Breadcrumbs items={d.breadcrumbs} schema={false} className="text-sm text-white/65 mb-8 flex flex-wrap gap-2" />
-            <div className={`grid gap-10 items-center ${d.hero.image ? "lg:grid-cols-[1fr_1fr]" : ""}`}>
-              <div className={d.hero.image ? "" : "max-w-3xl"}>
+            <div className={`grid gap-10 items-center ${d.hero.quote || d.hero.image ? "lg:grid-cols-[1fr_1fr]" : ""}`}>
+              <div className={d.hero.quote || d.hero.image ? "" : "max-w-3xl"}>
                 {d.hero.eyebrow && <p className="tag tag-primary mb-5">{d.hero.eyebrow}</p>}
                 <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.06]">{d.hero.title}</h1>
                 {d.hero.subtitle && <p className="mt-5 text-lg sm:text-xl text-white/80 leading-relaxed">{d.hero.subtitle}</p>}
@@ -172,7 +173,11 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
                   <p key={i} className="mt-4 text-white/70 leading-relaxed">{p}</p>
                 ))}
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                  <Button href={d.hero.primary.href} size="lg">{d.hero.primary.label}</Button>
+                  {/* With the quote form beside the text (lg+), the primary button
+                      only shows on smaller screens, where it jumps to the form. */}
+                  <Button href={d.hero.quote ? "#contact" : d.hero.primary.href} size="lg" className={d.hero.quote ? "lg:hidden" : undefined}>
+                    {d.hero.quote ? t.getQuote : d.hero.primary.label}
+                  </Button>
                   {d.hero.secondary && (
                     <Button href={d.hero.secondary.href} variant="secondary" size="lg">{d.hero.secondary.label}</Button>
                   )}
@@ -183,7 +188,11 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
                   </a>
                 )}
               </div>
-              {d.hero.image && (
+              {d.hero.quote ? (
+                <div className="mx-auto w-full max-w-[560px]">
+                  <HeroQuoteForm locale={d.locale} defaultNeed={d.hero.quote.need} formId={d.hero.quote.formId} />
+                </div>
+              ) : d.hero.image && (
                 <div className="relative rounded-2xl border border-white/10 bg-surface-dark shadow-[var(--shadow-lift)] overflow-hidden">
                   <div className="flex items-center gap-1.5 px-4 h-8 border-b border-white/10 bg-white/[0.03]" aria-hidden="true">
                     <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
@@ -365,6 +374,26 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
           </section>
         )}
 
+        {/* Example pages we'd build (industry pages) */}
+        {d.examplePages && d.examplePages.items.length > 0 && (
+          <section className="section-padding pt-0 md:pt-0">
+            <div className="container-site">
+              <H2>{d.examplePages.heading}</H2>
+              {d.examplePages.intro && <p className="text-lg text-white/75 max-w-3xl -mt-2 mb-8 leading-relaxed">{d.examplePages.intro}</p>}
+              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {d.examplePages.items.map((x, i) => (
+                  <li key={x} className="card flex items-center gap-4 p-4">
+                    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] font-display font-bold text-primary-soft">
+                      {i + 1}
+                    </span>
+                    <span className="text-white/85">{x}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
         {/* 6–8. Services included · Technologies · Tools */}
         {(d.servicesIncluded?.length || d.technologies?.length || d.tools?.length) ? (
           <section className="section-padding">
@@ -424,6 +453,28 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
                   </details>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* Related industries */}
+        {d.siblings && d.siblings.items.length > 0 && (
+          <section className="section-padding pt-0 md:pt-0">
+            <div className="container-site">
+              <h2 className="font-display font-bold text-xl mb-4">{d.siblings.heading}</h2>
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {d.siblings.items.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="card card-interactive flex items-center justify-between gap-3 p-4 hover:text-white">
+                      <span>
+                        <span className="block font-semibold text-white">{l.label}</span>
+                        {l.text && <span className="block text-sm text-white/70">{l.text}</span>}
+                      </span>
+                      <ArrowRight className="w-4 h-4 shrink-0 text-primary-soft" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}

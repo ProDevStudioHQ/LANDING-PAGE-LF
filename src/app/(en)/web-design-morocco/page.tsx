@@ -12,7 +12,7 @@ import {
   serviceNode,
   WHATSAPP_NUMBER,
 } from "@/lib/schema";
-import { TIMELINE, PLANS, formatUsd, formatMadFr, type PlanKey } from "@/config/pricing";
+import { formatMadFr, formatUsd, madFrOf, PLANS, TIMELINE, type PlanKey, usdOf } from "@/config/pricing";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
 // Main page for "web design morocco" (keyword cannibalization fix, Group D).
@@ -24,9 +24,9 @@ import { hreflangFor } from "@/config/hreflang-pairs";
 // targets Morocco as a whole: services, process, prices, work, FAQ.
 const PATH = "/web-design-morocco";
 
-const TITLE = "Web Design in Morocco from $250 | Digital Studio LF";
+const TITLE = `Web Design in Morocco from ${usdOf("landing")} | Digital Studio LF`;
 const DESCRIPTION =
-  "Web design agency in Morocco: custom websites, e-commerce and booking systems in English, French & Arabic. From $250, fixed price, free quote in 24h.";
+  `Web design agency in Morocco: custom websites, e-commerce and booking systems in English, French & Arabic. From ${usdOf("landing")}, fixed price, free quote in 24h.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: TITLE,
     description:
-      "Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from $250, free quote in 24h.",
+      `Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from ${usdOf("landing")}, free quote in 24h.`,
     url: `https://digitalstudiolf.online${PATH}`,
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description:
-      "Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from $250, free quote in 24h.",
+      `Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from ${usdOf("landing")}, free quote in 24h.`,
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
   },
 };
@@ -78,7 +78,7 @@ const faqs = [
   {
     question: "How much does a website cost in Morocco?",
     answer:
-      "Our packages start from $250 (about 2 500 MAD) for a landing page, $700 for a full 5–7 page business website, $1,200 for an admin dashboard and $2,500 for a custom CRM. We quote in MAD, EUR or USD. Every price is fixed before work starts, with no hidden fees.",
+      `Our packages start from ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} for a full 5–7 page business website, ${usdOf("dashboard")} for an admin dashboard and ${usdOf("crm")} for a custom CRM. We quote in MAD, EUR or USD. Every price is fixed before work starts, with no hidden fees.`,
   },
   {
     question: "Do you build websites in French and Arabic for Moroccan clients?",
@@ -154,7 +154,7 @@ export default function WebDesignMoroccoPage() {
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
               Digital Studio LF is a web design and development agency based in Marrakech. We build
               custom websites, online stores, booking systems and dashboards for businesses across
-              Morocco — in English, French and Arabic, from $250, at a fixed price agreed before we start.
+              Morocco — in English, French and Arabic, from {usdOf("landing")}, at a fixed price agreed before we start.
             </p>
             <p className="text-white/55 text-base leading-relaxed mb-8 max-w-2xl italic">
               Prefer French?{" "}
@@ -364,7 +364,7 @@ export default function WebDesignMoroccoPage() {
                 { label: "Delivery", value: `${TIMELINE.range}` },
                 { label: "Studio", value: "Marrakech, MA" },
                 { label: "Clients", value: "Morocco & worldwide" },
-                { label: "Starting from", value: "$250 / 2 500 MAD" },
+                { label: "Starting from", value: `${usdOf("landing")} / ${madFrOf("landing")}` },
                 { label: "Response", value: "Within 24h" },
               ].map(({ label, value }) => (
                 <div key={label} className="glass rounded-xl p-5 border border-white/10 text-center">

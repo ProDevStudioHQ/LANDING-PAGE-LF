@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { submitWebsiteLead } from "@/lib/lead";
 import { trackSelectService } from "@/lib/analytics";
-import { BUDGET_BANDS, projectTypeFromPlanParam } from "@/config/pricing";
+import { BUDGET_MAX_LENGTH, projectTypeFromPlanParam } from "@/config/pricing";
 import { scrollBehavior } from "@/lib/motion";
 
 // The one project-inquiry form (homepage, /contact, /fr/contact).
@@ -52,7 +52,6 @@ export type ContactFormCopy = {
   errMessage: string;
   networkError: string;
   genericError: string;
-  notSure: string;
   /** Where a successful submit goes (EN /thank-you, FR /fr/thank-you). */
   thankYouPath: string;
   typeLabels?: Record<string, string>;
@@ -71,9 +70,9 @@ const EN: ContactFormCopy = {
   contactPlaceholder: "you@email.com or +212 6…",
   contactHint: "We reply where you prefer.",
   projectType: "What do you need?",
-  budget: "Budget",
-  budgetPlaceholder: "Select a range",
-  budgetHint: "USD, with the MAD equivalent.",
+  budget: "Your budget (optional)",
+  budgetPlaceholder: "Your budget in MAD or €, or “not sure”",
+  budgetHint: "Any amount, in any currency.",
   message: "Your project",
   messagePlaceholder: "What does your business do, and what should the website or system help you with?",
   submit: "Get my free quote",
@@ -81,11 +80,10 @@ const EN: ContactFormCopy = {
   consent: "We only use your details to reply about your project. No spam.",
   errName: "Please enter your name.",
   errContact: "Enter a valid email or a WhatsApp number (with country code).",
-  errBudget: "Please choose a budget range.",
+  errBudget: `Please keep the budget under ${BUDGET_MAX_LENGTH} characters.`,
   errMessage: "Please tell us a little about your project (at least 10 characters).",
   networkError: "Network error. Please try again, or message us on WhatsApp.",
   genericError: "Something went wrong. Please try again.",
-  notSure: "Not sure yet",
   thankYouPath: "/thank-you",
   typeLabels: { "Web Application": "Custom web application", Other: "Not sure yet / Other" },
 };
@@ -103,9 +101,9 @@ export const CONTACT_FORM_FR: ContactFormCopy = {
   contactPlaceholder: "vous@email.com ou +212 6…",
   contactHint: "Nous répondons là où vous préférez.",
   projectType: "De quoi avez-vous besoin ?",
-  budget: "Budget",
-  budgetPlaceholder: "Choisissez une fourchette",
-  budgetHint: "En USD, avec l'équivalent en MAD.",
+  budget: "Votre budget (facultatif)",
+  budgetPlaceholder: "Votre budget en MAD ou €, ou « je ne sais pas »",
+  budgetHint: "Le montant que vous voulez, dans la devise de votre choix.",
   message: "Votre projet",
   messagePlaceholder: "Que fait votre entreprise, et en quoi le site ou l'outil doit-il vous aider ?",
   submit: "Recevoir mon devis gratuit",
@@ -113,11 +111,10 @@ export const CONTACT_FORM_FR: ContactFormCopy = {
   consent: "Vos coordonnées servent uniquement à vous répondre. Pas de spam.",
   errName: "Indiquez votre nom.",
   errContact: "Indiquez un e-mail valide ou un numéro WhatsApp (avec l'indicatif).",
-  errBudget: "Choisissez une fourchette de budget.",
+  errBudget: `Indiquez votre budget en moins de ${BUDGET_MAX_LENGTH} caractères.`,
   errMessage: "Décrivez votre projet en quelques mots (10 caractères minimum).",
   networkError: "Erreur réseau. Réessayez, ou écrivez-nous sur WhatsApp.",
   genericError: "Une erreur est survenue. Veuillez réessayer.",
-  notSure: "Je ne sais pas encore",
   thankYouPath: "/fr/thank-you",
   typeLabels: {
     "Landing Page": "Landing page",
@@ -188,7 +185,7 @@ export default function ContactForm({
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") || "").trim();
     const contactRaw = String(fd.get("contact") || "");
-    const budget = String(fd.get("budget") || "");
+    const budget = String(fd.get("budget") || "").trim();
     const message = String(fd.get("message") || "").trim();
     const website = String(fd.get("website") || ""); // honeypot
 
@@ -196,7 +193,7 @@ export default function ContactForm({
     const next: Errors = {};
     if (!name) next.name = copy.errName;
     if (!contact) next.contact = copy.errContact;
-    if (!budget) next.budget = copy.errBudget;
+    if (budget.length > BUDGET_MAX_LENGTH) next.budget = copy.errBudget;
     if (message.length < 10) next.message = copy.errMessage;
     setErrors(next);
     if (Object.keys(next).length) {
@@ -208,7 +205,10 @@ export default function ContactForm({
     setStatus("loading");
     setErrorMsg("");
     const result = await submitWebsiteLead(
-      { name, email: contact!.email, phone: contact!.phone, projectType, budget, message, website },
+      {
+        name, email: contact!.email, phone: contact!.phone, projectType, budget, message, website,
+        language: copy.thankYouPath.startsWith("/fr") ? "fr" : "en",
+      },
       "contact",
     );
     if (!result.ok) {
@@ -247,7 +247,7 @@ export default function ContactForm({
         data-form-id="contact"
         data-clarity-mask="true"
         data-mcp-tool="contact_inquiry"
-        data-mcp-description="Project inquiry form: name, email or WhatsApp number, service needed, budget range, project description. Get a fixed-price quote from Digital Studio LF within 24 hours."
+        data-mcp-description="Project inquiry form: name, email or WhatsApp number, service needed, budget (free text, optional), project description. Get a fixed-price quote from Digital Studio LF within 24 hours."
       >
         {/* Honeypot: hidden from people and screen readers; bots fill it. */}
         <div aria-hidden="true" className="hp-field">
@@ -317,23 +317,18 @@ export default function ContactForm({
           </div>
           <div>
             <label className="block text-sm font-medium text-white/85 mb-2" htmlFor={`${uid}-budget`}>{copy.budget}</label>
-            <select
+            <input
               id={`${uid}-budget`}
               name="budget"
-              required
-              defaultValue=""
+              type="text"
+              maxLength={BUDGET_MAX_LENGTH}
+              autoComplete="off"
+              placeholder={copy.budgetPlaceholder}
               aria-invalid={Boolean(errors.budget)}
               aria-describedby={described("budget", `${uid}-budget-hint`)}
               className={`${field} ${border("budget")}`}
               data-mcp-field="budget"
-            >
-              <option value="" disabled className="bg-ink">{copy.budgetPlaceholder}</option>
-              {BUDGET_BANDS.map((b) => (
-                <option key={b.value} value={b.value} className="bg-ink">
-                  {b.mad ? `${b.usd}  (${b.mad})` : copy.notSure}
-                </option>
-              ))}
-            </select>
+            />
             <p id={`${uid}-budget-hint`} className="mt-1.5 text-xs text-white/60">{copy.budgetHint}</p>
             {err("budget")}
           </div>

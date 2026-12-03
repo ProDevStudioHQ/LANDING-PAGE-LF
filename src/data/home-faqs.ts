@@ -25,7 +25,7 @@ export const faqs = [
   {
     question: "Do you provide ongoing support and maintenance?",
     answer:
-      "Yes. Every package includes 30 days of free post-launch support for bug fixes and minor adjustments. After that, we offer monthly maintenance plans starting at $99/month covering updates, security patches, and minor edits.",
+      "Yes. Every package includes 30 days of free post-launch support for bug fixes and minor adjustments. After that, changes are quoted as a small fixed-price job when you need them. There is no monthly plan.",
   },
   {
     question: "Can I request changes after the project is delivered?",

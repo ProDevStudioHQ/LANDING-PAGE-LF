@@ -56,6 +56,8 @@ export const serviceGroups: ServiceGroup[] = [
       { label: "Medical & Dental Sites", href: "/services/medical-websites", live: true },
       { label: "Law Firm Websites", href: "/services/law-firm-websites", live: true },
       { label: "Educational Websites", href: "/services/educational-websites", live: true },
+      { label: "Spa & Hammam Websites", href: "/services/spa-hammam-websites", live: true },
+      { label: "Gym & Fitness Websites", href: "/services/gym-fitness-websites", live: true },
     ],
   },
   {

@@ -21,6 +21,14 @@ export type LeadFields = {
   preferredContact?: string;
   /** Precise service label; projectType stays the CRM grouping value. */
   service?: string;
+  /** Quote forms: when they want to start ("Within 1 month"…). */
+  start?: string;
+  /** Quote forms: their current website, if any ("website" is the honeypot). */
+  currentSite?: string;
+  /** Page language ("en" | "fr"), noted on the CRM lead. */
+  language?: string;
+  /** Milliseconds from form render to submit; the API drops instant (bot) posts. */
+  elapsedMs?: number;
   /** Honeypot value (must stay empty for real visitors). */
   website?: string;
 };
@@ -72,7 +80,7 @@ async function send(
 
   // The server answers ok to honeypot (bot) posts without storing them: not a lead.
   if (!fields.website) {
-    trackGenerateLead({ formId, service: fields.projectType, utmCampaign: utm.utm_campaign });
+    trackGenerateLead({ formId, service: fields.projectType, budget: fields.budget, utmCampaign: utm.utm_campaign });
     trackFormSubmit({ formId, formType: "lead" });
   }
   if (fields.email) void identifyVisitor(fields.email);

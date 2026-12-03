@@ -54,10 +54,13 @@ export type OfferPrice = {
   badge: string | null;
 };
 
-/** The "from" price of a built-in plan. Built-in plans take their price ONLY
- *  from src/config/pricing.ts (owner decision, 28 Nov 2026): CRM sale prices
- *  and "LIMITED TIME" badges are ignored. `_ov` is kept so callers compile. */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function offerPrice(baseUsd: number, _ov?: TierOverride | undefined): OfferPrice {
-  return { price: formatUsd(baseUsd), priceMad: formatMad(baseUsd), was: null, badge: null };
+/** The "from" price of a built-in plan. Prices are controlled in the CRM
+ *  (owner decision, 3 Dec 2026): the live CRM `original_price` wins, so a price
+ *  card changes within a minute of an edit in the CRM; `baseUsd` (the price
+ *  synced at build time, src/config/pricing.ts) is the fallback when the CRM is
+ *  unreachable. CRM sale prices and "LIMITED TIME" badges stay ignored. */
+export function offerPrice(baseUsd: number, ov?: TierOverride | undefined): OfferPrice {
+  const live = Number(ov?.original_price);
+  const usd = ov?.original_price != null && Number.isFinite(live) && live > 0 ? live : baseUsd;
+  return { price: formatUsd(usd), priceMad: formatMad(usd), was: null, badge: null };
 }

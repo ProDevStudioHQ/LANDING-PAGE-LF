@@ -2,10 +2,10 @@ import Link from "next/link";
 import { toneStyle } from "@/config/tones";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/home/SectionHeader";
-import { CORE_SERVICES } from "@/config/navigation";
+import { HOME_SERVICES } from "@/config/home";
 import { planPrice } from "@/config/pricing";
 
-// Section 3 — the 6 core services (same list as the navbar mega-menu).
+// Section 3 — six service cards (config/home.ts HOME_SERVICES), each linking to its page.
 export default function ServicesGrid() {
   return (
     <section aria-labelledby="services-title" className="section-padding">
@@ -14,11 +14,11 @@ export default function ServicesGrid() {
           id="services-title"
           eyebrow="Services"
           title="What we build"
-          intro="Six services, each built to win you clients."
+          intro="Six things we build, each one aimed at bringing you clients."
           link={{ label: "All services", href: "/services" }}
         />
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CORE_SERVICES.map((s, i) => {
+          {HOME_SERVICES.map((s, i) => {
             const Icon = s.icon;
             const price = s.plan ? planPrice(s.plan) : null;
             return (

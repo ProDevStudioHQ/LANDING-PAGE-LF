@@ -1,0 +1,11 @@
+{
+  "source": "https://crm.digitalstudiolf.online/api/public/pricing/tiers",
+  "prices": {
+    "landing_page": 150,
+    "website": 700,
+    "ecommerce": 700,
+    "dashboard": 1200,
+    "crm_system": 2500,
+    "enterprise": null
+  }
+}

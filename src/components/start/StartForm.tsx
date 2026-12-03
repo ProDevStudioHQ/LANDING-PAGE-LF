@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { submitWebsiteLead } from "@/lib/lead";
 import { trackSelectService } from "@/lib/analytics";
@@ -75,6 +75,11 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,7 +87,17 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
     setBusy(true);
     setError("");
     const r = await submitWebsiteLead(
-      { name, email, phone, company: business, projectType: need, message: `Request from the /start page: ${need}` },
+      {
+        name,
+        email,
+        phone,
+        company: business,
+        projectType: need,
+        message: `Request from the /start page: ${need}`,
+        language: locale,
+        elapsedMs: startedAt.current ? Date.now() - startedAt.current : undefined,
+        website: honeypot,
+      },
       "start",
     );
     if (r.ok) {
@@ -95,6 +110,12 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
 
   return (
     <form onSubmit={onSubmit} data-form-id="start" data-clarity-mask="true" className="space-y-4">
+      {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+      <div aria-hidden="true" className="hp-field">
+        <label htmlFor="st-website">Website</label>
+        <input id="st-website" name="website" type="text" tabIndex={-1} autoComplete="off"
+          value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+      </div>
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="st-name" className="block text-sm text-white/70 mb-1.5">{t.name}</label>

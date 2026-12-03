@@ -4,13 +4,13 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { PLANS, TIMELINE } from "@/config/pricing";
+import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   // absolute: the " | Digital Studio LF" template suffix would push this past 80 chars.
   title: { absolute: "Prix Création Site Web Maroc 2026 : Tarifs & Guide Complet" },
   description:
-    "Combien coûte un site web au Maroc en 2026 ? Tarifs détaillés : landing page dès 2 500 MAD, site vitrine dès 7 000 MAD, e-commerce, CRM. Devis gratuit.",
+    `Combien coûte un site web au Maroc en 2026 ? Tarifs détaillés : landing page dès ${madFrOf("landing")}, site vitrine dès ${madFrOf("website")}, e-commerce, CRM. Devis gratuit.`,
   alternates: {
     canonical: "/fr/prix-creation-site-web-maroc",
     // Paired with the English price guide (a CRM blog post published at
@@ -57,7 +57,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "Combien coûte un site web au Maroc en 2026 ?",
-    a: "En 2026, une landing page professionnelle coûte entre 2 000 et 5 000 MAD, un site vitrine entre 5 000 et 15 000 MAD, un site e-commerce entre 10 000 et 40 000 MAD, et un CRM ou une application sur mesure entre 20 000 et 60 000 MAD. Le prix dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation.",
+    a: `Le prix dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation. Chez nous, une landing page démarre à ${madFrOf("landing")}, un site vitrine à ${madFrOf("website")}, un site e-commerce à ${madFrOf("ecommerce")} et un CRM sur mesure à ${madFrOf("crm")}. Le prix final est fixé par écrit avant de commencer.`,
   },
   {
     q: "Pourquoi les prix varient-ils autant d'une agence à l'autre ?",
@@ -65,11 +65,11 @@ const faqs = [
   },
   {
     q: "Quels sont les coûts cachés à prévoir ?",
-    a: "Au-delà de la création, prévoyez : le nom de domaine (100–150 MAD/an), l'hébergement (300–1 500 MAD/an selon la qualité), le certificat SSL (souvent gratuit), et éventuellement la maintenance (à partir de 200 MAD/mois). Méfiez-vous des offres « pas chères » qui facturent ensuite chaque modification.",
+    a: "Au-delà de la création, prévoyez : le nom de domaine (renouvelé chaque année), l'hébergement (annuel, selon la qualité) et le certificat SSL (souvent gratuit). Méfiez-vous des offres « pas chères » qui facturent ensuite chaque modification.",
   },
   {
-    q: "Un site à 1 500 MAD est-il une bonne affaire ?",
-    a: "Rarement. À ce prix, il s'agit presque toujours d'un template générique installé en quelques heures, souvent lent, mal référencé sur Google et impossible à faire évoluer. Un site est un investissement commercial : un site vitrine bien conçu à 7 000 MAD qui génère des clients est plus rentable qu'un site à 1 500 MAD que personne ne trouve.",
+    q: "Un site web très bon marché est-il une bonne affaire ?",
+    a: `Pas toujours. Un site complet vendu très bas est souvent un template générique installé en quelques heures, lent, mal référencé sur Google et difficile à faire évoluer. Comparez ce qui est inclus, pas seulement le prix : chez nous, une landing page sur mesure démarre à ${madFrOf("landing")} et un site vitrine complet à ${madFrOf("website")}, avec les fondations SEO incluses et un prix fixé par écrit.`,
   },
   {
     q: "Le référencement (SEO) est-il inclus dans le prix ?",
@@ -95,21 +95,21 @@ const faqSchema = {
   })),
 };
 
-// Market price ranges (what businesses actually pay in Morocco in 2026) vs our fixed offers.
+// Our starting prices, all from the CRM (no market figures: we have no source for them).
 const pricingRows = [
-  { type: "Landing page", market: "2 000 – 5 000 MAD", our: "dès 2 500 MAD ($250)", delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
-  { type: "Site vitrine (5–8 pages)", market: "5 000 – 15 000 MAD", our: "dès 7 000 MAD ($700)", delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
+  { type: "Landing page", our: `dès ${madFrOf("landing")} (${usdFrOf("landing")})`, delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
+  { type: "Site vitrine (5–8 pages)", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
   // These two were "sur devis" until the sector pages published real prices.
   // A quote-on-request row next to five priced rows reads as the expensive one.
-  { type: "Site de réservation (riad / hôtel)", market: "8 000 – 25 000 MAD", our: "dès 2 500 MAD ($250)", delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
-  { type: "Site e-commerce", market: "10 000 – 40 000 MAD", our: "dès 7 000 MAD ($700)", delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
-  { type: "Dashboard / admin sur mesure", market: "12 000 – 35 000 MAD", our: "dès 12 000 MAD ($1 200)", delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
-  { type: "CRM sur mesure", market: "20 000 – 60 000 MAD", our: "dès 25 000 MAD ($2 500)", delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
+  { type: "Site de réservation (riad / hôtel)", our: `dès ${madFrOf("landing")} (${usdFrOf("landing")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
+  { type: "Site e-commerce", our: `dès ${madFrOf("ecommerce")} (${usdFrOf("ecommerce")})`, delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
+  { type: "Dashboard / admin sur mesure", our: `dès ${madFrOf("dashboard")} (${usdFrOf("dashboard")})`, delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
+  { type: "CRM sur mesure", our: `dès ${madFrOf("crm")} (${usdFrOf("crm")})`, delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
 ];
 
 const factors = [
   { title: "Nombre de pages et de contenus", desc: "Un site de 3 pages ne demande pas le même travail qu'un site de 15 pages avec blog. Chaque page ajoute du design, de la rédaction et de l'intégration." },
-  { title: "Design sur mesure ou template", desc: "Un template acheté 500 MAD et personnalisé rapidement coûte moins cher — mais votre site ressemble à des centaines d'autres. Le sur-mesure reflète votre marque et convertit mieux." },
+  { title: "Design sur mesure ou template", desc: "Un template acheté et personnalisé rapidement coûte moins cher — mais votre site ressemble à des centaines d'autres. Le sur-mesure reflète votre marque et convertit mieux." },
   { title: "Fonctionnalités spécifiques", desc: "Réservation en ligne, paiement, espace client, multilingue français/arabe/anglais, connexion à un CRM… chaque fonctionnalité ajoute du développement." },
   { title: "Qualité technique et vitesse", desc: "Un site lent perd des visiteurs et des positions Google. Les technologies modernes (Next.js, optimisation des images) coûtent plus cher à développer mais rapportent plus." },
   { title: "Référencement (SEO) inclus ou non", desc: "Structure sémantique, données structurées, vitesse, balises — les fondations SEO faites dès la création coûtent bien moins cher qu'une refonte SEO un an plus tard." },
@@ -119,25 +119,25 @@ const factors = [
 const comparison = [
   {
     title: "Plateforme DIY (Wix, Shopify…)",
-    price: "300 – 500 MAD/mois",
+    price: "Abonnement mensuel",
     pros: "Rapide à lancer, pas de développeur",
     cons: "Abonnement à vie, SEO limité, site générique, vous ne possédez pas votre code",
   },
   {
     title: "Freelance low-cost",
-    price: "1 500 – 4 000 MAD",
+    price: "Prix d'entrée bas",
     pros: "Prix d'entrée très bas",
     cons: "Templates recyclés, pas de garantie, souvent injoignable après livraison",
   },
   {
     title: "Studio spécialisé (nous)",
-    price: "2 500 – 25 000 MAD",
+    price: `${madFrNumOf("landing")} – ${madFrOf("crm")}`,
     pros: "Sur mesure, SEO inclus, contact direct avec le développeur, prix fixe, support 30 jours",
     cons: "Plus cher qu'un template — c'est un investissement, pas une dépense",
   },
   {
     title: "Grande agence",
-    price: "30 000 – 150 000 MAD",
+    price: "Budget élevé",
     pros: "Équipe complète, branding global",
     cons: "Frais de structure élevés, délais longs, vous parlez à un commercial, pas au développeur",
   },
@@ -168,10 +168,10 @@ export default function PrixCreationSiteWebMarocPage() {
             Prix de la Création d&apos;un Site Web au <span className="gradient-text">Maroc</span> en 2026
           </h1>
           <p className="text-white/60 text-lg sm:text-xl leading-relaxed mb-6">
-            Combien coûte un site web au Maroc ? En 2026, comptez <strong className="text-white">2 000 à 5 000 MAD</strong> pour
-            une landing page, <strong className="text-white">5 000 à 15 000 MAD</strong> pour un site vitrine professionnel,
-            et <strong className="text-white">10 000 à 40 000 MAD</strong> pour un site e-commerce. Ce guide détaille les
-            tarifs réels du marché, les facteurs qui font varier les prix, et les pièges à éviter.
+            Combien coûte un site web au Maroc ? Chez nous, une landing page démarre à <strong className="text-white">{madFrOf("landing")}</strong>,
+            un site vitrine professionnel à <strong className="text-white">{madFrOf("website")}</strong> et un site e-commerce
+            à <strong className="text-white">{madFrOf("ecommerce")}</strong>. Ce guide détaille nos tarifs, les facteurs
+            qui font varier le prix d&apos;un site, et les pièges à éviter.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
@@ -193,15 +193,13 @@ export default function PrixCreationSiteWebMarocPage() {
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-black mb-4">Tarifs de Création de Site Web au Maroc : le Tableau Complet</h2>
           <p className="text-white/50 mb-8 max-w-2xl">
-            Fourchettes constatées sur le marché marocain en 2026, comparées à nos tarifs fixes — annoncés
-            avant le début du projet, sans frais cachés.
+            Nos tarifs de départ, fixés par écrit avant le début du projet, sans frais cachés.
           </p>
           <div className="overflow-x-auto glass rounded-2xl border border-white/10">
             <table className="w-full text-left text-sm min-w-[640px]">
               <thead>
                 <tr className="border-b border-white/10 text-white/55 uppercase tracking-wider text-xs">
                   <th className="p-5">Type de site</th>
-                  <th className="p-5">Prix du marché</th>
                   <th className="p-5">Notre tarif</th>
                   <th className="p-5">Délai</th>
                 </tr>
@@ -212,7 +210,6 @@ export default function PrixCreationSiteWebMarocPage() {
                     <td className="p-5 font-semibold">
                       <Link href={row.href} className="hover:text-primary-soft transition-colors">{row.type}</Link>
                     </td>
-                    <td className="p-5 text-white/60">{row.market}</td>
                     <td className="p-5 text-primary-soft font-semibold">{row.our}</td>
                     <td className="p-5 text-white/60">{row.delai}</td>
                   </tr>
@@ -267,10 +264,10 @@ export default function PrixCreationSiteWebMarocPage() {
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
             <h2 className="text-2xl sm:text-3xl font-black mb-6">Les Coûts Annexes à Prévoir (et Ceux à Refuser)</h2>
             <ul className="space-y-4 text-white/60 text-sm sm:text-base leading-relaxed">
-              <li><strong className="text-white">Nom de domaine :</strong> 100 à 150 MAD/an pour un .ma ou un .com. Il doit être enregistré <em>à votre nom</em>, pas à celui de l&apos;agence.</li>
-              <li><strong className="text-white">Hébergement :</strong> 300 à 1 500 MAD/an selon la performance. Un hébergement lent ruine votre référencement — ne prenez pas le moins cher.</li>
+              <li><strong className="text-white">Nom de domaine :</strong> un .ma ou un .com, renouvelé chaque année. Il doit être enregistré <em>à votre nom</em>, pas à celui de l&apos;agence.</li>
+              <li><strong className="text-white">Hébergement :</strong> un coût annuel qui dépend de la performance. Un hébergement lent ruine votre référencement — ne prenez pas le moins cher.</li>
               <li><strong className="text-white">Certificat SSL (https) :</strong> gratuit aujourd&apos;hui (Let&apos;s Encrypt). Refusez tout devis qui le facture en supplément.</li>
-              <li><strong className="text-white">Maintenance :</strong> optionnelle, à partir de 200 MAD/mois. Utile pour les mises à jour de contenu régulières ; inutile pour un site vitrine statique bien construit.</li>
+              <li><strong className="text-white">Maintenance :</strong> pas d&apos;abonnement chez nous. Après les 30 jours inclus, les modifications sont chiffrées à la demande.</li>
               <li><strong className="text-white">« Frais de modification » :</strong> le piège classique des offres low-cost. Chez nous, les 30 premiers jours de retouches sont inclus, et vous recevez le code source complet.</li>
             </ul>
           </div>

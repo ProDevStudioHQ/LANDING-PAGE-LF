@@ -1,14 +1,25 @@
 import CountUp from "@/components/motion/CountUp";
-import { STATS, TECH_STACK } from "@/config/home";
+import Image from "next/image";
+import { CLIENT_LOGOS, STATS, TECH_STACK } from "@/config/home";
 import { toneStyle } from "@/config/tones";
 
-// Section 2 — Trust strip: infinite tech marquee (pure CSS, pauses on hover,
-// static under reduced motion) + count-up stats. Stats with no real value
-// (TODO in config/home.ts) are not rendered.
+// Section 2 — Proof strip: real client logos (only once CLIENT_LOGOS has
+// any — TODO(proof)), the tech marquee (pure CSS, pauses on hover, static
+// under reduced motion) and count-up facts. Stats with no real value are not
+// rendered.
 export default function TrustStrip() {
   const stats = STATS.filter((s) => s.value != null).slice(0, 4);
   return (
-    <section aria-label="Technologies and key facts" className="border-y border-border-dark bg-white/[0.02] py-10">
+    <section aria-label="Clients, technologies and key facts" className="border-y border-border-dark bg-white/[0.02] py-10">
+      {CLIENT_LOGOS.length > 0 && (
+        <ul aria-label="Clients" className="container-site mb-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+          {CLIENT_LOGOS.map((l) => (
+            <li key={l.name}>
+              <Image src={l.src} alt={l.name} width={140} height={48} className="h-10 w-auto object-contain opacity-80" />
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="marquee" aria-label="Technologies we use">
         <ul className="marquee-track">
           {[...TECH_STACK, ...TECH_STACK].map((t, i) => (

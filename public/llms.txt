@@ -39,18 +39,18 @@ pricing in MAD and FAQs for one trade. These are the primary pages for Moroccan
 and French-language queries about having a website built for a specific business type.
 
 - [Toutes les solutions](https://digitalstudiolf.online/fr/solutions) — Hub listing all twelve sector pages.
-- [Site web pour riad à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-riad-marrakech) — Direct booking without OTA commission, multilingual, online deposit. From 2 500 MAD.
-- [Site web pour hôtel au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-hotel-maroc) — Multi-room booking engine, seasonal pricing, reservation dashboard. From 7 000 MAD.
-- [Site web pour restaurant à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-restaurant-marrakech) — Online menu (not a PDF), table booking, WhatsApp reservations. From 2 500 MAD.
-- [Site web pour agence de voyage au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-agence-voyage-maroc) — Tour catalogue, qualified quote requests, excursion booking. From 7 000 MAD.
-- [Site web pour spa et hammam à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-spa-marrakech) — Treatment booking, cabin scheduling, gift vouchers. From 2 500 MAD.
-- [Site web pour agence immobilière au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-agence-immobiliere-maroc) — Property portal, criteria search, viewing requests. From 7 000 MAD.
-- [Site web pour location de voiture au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-location-voiture-maroc) — Fleet availability, airport delivery, online deposit. From 7 000 MAD.
-- [Site web pour dentiste au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-dentiste-maroc) — Online appointments, treatment pages, Google Maps. From 2 500 MAD.
-- [Site web pour salle de sport au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-salle-de-sport-maroc) — Online memberships, class timetable, renewal reminders. From 2 500 MAD.
-- [Site web pour artisan au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-artisan-maroc) — Showcase and online shop, international shipping, multi-currency. From 2 500 MAD.
-- [Site web pour avocat au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-avocat-maroc) — Practice areas, firm profile, structured contact. From 2 500 MAD.
-- [Site web pour école au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-ecole-maroc) — Programme pages, online enrolment, student portal. From 7 000 MAD.
+- [Site web pour riad à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-riad-marrakech) — Direct booking without OTA commission, multilingual, online deposit.
+- [Site web pour hôtel au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-hotel-maroc) — Multi-room booking engine, seasonal pricing, reservation dashboard.
+- [Site web pour restaurant à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-restaurant-marrakech) — Online menu (not a PDF), table booking, WhatsApp reservations.
+- [Site web pour agence de voyage au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-agence-voyage-maroc) — Tour catalogue, qualified quote requests, excursion booking.
+- [Site web pour spa et hammam à Marrakech](https://digitalstudiolf.online/fr/solutions/site-web-spa-marrakech) — Treatment booking, cabin scheduling, gift vouchers.
+- [Site web pour agence immobilière au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-agence-immobiliere-maroc) — Property portal, criteria search, viewing requests.
+- [Site web pour location de voiture au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-location-voiture-maroc) — Fleet availability, airport delivery, online deposit.
+- [Site web pour dentiste au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-dentiste-maroc) — Online appointments, treatment pages, Google Maps.
+- [Site web pour salle de sport au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-salle-de-sport-maroc) — Online memberships, class timetable, renewal reminders.
+- [Site web pour artisan au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-artisan-maroc) — Showcase and online shop, international shipping, multi-currency.
+- [Site web pour avocat au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-avocat-maroc) — Practice areas, firm profile, structured contact.
+- [Site web pour école au Maroc](https://digitalstudiolf.online/fr/solutions/site-web-ecole-maroc) — Programme pages, online enrolment, student portal.
 
 ## Niche Pages
 

@@ -171,6 +171,8 @@ export function trackGetQuoteClick(href: string, ctx: LinkContext = {}): boolean
 export function trackGenerateLead(parameters: {
   formId: string;
   service?: string;
+  /** Free text the visitor typed; sent as given (no value/currency is derived from it). */
+  budget?: string;
   utmCampaign?: string;
 }): boolean {
   if (isDuplicate(`generate_lead|${parameters.formId}`, 5000)) return false;
@@ -179,6 +181,7 @@ export function trackGenerateLead(parameters: {
     form_id: parameters.formId,
     lead_source: `website_${parameters.formId}`,
     service: parameters.service,
+    budget: parameters.budget ? scrubText(parameters.budget).slice(0, 60) : "(none)",
     utm_campaign: parameters.utmCampaign || "(none)",
     page: page(),
   });

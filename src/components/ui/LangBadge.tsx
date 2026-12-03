@@ -4,7 +4,7 @@ const NAMES: Record<string, string> = { fr: "in French", ar: "in Arabic", en: "i
 
 export default function LangBadge({ lang = "fr" }: { lang?: "fr" | "ar" | "en" }) {
   return (
-    <span className="ml-1.5 inline-flex items-center rounded px-1 py-px text-[10px] font-bold leading-none tracking-wide align-middle border border-current/30 opacity-80">
+    <span className="ml-1.5 inline-flex items-center rounded px-1 py-px text-[10px] font-bold leading-none tracking-wide align-middle border border-current/40">
       <span aria-hidden="true">{lang.toUpperCase()}</span>
       <span className="sr-only"> ({NAMES[lang]})</span>
     </span>

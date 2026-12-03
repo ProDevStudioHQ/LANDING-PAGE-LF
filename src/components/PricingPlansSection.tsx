@@ -182,8 +182,7 @@ const pricingPlans: Plan[] = [
     // The site sells e-commerce on /fr/creation-site-ecommerce-maroc and via the
     // artisan sector page, and two of the nine portfolio projects are stores —
     // but the pricing table had no e-commerce tier, so a visitor arriving from
-    // any of those found no matching plan. Priced to match the 7 000 MAD entry
-    // already quoted on the French page.
+    // any of those found no matching plan. Price comes from the CRM like every tier.
     ...fromConfig("ecommerce"),
     description: "Starting from",
     icon: HiOutlineShoppingCart,
@@ -351,11 +350,16 @@ export default function PricingPlansSection({
       .map(planFromTier),
   ];
 
-  // Built-in plans take their price ONLY from src/config/pricing.ts — CRM sale
-  // prices and "LIMITED TIME" badges are ignored for them (owner decision,
-  // 28 Nov 2026). Only services added in the CRM use the CRM price.
+  // Prices are controlled in the CRM (owner decision, 3 Dec 2026). Built-in
+  // plans take the live CRM `original_price` (the build-time synced price in
+  // src/config/pricing.ts is the fallback); CRM sale prices and "LIMITED TIME"
+  // badges stay ignored for them (owner decision, 28 Nov 2026).
   const effectivePlans: DisplayPlan[] = basePlans.map((plan) => {
-    if (plan.planKey) return plan;
+    if (plan.planKey) {
+      const live = overrides[PLANS[plan.planKey].tierKey]?.original_price;
+      if (live == null || !Number.isFinite(live) || live <= 0 || live === plan.priceValue) return plan;
+      return { ...plan, price: formatUsd(live), priceValue: live, priceMad: usdToMad(live) };
+    }
     const ov = overrides[plan.tierKey ?? PLAN_TIER_KEY[plan.name]];
     if (!ov) return plan;
     // Enterprise stays contact-only: never change its number, badge only.

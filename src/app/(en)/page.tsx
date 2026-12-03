@@ -6,25 +6,31 @@ import Hero from "@/components/home/Hero";
 import TrustStrip from "@/components/home/TrustStrip";
 import ServicesGrid from "@/components/home/ServicesGrid";
 import FeaturedWork from "@/components/home/FeaturedWork";
+import Industries from "@/components/home/Industries";
 import Process from "@/components/home/Process";
-import GrowthChart from "@/components/home/GrowthChart";
-import PricingPreview from "@/components/home/PricingPreview";
+import WhyUs from "@/components/home/WhyUs";
 import Testimonials from "@/components/home/Testimonials";
 import HomeFAQ from "@/components/home/HomeFAQ";
 import FinalCTA from "@/components/home/FinalCTA";
+import InlineCTA from "@/components/home/InlineCTA";
 import { getLandingSeo, getPortfolioList, type PortfolioItem } from "@/lib/crm-content";
-import { pageGraphJson, webPageNode } from "@/lib/schema";
+import { faqNode, pageGraphJson, webPageNode } from "@/lib/schema";
 import { HOME_DESCRIPTION } from "@/config/site";
-import { HERO, FEATURED_WORK_SLUGS } from "@/config/home";
+import { FEATURED_WORK_SLUGS, HOME_FAQ } from "@/config/home";
 
-// Homepage — 9 sections, simple and fast (Step 5 rebuild):
-//  1 Hero · 2 Trust strip · 3 Services · 4 Featured work · 5 Process ·
-//  6 Pricing preview (#pricing) · 7 Testimonials (real quotes only) ·
-//  8 FAQ · 9 Final CTA + contact form (#contact) · footer.
-// Moved off the homepage: industry sectors (navbar mega-menu + /fr/solutions),
-// audiences / why-choose-us (/about/*), CRM templates and the full plan list
-// (/pricing), newsletter (footer), the bilingual showcase
-// (/multilingual-website-design).
+// Homepage — 9 sections (conversion upgrade, Phase 2). Content: config/home.ts.
+//  1 Hero + quote form (#contact — target of every "Get a quote" link)
+//  2 Proof strip (tech + checkable facts; TODO(proof): client logos)
+//  3 What we build (6 cards) → small CTA
+//  4 Selected work (concepts labelled "Concept") → small CTA
+//  5 Industries we know
+//  6 How we work (5 steps) → small CTA
+//  7 Why Digital Studio LF
+//  8 FAQ (+ FAQPage schema)
+//  9 Final call-to-action band
+// Real client testimonials render between 7 and 8 once they exist
+// (config/testimonials.ts); until then that component renders nothing.
+// Pricing lives on /pricing (service cards show the CRM "from" prices).
 
 // Brand-first title, pinned here (not CRM-editable). Canonical/noindex still
 // come from the CRM.
@@ -56,22 +62,27 @@ function pick(items: PortfolioItem[], slugs: string[], n: number): PortfolioItem
 export default async function Home() {
   const { items } = await getPortfolioList("limit=50");
   const featured = pick(items, FEATURED_WORK_SLUGS, 3);
-  const mockups = pick(items, HERO.mockupSlugs, 2);
 
-  const graph = pageGraphJson(webPageNode({ path: "", name: HOME_TITLE, description: HOME_DESCRIPTION }));
+  const graph = pageGraphJson(
+    webPageNode({ path: "", name: HOME_TITLE, description: HOME_DESCRIPTION }),
+    faqNode(HOME_FAQ, ""),
+  );
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
       <Navbar />
       <main id="main" className="relative z-10">
-        <Hero mockups={mockups} />
+        <Hero />
         <TrustStrip />
         <ServicesGrid />
+        <InlineCTA location="after_services" />
         <FeaturedWork items={featured} />
-        <GrowthChart />
+        <InlineCTA location="after_work" text="Want something like this for your business?" />
+        <Industries />
         <Process />
-        <PricingPreview />
+        <InlineCTA location="after_process" text="Ready for step 1?" />
+        <WhyUs />
         <Testimonials />
         <HomeFAQ />
         <FinalCTA />

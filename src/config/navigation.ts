@@ -85,6 +85,9 @@ const INDUSTRIES_EN: NavLinkItem[] = [
   { label: "Travel agencies", href: "/services/crm-for-travel-agencies" },
   { label: "Clinics & dentists", href: "/services/medical-websites" },
   { label: "Law firms", href: "/services/law-firm-websites" },
+  { label: "Spas & hammams", href: "/services/spa-hammam-websites" },
+  { label: "Gyms & fitness", href: "/services/gym-fitness-websites" },
+  { label: "Schools & training", href: "/services/educational-websites" },
 ];
 
 function industries(locale: Locale): NavLinkItem[] {
@@ -159,7 +162,7 @@ export function navModel(locale: Locale): NavModel {
         ]
       : [
           { label: copy.work, href: "/portfolio" },
-          { label: copy.pricing, href: "/#pricing" },
+          { label: copy.pricing, href: "/pricing" },
           { label: copy.about, href: "/about" },
           { label: copy.blog, href: "/blog" },
         ],

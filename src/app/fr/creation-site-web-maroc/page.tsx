@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { TIMELINE } from "@/config/pricing";
+import { madFrOf, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création Site Web Maroc — Agence Web",
@@ -58,7 +58,7 @@ const faqSchema = {
       name: "Combien coûte la création d'un site web au Maroc ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à 2 500 MAD. Un site vitrine professionnel de 5 à 8 pages démarre à 7 000 MAD. Un site e-commerce démarre à 7 000 MAD et un CRM sur mesure à 25 000 MAD. Contactez-nous pour un devis gratuit adapté à votre projet.",
+        text: `Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à ${madFrOf("landing")}. Un site vitrine professionnel de 5 à 8 pages démarre à ${madFrOf("website")}. Un site e-commerce démarre à ${madFrOf("website")} et un CRM sur mesure à ${madFrOf("crm")}. Contactez-nous pour un devis gratuit adapté à votre projet.`,
       },
     },
     {
@@ -100,7 +100,7 @@ const services = [
 const faqs = [
   {
     q: "Combien coûte la création d'un site web au Maroc ?",
-    a: "Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à 2 500 MAD. Un site vitrine professionnel de 5 à 8 pages démarre à 7 000 MAD. Un site e-commerce démarre à 7 000 MAD et un CRM sur mesure à 25 000 MAD. Contactez-nous pour un devis gratuit adapté à votre projet.",
+    a: `Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à ${madFrOf("landing")}. Un site vitrine professionnel de 5 à 8 pages démarre à ${madFrOf("website")}. Un site e-commerce démarre à ${madFrOf("website")} et un CRM sur mesure à ${madFrOf("crm")}. Contactez-nous pour un devis gratuit adapté à votre projet.`,
   },
   {
     q: "Faites-vous des sites web en français pour les entreprises marocaines ?",

@@ -14,9 +14,9 @@ export default function FeaturedWork({ items }: { items: PortfolioItem[] }) {
       <div className="container-site">
         <SectionHeader
           id="work-title"
-          eyebrow="Featured work"
-          title="Recent projects"
-          intro="Websites and booking platforms designed and built by our studio."
+          eyebrow="Selected work"
+          title="Selected work"
+          intro="Websites and booking platforms designed and built by our studio. Projects marked Concept were built to show what we do, not for a client."
           link={{ label: "View all projects", href: "/portfolio" }}
         />
         <ul className="grid md:grid-cols-3 gap-6">
@@ -40,7 +40,7 @@ export default function FeaturedWork({ items }: { items: PortfolioItem[] }) {
                   <div className="p-6 flex flex-col flex-1">
                     <p className="text-sm text-white/65 mb-1">
                       {type}
-                      {isConceptProject(p) && <span className="text-white/55"> · Concept project</span>}
+                      {isConceptProject(p) && <span className="ml-2 rounded border border-white/25 px-1.5 py-0.5 text-xs font-semibold text-white/80">Concept</span>}
                     </p>
                     <h3 className="font-display font-bold text-xl mb-4">{p.title}</h3>
                     <ul className="mt-auto flex flex-wrap gap-2">

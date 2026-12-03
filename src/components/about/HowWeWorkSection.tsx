@@ -198,7 +198,7 @@ export default function HowWeWorkSection() {
                 {
                   num: "04",
                   title: "Launch & support",
-                  desc: "We deliver, launch, and support you for 30 days. Optional ongoing maintenance plans available.",
+                  desc: "We deliver, launch, and support you for 30 days. Later changes are quoted when you need them.",
                 },
               ].map((step) => (
                 <motion.div key={step.num} variants={fadeUp} className="flex flex-col">

@@ -12,11 +12,12 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
+import { usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Remote Web Developer for Startups",
   description:
-    "Hire a remote web developer for your startup: MVPs, landing pages, dashboards & SaaS interfaces delivered fast. Trusted by founders worldwide.",
+    "Hire a remote web developer for your startup: MVPs, landing pages, dashboards & SaaS interfaces delivered fast, at a fixed price.",
   alternates: { canonical: "/web-developer-for-startups" },
   openGraph: {
     locale: "en_US",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Remote Web Developer for Startups | Digital Studio LF",
     description:
-      "Hire a remote web developer for your startup. MVPs, dashboards, and SaaS interfaces delivered fast. Trusted by founders worldwide.",
+      "Hire a remote web developer for your startup. MVPs, dashboards, and SaaS interfaces delivered fast, at a fixed price.",
     url: "https://digitalstudiolf.online/web-developer-for-startups",
   },
 };
@@ -101,7 +102,7 @@ const faqSchema = {
       name: "How much does startup web development cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A landing page + sign-up flow starts around $800–$1,500. A full MVP with dashboard and user authentication typically falls in the $2,000–$6,000 range depending on complexity. We quote based on scope, not hourly guesswork.",
+        text: `A landing page starts at ${usdOf("landing")} and a dashboard with user accounts at ${usdOf("dashboard")}. The final price depends on scope and is fixed in writing before we start, not billed by the hour.`,
       },
     },
   ],
@@ -131,7 +132,7 @@ const faqs = [
   },
   {
     q: "How much does startup web development cost?",
-    a: "A landing page + sign-up flow starts around $800–$1,500. A full MVP with dashboard and user authentication typically falls in the $2,000–$6,000 range depending on complexity. We quote based on scope, not hourly guesswork.",
+    a: `A landing page starts at ${usdOf("landing")} and a dashboard with user accounts at ${usdOf("dashboard")}. The final price depends on scope and is fixed in writing before we start, not billed by the hour.`,
   },
 ];
 

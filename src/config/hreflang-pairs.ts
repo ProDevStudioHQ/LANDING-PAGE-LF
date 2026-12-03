@@ -17,6 +17,13 @@ const EN_TO_FR: Record<string, string> = {
   "/web-design-marrakech": "/fr/agence-web-marrakech",
   "/services/real-estate-websites": "/fr/solutions/site-web-agence-immobiliere-maroc",
   "/services/hotel-riad-websites": "/fr/solutions/site-web-riad-marrakech",
+  // Industry pages (SOP Phase 3): same industry, same offer in each language.
+  "/services/medical-websites": "/fr/solutions/site-web-dentiste-maroc",
+  "/services/restaurant-websites": "/fr/solutions/site-web-restaurant-marrakech",
+  "/services/spa-hammam-websites": "/fr/solutions/site-web-spa-marrakech",
+  "/services/gym-fitness-websites": "/fr/solutions/site-web-salle-de-sport-maroc",
+  "/services/law-firm-websites": "/fr/solutions/site-web-avocat-maroc",
+  "/services/educational-websites": "/fr/solutions/site-web-ecole-maroc",
   // The contact page in each language: same purpose (reach the studio), the
   // French one written for the Moroccan market. Hreflang pairs equivalent
   // pages, not word-for-word translations (SEO audit, 29 Nov 2026).

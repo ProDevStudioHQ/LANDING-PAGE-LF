@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { pageGraphJson, webPageNode, breadcrumbId, faqId, faqNode } from "@/lib/schema";
+import HeroQuoteForm from "@/components/home/HeroQuoteForm";
+import { CityIndustries, CityMeetings } from "@/components/city/CityBlocks";
+import { pageGraphJson, webPageNode, breadcrumbId, faqId, faqNode, serviceNode } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { PLANS, TIMELINE } from "@/config/pricing";
+import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Agence Web à Marrakech — Sites & CRM",
   description:
-    "Agence web à Marrakech : création de sites professionnels pour riads, hôtels, restaurants et PME. Résultats rapides, prix compétitifs. Devis gratuit.",
+    "Agence web à Marrakech : sites pour riads, restaurants, spas, cliniques et PME. Prix fixe par écrit, rendez-vous sur place. Devis gratuit sous 24 h.",
   alternates: {
     // Paired with /web-design-marrakech (seo-fixes-2026-10). The city intent
     // ("agence web marrakech" / "web design marrakech") now has its own page in
@@ -54,21 +56,16 @@ const breadcrumbSchema = {
   ],
 };
 
-const clientTypes = [
-  { icon: "🏨", label: "Riads & Hôtels Boutique", desc: "Sites de réservation directe, galeries photo, disponibilités en temps réel." },
-  { icon: "✈️", label: "Agences de Voyage", desc: "Sites vitrines professionnels, systèmes de gestion de circuits et de clients." },
-  { icon: "🍽️", label: "Restaurants & Cafés", desc: "Menus en ligne, réservations de table, présence Google optimisée." },
-  { icon: "🏢", label: "PME & Commerces", desc: "Sites vitrines, landing pages commerciales, systèmes de gestion internes." },
-  { icon: "🛍️", label: "Artisanat & E-commerce", desc: "Boutiques en ligne pour vendre vos produits locaux à l'international." },
-  { icon: "🏠", label: "Immobilier", desc: "Sites d'annonces, portails de contact, systèmes de gestion de biens." },
-];
-
 // One list feeds both the visible FAQ and the FAQPage schema, so the two can
 // never say different things (Google requires the markup to match the page).
 const faqs = [
   {
     q: "Vous êtes vraiment basés à Marrakech ?",
-    a: "Oui, Digital Studio LF est une agence web basée à Marrakech. Nous travaillons principalement avec des entreprises de la région Marrakech-Safi, mais aussi avec des clients dans tout le Maroc et à l'international.",
+    a: "Oui, Digital Studio LF est une agence web basée à Marrakech. Nous travaillons avec des entreprises de Marrakech et de la région, ailleurs au Maroc et à l'international.",
+  },
+  {
+    q: "Peut-on se rencontrer en personne ?",
+    a: "Oui, à Marrakech. On peut se voir dans votre établissement pour le premier rendez-vous et les validations importantes. En dehors de Marrakech, les mêmes étapes se font en visio et sur WhatsApp.",
   },
   {
     q: "Quels types de sites web créez-vous à Marrakech ?",
@@ -76,7 +73,7 @@ const faqs = [
   },
   {
     q: "Combien coûte un site web à Marrakech ?",
-    a: "Une landing page démarre à 2 500 MAD (250 $), un site vitrine complet à 7 000 MAD (700 $) et un dashboard sur mesure à 12 000 MAD (1 200 $). Pour un riad, comptez entre 2 500 et 12 000 MAD selon les fonctionnalités : un système de réservation avec paiement en ligne démarre à 7 000 MAD. Le prix est fixé par écrit avant le début du projet.",
+    a: `Une landing page démarre à ${madFrOf("landing")} (${usdFrOf("landing")}), un site vitrine complet à ${madFrOf("website")} (${usdFrOf("website")}) et un dashboard sur mesure à ${madFrOf("dashboard")} (${usdFrOf("dashboard")}). Pour un riad, comptez entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")} selon les fonctionnalités : un système de réservation avec paiement en ligne démarre à ${madFrOf("website")}. Le prix est fixé par écrit avant le début du projet.`,
   },
   {
     q: "Combien de temps faut-il pour créer un site web ?",
@@ -90,12 +87,30 @@ const faqs = [
     q: "Le nom de domaine et l'hébergement sont-ils à mon nom ?",
     a: "Oui. Le domaine, l'hébergement et le code vous appartiennent. Nous vous remettons tous les accès à la livraison, sans abonnement obligatoire.",
   },
+  {
+    q: "M'aidez-vous avec ma fiche Google Business Profile ?",
+    a: "Oui. À la mise en ligne, nous vous aidons à créer ou mettre à jour votre fiche pour que le nom, les horaires, l'adresse et le lien correspondent au site. C'est cette fiche qui apparaît sur Google Maps quand on cherche à Marrakech.",
+  },
 ];
 
 const faqSchema = faqNode(
   faqs.map((f) => ({ question: f.q, answer: f.a })),
   PATH
 );
+
+const serviceSchema = serviceNode({
+  name: "Agence web à Marrakech",
+  serviceType: "Création de sites web",
+  description:
+    "Création de sites web sur mesure pour les entreprises de Marrakech, en français, anglais et arabe.",
+  path: PATH,
+  price: PLANS.landing.fromUsd != null ? String(PLANS.landing.fromUsd) : null,
+  keywords: ["agence web Marrakech", "création site web Marrakech", "site internet Marrakech"],
+  areaServed: [
+    { "@type": "City", name: "Marrakech" },
+    { "@type": "AdministrativeArea", name: "Marrakech-Safi" },
+  ],
+});
 
 // Sections merged from the retired post
 // /blog/agence-web-marrakech-top-selection-et-services (seo-fixes-2026-10).
@@ -110,7 +125,7 @@ const services = [
 
 const checklist = [
   "Le devis détaille chaque livrable, le prix et le délai.",
-  "Le portfolio montre de vrais projets, consultables en ligne.",
+  "Le portfolio montre des projets consultables en ligne et dit clairement lesquels sont des concepts.",
   "L'agence explique sa méthode de référencement (SEO).",
   "Le site est pensé d'abord pour le mobile.",
   "Le domaine et l'hébergement restent à votre nom.",
@@ -132,17 +147,19 @@ export default function AgenceWebMarrakechPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, serviceSchema, faqSchema) }}
       />
       <Navbar />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
-        <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-          <nav className="text-sm text-white/60 mb-8 flex justify-center gap-2">
+        <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <nav className="text-sm text-white/60 mb-8 flex gap-2" aria-label="Fil d'Ariane">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <span>/</span>
             <span className="text-white/70">Agence Web Marrakech</span>
           </nav>
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] items-center">
+          <div className="text-center lg:text-left">
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Développeur Web — Marrakech
           </span>
@@ -150,16 +167,16 @@ export default function AgenceWebMarrakechPage() {
             Agence Web{" "}
             <span className="gradient-text">Marrakech</span>
           </h1>
-          <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
+          <p className="text-white/70 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-4 leading-relaxed">
             Création de sites web professionnels à Marrakech. Riads, hôtels, restaurants, agences de voyage — nous construisons des sites qui attirent des clients et génèrent des réservations.
           </p>
-          <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
-            Basés à Marrakech. Support en français, anglais et arabe. Devis gratuit sous 24h.
+          <p className="text-white/70 text-base max-w-xl mx-auto lg:mx-0 mb-10">
+            Basés à Marrakech : rendez-vous sur place, ou en visio ailleurs. Support en français, anglais et arabe. Devis gratuit sous 24 h.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link
-              href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              href="#contact"
+              className="lg:hidden inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
             >
               Demander un Devis
             </Link>
@@ -170,19 +187,24 @@ export default function AgenceWebMarrakechPage() {
               Création Site Web Maroc →
             </Link>
           </div>
+          </div>
+          <div className="mx-auto w-full max-w-[560px]">
+            <HeroQuoteForm locale="fr" formId="city-marrakech" />
+          </div>
+          </div>
         </section>
 
         {/* Intro text */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
             <h2 className="text-2xl sm:text-3xl font-black mb-4">
-              L&apos;Agence Web de Référence à Marrakech
+              Une agence web basée à Marrakech
             </h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Marrakech est une ville où le numérique compte énormément. Les touristes cherchent des riads sur Google, les restaurants sur TripAdvisor, les guides sur Instagram. Les entreprises locales qui n&apos;ont pas de présence en ligne solide laissent des clients — et des revenus — sur la table.
             </p>
             <p className="text-white/60 leading-relaxed mb-4">
-              Digital Studio LF est une agence web basée à Marrakech. Nous créons des sites web rapides, beaux, et optimisés pour le référencement local. Nos clients apparaissent dans les résultats de recherche Google pour les requêtes en français, anglais, et arabe — et convertissent leurs visiteurs en réservations et en clients.
+              Digital Studio LF est une agence web basée à Marrakech. Nous créons des sites web rapides et optimisés pour le référencement local, pensés pour être trouvés sur les recherches en français, en anglais et en arabe, et pour transformer les visites en réservations et en demandes de devis.
             </p>
             <p className="text-white/60 leading-relaxed">
               Chaque projet est développé sur mesure. Pas de templates. Pas de plateformes limitantes. Vous obtenez un site que vous possédez entièrement, hébergeable où vous voulez, modifiable sans dépendance.
@@ -193,21 +215,19 @@ export default function AgenceWebMarrakechPage() {
         {/* Client types */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
-            Nous Travaillons avec Tous les Secteurs de Marrakech
+            Les secteurs que nous connaissons à Marrakech
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
             De l&apos;artisanat au tourisme, de l&apos;immobilier à la restauration — votre secteur d&apos;activité détermine notre approche.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {clientTypes.map((c) => (
-              <div key={c.label} className="glass rounded-xl p-6 border border-white/10 hover:border-primary/20 transition duration-300">
-                <div className="text-3xl mb-4">{c.icon}</div>
-                <h3 className="text-lg font-bold mb-2">{c.label}</h3>
-                <p className="text-white/50 text-sm leading-relaxed">{c.desc}</p>
-              </div>
-            ))}
-          </div>
+          <CityIndustries locale="fr" />
+          <p className="text-white/60 text-sm mt-8 text-center">
+            Artisanat et produits marocains vendus au Maroc et à l&apos;étranger :{" "}
+            <Link href="/fr/solutions/site-web-artisan-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">site web pour artisan</Link>.
+          </p>
         </section>
+
+        <CityMeetings locale="fr" />
 
         {/* Differentiators */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
@@ -269,7 +289,7 @@ export default function AgenceWebMarrakechPage() {
           <p className="text-white/60 leading-relaxed">
             Préparez un court brief (activité, clientèle, langues, fonctionnalités, budget) et comparez deux ou trois
             propositions. Notre guide détaille{" "}
-            <Link href="/blog/meilleure-agence-web-design-2026-choisir-le-bon-partenaire" className="text-primary-soft hover:underline">
+            <Link href="/blog/meilleure-agence-web-design-2026-choisir-le-bon-partenaire" className="text-primary-soft underline underline-offset-2 hover:text-white">
               comment choisir une agence web
             </Link>{" "}
             et les erreurs à éviter.
@@ -288,7 +308,7 @@ export default function AgenceWebMarrakechPage() {
             Nous vous aidons aussi à configurer votre fiche Google Business Profile, l&apos;outil le plus important
             pour apparaître dans la carte Google quand un client cherche une agence près de chez lui. Pour aller plus
             loin, lisez notre{" "}
-            <Link href="/blog/creation-site-web-marrakech-guide-complet" className="text-primary-soft hover:underline">
+            <Link href="/blog/creation-site-web-marrakech-guide-complet" className="text-primary-soft underline underline-offset-2 hover:text-white">
               guide complet de la création de site web à Marrakech
             </Link>.
           </p>
@@ -299,9 +319,9 @@ export default function AgenceWebMarrakechPage() {
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
             <h2 className="text-3xl font-black mb-4">Combien Coûte un Site Web à Marrakech ?</h2>
             <p className="text-white/60 leading-relaxed mb-4">
-              Nos tarifs démarrent à <strong className="text-white">2 500 MAD</strong> pour une landing page,{" "}
-              <strong className="text-white">7 000 MAD</strong> pour un site vitrine complet et{" "}
-              <strong className="text-white">12 000 MAD</strong> pour un dashboard sur mesure. Le prix final dépend de :
+              Nos tarifs démarrent à <strong className="text-white">{madFrOf("landing")}</strong> pour une landing page,{" "}
+              <strong className="text-white">{madFrOf("website")}</strong> pour un site vitrine complet et{" "}
+              <strong className="text-white">{madFrOf("dashboard")}</strong> pour un dashboard sur mesure. Le prix final dépend de :
             </p>
             <ul className="list-disc pl-6 space-y-1 text-white/60 text-sm mb-6">
               {priceFactors.map((f) => (
@@ -310,7 +330,7 @@ export default function AgenceWebMarrakechPage() {
             </ul>
             <p className="text-white/60 leading-relaxed">
               Le prix est fixé par écrit avant de commencer. Consultez notre{" "}
-              <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
+              <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">
                 guide des prix de création de site web au Maroc
               </Link>{" "}
               pour le détail par type de projet.
