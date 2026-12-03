@@ -144,7 +144,7 @@ export default function ProjectQuoteForm() {
     "w-full min-h-12 px-4 py-3 rounded-xl bg-white/[0.05] border text-white placeholder:text-white/50 focus:outline-none focus:border-primary-soft focus:bg-white/[0.07] transition-colors";
   const border = (k?: Key) => (k && errors[k] ? "border-red-400" : "border-white/15");
   const labelCls = "block text-sm font-medium text-white/85 mb-2";
-  const optional = <span className="text-white/45 font-normal"> (optional)</span>;
+  const optional = <span className="text-white/60 font-normal"> (optional)</span>;
   const required = <span className="text-red-300" aria-hidden="true"> *</span>;
   const err = (k: Key) =>
     errors[k] ? (

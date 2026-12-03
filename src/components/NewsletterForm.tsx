@@ -8,8 +8,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Small footer newsletter field (posts to the one lead pipeline). Honeypot
 // field "website" is ignored by people and silently drops bots server-side.
 const COPY = {
-  en: { label: "Monthly tips, no spam", invalid: "Enter a valid email.", ok: "Thanks, you're subscribed.", err: "Something went wrong. Try again.", btn: "Subscribe" },
-  fr: { label: "Conseils mensuels, sans spam", invalid: "Indiquez un e-mail valide.", ok: "Merci, vous êtes inscrit.", err: "Une erreur est survenue. Réessayez.", btn: "S'inscrire" },
+  en: { label: "Email for monthly web tips", invalid: "Enter a valid email.", ok: "Thanks, you're subscribed.", err: "Something went wrong. Try again.", btn: "Subscribe" },
+  fr: { label: "E-mail pour les conseils mensuels", invalid: "Indiquez un e-mail valide.", ok: "Merci, vous êtes inscrit.", err: "Une erreur est survenue. Réessayez.", btn: "S'inscrire" },
 };
 
 export default function NewsletterForm({ locale = "en" }: { locale?: "en" | "fr" }) {
@@ -57,7 +57,7 @@ export default function NewsletterForm({ locale = "en" }: { locale?: "en" | "fr"
       <div aria-hidden="true" className="hp-field">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label htmlFor="footer-newsletter-email" className="block text-sm font-semibold text-white mb-1">
+      <label htmlFor="footer-newsletter-email" className="sr-only">
         {c.label}
       </label>
       <div className="flex gap-2">
