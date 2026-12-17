@@ -10,6 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import type { NavLinkItem, NavModel } from "@/config/navigation";
 import { SERVICE_ICONS } from "@/config/service-icons-map";
+import type { CrmBanner } from "@/lib/crm-banner";
 import { toneStyle } from "@/config/tones";
 import { LOCALES, PUBLISHED_LOCALES, localeOf, type Locale } from "@/config/i18n";
 import { hreflangFor } from "@/config/hreflang-pairs";
@@ -47,12 +48,12 @@ function LinkLabel({ item }: { item: NavLinkItem }) {
   );
 }
 
-export default function NavbarClient({ models }: { models: Record<"en" | "fr", NavModel> }) {
+export default function NavbarClient({ models, promo = null }: { models: Record<"en" | "fr", NavModel>; promo?: CrmBanner | null }) {
   const pathname = usePathname() || "/";
   const locale = localeOf(pathname);
   const nav = models[locale === "fr" ? "fr" : "en"];
   const copy = nav.copy;
-  const hasBar = isAnnouncementActive(ANNOUNCEMENT);
+  const hasBar = Boolean(promo) || isAnnouncementActive(ANNOUNCEMENT);
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -166,7 +167,7 @@ export default function NavbarClient({ models }: { models: Record<"en" | "fr", N
       >
         {locale === "fr" ? "Aller au contenu" : "Skip to content"}
       </a>
-      {hasBar && <AnnouncementBar locale={locale === "fr" ? "fr" : "en"} />}
+      {hasBar && <AnnouncementBar locale={locale === "fr" ? "fr" : "en"} promo={promo} />}
 
       <nav aria-label={locale === "fr" ? "Navigation principale" : "Main"} className="relative">
         {/* Glass background: opacity animates on scroll (no layout change). */}

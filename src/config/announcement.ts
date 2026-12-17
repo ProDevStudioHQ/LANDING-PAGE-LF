@@ -43,10 +43,13 @@ export function isAnnouncementActive(a: Announcement | null, now = new Date()): 
 export const ANNOUNCEMENT_STORAGE_KEY = "dslf_announcement_dismissed";
 
 /** Inline pre-paint script (root layout <head>): hides the bar before first
- *  paint for visitors who already closed this announcement id. */
-export function announcementDismissScript(): string {
-  if (!ANNOUNCEMENT) return "";
-  const id = JSON.stringify(ANNOUNCEMENT.id);
+ *  paint for visitors who already closed this announcement id. While a CRM
+ *  promotion banner shows, its id (promo-<n>) is the one checked, so closing
+ *  the usual bar never hides a new promotion. */
+export function announcementDismissScript(promoId?: string | null): string {
+  const current = promoId || ANNOUNCEMENT?.id;
+  if (!current) return "";
+  const id = JSON.stringify(current);
   const key = JSON.stringify(ANNOUNCEMENT_STORAGE_KEY);
   return `try{if(localStorage.getItem(${key})===${id})document.documentElement.setAttribute("data-ann-dismissed","")}catch(e){}`;
 }

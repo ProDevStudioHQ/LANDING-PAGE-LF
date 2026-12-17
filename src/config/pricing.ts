@@ -8,8 +8,8 @@
 // come from src/config/crm-prices.json, which `npm run prices:sync` (and every
 // build) refreshes from the CRM's /api/public/pricing/tiers `original_price`.
 // The numbers in FALLBACK_USD are used only if that file has no value.
-// CRM sale prices and "LIMITED TIME" badges stay ignored (owner, 28 Nov 2026);
-// a real, dated promotion goes in `PROMOTION` below — nowhere else.
+// CRM promotions (sale price + badge + banner) show on the site since the
+// owner decision of 17 Dec 2026 (src/lib/pricing-tiers.ts, src/lib/crm-banner.ts).
 // ─────────────────────────────────────────────────────────────────────────
 
 import crmPrices from "./crm-prices.json";

@@ -76,10 +76,10 @@ export async function POST(req: Request) {
       if (slug) revalidatePath(`/shop/${slug}`);
       break;
     case "landing":
-      // Homepage copy / SEO / FAQ / settings changed in the CRM Landing Page Brain.
-      revalidatePath("/");
-      revalidatePath("/services");
-      revalidatePath("/contact");
+      // Homepage copy / SEO / FAQ / settings (Landing Page Brain), the service
+      // cards, a plan price or a promotion changed in the CRM. A promotion's
+      // banner sits on every page, so the whole site is marked stale.
+      revalidatePath("/", "layout");
       break;
     default:
       return NextResponse.json({ error: "Unknown type" }, { status: 400 });

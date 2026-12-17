@@ -7,6 +7,7 @@ import MobileMotionGate from "@/components/MobileMotionGate";
 import ChatWidget from "@/components/ChatWidget";
 import { baseGraphJson } from "@/lib/schema";
 import { announcementDismissScript } from "@/config/announcement";
+import { getCrmBanner } from "@/lib/crm-banner";
 import { fontVariables } from "@/lib/fonts";
 import { LOCALES, type Locale } from "@/config/i18n";
 
@@ -28,7 +29,7 @@ import { LOCALES, type Locale } from "@/config/i18n";
 // Navigating between the English and French root layouts is a full page load
 // (Next.js behaviour across root layouts); navigation within a language is
 // unchanged.
-export default function RootShell({
+export default async function RootShell({
   locale,
   children,
 }: {
@@ -50,7 +51,7 @@ export default function RootShell({
 
         {/* Hides the announcement bar before first paint for visitors who
             already closed it (no flash, no layout shift). */}
-        <script dangerouslySetInnerHTML={{ __html: announcementDismissScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: announcementDismissScript((await getCrmBanner())?.id) }} />
 
         {/* Preconnect to third-party origins contacted early */}
         <link rel="preconnect" href="https://crm.digitalstudiolf.online" crossOrigin="anonymous" />

@@ -3,19 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { ANNOUNCEMENT, ANNOUNCEMENT_STORAGE_KEY, isAnnouncementActive } from "@/config/announcement";
+import { ANNOUNCEMENT, ANNOUNCEMENT_STORAGE_KEY, isAnnouncementActive, type AnnouncementMessage } from "@/config/announcement";
+import type { CrmBanner } from "@/lib/crm-banner";
 
-// Top announcement bar (max 40px, brand gradient). Content: src/config/announcement.ts.
+// Top announcement bar (max 40px, brand gradient). Content: src/config/announcement.ts,
+// led by the active CRM promotion's banner (Promotions → "Show a banner") when there is one.
 // Dismissal is remembered in localStorage per announcement id. A pre-paint
 // script in the root layout (announcementDismissScript, config/announcement.ts) hides it before first
 // paint for visitors who already closed it, so there is no flash/layout shift.
 
-export default function AnnouncementBar({ locale }: { locale: "en" | "fr" }) {
+export default function AnnouncementBar({ locale, promo = null }: { locale: "en" | "fr"; promo?: CrmBanner | null }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const ann = isAnnouncementActive(ANNOUNCEMENT) ? ANNOUNCEMENT : null;
-  const messages = ann ? ann.messages[locale] : [];
+  const builtIn = isAnnouncementActive(ANNOUNCEMENT) ? ANNOUNCEMENT : null;
+  const promoMessage: AnnouncementMessage | null = promo
+    ? locale === "fr"
+      ? { text: promo.text, linkLabel: "Voir les prix", href: "/fr/prix-creation-site-web-maroc" }
+      : { text: promo.text, linkLabel: "See prices", href: "/pricing" }
+    : null;
+  // Dismissal is remembered per id: a promotion has its own (promo-<n>).
+  const ann = promo ? { id: promo.id } : builtIn;
+  const messages = [...(promoMessage ? [promoMessage] : []), ...(builtIn ? builtIn.messages[locale] : [])];
 
   useEffect(() => {
     if (messages.length < 2 || paused) return;
