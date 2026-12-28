@@ -12,22 +12,21 @@ import WhyUs from "@/components/home/WhyUs";
 import Testimonials from "@/components/home/Testimonials";
 import HomeFAQ from "@/components/home/HomeFAQ";
 import FinalCTA from "@/components/home/FinalCTA";
-import InlineCTA from "@/components/home/InlineCTA";
 import { getLandingSeo, getPortfolioList, type PortfolioItem } from "@/lib/crm-content";
 import { faqNode, pageGraphJson, webPageNode } from "@/lib/schema";
 import { HOME_DESCRIPTION } from "@/config/site";
 import { FEATURED_WORK_SLUGS, HOME_FAQ } from "@/config/home";
 
 // Homepage — 9 sections (conversion upgrade, Phase 2). Content: config/home.ts.
-//  1 Hero + quote form (#contact — target of every "Get a quote" link)
+//  1 Hero + contact card (#contact, target of every "Get a quote" link)
 //  2 Proof strip (tech + checkable facts; TODO(proof): client logos)
-//  3 What we build (6 cards) → small CTA
-//  4 Selected work (concepts labelled "Concept") → small CTA
+//  3 What we build (cards from the CRM)
+//  4 Selected work (concepts labelled "Concept")
 //  5 Industries we know
-//  6 How we work (5 steps) → small CTA
+//  6 How we work (5 steps)
 //  7 Why Digital Studio LF
 //  8 FAQ (+ FAQPage schema)
-//  9 Final call-to-action band
+//  9 Closing call to action
 // Real client testimonials render between 7 and 8 once they exist
 // (config/testimonials.ts); until then that component renders nothing.
 // Pricing lives on /pricing (service cards show the CRM "from" prices).
@@ -76,12 +75,9 @@ export default async function Home() {
         <Hero />
         <TrustStrip />
         <ServicesGrid />
-        <InlineCTA location="after_services" />
         <FeaturedWork items={featured} />
-        <InlineCTA location="after_work" text="Want something like this for your business?" />
         <Industries />
         <Process />
-        <InlineCTA location="after_process" text="Ready for step 1?" />
         <WhyUs />
         <Testimonials />
         <HomeFAQ />

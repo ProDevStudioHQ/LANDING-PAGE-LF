@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AboutSubHero, AboutCta } from "@/components/about/shared";
 import GlobalClientsSection from "@/components/about/GlobalClientsSection";
+import AboutDetails from "@/components/about/AboutDetails";
 import { aboutPages } from "@/config/about-menu";
 import { aboutSubPageSchema } from "@/lib/about-schema";
 
@@ -34,6 +35,7 @@ export default function GlobalClientsPage() {
       <main id="main" className="bg-ink text-white overflow-x-hidden">
         <AboutSubHero eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
         <GlobalClientsSection />
+        <AboutDetails slug="global-clients" />
         <AboutCta />
       </main>
       <Footer />

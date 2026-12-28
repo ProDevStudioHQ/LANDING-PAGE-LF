@@ -6,13 +6,15 @@ import HeroQuoteForm from "@/components/home/HeroQuoteForm";
 import { CityIndustries, CityMeetings } from "@/components/city/CityBlocks";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId, faqNode, serviceNode } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
+import ProjectExamples from "@/components/ProjectExamples";
+import { TestimonialSlot } from "@/components/ProofCards";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
-  title: "Agence Web à Marrakech — Sites & CRM",
+  title: "Agence Web & Digitale à Marrakech",
   description:
-    "Agence web à Marrakech : sites pour riads, restaurants, spas, cliniques et PME. Prix fixe par écrit, rendez-vous sur place. Devis gratuit sous 24 h.",
+    "Agence web et digitale à Marrakech : sites vitrines, boutiques en ligne, réservation et CRM. Prix fixe par écrit, rendez-vous sur place, devis sous 24 h.",
   alternates: {
     // Paired with /web-design-marrakech (seo-fixes-2026-10). The city intent
     // ("agence web marrakech" / "web design marrakech") now has its own page in
@@ -36,6 +38,9 @@ export const metadata: Metadata = {
 // breadcrumb and FAQ described no page. `inLanguage: "fr"` matters here —
 // the default "en" would have declared these French pages to be English.
 const PATH = "/fr/agence-web-marrakech";
+
+// The project images come from the CRM.
+export const revalidate = 300;
 
 const webPage = webPageNode({
   path: PATH,
@@ -163,8 +168,8 @@ export default function AgenceWebMarrakechPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Développeur Web — Marrakech
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-            Agence Web{" "}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+            Agence web et digitale à{" "}
             <span className="gradient-text">Marrakech</span>
           </h1>
           <p className="text-white/70 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-4 leading-relaxed">
@@ -176,13 +181,13 @@ export default function AgenceWebMarrakechPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link
               href="#contact"
-              className="lg:hidden inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="lg:hidden inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Demander un Devis
             </Link>
             <Link
               href="/fr/creation-site-web-maroc"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               Création Site Web Maroc →
             </Link>
@@ -197,14 +202,14 @@ export default function AgenceWebMarrakechPage() {
         {/* Intro text */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Une agence web basée à Marrakech
             </h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Marrakech est une ville où le numérique compte énormément. Les touristes cherchent des riads sur Google, les restaurants sur TripAdvisor, les guides sur Instagram. Les entreprises locales qui n&apos;ont pas de présence en ligne solide laissent des clients — et des revenus — sur la table.
             </p>
             <p className="text-white/60 leading-relaxed mb-4">
-              Digital Studio LF est une agence web basée à Marrakech. Nous créons des sites web rapides et optimisés pour le référencement local, pensés pour être trouvés sur les recherches en français, en anglais et en arabe, et pour transformer les visites en réservations et en demandes de devis.
+              Digital Studio LF est une agence web et digitale basée à Marrakech. Nous créons des sites web rapides et optimisés pour le référencement local, pensés pour être trouvés sur les recherches en français, en anglais et en arabe, et pour transformer les visites en réservations et en demandes de devis.
             </p>
             <p className="text-white/60 leading-relaxed">
               Chaque projet est développé sur mesure. Pas de templates. Pas de plateformes limitantes. Vous obtenez un site que vous possédez entièrement, hébergeable où vous voulez, modifiable sans dépendance.
@@ -212,9 +217,25 @@ export default function AgenceWebMarrakechPage() {
           </div>
         </section>
 
+        {/* Projects */}
+        <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">Exemples de sites conçus par le studio</h2>
+          <p className="text-white/60 text-center max-w-2xl mx-auto mb-12">
+            Ce sont des projets concepts : conçus et développés par le studio pour montrer notre travail, sans client
+            commanditaire. Chacun a une démo en ligne que vous pouvez tester.
+          </p>
+          <ProjectExamples locale="fr" slugs={["dar-zahra-modern-moroccan-restaurant", "atlas-mountains-adventures", "dar-atlas-immobilier"]} />
+          <p className="text-center text-sm mt-8">
+            <Link href="/portfolio" hrefLang="en" className="text-primary-soft underline underline-offset-2 hover:text-white">Voir toutes nos réalisations (en anglais)</Link>
+          </p>
+          {/* Client reviews: renders nothing until src/config/testimonials.ts
+              has a real one. TODO(owner): add real client reviews there. */}
+          <TestimonialSlot className="mt-12 max-w-3xl mx-auto" />
+        </section>
+
         {/* Client types */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Les secteurs que nous connaissons à Marrakech
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -231,7 +252,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* Differentiators */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-black text-center mb-12">Ce qui Nous Distingue</h2>
+          <h2 className="text-3xl font-extrabold text-center mb-12">Ce qui Nous Distingue</h2>
           <div className="space-y-4">
             {[
               { title: "Connaissance du marché local", desc: "Nous sommes à Marrakech. Nous connaissons les habitudes de recherche de vos clients — en français, en anglais, et en arabe. Votre site sera référencé pour les vraies requêtes de votre marché." },
@@ -254,7 +275,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* Services */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Nos Services d&apos;Agence Web à Marrakech
           </h2>
           <p className="text-white/50 text-center max-w-2xl mx-auto mb-12">
@@ -272,7 +293,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* How to choose */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-black mb-4">Comment Choisir une Agence Web à Marrakech ?</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Comment Choisir une Agence Web à Marrakech ?</h2>
           <p className="text-white/60 leading-relaxed mb-6">
             La bonne agence ne promet pas simplement « un beau site ». Elle pose des questions sur vos offres, vos
             clients, vos concurrents et vos objectifs, puis relie le site à un résultat concret : des réservations,
@@ -298,7 +319,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* Local SEO */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-black mb-4">Création de Site à Marrakech et Référencement Local</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Création de Site à Marrakech et Référencement Local</h2>
           <p className="text-white/60 leading-relaxed mb-4">
             Un site qui n&apos;apparaît pas sur Google ne rapporte rien. C&apos;est pourquoi le référencement est
             prévu dès la conception : une page par service, des titres et descriptions ciblés sur Marrakech, un
@@ -317,7 +338,7 @@ export default function AgenceWebMarrakechPage() {
         {/* Pricing */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-3xl font-black mb-4">Combien Coûte un Site Web à Marrakech ?</h2>
+            <h2 className="text-3xl font-extrabold mb-4">Combien Coûte un Site Web à Marrakech ?</h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Nos tarifs démarrent à <strong className="text-white">{madFrOf("landing")}</strong> pour une landing page,{" "}
               <strong className="text-white">{madFrOf("website")}</strong> pour un site vitrine complet et{" "}
@@ -340,7 +361,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">Questions Fréquentes</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Questions Fréquentes</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">

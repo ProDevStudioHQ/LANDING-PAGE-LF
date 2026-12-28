@@ -49,8 +49,7 @@ export default function AnnouncementBar({ locale, promo = null }: { locale: "en"
 
   return (
     <div
-      className="ann-bar relative h-10 text-white text-[13px] sm:text-sm font-medium"
-      style={{ background: "var(--gradient-cta)" }}
+      className="ann-bar relative h-10 bg-surface text-white text-[13px] sm:text-sm font-medium"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -71,7 +70,7 @@ export default function AnnouncementBar({ locale, promo = null }: { locale: "en"
             <Link
               href={m.href}
               tabIndex={i === index ? 0 : -1}
-              className="shrink-0 font-semibold underline underline-offset-2 decoration-white/60 hover:decoration-white"
+              className="shrink-0 font-semibold text-primary-soft underline-offset-4 hover:underline"
             >
               {m.linkLabel}
               <span aria-hidden="true"> →</span>

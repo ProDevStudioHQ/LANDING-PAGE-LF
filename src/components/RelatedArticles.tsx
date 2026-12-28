@@ -35,7 +35,7 @@ export default async function RelatedArticles({
 
   return (
     <section className="pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-      <h2 className="text-2xl font-black mb-6">{heading}</h2>
+      <h2 className="text-2xl font-extrabold mb-6">{heading}</h2>
       <div className="grid sm:grid-cols-2 gap-4">
         {links.map((l) => (
           <Link

@@ -1,58 +1,43 @@
-import { Fragment } from "react";
 import Button from "@/components/ui/Button";
 import HeroQuoteForm from "@/components/home/HeroQuoteForm";
 import { HERO } from "@/config/home";
+import { whatsappHref } from "@/config/site";
 
-// Section 1 — Hero. Server Component with one client island (the quote form).
-//  - H1 words rise one by one with a CSS animation that uses TRANSFORM ONLY
-//    (never opacity), so the headline is painted immediately and LCP is not
-//    delayed. prefers-reduced-motion turns it off (globals.css).
-//  - Right (below on phones): the short quote form. It is server-rendered, so
-//    it takes its space at first paint (no layout shift) and needs no image.
-//    Portfolio concepts are shown, labelled, in Featured Work below.
+// Section 1 — simple hero: the offer on the left, the contact card on the
+// right. The card is the page's only form and carries id="contact", the target
+// of every "Get a quote" link. The headline is plain static text (LCP).
+// Background: our own 3D render of desert dunes at dusk, purely decorative.
 export default function Hero() {
-  const words = HERO.headline.split(" ");
-
   return (
-    <section data-section="hero" className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24">
-      {/* Background: soft brand blobs + fading grid (decorative). */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="hero-blob hero-blob-a" />
-        <div className="hero-blob hero-blob-b" />
-        <div className="absolute inset-0 bg-grid-60 opacity-60" />
+    <section data-section="hero" className="relative isolate overflow-hidden pt-36 pb-28 md:pt-44 md:pb-40">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 [mask-image:linear-gradient(#000_82%,transparent)]">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/hero/dunes-tall.webp" />
+          <img src="/images/hero/dunes-wide.webp" alt="" width={2560} height={1440} fetchPriority="high" className="h-full w-full object-cover object-bottom" />
+        </picture>
+        <div className="absolute inset-0 bg-black/45 lg:bg-transparent lg:bg-linear-to-r lg:from-black/65 lg:via-black/30 lg:to-transparent" />
       </div>
-
-      <div className="container-site grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
-        <div className="text-center lg:text-left">
-          <p className="tag tag-primary mb-6">{HERO.eyebrow}</p>
-          <h1 className="font-display font-extrabold text-[2.375rem] leading-[1.08] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] lg:leading-[1.06]">
-            {words.map((w, i) => (
-              <Fragment key={i}>
-                <span className="inline-block overflow-hidden align-bottom pb-[0.08em]">
-                  <span className="hero-rise inline-block" style={{ ["--d" as string]: `${i * 40}ms` }}>
-                    {i === words.length - 1 ? <span className="gradient-text">{w}</span> : w}
-                  </span>
-                </span>
-                {i < words.length - 1 && " "}
-              </Fragment>
-            ))}
+      <div className="container-site grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] lg:gap-16">
+        <div>
+          <p className="font-medium text-primary-soft">{HERO.eyebrow}</p>
+          <h1 className="mt-5 font-display font-semibold tracking-[-0.035em] text-[2.625rem] leading-[1.04] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem] text-balance">
+            {HERO.headline}
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-white/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">{HERO.subline}</p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            {/* On large screens the form is already beside the text. */}
-            <Button href={HERO.primaryCta.href} size="lg" className="lg:hidden">{HERO.primaryCta.label}</Button>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{HERO.subline}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href={whatsappHref()} variant="whatsapp" size="lg" data-cta="hero">Chat on WhatsApp</Button>
             <Button href={HERO.secondaryCta.href} variant="secondary" size="lg">{HERO.secondaryCta.label}</Button>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-white/70">
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-white/80">
             {HERO.trust.map((t) => (
-              <li key={t}>{t}</li>
+              <li key={t} className="flex items-center gap-2">
+                <span aria-hidden="true" className="tone-dot" />
+                {t}
+              </li>
             ))}
           </ul>
         </div>
-
-        <div className="mx-auto w-full max-w-[560px]">
-          <HeroQuoteForm />
-        </div>
+        <HeroQuoteForm />
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ export default function PriceTag({ info, size = "md" }: { info: PriceInfo; size?
     <div>
       <div className="flex items-baseline gap-2.5 flex-wrap">
         <span
-          className={`font-black tracking-tight ${big ? "text-4xl" : "text-xl sm:text-2xl"} ${
+          className={`font-extrabold tracking-tight ${big ? "text-4xl" : "text-xl sm:text-2xl"} ${
             info.onSale ? "text-emerald-400" : "text-white"
           }`}
         >
@@ -22,7 +22,7 @@ export default function PriceTag({ info, size = "md" }: { info: PriceInfo; size?
         )}
         {info.percentOff != null && (
           <span
-            className={`rounded-md bg-emerald-500/15 text-emerald-300 font-bold ${
+            className={`rounded-md bg-emerald-500/15 text-emerald-200 font-bold ${
               big ? "px-2.5 py-1 text-sm" : "px-2 py-0.5 text-xs"
             }`}
           >
@@ -31,7 +31,7 @@ export default function PriceTag({ info, size = "md" }: { info: PriceInfo; size?
         )}
       </div>
       {info.save && (
-        <p className={`mt-1.5 text-emerald-300/90 font-medium ${big ? "text-sm" : "text-xs"}`}>
+        <p className={`mt-1.5 text-emerald-300 font-medium ${big ? "text-sm" : "text-xs"}`}>
           You save {info.save}
           {info.promoLabel ? ` · ${info.promoLabel}` : ""}
           {info.endsInDays != null &&

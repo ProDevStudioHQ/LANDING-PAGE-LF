@@ -72,9 +72,8 @@ export const businessNode = {
     addressRegion: "Marrakech-Safi",
     addressCountry: "MA",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 31.6295, longitude: -7.9811 },
-  // Explicit Google Maps link reinforces the Place/local entity.
-  hasMap: "https://www.google.com/maps/search/?api=1&query=31.6295,-7.9811",
+  // TODO(owner): add geo and hasMap from the Google Business Profile. The old
+  // values were the centre of Marrakech, not the studio's real location.
   areaServed: [
     { "@type": "City", name: "Marrakech" },
     { "@type": "Country", name: "Morocco" },
@@ -138,10 +137,13 @@ export const websiteNode = {
   "@id": WEBSITE_ID,
   url: SITE_URL,
   name: "Digital Studio LF",
-  alternateName: "Digital Studio LF — Web Design Agency Marrakech",
+  // The domain as an alternate name helps Google connect the brand search
+  // "digitalstudiolf" with this site.
+  alternateName: ["DigitalStudioLF", "digitalstudiolf.online"],
   description:
     "Web design & development studio in Marrakech: custom websites, landing pages, dashboards, and CRM systems for businesses in Morocco and worldwide.",
-  inLanguage: ["en", "fr", "ar"],
+  // Languages the SITE is published in (no Arabic pages yet).
+  inLanguage: ["en", "fr"],
   publisher: { "@id": BUSINESS_ID },
 };
 

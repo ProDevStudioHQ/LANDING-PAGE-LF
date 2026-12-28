@@ -42,7 +42,7 @@ function Ring({ value, id }: { value: number; id: string }) {
   const c = 2 * Math.PI * r;
   return (
     <svg viewBox="0 0 72 72" className="w-20 h-20 -rotate-90" aria-hidden="true">
-      <circle cx="36" cy="36" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
+      <circle cx="36" cy="36" r={r} fill="none" stroke="var(--line)" strokeWidth="6" />
       <circle
         cx="36" cy="36" r={r} fill="none" stroke={`url(#${id})`} strokeWidth="6" strokeLinecap="round"
         strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, value) / 100)}
@@ -158,10 +158,6 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
       <main id="main" className="relative text-white">
         {/* 1–2. Breadcrumb + hero */}
         <section className="relative overflow-hidden pt-36 pb-12 md:pt-44 md:pb-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="hero-blob hero-blob-a" />
-            <div className="absolute inset-0 bg-grid-60 opacity-50" />
-          </div>
           <div className="container-site">
             <Breadcrumbs items={d.breadcrumbs} schema={false} className="text-sm text-white/65 mb-8 flex flex-wrap gap-2" />
             <div className={`grid gap-10 items-center ${d.hero.quote || d.hero.image ? "lg:grid-cols-[1fr_1fr]" : ""}`}>
@@ -501,13 +497,12 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
         {/* 11. CTA */}
         <section className="section-padding pt-0 md:pt-0">
           <div className="container-site">
-            <div className="relative overflow-hidden rounded-[28px] p-8 sm:p-12 text-center" style={{ background: "var(--gradient-cta)" }}>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-60 opacity-30" />
+            <div className="rounded-[32px] bg-primary px-6 py-14 sm:p-20 text-center">
               <div className="relative">
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white">{d.cta.title}</h2>
                 <p className="mt-3 text-lg text-white max-w-xl mx-auto">{d.cta.text}</p>
                 <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button href={d.cta.primary.href} variant="secondary" size="lg" arrow>
+                  <Button href={d.cta.primary.href} variant="inverse" size="lg" arrow>
                     {d.cta.primary.label}
                   </Button>
                   <Button href={whatsappHref(d.cta.whatsappText)} variant="whatsapp" size="lg">{t.whatsapp}</Button>

@@ -120,7 +120,7 @@ function planFromTier(t: TierOverride): Plan {
     category: contact ? "enterprise" : "growth",
     features: t.features ?? [],
     bestFor: t.description || t.label || "",
-    color: "from-blue-500 to-indigo-500",
+    color: "from-primary to-primary",
     accentColor: "blue",
     highlighted: false,
     tierKey: t.tier_key,
@@ -155,7 +155,7 @@ const pricingPlans: Plan[] = [
       "SEO basics",
     ],
     bestFor: "Product launches, lead generation, marketing campaigns",
-    color: "from-teal-500 to-cyan-500",
+    color: "from-primary to-primary",
     accentColor: "teal",
     highlighted: false,
   },
@@ -174,7 +174,7 @@ const pricingPlans: Plan[] = [
       "Basic SEO structure",
     ],
     bestFor: "Businesses, agencies, freelancers, startups",
-    color: "from-violet-500 to-purple-500",
+    color: "from-primary to-primary",
     accentColor: "violet",
     highlighted: true,
   },
@@ -196,7 +196,7 @@ const pricingPlans: Plan[] = [
       "Orders & sales dashboard",
     ],
     bestFor: "Shops, artisans, product brands selling in Morocco or abroad",
-    color: "from-amber-500 to-orange-500",
+    color: "from-primary to-primary",
     accentColor: "amber",
     highlighted: false,
   },
@@ -215,7 +215,7 @@ const pricingPlans: Plan[] = [
       "Multiple sections",
     ],
     bestFor: "Admin panels, analytics systems, booking management, internal tools",
-    color: "from-indigo-500 to-violet-500",
+    color: "from-primary to-primary",
     accentColor: "indigo",
     highlighted: false,
   },
@@ -234,7 +234,7 @@ const pricingPlans: Plan[] = [
       "Custom business structure",
     ],
     bestFor: "Agencies, service businesses, travel companies, sales teams",
-    color: "from-emerald-500 to-teal-500",
+    color: "from-primary to-primary",
     accentColor: "emerald",
     highlighted: false,
   },
@@ -254,7 +254,7 @@ const pricingPlans: Plan[] = [
       "Premium support",
     ],
     bestFor: "Large businesses, multi-team companies, advanced platforms, custom enterprise systems",
-    color: "from-orange-500 to-amber-500",
+    color: "from-primary to-primary",
     accentColor: "orange",
     highlighted: false,
     ctaLabel: "Book a Strategy Call",
@@ -262,53 +262,6 @@ const pricingPlans: Plan[] = [
   },
 ];
 
-const accentMap: Record<
-  string,
-  { check: string; ring: string; border: string; text: string; bg: string }
-> = {
-  blue: {
-    check: "text-blue-400",
-    ring: "ring-blue-500/20",
-    border: "border-blue-500/30",
-    text: "text-blue-400",
-    bg: "bg-blue-500/10",
-  },
-  teal: {
-    check: "text-teal-400",
-    ring: "ring-teal-500/20",
-    border: "border-teal-500/30",
-    text: "text-teal-400",
-    bg: "bg-teal-500/10",
-  },
-  violet: {
-    check: "text-violet-400",
-    ring: "ring-violet-500/20",
-    border: "border-violet-500/30",
-    text: "text-violet-400",
-    bg: "bg-violet-500/10",
-  },
-  indigo: {
-    check: "text-indigo-400",
-    ring: "ring-indigo-500/20",
-    border: "border-indigo-500/30",
-    text: "text-indigo-400",
-    bg: "bg-indigo-500/10",
-  },
-  emerald: {
-    check: "text-emerald-400",
-    ring: "ring-emerald-500/20",
-    border: "border-emerald-500/30",
-    text: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-  },
-  orange: {
-    check: "text-orange-400",
-    ring: "ring-orange-500/20",
-    border: "border-orange-500/30",
-    text: "text-orange-400",
-    bg: "bg-orange-500/10",
-  },
-};
 
 const categories: { id: Category; label: string; icon: IconType }[] = [
   {
@@ -458,12 +411,9 @@ export default function PricingPlansSection({
           viewport={{ once: true }}
           className="text-center mb-8"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full glass text-primary-soft text-sm font-medium mb-4">
-            Pricing
-          </span>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
-            Clear Starting Prices for Every{" "}
-            <span className="gradient-text">Digital Project</span>
+          <h2 className="section-title mx-auto max-w-3xl mb-6">
+            Clear starting prices for every{" "}
+            digital project
           </h2>
           <p className="text-white/50 max-w-3xl mx-auto text-base sm:text-lg md:text-xl leading-relaxed">
             Every plan shows where it starts. Your final price depends on scope and is
@@ -490,7 +440,7 @@ export default function PricingPlansSection({
             ].map((label) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-semibold text-white/60"
+                className="inline-flex items-center gap-2 rounded-full bg-surface-dark px-4 py-2 text-xs sm:text-sm font-semibold text-white/60"
               >
                 <FaCheck className="w-3 h-3 text-primary-soft flex-shrink-0" aria-hidden="true" />
                 {label}
@@ -516,8 +466,8 @@ export default function PricingPlansSection({
                 onClick={() => setActiveCategory(cat.id)}
                 className={`group relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition duration-300 ${
                   isActive
-                    ? "bg-primary text-white shadow-lg shadow-primary/30"
-                    : "bg-white/[0.04] text-white/70 border border-white/10 hover:bg-white/[0.08] hover:text-white hover:border-white/20"
+                    ? "bg-primary text-white"
+                    : "bg-surface-dark text-white/80 hover:bg-surface-raised"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -525,7 +475,7 @@ export default function PricingPlansSection({
                 <span
                   className={`ml-1 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-[10px] font-bold ${
                     isActive
-                      ? "bg-white/20 text-white"
+                      ? "bg-[#0A0A0B] text-[#fff]"
                       : "bg-white/10 text-white/60"
                   }`}
                 >
@@ -545,7 +495,6 @@ export default function PricingPlansSection({
         >
           <AnimatePresence mode="popLayout">
             {filteredPlans.map((plan, i) => {
-              const accent = accentMap[plan.accentColor] || accentMap.blue;
               const Icon = plan.icon;
               return (
                 <m.div
@@ -557,10 +506,6 @@ export default function PricingPlansSection({
                   transition={{ duration: 0.4, delay: i * 0.06 }}
                   className="group relative flex"
                 >
-                  {/* Highlighted outer glow */}
-                  {plan.highlighted && (
-                    <div className="absolute -inset-[1.5px] rounded-[20px] bg-gradient-to-b from-violet-500 via-purple-400/50 to-violet-500/80 opacity-70 group-hover:opacity-100 transition-opacity duration-500 blur-[1px]" />
-                  )}
 
                   {/* Featured badge */}
                   {plan.highlighted && (
@@ -568,25 +513,21 @@ export default function PricingPlansSection({
                       initial={{ y: -10, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       transition={{ delay: i * 0.07 + 0.2 }}
-                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 text-white text-[10px] font-bold tracking-[0.15em] uppercase shadow-xl shadow-violet-500/40"
+                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-primary to-primary text-white text-[13px] font-semibold"
                     >
                       <HiOutlineSparkles className="w-3 h-3" />
-                      MOST POPULAR
+                      Most popular
                     </m.div>
                   )}
 
                   {/* Card */}
                   <div
-                    className={`relative w-full rounded-[20px] flex flex-col transition duration-400 ease-out overflow-hidden ${
+                    className={`relative w-full rounded-3xl flex flex-col transition duration-400 ease-out overflow-hidden ${
                       plan.highlighted
-                        ? "bg-gradient-to-b from-white/[0.08] to-white/[0.03] border border-violet-500/30 shadow-2xl shadow-violet-500/[0.08]"
-                        : "bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/[0.07] hover:border-white/[0.15] hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-white/[0.04]"
+                        ? "bg-ink shadow-[inset_0_0_0_2px_#FF6A1F,var(--shadow-lift)]"
+                        : "bg-surface-dark"
                     }`}
                   >
-                    {/* Top accent line */}
-                    <div
-                      className={`h-[2px] w-full bg-gradient-to-r ${plan.color} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
-                    />
 
                     {/* Active-promotion badge (from CRM) */}
                     {plan.saleBadge && (
@@ -604,14 +545,14 @@ export default function PricingPlansSection({
                       {/* Icon + Label */}
                       <div className="flex items-center justify-between mb-5">
                         <div
-                          className={`w-10 h-10 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform duration-500 ${accent.bg} ${accent.border}`}
+                          className={`w-10 h-10 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform duration-500 bg-primary/10 border-transparent`}
                         >
-                          <Icon className={`w-5 h-5 ${accent.text}`} />
+                          <Icon className={`w-5 h-5 text-primary-soft`} />
                         </div>
                       </div>
 
                       {/* Plan Name */}
-                      <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/55 mb-3">
+                      <p className="font-display text-xl font-semibold mb-4">
                         {plan.name}
                       </p>
 
@@ -619,19 +560,15 @@ export default function PricingPlansSection({
                           CRM promotion replaces the figure with the sale price. */}
                       <div className="mb-6">
                         {plan.priceMad != null && (
-                          <p className="text-[11px] text-white/55 mb-1">Starting from</p>
+                          <p className="text-sm text-white/65 mb-1">Starting from</p>
                         )}
                         <p
-                          className={`text-2xl sm:text-3xl font-black leading-tight tracking-tight ${
-                            plan.highlighted
-                              ? "bg-gradient-to-br from-white via-white to-violet-200 bg-clip-text text-transparent"
-                              : "text-white"
-                          }`}
+                          className={`font-display text-4xl font-semibold leading-tight text-white`}
                         >
                           {plan.priceMad == null ? "Custom Quote" : plan.price}
                         </p>
                         {plan.priceMad != null && (
-                          <p className="text-xs text-white/55 mt-1">
+                          <p className="text-sm text-white/65 mt-1.5">
                             {plan.onSale && plan.oldPrice && (
                               <span className="line-through mr-2">{plan.oldPrice}</span>
                             )}
@@ -645,31 +582,31 @@ export default function PricingPlansSection({
 
                       {/* Best For badge */}
                       <div
-                        className={`mb-5 p-3 rounded-xl bg-white/[0.03] ring-1 ${accent.ring}`}
+                        className={`mb-5 p-4 rounded-xl bg-surface-raised`}
                       >
-                        <p className="text-[9px] font-bold text-white/55 tracking-[0.2em] uppercase mb-1">
+                        <p className="text-sm font-semibold mb-1">
                           Best for
                         </p>
-                        <p className="text-[12px] sm:text-[13px] leading-relaxed text-white/60">
+                        <p className="text-[15px] leading-relaxed text-white/60">
                           {plan.bestFor}
                         </p>
                       </div>
 
                       {/* Features list */}
                       <div className="mb-7 flex-1">
-                        <p className="text-[9px] font-bold text-white/55 uppercase mb-3.5 tracking-[0.2em]">
+                        <p className="text-sm font-semibold mb-3.5">
                           Includes
                         </p>
                         <ul className="space-y-2">
                           {plan.features.map((feature, idx) => (
                             <li
                               key={idx}
-                              className="flex items-start gap-2.5 text-[12px] sm:text-[13px] leading-relaxed"
+                              className="flex items-start gap-2.5 text-[15px] leading-relaxed"
                             >
-                              <span className={`mt-[3px] flex-shrink-0 ${accent.check}`}>
+                              <span className={`mt-[5px] flex-shrink-0 text-primary-soft`}>
                                 <FaCheck size={10} />
                               </span>
-                              <span className="text-white/55 group-hover:text-white/70 transition-colors duration-300">
+                              <span className="text-white/75">
                                 {feature}
                               </span>
                             </li>
@@ -691,7 +628,7 @@ export default function PricingPlansSection({
                           aria-label={`${plan.ctaLabel ?? "Choose Plan"} — ${plan.name} plan`}
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ y: 0, scale: 0.98 }}
-                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 bg-gradient-to-r ${plan.color} text-white shadow-lg hover:shadow-xl hover:opacity-90`}
+                          className={`mt-auto w-full min-h-12 rounded-full font-semibold text-center text-[15px] transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 bg-gradient-to-r ${plan.color} text-white shadow-lg hover:opacity-90`}
                         >
                           <HiOutlineCalendarDays className="w-4 h-4" aria-hidden="true" />
                           <span>{plan.ctaLabel ?? "Choose Plan"}</span>
@@ -703,10 +640,10 @@ export default function PricingPlansSection({
                           aria-label={`Choose Plan — ${plan.name}`}
                           whileHover={{ y: -2, scale: 1.01 }}
                           whileTap={{ y: 0, scale: 0.98 }}
-                          className={`mt-auto w-full py-3 sm:py-3.5 rounded-xl font-semibold text-center text-sm tracking-wide transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 ${
+                          className={`mt-auto w-full min-h-12 rounded-full font-semibold text-center text-[15px] transition duration-300 cursor-pointer inline-flex items-center justify-center gap-2 ${
                             plan.highlighted
-                              ? `bg-gradient-to-r ${plan.color} text-white shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/30`
-                              : "bg-white/[0.05] text-white/80 border border-white/[0.08] hover:bg-white/[0.1] hover:text-white hover:border-white/20"
+                              ? `bg-gradient-to-r ${plan.color} text-white shadow-lg`
+                              : "bg-white text-ink hover:opacity-90"
                           }`}
                         >
                           <span>Choose Plan</span>
@@ -727,7 +664,7 @@ export default function PricingPlansSection({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-center italic text-white/55 text-[13px] max-w-[700px] mx-auto mb-16 leading-relaxed"
+          className="text-center text-white/65 text-sm max-w-[700px] mx-auto mb-16 leading-relaxed"
         >
           Note: All packages include 30 days of free post-launch support for bug
           fixes. Hosting, domain, and third-party tool fees are not included.
@@ -741,7 +678,7 @@ export default function PricingPlansSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="rounded-[20px] bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/[0.08] p-8 md:p-12 text-center hover:border-white/[0.15] transition duration-400"
+          className="rounded-3xl bg-surface-dark p-8 md:p-12 text-center hover:border-white/[0.15] transition duration-400"
         >
           <h3 className="text-3xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-white mb-6">
             Flexible &amp; Tailored
@@ -758,7 +695,7 @@ export default function PricingPlansSection({
             <Link
               href="/#contact"
               title="Request a quote"
-              className="px-8 md:px-10 py-3 md:py-4 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-500/25 transition duration-300 text-sm sm:text-base md:text-lg"
+              className="btn btn-primary btn-lg"
             >
               Request a Quote
             </Link>
@@ -767,7 +704,7 @@ export default function PricingPlansSection({
               target="_blank"
               rel="noopener noreferrer"
               title="Book a free consultation"
-              className="px-8 md:px-10 py-3 md:py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/8 hover:border-white/40 transition duration-300 text-sm sm:text-base md:text-lg"
+              className="btn btn-secondary btn-lg"
             >
               Free Consultation
             </a>

@@ -43,7 +43,7 @@ export default function ServiceCard({ href, title, description, price, icon: Ico
           )}
           <h3 className="text-lg font-bold leading-snug text-white">{title}</h3>
         </div>
-        <span className="tone-label shrink-0 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 text-[13px] font-semibold">
+        <span className="tone-label shrink-0 rounded-full bg-surface-dark px-2.5 py-1 text-[13px] font-semibold">
           {price}
         </span>
       </div>

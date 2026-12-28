@@ -82,7 +82,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen(o => !o)}
         aria-label="Open chat"
-        className={`fixed ${aboveBar ? "bottom-20 md:bottom-5" : "bottom-5"} left-5 md:left-auto md:right-5 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 transition-transform`}
+        className={`fixed ${aboveBar ? "bottom-20 md:bottom-5" : "bottom-5"} left-5 md:left-auto md:right-5 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg flex items-center justify-center transition-transform`}
       >
         <span className="text-2xl">{open ? "✕" : "💬"}</span>
       </button>

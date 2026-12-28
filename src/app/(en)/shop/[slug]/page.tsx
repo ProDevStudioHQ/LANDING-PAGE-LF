@@ -366,7 +366,7 @@ export default async function ProductDetailPage({
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-14 h-14 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0">
                     <svg width="16" height="26" viewBox="0 0 18 28" fill="none" aria-hidden="true">
-                      <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#2F4BFF" />
+                      <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#FF6A1F" />
                     </svg>
                   </div>
                   <div>

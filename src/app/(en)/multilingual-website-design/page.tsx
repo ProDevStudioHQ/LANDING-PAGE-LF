@@ -173,7 +173,7 @@ export default function MultilingualWebsiteDesignPage() {
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-xs font-semibold uppercase tracking-widest mb-5">
               Arabic · French · English
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
               Multilingual website design in Arabic, French and English
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-8 max-w-2xl">
@@ -184,7 +184,7 @@ export default function MultilingualWebsiteDesignPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300"
               >
                 Get a free quote →
               </Link>
@@ -200,7 +200,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* WHAT IT IS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">
             What a multilingual website actually is
           </h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
@@ -227,7 +227,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* LANGUAGES */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10">The three languages we work in</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">The three languages we work in</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {languages.map((l) => (
               <div key={l.label} className="glass rounded-xl p-6 border border-white/10">
@@ -240,7 +240,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* WHO IT IS FOR */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">Who this is for</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">Who this is for</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
               Any Moroccan business whose customers do not all read the same language — which, in
@@ -268,7 +268,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* WHAT'S INCLUDED */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10">What every build includes</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">What every build includes</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {included.map((i) => (
               <li key={i.title} className="glass rounded-xl p-5 border border-white/10">
@@ -281,7 +281,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* PROCESS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10">How the process works</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">How the process works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { step: "01", title: "Language plan", desc: "We agree which languages go live, which pages exist in each, and which audience each one is written for." },
@@ -290,7 +290,7 @@ export default function MultilingualWebsiteDesignPage() {
               { step: "04", title: "Launch & verify", desc: "We verify every hreflang pair and lang attribute resolves correctly before launch, then hand over." },
             ].map((s) => (
               <div key={s.step} className="glass rounded-xl p-6 border border-white/10">
-                <span className="text-4xl font-black text-primary-soft opacity-30 mb-3 block">{s.step}</span>
+                <span className="text-4xl font-extrabold text-primary-soft opacity-30 mb-3 block">{s.step}</span>
                 <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{s.desc}</p>
               </div>
@@ -300,7 +300,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* PRICING */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">What it costs</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">What it costs</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
               A multilingual build starts from the same base as a standard{" "}
@@ -324,7 +324,7 @@ export default function MultilingualWebsiteDesignPage() {
 
         {/* FAQ */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10 text-center">Questions, answered</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 text-center">Questions, answered</h2>
           <div className="space-y-4">
             {faqs.map(({ question, answer }) => (
               <details key={question} className="group glass rounded-xl border border-white/10 overflow-hidden">
@@ -341,7 +341,7 @@ export default function MultilingualWebsiteDesignPage() {
         {/* CTA */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto glass rounded-3xl p-10 sm:p-14 border border-white/10 text-center">
-            <h2 className="text-3xl sm:text-4xl font-black mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
               Reach every customer in their own language
             </h2>
             <p className="text-white/55 text-lg mb-8 max-w-2xl mx-auto">
@@ -351,7 +351,7 @@ export default function MultilingualWebsiteDesignPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300"
               >
                 Start your project →
               </Link>

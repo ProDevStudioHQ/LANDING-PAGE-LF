@@ -17,7 +17,7 @@ import { hreflangFor } from "@/config/hreflang-pairs";
 import { ANNOUNCEMENT, isAnnouncementActive } from "@/config/announcement";
 import { whatsappHref } from "@/config/site";
 
-// Site header: announcement bar + sticky dark-glass navbar.
+// Site header: announcement bar + floating dark-glass navbar (a rounded bar with space around it).
 //  - Fixed stack at the top. On scroll the whole stack slides up by the bar's
 //    height (transform only) and the bar's glass gets more opaque, the logo a
 //    touch smaller — no layout shift.
@@ -169,41 +169,35 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
       </a>
       {hasBar && <AnnouncementBar locale={locale === "fr" ? "fr" : "en"} promo={promo} />}
 
-      <nav aria-label={locale === "fr" ? "Navigation principale" : "Main"} className="relative">
-        {/* Glass background: opacity animates on scroll (no layout change). */}
-        <div aria-hidden="true" className="nav-glass absolute inset-0 border-b border-border-dark" />
-        <div className="relative container-site flex h-16 lg:h-[72px] items-center justify-between gap-4">
+      <nav aria-label={locale === "fr" ? "Navigation principale" : "Main"} className="container-site pt-3">
+        <div className="relative flex h-16 items-center justify-between gap-2 ps-3 pe-2 sm:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:ps-4 lg:pe-2.5">
+          {/* Glass background: opacity animates on scroll (no layout change). */}
+          <div aria-hidden="true" className="nav-glass absolute inset-0" />
           {/* Logo */}
           <Link
             href={LOCALES[locale].home}
-            className="nav-logo flex items-center gap-2.5 shrink-0 origin-left transition-transform duration-300 ease-out"
+            className="relative flex shrink-0 items-center gap-2.5 justify-self-start"
             aria-label="Digital Studio LF — home"
           >
-            <svg width="16" height="26" viewBox="0 0 18 28" aria-hidden="true">
-              <defs>
-                <linearGradient id="nav-logo-g" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2F4BFF" />
-                  <stop offset="50%" stopColor="#7B5CFF" />
-                  <stop offset="100%" stopColor="#F26B3A" />
-                </linearGradient>
-              </defs>
-              <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="url(#nav-logo-g)" />
-            </svg>
-            <span className="font-display font-extrabold text-lg leading-none tracking-tight">
+            <span className="nav-mark" aria-hidden="true">
+              <svg width="12" height="19" viewBox="0 0 18 28"><path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="currentColor" /></svg>
+            </span>
+            <span className="font-display font-extrabold text-lg leading-none tracking-tight whitespace-nowrap max-[359px]:hidden">
               <span className="text-white">Digital </span>
-              <span className="text-primary-soft">Studio LF</span>
+              <span className="text-white">Studio LF</span>
             </span>
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="relative hidden items-center gap-1 lg:flex">
             <li ref={megaRef} className="relative" onMouseEnter={openMega} onMouseLeave={closeMegaSoon}>
               <button
                 ref={megaBtnRef}
                 type="button"
                 aria-expanded={megaOpen}
                 aria-controls={megaId}
-                onClick={() => setMegaOpen((v) => !v)}
+                /* Hover already opened it: a mouse click must not close it again. */
+                onClick={(e) => setMegaOpen((v) => (e.detail > 0 ? true : !v))}
                 className={`nav-link inline-flex items-center gap-1 ${servicesActive ? "is-active" : ""}`}
               >
                 {copy.services}
@@ -213,11 +207,11 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
               {/* Mega-menu */}
               <div
                 id={megaId}
-                className={`mega-panel absolute left-1/2 top-full pt-3 w-[min(860px,calc(100vw-2rem))] ${megaOpen ? "is-open" : ""}`}
+                className={`mega-panel absolute left-1/2 top-full pt-5 w-[min(920px,calc(100vw-2rem))] ${megaOpen ? "is-open" : ""}`}
                 onMouseEnter={openMega}
                 onMouseLeave={closeMegaSoon}
               >
-                <div className="rounded-2xl border border-border-dark bg-surface-dark/95 backdrop-blur-xl shadow-[var(--shadow-lift)] p-3 grid grid-cols-[1fr_220px] gap-2">
+                <div className="grid grid-cols-[1fr_240px] gap-3 rounded-[28px] border border-border-dark bg-ink-deep p-3 shadow-[var(--shadow-lift)]">
                   <ul className="grid grid-cols-2 gap-1">
                     {nav.services.map((s, i) => {
                       const Icon = SERVICE_ICONS[s.iconKey];
@@ -227,9 +221,9 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
                             href={s.href}
                             hrefLang={s.lang}
                             tabIndex={megaOpen ? 0 : -1}
-                            className="mega-item group flex gap-3 rounded-xl p-3"
+                            className="mega-item group flex gap-3.5 rounded-2xl p-3.5"
                           >
-                            <span className="tone-icon mt-0.5 h-10 w-10 shrink-0 rounded-xl">
+                            <span className="tone-icon mt-0.5 h-11 w-11 shrink-0 rounded-[14px]">
                               <Icon className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <span>
@@ -241,8 +235,8 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
                       );
                     })}
                   </ul>
-                  <div className="rounded-xl bg-white/[0.03] p-4 flex flex-col">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-dark mb-3">{copy.byIndustry}</p>
+                  <div className="flex flex-col rounded-[20px] bg-surface-raised p-5">
+                    <p className="mb-3 text-sm font-medium text-muted">{copy.byIndustry}</p>
                     <ul className="space-y-1.5 text-sm flex-1">
                       {nav.industries.map((i) => (
                         <li key={i.href}>
@@ -280,10 +274,10 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
           </ul>
 
           {/* Right side */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="relative flex shrink-0 items-center gap-1 justify-self-end sm:gap-1.5">
             {/* Visible on phones too: the menu panel also has it, but only
                 after opening and scrolling (SEO/UX audit 2026-12-03). */}
-            <ul className="flex shrink-0 items-center rounded-full border border-border-dark p-0.5" aria-label={copy.language}>
+            <ul className="flex shrink-0 items-center" aria-label={copy.language}>
               {PUBLISHED_LOCALES.map((l) => (
                 <li key={l.code}>
                   <Link
@@ -292,8 +286,8 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
                     lang={l.code}
                     title={l.nativeName}
                     aria-current={l.code === locale ? "true" : undefined}
-                    className={`inline-flex h-8 min-w-9 items-center justify-center whitespace-nowrap rounded-full px-2 text-xs font-bold ${
-                      l.code === locale ? "bg-white text-ink" : "text-white/75 hover:text-white"
+                    className={`inline-flex h-8 min-w-9 items-center justify-center whitespace-nowrap rounded-full px-2 text-[13px] font-semibold ${
+                      l.code === locale ? "text-primary-soft" : "text-white/75 hover:text-white"
                     }`}
                   >
                     {l.label}
@@ -307,7 +301,7 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
               rel="noopener noreferrer"
               aria-label={copy.whatsapp}
               title={copy.whatsapp}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-whatsapp hover:bg-white/[0.08]"
+              className="hidden h-11 w-11 items-center justify-center rounded-full text-[#25D366] sm:inline-flex hover:bg-white/[0.08]"
             >
               <WhatsAppIcon className="h-5 w-5" />
             </a>
@@ -318,7 +312,7 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
             <button
               ref={burgerRef}
               type="button"
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/[0.08]"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface-raised text-white lg:hidden"
               aria-expanded={mobileOpen}
               aria-controls={panelMounted ? mobileId : undefined}
               aria-label={mobileOpen ? copy.close : copy.menu}
@@ -354,8 +348,11 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
         inert={!mobileOpen}
       >
         <div className="flex h-16 items-center justify-between container-site border-b border-border-dark">
-          <span className="font-display font-extrabold text-lg">
-            Digital <span className="text-primary-soft">Studio LF</span>
+          <span className="flex items-center gap-2.5 font-display text-lg font-extrabold">
+            <span className="nav-mark" aria-hidden="true">
+              <svg width="12" height="19" viewBox="0 0 18 28"><path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="currentColor" /></svg>
+            </span>
+            <span>Digital Studio LF</span>
           </span>
           <button
             type="button"
@@ -371,14 +368,14 @@ export default function NavbarClient({ models, promo = null }: { models: Record<
         </div>
 
         <div className="flex-1 overflow-y-auto container-site py-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-dark mb-2">{copy.services}</p>
+          <p className="mb-2 text-sm font-medium text-muted">{copy.services}</p>
           <ul className="grid grid-cols-1 gap-1 mb-6">
             {nav.services.map((s, i) => {
               const Icon = SERVICE_ICONS[s.iconKey];
               return (
                 <li key={s.href} className="stagger-item" style={toneStyle(i, { ["--i" as string]: i })}>
-                  <Link href={s.href} hrefLang={s.lang} className="flex items-center gap-3 rounded-xl py-2.5">
-                    <span className="tone-icon h-9 w-9 rounded-lg shrink-0">
+                  <Link href={s.href} hrefLang={s.lang} className="flex items-center gap-3.5 rounded-xl py-2">
+                    <span className="tone-icon h-11 w-11 shrink-0 rounded-[14px]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="text-lg font-semibold"><LinkLabel item={s} /></span>

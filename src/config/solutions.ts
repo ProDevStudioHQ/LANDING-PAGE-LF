@@ -139,10 +139,10 @@ export const solutions: Solution[] = [
     navEmoji: "🏨",
     navNote: "Réservation directe, sans commission",
 
-    seoTitle: "Création Site Web Riad Marrakech | Digital Studio LF",
+    seoTitle: "Site Web pour Riad à Marrakech : Réservation Directe",
     seoDescription:
-      "Création de site web pour riad à Marrakech. Réservation directe, multilingue, paiement en ligne. Devis gratuit sous 24h. Studio basé à Marrakech.",
-    h1: "Création de site web pour riad à Marrakech",
+      `Site web pour riad à Marrakech : recevez plus de réservations directes et payez moins de commissions. Dès ${madFrOf("landing")}, devis gratuit sous 24 h.`,
+    h1: "Site web pour riad à Marrakech : plus de réservations directes",
     eyebrow: "Riads & Maisons d'Hôtes",
     promise:
       "Recevez des réservations directes et arrêtez de verser une commission sur des clients qui vous cherchaient déjà.",
@@ -154,7 +154,7 @@ export const solutions: Solution[] = [
     problems: [
       {
         title: "La commission OTA ronge la marge",
-        desc: "Booking et Expedia prélèvent une commission sur chaque réservation. Sur une basse saison déjà tendue, c'est la différence entre un mois rentable et un mois blanc.",
+        desc: "Booking et Expedia prélèvent une commission sur chaque réservation. Exemple de calcul : si votre contrat prévoit 15 %, un séjour de 4 000 MAD vous coûte 600 MAD. Le même séjour réservé sur votre site n'a pas cette commission.",
       },
       {
         title: "Les voyageurs vous trouvent sur Instagram, sans pouvoir réserver",
@@ -215,7 +215,7 @@ export const solutions: Solution[] = [
       slug: "atlas-mountains-adventures",
       title: "Atlas Mountains Adventures",
       adjacent:
-        "Projet du secteur voisin — un opérateur touristique, pas un riad. Nous préférons vous montrer une réservation en ligne que nous avons réellement livrée plutôt qu'un exemple inventé.",
+        "Projet concept du secteur voisin — un opérateur touristique, pas un riad. Conçu par le studio pour montrer un parcours de réservation en ligne, sans client commanditaire.",
     },
 
     processIntro:
@@ -276,8 +276,12 @@ export const solutions: Solution[] = [
         a: "Oui, c'est précisément l'objectif du moteur de réservation directe que nous intégrons à votre site de riad. Vous ne quitterez pas les plateformes du jour au lendemain, et ce n'est pas conseillé — elles vous apportent de la visibilité. L'intérêt est de récupérer les voyageurs qui vous cherchent déjà par votre nom, et qui aujourd'hui retournent réserver via une plateforme faute d'alternative.",
       },
       {
+        q: "Quel marketing pour un riad à Marrakech, en plus du site ?",
+        a: "Commencez par ce qui touche les voyageurs qui vous cherchent déjà : une fiche Google Business complète, un lien de réservation directe dans votre bio Instagram, et une page par langue bien référencée sur « riad + votre quartier ». Après le séjour, un message avec votre lien direct aide le client à revenir sans passer par une plateforme. La publicité payante vient ensuite, quand le site sait déjà convertir.",
+      },
+      {
         q: "Le site sera-t-il en plusieurs langues ?",
-        a: "Français et anglais au minimum, car ce sont vos deux plus gros marchés. L'espagnol et l'arabe sont ajoutés selon votre clientèle. Chaque langue a ses propres URLs, ce qui permet à Google de proposer la bonne version à chaque voyageur.",
+        a: "Français et anglais au minimum, car ce sont deux langues courantes chez les voyageurs à Marrakech. L'espagnol et l'arabe sont ajoutés selon votre clientèle. Chaque langue a ses propres URLs, ce qui permet à Google de proposer la bonne version à chaque voyageur.",
       },
       {
         q: "Comment accepter les paiements en ligne au Maroc ?",
@@ -382,7 +386,7 @@ export const solutions: Solution[] = [
       slug: "aurum-luxury-exotic-car-rental-website",
       title: "AURUM — Luxury & Exotic Car Rental",
       adjacent:
-        "Projet du secteur voisin — de la location haut de gamme, pas un hôtel. La mécanique est la même : disponibilités en temps réel, réservation en ligne et clientèle internationale.",
+        "Projet concept du secteur voisin — de la location haut de gamme, pas un hôtel. La mécanique est la même : disponibilités en temps réel, réservation en ligne et clientèle internationale.",
     },
 
     processIntro:
@@ -864,7 +868,7 @@ export const solutions: Solution[] = [
       slug: "aurum-luxury-exotic-car-rental-website",
       title: "AURUM — Luxury & Exotic Car Rental",
       adjacent:
-        "Projet du secteur voisin — pas un spa. Ce qu'il partage avec le vôtre : une réservation par créneaux, des disponibilités à jour et une clientèle qui réserve avant d'arriver.",
+        "Projet concept du secteur voisin — pas un spa. Ce qu'il partage avec le vôtre : une réservation par créneaux, des disponibilités à jour et une clientèle qui réserve avant d'arriver.",
     },
 
     processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
@@ -1349,7 +1353,7 @@ export const solutions: Solution[] = [
       slug: "lunetier-luxury-optician-morocco",
       title: "Lunetier — Luxury Optician Morocco",
       adjacent:
-        "Projet du secteur voisin — un opticien, pas un cabinet dentaire. Même logique : une profession de santé, une clientèle locale, et une prise de contact qui doit inspirer confiance avant tout.",
+        "Projet concept du secteur voisin — un opticien, pas un cabinet dentaire. Même logique : une profession de santé, une clientèle locale, et une prise de contact qui doit inspirer confiance avant tout.",
     },
 
     processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,
@@ -1672,10 +1676,10 @@ export const solutions: Solution[] = [
     ],
 
     featuredProject: {
-      slug: "powerfuel-nutrition-morocco",
-      title: "PowerFuel Nutrition Morocco",
+      slug: "atlas-mode-moroccan-fashion-store",
+      title: "Atlas Mode — Moroccan Fashion Store",
       adjacent:
-        "Projet du secteur voisin — une marque de nutrition, pas un atelier d'artisanat. Ce qu'il partage avec le vôtre : une boutique en ligne marocaine, avec paiement local et logistique nationale.",
+        "Projet concept du secteur voisin — une boutique de mode marocaine, pas un atelier d'artisanat. Le point commun : présenter des pièces artisanales et les vendre en ligne.",
     },
 
     processIntro: "De la première conversation à la mise en ligne, en 7 à 30 jours.",
@@ -1840,7 +1844,7 @@ export const solutions: Solution[] = [
       slug: "lunetier-luxury-optician-morocco",
       title: "Lunetier — Luxury Optician Morocco",
       adjacent:
-        "Projet du secteur voisin — un opticien, pas un cabinet d'avocat. Le point commun : une profession réglementée, une clientèle locale, et un site dont le rôle est d'inspirer confiance avant de vendre quoi que ce soit.",
+        "Projet concept du secteur voisin — un opticien, pas un cabinet d'avocat. Le point commun : une profession réglementée, une clientèle locale, et un site dont le rôle est d'inspirer confiance avant de vendre quoi que ce soit.",
     },
 
     processIntro: `De la première conversation à la mise en ligne, en ${TIMELINE.rangeFr}.`,

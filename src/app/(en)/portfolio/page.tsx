@@ -117,7 +117,7 @@ export default async function PortfolioPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Our Work
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
             Web Design Portfolio
           </h1>
           <p className="text-white/55 text-lg max-w-2xl mx-auto leading-relaxed mb-4">
@@ -201,7 +201,7 @@ export default async function PortfolioPage() {
                       <Link
                         href="/start#form"
                         data-cta={`portfolio_inline_${(i + 1) / 3}`}
-                        className="inline-flex min-h-12 items-center justify-center px-7 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:scale-[1.03] transition-transform"
+                        className="inline-flex min-h-12 items-center justify-center px-7 py-3 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition-transform"
                       >
                         Get a quote
                       </Link>
@@ -218,12 +218,12 @@ export default async function PortfolioPage() {
 
         {/* CTA */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Ready to Build Yours?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Ready to Build Yours?</h2>
           <p className="text-white/50 text-lg mb-8">
             Get a free consultation and custom proposal within 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#contact" className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:scale-[1.03] transition-transform">
+            <Link href="/#contact" className="inline-flex items-center justify-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition-transform">
               Start your project
             </Link>
             <Link href="/services" className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition">

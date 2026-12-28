@@ -57,7 +57,7 @@ export default function FaqPage() {
           <span className="inline-block px-4 py-1.5 rounded-full glass text-primary-soft text-sm font-medium mb-5">
             FAQ
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
             Frequently Asked <span className="gradient-text">Questions</span>
           </h1>
           <p className="text-white/60 text-xl leading-relaxed max-w-2xl">
@@ -72,7 +72,7 @@ export default function FaqPage() {
         <section className="pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           {faqCategories.map((cat) => (
             <div key={cat.category} className="mb-14 last:mb-0">
-              <h2 className="text-2xl sm:text-3xl font-black mb-6">{cat.category}</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6">{cat.category}</h2>
               <div className="space-y-4">
                 {cat.items.map((faq) => (
                   <div key={faq.question} className="glass rounded-2xl p-6 border border-white/10">
@@ -87,7 +87,7 @@ export default function FaqPage() {
 
         {/* Contact CTA */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Still have questions?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Still have questions?</h2>
           <p className="text-white/50 text-lg mb-8 max-w-xl mx-auto">
             Book a free 30-minute consultation and we&apos;ll answer everything —
             in English, French, or Arabic.
@@ -95,7 +95,7 @@ export default function FaqPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-[1.03] transition duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300"
             >
               Get in touch →
             </Link>

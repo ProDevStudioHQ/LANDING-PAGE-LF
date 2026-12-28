@@ -8,14 +8,13 @@ import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing"
 
 export const metadata: Metadata = {
   // absolute: the " | Digital Studio LF" template suffix would push this past 80 chars.
-  title: { absolute: "Prix Création Site Web Maroc 2026 : Tarifs & Guide Complet" },
+  title: { absolute: `Prix Création Site Web Maroc 2026 : dès ${madFrOf("landing")}` },
   description:
-    `Combien coûte un site web au Maroc en 2026 ? Tarifs détaillés : landing page dès ${madFrOf("landing")}, site vitrine dès ${madFrOf("website")}, e-commerce, CRM. Devis gratuit.`,
+    `Combien coûte un site internet au Maroc ? Landing page dès ${madFrOf("landing")}, site vitrine ou boutique dès ${madFrOf("website")}. Tableau des prix et exemples par budget.`,
   alternates: {
     canonical: "/fr/prix-creation-site-web-maroc",
-    // Paired with the English price guide (a CRM blog post published at
-    // /blog/website-cost-morocco). Reciprocal: the blog page emits the same set
-    // from BLOG_HREFLANG_FR in src/config/blog-slugs.ts.
+    // No English translation of this page exists, so this is undefined today
+    // (see BLOG_HREFLANG_FR in src/config/blog-slugs.ts).
     languages: hreflangFor("/fr/prix-creation-site-web-maroc"),
   },
   openGraph: {
@@ -98,13 +97,50 @@ const faqSchema = {
 // Our starting prices, all from the CRM (no market figures: we have no source for them).
 const pricingRows = [
   { type: "Landing page", our: `dès ${madFrOf("landing")} (${usdFrOf("landing")})`, delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
-  { type: "Site vitrine (5–8 pages)", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
-  // These two were "sur devis" until the sector pages published real prices.
-  // A quote-on-request row next to five priced rows reads as the expensive one.
-  { type: "Site de réservation (riad / hôtel)", our: `dès ${madFrOf("landing")} (${usdFrOf("landing")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
+  { type: "Site vitrine (5–7 pages)", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
+  // Same prices as the packages on the riad and hotel pages (src/config/solutions.ts).
+  { type: "Site de riad avec réservation directe", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
+  { type: "Site d'hôtel avec réservation et tarifs par saison", our: `dès ${madFrOf("dashboard")} (${usdFrOf("dashboard")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-hotel-maroc" },
   { type: "Site e-commerce", our: `dès ${madFrOf("ecommerce")} (${usdFrOf("ecommerce")})`, delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
   { type: "Dashboard / admin sur mesure", our: `dès ${madFrOf("dashboard")} (${usdFrOf("dashboard")})`, delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
   { type: "CRM sur mesure", our: `dès ${madFrOf("crm")} (${usdFrOf("crm")})`, delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
+];
+
+// What each budget buys. The lists are the ones already published for these
+// packages (riad and e-commerce pages, CRM service page).
+const budgets = [
+  {
+    price: madFrOf("landing"),
+    title: "Landing page ou petit site vitrine",
+    example: "Exemple : un riad qui veut présenter ses chambres et recevoir des demandes.",
+    items: ["Présentation de l'activité sur une page", "Galerie photo optimisée", "Formulaire de demande", "Google Maps", "Référencement local de base"],
+    href: "/portfolio/gym-landing-page-morocco",
+    link: "Voir un concept de landing page",
+  },
+  {
+    price: madFrOf("website"),
+    title: "Site vitrine complet ou première boutique",
+    example: "Exemple : une agence immobilière, ou un commerce qui vend jusqu'à 50 produits.",
+    items: ["5 à 7 pages", "Ou boutique jusqu'à 50 produits", "Paiement à la livraison", "Gestion de stock simple", "Fondations SEO"],
+    href: "/portfolio/dar-atlas-immobilier",
+    link: "Voir un concept de site immobilier",
+  },
+  {
+    price: madFrOf("dashboard"),
+    title: "Boutique complète ou réservation avancée",
+    example: "Exemple : une marque de mode qui encaisse par carte et gère ses livraisons.",
+    items: ["Paiement par carte (CMI / Payzone)", "Catalogue illimité et variantes", "Intégration des transporteurs", "Tableau de bord et statistiques", "Codes promo"],
+    href: "/portfolio/atlas-mode-moroccan-fashion-store",
+    link: "Voir un concept de boutique",
+  },
+  {
+    price: madFrOf("crm"),
+    title: "CRM ou plateforme sur mesure",
+    example: "Exemple : une équipe commerciale qui suit ses prospects dans un seul outil.",
+    items: ["Gestion des contacts et entreprises", "Pipeline de vente sur mesure", "Relances automatiques", "Rapports et tableaux de bord", "Accès par rôle"],
+    href: "/services/crm-systems",
+    link: "Voir le détail du CRM (en anglais)",
+  },
 ];
 
 const factors = [
@@ -153,7 +189,7 @@ export default function PrixCreationSiteWebMarocPage() {
       <Navbar />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
-        <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <section className="pt-40 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <nav className="text-sm text-white/60 mb-8 flex gap-2 flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
             <span>/</span>
@@ -164,25 +200,24 @@ export default function PrixCreationSiteWebMarocPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Guide des Tarifs 2026
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Prix de la Création d&apos;un Site Web au <span className="gradient-text">Maroc</span> en 2026
           </h1>
           <p className="text-white/60 text-lg sm:text-xl leading-relaxed mb-6">
-            Combien coûte un site web au Maroc ? Chez nous, une landing page démarre à <strong className="text-white">{madFrOf("landing")}</strong>,
+            Combien coûte un site internet au Maroc ? En bref : chez nous, une landing page démarre à <strong className="text-white">{madFrOf("landing")}</strong>,
             un site vitrine professionnel à <strong className="text-white">{madFrOf("website")}</strong> et un site e-commerce
-            à <strong className="text-white">{madFrOf("ecommerce")}</strong>. Ce guide détaille nos tarifs, les facteurs
-            qui font varier le prix d&apos;un site, et les pièges à éviter.
+            à <strong className="text-white">{madFrOf("ecommerce")}</strong>. Le prix est fixé par écrit avant de commencer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Obtenir un Devis Gratuit sous 24h
             </Link>
             <Link
               href="/fr/creation-site-web-maroc"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               Nos Services de Création Web
             </Link>
@@ -191,7 +226,7 @@ export default function PrixCreationSiteWebMarocPage() {
 
         {/* Pricing table */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Tarifs de Création de Site Web au Maroc : le Tableau Complet</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Tarifs de Création de Site Web au Maroc : le Tableau Complet</h2>
           <p className="text-white/50 mb-8 max-w-2xl">
             Nos tarifs de départ, fixés par écrit avant le début du projet, sans frais cachés.
           </p>
@@ -223,9 +258,37 @@ export default function PrixCreationSiteWebMarocPage() {
           </p>
         </section>
 
+        {/* What each budget includes */}
+        <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Que comprend chaque budget ?</h2>
+          <p className="text-white/60 mb-10 max-w-2xl">
+            Des exemples concrets de ce que vous obtenez à chaque niveau de prix. Les projets liés sont des concepts
+            conçus par le studio, présentés en anglais.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {budgets.map((b) => (
+              <div key={b.title} className="glass rounded-xl p-6 border border-white/10 flex flex-col">
+                <p className="text-primary-soft font-semibold text-sm mb-1">dès {b.price}</p>
+                <h3 className="font-bold text-lg mb-2">{b.title}</h3>
+                <p className="text-white/60 text-sm leading-relaxed mb-4">{b.example}</p>
+                <ul className="space-y-2 mb-5">
+                  {b.items.map((it) => (
+                    <li key={it} className="flex gap-2.5 text-white/60 text-sm"><span className="text-primary-soft" aria-hidden="true">✓</span>{it}</li>
+                  ))}
+                </ul>
+                <Link href={b.href} hrefLang="en" className="mt-auto text-sm text-primary-soft hover:underline">{b.link} →</Link>
+              </div>
+            ))}
+          </div>
+          <p className="text-white/60 text-sm mt-6">
+            Vous vendez en ligne ? Voyez le détail des formules{" "}
+            <Link href="/fr/creation-site-ecommerce-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">création de site e-commerce au Maroc</Link>.
+          </p>
+        </section>
+
         {/* Factors */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Qu&apos;est-ce qui Fait Varier le Prix d&apos;un Site Web ?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Qu&apos;est-ce qui Fait Varier le Prix d&apos;un Site Web ?</h2>
           <p className="text-white/50 mb-10 max-w-2xl">
             Deux devis pour « un site vitrine » peuvent aller du simple au quintuple. Voici les six facteurs
             qui expliquent réellement les écarts de prix au Maroc.
@@ -242,7 +305,7 @@ export default function PrixCreationSiteWebMarocPage() {
 
         {/* Comparison */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Freelance, Agence ou Plateforme : Que Choisir ?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Freelance, Agence ou Plateforme : Que Choisir ?</h2>
           <p className="text-white/50 mb-10 max-w-2xl">
             Le bon choix dépend de votre budget et de vos ambitions. Comparaison honnête des quatre options
             disponibles au Maroc.
@@ -262,7 +325,7 @@ export default function PrixCreationSiteWebMarocPage() {
         {/* Hidden costs */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-6">Les Coûts Annexes à Prévoir (et Ceux à Refuser)</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-6">Les Coûts Annexes à Prévoir (et Ceux à Refuser)</h2>
             <ul className="space-y-4 text-white/60 text-sm sm:text-base leading-relaxed">
               <li><strong className="text-white">Nom de domaine :</strong> un .ma ou un .com, renouvelé chaque année. Il doit être enregistré <em>à votre nom</em>, pas à celui de l&apos;agence.</li>
               <li><strong className="text-white">Hébergement :</strong> un coût annuel qui dépend de la performance. Un hébergement lent ruine votre référencement — ne prenez pas le moins cher.</li>
@@ -275,7 +338,7 @@ export default function PrixCreationSiteWebMarocPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">Questions Fréquentes sur les Prix</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Questions Fréquentes sur les Prix</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">
@@ -289,7 +352,7 @@ export default function PrixCreationSiteWebMarocPage() {
         {/* CTA */}
         <section className="pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
           <div className="glass rounded-2xl p-10 border border-primary/20 bg-primary/[0.03]">
-            <h2 className="text-3xl font-black mb-4">Recevez Votre Devis Personnalisé Gratuit</h2>
+            <h2 className="text-3xl font-extrabold mb-4">Recevez Votre Devis Personnalisé Gratuit</h2>
             <p className="text-white/55 mb-8 max-w-lg mx-auto">
               Décrivez votre projet en deux lignes — nous répondons sous 24 heures avec un prix fixe,
               un délai précis, et zéro engagement.
@@ -297,13 +360,13 @@ export default function PrixCreationSiteWebMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
               >
                 Demander mon Devis Gratuit
               </Link>
               <Link
                 href="/fr/agence-web-marrakech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
               >
                 Notre Agence à Marrakech →
               </Link>

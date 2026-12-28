@@ -20,7 +20,7 @@ import { usdOf } from "@/config/pricing";
 const PATH = "/website-redesign";
 const NAME = "Website Redesign";
 const DESCRIPTION =
-  "Website redesign for small businesses in Morocco. Keep your rankings, fix what is losing you inquiries, and relaunch on a timeline agreed in writing. Fixed price, free audit.";
+  "Website redesign for small businesses in Morocco. Keep your rankings, fix what loses you inquiries, and relaunch at a fixed price. Free audit.";
 
 export const metadata: Metadata = {
   title: { absolute: "Website Redesign in Morocco | Digital Studio LF" },
@@ -148,7 +148,7 @@ export default function WebsiteRedesignPage() {
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-xs font-semibold uppercase tracking-widest mb-5">
               Redesign & rebuild
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
               Website redesign for small businesses in Morocco
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-8 max-w-2xl">
@@ -159,7 +159,7 @@ export default function WebsiteRedesignPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300"
               >
                 Get a free site review →
               </Link>
@@ -175,7 +175,7 @@ export default function WebsiteRedesignPage() {
 
         {/* WHAT IT IS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">What a redesign involves</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">What a redesign involves</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
               A website redesign is a rebuild of an existing site that keeps what is working and
@@ -200,7 +200,7 @@ export default function WebsiteRedesignPage() {
 
         {/* SIGNS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Signs you need one</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Signs you need one</h2>
           <p className="text-white/50 text-lg mb-10 max-w-3xl leading-relaxed">
             You do not need every one of these to justify a rebuild. Two or three is usually enough
             for the site to be costing you more than it returns.
@@ -217,7 +217,7 @@ export default function WebsiteRedesignPage() {
 
         {/* WHO IT IS FOR */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">Who this is for</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">Who this is for</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
               Small businesses in Morocco with a site that already exists and already does something
@@ -246,7 +246,7 @@ export default function WebsiteRedesignPage() {
 
         {/* PROCESS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10">How the process works</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">How the process works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { step: "01", title: "Review", desc: "We go through the current site — what ranks, what converts, what is broken — and tell you plainly whether a redesign is worth it." },
@@ -255,7 +255,7 @@ export default function WebsiteRedesignPage() {
               { step: "04", title: "Migrate & measure", desc: "Redirects go live with the site. We watch Search Console and page speed after launch, not just before." },
             ].map((s) => (
               <div key={s.step} className="glass rounded-xl p-6 border border-white/10">
-                <span className="text-4xl font-black text-primary-soft opacity-30 mb-3 block">{s.step}</span>
+                <span className="text-4xl font-extrabold text-primary-soft opacity-30 mb-3 block">{s.step}</span>
                 <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{s.desc}</p>
               </div>
@@ -265,7 +265,7 @@ export default function WebsiteRedesignPage() {
 
         {/* PRICING */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">What it costs</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">What it costs</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
               A redesign starts from {usdOf("website")} — the same base as a new business website, because the
@@ -287,7 +287,7 @@ export default function WebsiteRedesignPage() {
 
         {/* FAQ */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10 text-center">Questions, answered</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10 text-center">Questions, answered</h2>
           <div className="space-y-4">
             {faqs.map(({ question, answer }) => (
               <details key={question} className="group glass rounded-xl border border-white/10 overflow-hidden">
@@ -304,7 +304,7 @@ export default function WebsiteRedesignPage() {
         {/* CTA */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto glass rounded-3xl p-10 sm:p-14 border border-white/10 text-center">
-            <h2 className="text-3xl sm:text-4xl font-black mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
               Send us your current site
             </h2>
             <p className="text-white/55 text-lg mb-8 max-w-2xl mx-auto">
@@ -314,7 +314,7 @@ export default function WebsiteRedesignPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:scale-[1.03] transition duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300"
               >
                 Get a free site review →
               </Link>

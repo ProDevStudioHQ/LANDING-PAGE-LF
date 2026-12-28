@@ -23,12 +23,12 @@ export const ANNOUNCEMENT: Announcement | null = {
   endsOn: PROMOTION?.endsOn,
   messages: {
     en: [
-      { text: "🎉 Free 30-min consultation + quote in 24h", linkLabel: "Book now", href: "/#contact" },
-      { text: "💬 Talk to us on WhatsApp in English, French or Arabic", linkLabel: "Chat now", href: "/contact" },
+      { text: "Free 30-min consultation + quote in 24h", linkLabel: "Book now", href: "/#contact" },
+      { text: "Talk to us on WhatsApp in English, French or Arabic", linkLabel: "Chat now", href: "/contact" },
     ],
     fr: [
-      { text: "🎉 Consultation gratuite de 30 min + devis sous 24h", linkLabel: "Réserver", href: "/fr/contact" },
-      { text: "💬 Écrivez-nous sur WhatsApp en français, anglais ou arabe", linkLabel: "Discuter", href: "/fr/contact" },
+      { text: "Consultation gratuite de 30 min + devis sous 24h", linkLabel: "Réserver", href: "/fr/contact" },
+      { text: "Écrivez-nous sur WhatsApp en français, anglais ou arabe", linkLabel: "Discuter", href: "/fr/contact" },
     ],
   },
 };

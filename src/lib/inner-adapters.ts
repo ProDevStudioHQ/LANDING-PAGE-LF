@@ -10,7 +10,7 @@ import {
   DEFAULT_PROCESS, DEFAULT_WHY, getServiceContent, type ServiceContent,
 } from "@/config/services-content";
 import { getServiceDeepDive } from "@/config/services-deepdive";
-import { furtherReadingForService } from "@/config/content-links";
+import { furtherReadingForService, postsForSolution } from "@/config/content-links";
 import { SERVICE_PAGES, type ServicePageData } from "@/data/service-pages";
 import { solutions, solutionHref, type Solution } from "@/config/solutions";
 import {
@@ -280,7 +280,7 @@ export function solutionPageData(
     cta: { title: s.ctaHeading, text: s.ctaBody, primary: { label: "Demander un devis", href: "/fr/contact" }, whatsappText: "Bonjour Digital Studio LF, je souhaite un devis pour mon projet." },
     related: project
       ? {
-          heading: "Un projet réalisé",
+          heading: isConceptProject(project) ? "Un projet concept du studio" : "Un projet réalisé",
           note: s.featuredProject?.adjacent,
           items: [
             { title: project.title, href: `/portfolio/${project.slug}`, image: project.thumbnail_url || project.hero_image_url || undefined, meta: isConceptProject(project) ? "Concept · projet présenté en anglais" : "Projet (en anglais)" },
@@ -290,6 +290,11 @@ export function solutionPageData(
       : related.length
         ? { heading: "Secteurs proches", items: related.map((r) => ({ title: r.navLabel, href: solutionHref(r.slug), meta: r.navNote })) }
         : undefined,
+    // Guides from src/config/content-links.ts. The map existed but nothing
+    // rendered it, so these posts were linked from /blog only.
+    links: postsForSolution(s.slug).length
+      ? { heading: "Guides utiles", items: postsForSolution(s.slug).map((p) => ({ label: p.label, href: `/blog/${p.slug}`, lang: "en" as const })) }
+      : undefined,
   });
 }
 

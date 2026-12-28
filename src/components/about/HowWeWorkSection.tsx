@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 import { TIMELINE } from "@/config/pricing";
 
@@ -44,7 +44,7 @@ function MethodAccordion() {
         const panelId = `method-panel-${i}`;
         const btnId = `method-btn-${i}`;
         return (
-          <motion.div
+          <m.div
             key={phase.step}
             variants={fadeUp}
             className={`rounded-[14px] border transition-colors duration-200 ${
@@ -62,7 +62,7 @@ function MethodAccordion() {
               className="w-full flex items-center gap-4 text-left px-5 sm:px-6 py-5"
             >
               <span
-                className={`text-[15px] font-black tabular-nums transition-colors ${
+                className={`text-[15px] font-extrabold tabular-nums transition-colors ${
                   isOpen ? "text-primary-soft" : "text-white/55"
                 }`}
               >
@@ -89,7 +89,7 @@ function MethodAccordion() {
 
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={btnId}
@@ -110,7 +110,7 @@ function MethodAccordion() {
                       {phase.deliverables.map((d) => (
                         <li
                           key={d}
-                          className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/8 rounded-full px-3.5 py-1.5 text-[13px] text-white/80"
+                          className="inline-flex items-center gap-2 bg-surface-dark rounded-full px-3.5 py-1.5 text-[13px] text-white/80"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
                           {d}
@@ -118,10 +118,10 @@ function MethodAccordion() {
                       ))}
                     </ul>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         );
       })}
     </div>
@@ -136,7 +136,7 @@ export default function HowWeWorkSection() {
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           <FadeSection className="mb-12">
             <Eyebrow>Our Method</Eyebrow>
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
               The four phases
             </h2>
             <p className="text-muted-dark text-lg max-w-[58ch]">
@@ -145,7 +145,7 @@ export default function HowWeWorkSection() {
             </p>
           </FadeSection>
 
-          <motion.div
+          <m.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
@@ -153,7 +153,7 @@ export default function HowWeWorkSection() {
             className="max-w-[860px]"
           >
             <MethodAccordion />
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -162,7 +162,7 @@ export default function HowWeWorkSection() {
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           <FadeSection className="mb-14">
             <Eyebrow>Working Together</Eyebrow>
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
               Simple, fast, no surprises
             </h2>
           </FadeSection>
@@ -172,7 +172,7 @@ export default function HowWeWorkSection() {
             {/* Connector line — the ONE accent element of this section */}
             <div className="hidden lg:block absolute top-[22px] left-[calc(12.5%-1px)] right-[calc(12.5%-1px)] h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-            <motion.div
+            <m.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="show"
@@ -201,7 +201,7 @@ export default function HowWeWorkSection() {
                   desc: "We deliver, launch, and support you for 30 days. Later changes are quoted when you need them.",
                 },
               ].map((step) => (
-                <motion.div key={step.num} variants={fadeUp} className="flex flex-col">
+                <m.div key={step.num} variants={fadeUp} className="flex flex-col">
                   <div className="relative flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3 mb-4">
                     <span className="text-[28px] font-semibold text-white w-10 flex-shrink-0 lg:w-auto">
                       {step.num}
@@ -211,9 +211,9 @@ export default function HowWeWorkSection() {
                   </div>
                   <h3 className="text-[17px] font-bold text-white mb-2">{step.title}</h3>
                   <p className="text-muted-dark text-[14px] leading-relaxed">{step.desc}</p>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>

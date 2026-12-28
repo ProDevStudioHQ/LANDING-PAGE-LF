@@ -233,8 +233,8 @@ export default function HeroQuoteForm({
   }
 
   const field =
-    "w-full min-h-12 px-4 py-3 rounded-xl bg-white/[0.06] border text-white placeholder:text-white/55 focus:outline-none focus:border-primary-soft focus:bg-white/[0.08] transition-colors";
-  const border = (k?: Key) => (k && errors[k] ? "border-red-400" : "border-white/20");
+    "w-full min-h-12 px-4 py-3 rounded-xl bg-ink border text-white placeholder:text-white/55 focus:outline-none focus:border-primary transition-colors";
+  const border = (k?: Key) => (k && errors[k] ? "border-red-500" : "border-white/15");
   const label = "block text-sm font-medium text-white/85 mb-1.5";
   const opt = <span className="font-normal text-white/60"> {t.optional}</span>;
   const err = (k: Key) =>
@@ -245,12 +245,12 @@ export default function HeroQuoteForm({
     ) : null;
   const describedBy = (k: Key) => (errors[k] ? `${uid}-${k}-err` : undefined);
   const waButton =
-    "inline-flex min-h-12 items-center justify-center rounded-full bg-[#1B8A4B] px-7 py-3 font-semibold text-white hover:bg-[#167540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "inline-flex min-h-12 items-center justify-center rounded-full bg-[#1B8A4B] px-7 py-3 font-semibold text-[#fff] hover:bg-[#167540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <div
       id="contact"
-      className="scroll-mt-28 rounded-2xl border border-white/15 bg-surface-dark/90 p-6 sm:p-7 shadow-[var(--shadow-lift)] text-left"
+      className="on-dark scroll-mt-28 rounded-3xl border border-border-dark bg-surface p-6 sm:p-8 shadow-[var(--shadow-lift)] text-left"
     >
       {status === "success" ? (
         <div role="status" className="py-4">
@@ -359,7 +359,7 @@ export default function HeroQuoteForm({
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full min-h-12 rounded-full bg-gradient-to-r from-primary to-primary-dark px-8 py-3.5 font-semibold text-white transition hover:shadow-lg hover:shadow-primary/25 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="btn btn-primary btn-lg btn-block"
             >
               {status === "loading" ? t.sending : t.submit}
             </button>

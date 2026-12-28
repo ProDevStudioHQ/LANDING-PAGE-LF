@@ -78,11 +78,11 @@ const packages = [
     href: "/services/business-websites",
   },
   {
-    name: "Dashboard or booking system",
+    name: "Admin dashboard",
     price: `from ${formatUsd(PLANS.dashboard.fromUsd!)}`,
     mad: `≈ ${formatMadFr(PLANS.dashboard.fromUsd!)}`,
     time: capitalize(PLANS.dashboard.delivery),
-    desc: "When the site has to do work: direct bookings, an admin dashboard, a client area or a link to your CRM.",
+    desc: "When the site has to do work behind the scenes: an admin dashboard, a client area or a link to your CRM.",
     href: "/services/admin-dashboards",
   },
 ];
@@ -91,7 +91,7 @@ const faqs = [
   {
     question: "How much does a website cost in Marrakech?",
     answer:
-      `Our packages start at ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} (about ${madFrOf("website")}) for a full small-business website and ${usdOf("dashboard")} (about ${madFrOf("dashboard")}) for a dashboard or booking system. The price is fixed in writing before work starts.`,
+      `Our packages start at ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} (about ${madFrOf("website")}) for a full small-business website or a riad site with direct booking, and ${usdOf("dashboard")} (about ${madFrOf("dashboard")}) for an admin dashboard. The price is fixed in writing before work starts.`,
   },
   {
     question: "Are you really based in Marrakech?",
@@ -174,7 +174,7 @@ export default function WebDesignMarrakechPage() {
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
               Web Design Agency · Marrakech
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
               Web design in <span className="text-primary-soft">Marrakech</span> for small businesses
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
@@ -189,7 +189,7 @@ export default function WebDesignMarrakechPage() {
               </Link>
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="#contact" className="lg:hidden inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 transition duration-300">
+              <Link href="#contact" className="lg:hidden inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
                 Get a free quote in 24h
               </Link>
               <a
@@ -210,7 +210,7 @@ export default function WebDesignMarrakechPage() {
 
         {/* Small business packages */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Small business website packages</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Small business website packages</h2>
           <p className="text-white/50 text-lg mb-12 max-w-3xl leading-relaxed">
             Affordable does not mean a template everyone else in Marrakech is using. It means a custom
             site at a price a small business can sign off, with the number fixed in writing. Most
@@ -220,7 +220,7 @@ export default function WebDesignMarrakechPage() {
             {packages.map((p) => (
               <div key={p.name} className="glass rounded-2xl p-7 border border-white/10 flex flex-col">
                 <h3 className="text-xl font-bold mb-1">{p.name}</h3>
-                <p className="text-3xl font-black text-primary-soft">{p.price}</p>
+                <p className="text-3xl font-extrabold text-primary-soft">{p.price}</p>
                 <p className="text-white/55 text-sm mb-4">{p.mad} · {p.time}</p>
                 <p className="text-white/55 text-sm leading-relaxed mb-6">{p.desc}</p>
                 <Link href={p.href} className="mt-auto text-sm text-primary-soft hover:underline">
@@ -240,7 +240,7 @@ export default function WebDesignMarrakechPage() {
 
         {/* Sectors */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Websites for Marrakech businesses</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Websites for Marrakech businesses</h2>
           <p className="text-white/50 text-lg mb-12 max-w-3xl leading-relaxed">
             Marrakech customers are a mix of locals, Moroccans from other cities and visitors from
             abroad. Each sector needs something different from its website.
@@ -254,7 +254,7 @@ export default function WebDesignMarrakechPage() {
 
         {/* Portfolio */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Recent work</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Recent work</h2>
           <p className="text-white/60 mb-10 max-w-3xl">Concept projects: built by the studio to show what we do, not for a client.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Link href="/portfolio/dar-atlas-immobilier" className="glass rounded-2xl p-7 border border-white/10 hover:border-primary/30 transition duration-300">
@@ -283,7 +283,7 @@ export default function WebDesignMarrakechPage() {
 
         {/* Process */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-8">How we work</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-8">How we work</h2>
           <ol className="space-y-4">
             {[
               { t: "Free call or WhatsApp chat", d: "You tell us what the site has to achieve. We reply with a fixed quote within 24 hours." },
@@ -292,7 +292,7 @@ export default function WebDesignMarrakechPage() {
               { t: "Launch and handover", d: "We launch, submit the sitemap to Google, help with your Google Business Profile and hand over every login." },
             ].map((step, i) => (
               <li key={step.t} className="glass rounded-xl p-6 border border-white/10 flex gap-4">
-                <span className="text-primary-soft font-black text-xl">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-primary-soft font-extrabold text-xl">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-bold mb-1">{step.t}</h3>
                   <p className="text-white/55 text-sm leading-relaxed">{step.d}</p>
@@ -304,7 +304,7 @@ export default function WebDesignMarrakechPage() {
 
         {/* FAQ */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-12 text-center">Frequently asked questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-12 text-center">Frequently asked questions</h2>
           <div className="space-y-6">
             {faqs.map(({ question, answer }) => (
               <div key={question} className="glass rounded-xl p-6 border border-white/10">
@@ -317,9 +317,9 @@ export default function WebDesignMarrakechPage() {
 
         {/* CTA + related */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5 text-center">
-          <h2 className="text-3xl font-black mb-4">Get a fixed quote for your Marrakech website</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Get a fixed quote for your Marrakech website</h2>
           <p className="text-white/55 mb-8">Tell us what you need. You get a clear price and timeline within 24 hours.</p>
-          <Link href="#contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 transition duration-300">
+          <Link href="#contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
             Request a free quote
           </Link>
           <div className="flex flex-wrap gap-3 justify-center mt-12">

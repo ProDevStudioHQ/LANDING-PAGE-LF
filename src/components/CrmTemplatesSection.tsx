@@ -32,7 +32,7 @@ export default function CrmTemplatesSection() {
           <span className="inline-block px-4 py-1.5 rounded-full glass text-primary-soft text-sm font-medium mb-4">
             Ready-made CRM templates
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
             Not ready for a custom CRM?{" "}
             <span className="gradient-text">Start with a template.</span>
           </h2>
@@ -91,7 +91,7 @@ export default function CrmTemplatesSection() {
             <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href={contactHref("crm")}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:opacity-90 transition-opacity"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold hover:opacity-90 transition-opacity"
               >
                 Get a CRM quote
                 <HiOutlineArrowRight className="w-4 h-4" aria-hidden="true" />

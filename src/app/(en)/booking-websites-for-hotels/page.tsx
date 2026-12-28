@@ -80,7 +80,7 @@ const faqSchema = {
       name: "How much does a hotel booking website cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
+        text: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit for a riad or guesthouse. Hotels with several room categories and seasonal pricing start at ${usdOf("dashboard")} (${madFrOf("dashboard")}), and custom multi-property platforms at ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
       },
     },
     {
@@ -146,7 +146,7 @@ const features = [
 const faqs = [
   {
     q: "How much does a hotel booking website cost?",
-    a: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit. Larger properties with multi-room management, seasonal pricing and a reservation dashboard run to ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
+    a: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit for a riad or guesthouse. Hotels with several room categories and seasonal pricing start at ${usdOf("dashboard")} (${madFrOf("dashboard")}), and custom multi-property platforms at ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
   },
   {
     q: "Can I take direct bookings without Booking.com or Airbnb?",
@@ -181,7 +181,7 @@ export default function BookingWebsitesPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Hospitality Web Design
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Booking Websites for{" "}
             <span className="gradient-text">Hotels & Riads</span>
           </h1>
@@ -191,13 +191,13 @@ export default function BookingWebsitesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Get a Free Quote
             </Link>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               Read the Blog →
             </Link>
@@ -207,7 +207,7 @@ export default function BookingWebsitesPage() {
         {/* OTA commission problem */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">Why Direct Bookings Matter</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Why Direct Bookings Matter</h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Every booking that comes through a third-party platform carries that platform&apos;s commission. Check your own statements to see what it costs you each month — a direct booking website lets the guests who already found you book without it.
             </p>
@@ -222,7 +222,7 @@ export default function BookingWebsitesPage() {
 
         {/* Features */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Everything Your Property Needs
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -242,10 +242,10 @@ export default function BookingWebsitesPage() {
         {/* Why choose us */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-6">Why Riads & Hotels Choose Us</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-6">Why Riads & Hotels Choose Us</h2>
             <div className="space-y-4">
               {[
-                { title: "Morocco market expertise", desc: "We've built booking systems for riads and hotels in Marrakech. We know the French-speaking guest market, the local payment landscape, and what converts in the hospitality sector." },
+                { title: "Morocco market expertise", desc: "We are based in Marrakech and work in English, French and Arabic. We plan for the French-speaking guest market, local payment gateways such as CMI, and guests who book from their phone." },
                 { title: "Owned and customizable", desc: "Unlike template platforms that lock you into monthly fees and limited design, you own the code. No recurring platform fee — just hosting costs." },
                 { title: "Fast delivery", desc: `Most of our projects are delivered in ${TIMELINE.range}, and your booking site's exact timeline is agreed in writing before we start. You don't wait months to start capturing direct reservations.` },
                 { title: "Ongoing support", desc: "We stay available after launch for updates, seasonal content changes, and technical fixes. You're not on your own." },
@@ -266,7 +266,7 @@ export default function BookingWebsitesPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">Frequently Asked Questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">

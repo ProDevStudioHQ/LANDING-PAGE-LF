@@ -16,19 +16,15 @@ export const metadata: Metadata = {
 };
 
 const COLORS: { name: string; token: string; hex: string; use: string; light?: boolean }[] = [
-  { name: "Ink", token: "ink", hex: "#0B0F1A", use: "Page background, text on light" },
-  { name: "Surface dark", token: "surface-dark", hex: "#121829", use: "Cards on dark" },
-  { name: "Surface light", token: "surface-light", hex: "#F7F7FB", use: "Light sections", light: true },
-  { name: "Primary", token: "primary", hex: "#2F4BFF", use: "Buttons, borders, focus · white text 5.88:1" },
-  { name: "Primary hover", token: "primary-hover", hex: "#1F38E0", use: "Hover · white text 7.78:1" },
-  { name: "Primary soft", token: "primary-soft", hex: "#7085FF", use: "Blue TEXT on dark · 5.91:1" },
-  { name: "Violet", token: "violet", hex: "#7B5CFF", use: "Gradient middle stop" },
-  { name: "Accent", token: "accent", hex: "#F26B3A", use: "Terracotta text on dark · 6.32:1" },
-  { name: "Accent deep", token: "accent-deep", hex: "#BF552E", use: "Terracotta behind white text" },
-  { name: "Success", token: "success", hex: "#16A34A", use: "Positive states" },
+  { name: "Background", token: "ink", hex: "#0C0C0C", use: "Page background (--bg)" },
+  { name: "Foreground", token: "white", hex: "#FFFFFF", use: "Text (--fg) · 19:1 on the page", light: true },
+  { name: "Surface", token: "surface-dark", hex: "#151517", use: "Cards" },
+  { name: "Surface raised", token: "surface-raised", hex: "#202023", use: "Card hover, card on card" },
+  { name: "Primary", token: "primary", hex: "#FF6A1F", use: "Buttons, icons · ink text 7:1", light: true },
+  { name: "Primary hover", token: "primary-hover", hex: "#FF8442", use: "Hover · ink text", light: true },
+  { name: "Muted", token: "muted", hex: "#A8A8AE", use: "Secondary text" },
+  { name: "Success", token: "success", hex: "#4ADE80", use: "Positive states", light: true },
   { name: "WhatsApp", token: "whatsapp", hex: "#25D366", use: "WhatsApp button (ink text)" },
-  { name: "Muted (light)", token: "muted", hex: "#6B7280", use: "Muted text on light · 4.52:1", light: true },
-  { name: "Muted (dark)", token: "muted-dark", hex: "#9CA3AF", use: "Muted text on dark · 7.54:1" },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -48,7 +44,7 @@ export default function DesignSystemPage() {
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4">Design system</h1>
       <p className="text-muted-dark max-w-2xl">
         Tokens live in <code>src/app/globals.css</code> (<code>@theme</code> + <code>:root</code>). Components in{" "}
-        <code>src/components/ui/</code>. Every contrast ratio below was checked against WCAG AA.
+        <code>src/components/ui/</code>. Color names are contextual: <code>text-white</code> means the foreground, which is ink on the page and white inside <code>.on-dark</code>. Every contrast ratio below was checked against WCAG AA.
       </p>
 
       <Section title="Colors">
@@ -64,26 +60,15 @@ export default function DesignSystemPage() {
             </li>
           ))}
         </ul>
-        <div className="grid sm:grid-cols-2 gap-4 mt-6">
-          <div className="card p-0 overflow-hidden">
-            <div className="h-20" style={{ background: "var(--gradient-brand)" }} />
-            <p className="p-4 text-sm"><strong>--gradient-brand</strong> · exact spec, decorative only</p>
-          </div>
-          <div className="card p-0 overflow-hidden">
-            <div className="h-20 flex items-center justify-center font-semibold" style={{ background: "var(--gradient-cta)" }}>White text ≥ 4.6:1</div>
-            <p className="p-4 text-sm"><strong>--gradient-cta</strong> · same hues, deepened for text (buttons, bars)</p>
-          </div>
-        </div>
       </Section>
 
       <Section title="Typography">
-        <p className="text-sm text-muted-dark mb-4">Headings: Plus Jakarta Sans 700–800, −0.02em · Body: Inter · Arabic: IBM Plex Sans Arabic</p>
+        <p className="text-sm text-muted-dark mb-4">Headings: Plus Jakarta Sans 600, −0.035em on large sizes · Body: Inter · Arabic: IBM Plex Sans Arabic</p>
         <p className="font-display font-extrabold text-[40px] md:text-[72px] leading-[1.05]">Websites that bring you clients</p>
         <p className="font-display font-extrabold text-3xl md:text-5xl mt-4">Section heading (H2)</p>
         <p className="font-display font-bold text-xl md:text-2xl mt-3">Card heading (H3)</p>
         <p className="text-lg text-white/80 mt-3 max-w-2xl">Body large — Inter 18px. We build websites, online stores, booking systems and CRMs for businesses in Morocco and worldwide.</p>
-        <p className="text-muted-dark mt-2">Body muted — #9CA3AF on ink.</p>
-        <p className="gradient-text font-display font-extrabold text-3xl mt-4">Gradient headline text</p>
+        <p className="text-muted-dark mt-2">Body muted — #596073 on white.</p>
         <p dir="rtl" lang="ar" className="font-arabic text-2xl mt-4">مواقع وأنظمة تجلب لك العملاء</p>
       </Section>
 

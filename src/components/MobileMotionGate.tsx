@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 // Load only the domAnimation subset (~14 KB) instead of the full motion
 // bundle (~31 KB). Features load asynchronously so they never block first paint.
 const loadFeatures = () =>
-  import("motion/react").then((mod) => mod.domAnimation);
+  import("@/lib/motion-features").then((mod) => mod.default);
 
 export default function MobileMotionGate({
   children,

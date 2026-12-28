@@ -61,13 +61,13 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
             <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 text-3xl" aria-hidden="true">
               ✓
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black leading-tight mb-4">{t.title}</h1>
+            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">{t.title}</h1>
             <p className="text-white/60 text-lg mb-10">{t.lead}</p>
           </div>
           <ol className="relative space-y-4 mb-12">
             {t.steps.map((s, i) => (
               <li key={s.h} className="glass rounded-2xl border border-white/10 p-5 flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-soft font-black">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-soft font-extrabold">
                   {i + 1}
                 </span>
                 <div>

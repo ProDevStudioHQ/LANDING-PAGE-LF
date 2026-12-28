@@ -89,7 +89,7 @@ export const serviceGroups: ServiceGroup[] = [
       { label: "Lead Management", href: "/services/lead-management", live: true },
       { label: "Project Management", href: "/services/project-management", live: true },
       { label: "Inventory Management", href: "/services/inventory-management", live: true },
-      { label: "HR Systems", href: "/services/hr-systems", live: true },
+      { label: "HR Software", href: "/services/hr-systems", live: true },
     ],
   },
   {

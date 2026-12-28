@@ -103,7 +103,7 @@ export default function StatsStrip() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="text-center"
             >
-              <div className="text-3xl sm:text-4xl font-black text-white mb-1">
+              <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               </div>
               <div className="text-sm text-white/55">{stat.label}</div>

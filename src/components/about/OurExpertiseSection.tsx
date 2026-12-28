@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 
 /* ─── Service tiles data ─────────────────────────────────────────────────── */
@@ -62,7 +62,7 @@ export default function OurExpertiseSection() {
       <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
         <FadeSection className="mb-12">
           <Eyebrow>What We Do</Eyebrow>
-          <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
             Services we deliver
           </h2>
           <p className="text-muted-dark text-lg max-w-[50ch]">
@@ -71,7 +71,7 @@ export default function OurExpertiseSection() {
           </p>
         </FadeSection>
 
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
@@ -79,12 +79,12 @@ export default function OurExpertiseSection() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {services.map((s) => (
-            <motion.div
+            <m.div
               key={s.name}
               variants={fadeUp}
               className={`group relative bg-surface-dark border rounded-[14px] p-6 transition duration-200 hover:-translate-y-0.5 hover:bg-surface-raised ${
                 s.featured
-                  ? "border-white/15 hover:border-white/25 hover:shadow-lg hover:shadow-[#2F4BFF]/8"
+                  ? "border-white/15 hover:border-white/25"
                   : "border-white/8 hover:border-white/15"
               }`}
             >
@@ -93,9 +93,9 @@ export default function OurExpertiseSection() {
               </div>
               <h3 className="text-[17px] font-bold text-white mb-1.5">{s.name}</h3>
               <p className="text-muted-dark text-[13px] leading-relaxed">{s.desc}</p>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

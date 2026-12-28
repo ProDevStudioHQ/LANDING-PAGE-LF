@@ -52,7 +52,7 @@ export function CityMeetings({ locale }: { locale: "en" | "fr" }) {
   const t = MEETINGS[locale];
   return (
     <section aria-labelledby="meet-title" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-      <h2 id="meet-title" className="text-3xl sm:text-4xl font-black mb-10">{t.heading}</h2>
+      <h2 id="meet-title" className="text-3xl sm:text-4xl font-extrabold mb-10">{t.heading}</h2>
       <ul className="grid gap-6 md:grid-cols-3">
         {t.items.map(({ icon: Icon, title, text }) => (
           <li key={title} className="glass rounded-2xl p-7 border border-white/10">

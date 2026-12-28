@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
+import ProjectExamples from "@/components/ProjectExamples";
+import { pageGraphJson, webPageNode, breadcrumbId, faqId, serviceNode } from "@/lib/schema";
 import { CUSTOM_DELIVERY, madFrOf, PLANS, usdFrOf, usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
-  title: "Création Site E-commerce Maroc",
+  title: "Création de Site E-commerce au Maroc",
   description:
-    "Création de site e-commerce au Maroc : boutique en ligne sur mesure, paiement CMI et à la livraison, livraison Amana. Prix en MAD. Devis gratuit sous 24h.",
+    `Création de site e-commerce au Maroc et à Marrakech : paiement à la livraison, carte CMI, suivi des colis. Boutique dès ${madFrOf("ecommerce")}, devis sous 24 h.`,
   alternates: {
     // Single-language (French) page — no English counterpart. The EN
     // e-commerce intent is served by /services/online-stores, which is not a
@@ -31,6 +32,9 @@ export const metadata: Metadata = {
 // breadcrumb and FAQ described no page. `inLanguage: "fr"` matters here —
 // the default "en" would have declared these French pages to be English.
 const PATH = "/fr/creation-site-ecommerce-maroc";
+
+// The project images come from the CRM.
+export const revalidate = 300;
 
 const webPage = webPageNode({
   path: PATH,
@@ -59,7 +63,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "Combien coûte la création d'un site e-commerce au Maroc ?",
-    a: `Une boutique en ligne simple démarre à ${madFrOf("website")}. Une boutique complète avec paiement en ligne, gestion de stock et tableau de bord démarre à ${madFrOf("dashboard")}. Une plateforme sur mesure (multi-vendeurs, abonnements, logistique intégrée) démarre à ${madFrOf("crm")}. Le prix est fixé par écrit avant de commencer.`,
+    a: `Une boutique en ligne simple démarre à ${madFrOf("ecommerce")}. Une boutique complète avec paiement en ligne, gestion de stock et tableau de bord démarre à ${madFrOf("dashboard")}. Une plateforme sur mesure (multi-vendeurs, abonnements, logistique intégrée) démarre à ${madFrOf("crm")}. Le prix est fixé par écrit avant de commencer.`,
   },
   {
     q: "Le paiement à la livraison est-il possible ?",
@@ -92,6 +96,16 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+const serviceSchema = serviceNode({
+  name: "Création de site e-commerce au Maroc",
+  serviceType: "Création de site e-commerce",
+  description:
+    "Boutiques en ligne pour les commerçants marocains : paiement à la livraison, paiement par carte en dirhams et intégration des transporteurs.",
+  path: PATH,
+  price: PLANS.ecommerce.fromUsd != null ? String(PLANS.ecommerce.fromUsd) : null,
+  areaServed: [{ "@type": "Country", name: "Maroc" }, { "@type": "City", name: "Marrakech" }],
+});
 
 const features = [
   {
@@ -129,8 +143,8 @@ const features = [
 const packages = [
   {
     name: "Boutique Essentielle",
-    price: `${madFrOf("website")}`,
-    usd: `${usdOf("website")}`,
+    price: `${madFrOf("ecommerce")}`,
+    usd: `${usdOf("ecommerce")}`,
     delay: PLANS.ecommerce.deliveryFr,
     items: [
       "Jusqu'à 50 produits",
@@ -179,7 +193,7 @@ export default function CreationSiteEcommerceMarocPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema, serviceSchema, faqSchema) }}
       />
       <Navbar />
       <main id="main" className="relative min-h-screen bg-ink text-white">
@@ -193,9 +207,9 @@ export default function CreationSiteEcommerceMarocPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Boutiques en Ligne — Maroc
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-            Création Site{" "}
-            <span className="gradient-text">E-commerce Maroc</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+            Création de site{" "}
+            <span className="gradient-text">e-commerce au Maroc</span>
           </h1>
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
             Une boutique en ligne conçue pour le marché marocain : paiement à la
@@ -203,18 +217,18 @@ export default function CreationSiteEcommerceMarocPage() {
             transporteurs que vous utilisez déjà.
           </p>
           <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
-            Basés à Marrakech. Prix fixes en MAD. Devis gratuit sous 24h.
+            Studio basé à Marrakech : rendez-vous sur place, ou en visio partout au Maroc. Prix fixes en MAD.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Demander un Devis Gratuit
             </Link>
             <Link
               href="/fr/prix-creation-site-web-maroc"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               Voir les Prix →
             </Link>
@@ -224,7 +238,7 @@ export default function CreationSiteEcommerceMarocPage() {
         {/* The local-reality argument */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Vendre en Ligne au Maroc N&apos;est Pas Vendre en Ligne en France
             </h2>
             <p className="text-white/60 leading-relaxed mb-4">
@@ -250,7 +264,7 @@ export default function CreationSiteEcommerceMarocPage() {
 
         {/* Features */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Conçu pour le Commerce Marocain
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -270,9 +284,40 @@ export default function CreationSiteEcommerceMarocPage() {
           </div>
         </section>
 
+        {/* Order flow */}
+        <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+          <h2 className="text-3xl font-extrabold mb-4">Le parcours d&apos;une commande payée à la livraison</h2>
+          <p className="text-white/60 leading-relaxed mb-6">
+            C&apos;est là que se gagnent ou se perdent les ventes au Maroc. Voici ce que nous mettons en place :
+          </p>
+          <ol className="space-y-3 text-white/60 leading-relaxed list-decimal pl-6">
+            <li>Le client commande depuis son téléphone, avec un formulaire court : nom, téléphone, ville, adresse.</li>
+            <li>Vous confirmez par appel ou par WhatsApp avant d&apos;expédier, pour limiter les colis refusés.</li>
+            <li>Le bordereau part chez votre transporteur et le stock est mis à jour.</li>
+            <li>Vous suivez les colis livrés, retournés et encaissés dans votre tableau de bord.</li>
+          </ol>
+          <p className="text-white/60 leading-relaxed mt-6">
+            Le paiement par carte vient en complément : il évite les refus à la porte et sert vos clients à l&apos;étranger.
+          </p>
+        </section>
+
+        {/* Projects */}
+        <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">Exemples de boutiques en ligne</h2>
+          <p className="text-white/60 text-center max-w-2xl mx-auto mb-12">
+            Deux projets concepts du studio, réalisés sans client commanditaire.
+          </p>
+          <ProjectExamples locale="fr" slugs={["atlas-mode-moroccan-fashion-store", "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience"]} />
+          <p className="text-white/60 text-sm text-center mt-8">
+            Vous êtes artisan ?{" "}
+            <Link href="/fr/solutions/site-web-artisan-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">Site web pour artisan au Maroc</Link>. Vous cherchez une équipe sur place ?{" "}
+            <Link href="/fr/agence-web-marrakech" className="text-primary-soft underline underline-offset-2 hover:text-white">Notre agence web à Marrakech</Link>.
+          </p>
+        </section>
+
         {/* Pricing */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Tarifs E-commerce
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -295,7 +340,7 @@ export default function CreationSiteEcommerceMarocPage() {
                 )}
                 <h3 className="text-xl font-bold mb-1">{p.name}</h3>
                 <div className="flex items-end gap-2 mb-1">
-                  <span className="text-3xl font-black">{p.price}</span>
+                  <span className="text-3xl font-extrabold">{p.price}</span>
                   <span className="text-white/55 text-sm mb-1">/ {p.usd}</span>
                 </div>
                 <p className="text-white/55 text-xs uppercase tracking-wider mb-5">
@@ -322,7 +367,7 @@ export default function CreationSiteEcommerceMarocPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">
             Questions Fréquentes
           </h2>
           <div className="space-y-4">
@@ -346,7 +391,7 @@ export default function CreationSiteEcommerceMarocPage() {
         {/* Closing CTA */}
         <section className="pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
           <div className="glass rounded-2xl p-10 border border-primary/20 bg-primary/[0.03]">
-            <h2 className="text-3xl sm:text-4xl font-black mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
               Parlons de Votre Boutique
             </h2>
             <p className="text-white/55 text-lg mb-8 max-w-xl mx-auto leading-relaxed">
@@ -356,13 +401,13 @@ export default function CreationSiteEcommerceMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
               >
                 Demander un Devis Gratuit
               </Link>
               <Link
                 href="/fr/creation-site-web-maroc"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
               >
                 Création Site Web Maroc →
               </Link>

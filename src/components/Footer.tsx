@@ -1,17 +1,18 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock, ChevronDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, ChevronDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import NewsletterForm from "@/components/NewsletterForm";
 import LangBadge from "@/components/ui/LangBadge";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { serviceGroups, resolveHref } from "@/config/services";
 import { CORE_SERVICES } from "@/config/navigation";
+import { solutionsByGroup, solutionHref } from "@/config/solutions";
 import { CONTACT_EMAIL, RESPONSE_TIME, whatsappHref } from "@/config/site";
 import { BUSINESS_PHONE, ETSY_SHOP_URL, LEGAL_IDS } from "@/lib/schema";
 
 // Site footer (Server Component; only the newsletter field is client-side).
-// Layout, top to bottom: brand + newsletter · 3 link columns + contact column ·
+// Layout, top to bottom: brand + contact + 3 link columns · newsletter line ·
 // full service directory (collapsed, still crawlable so every service page
-// keeps a sitewide internal link) · legal bar · large wordmark.
+// keeps a sitewide internal link) · legal bar.
 
 type FooterLink = { label: string; href: string; lang?: "fr" | "en"; external?: boolean };
 type FooterLocale = "en" | "fr";
@@ -83,8 +84,7 @@ function legalLinks(locale: FooterLocale): FooterLink[] {
   ];
 }
 
-const linkCls = "text-white/70 transition-colors hover:text-white";
-const headCls = "mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/55";
+const linkCls = "text-white/70 transition-colors hover:text-primary-soft";
 
 function FooterAnchor({ l, className = linkCls }: { l: FooterLink; className?: string }) {
   if (l.external) {
@@ -105,22 +105,28 @@ function FooterAnchor({ l, className = linkCls }: { l: FooterLink; className?: s
 
 function Logo() {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Digital Studio LF, home">
-      <svg width="16" height="26" viewBox="0 0 18 28" aria-hidden="true">
-        <defs>
-          <linearGradient id="ft-logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2F4BFF" />
-            <stop offset="50%" stopColor="#7B5CFF" />
-            <stop offset="100%" stopColor="#F26B3A" />
-          </linearGradient>
-        </defs>
-        <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="url(#ft-logo-g)" />
-      </svg>
-      <span className="font-display text-xl font-extrabold text-white">
-        Digital <span className="text-primary-soft">Studio LF</span>
+    <Link href="/" className="inline-flex items-center gap-3" aria-label="Digital Studio LF, home">
+      <span className="nav-mark" aria-hidden="true">
+        <svg width="12" height="19" viewBox="0 0 18 28"><path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="currentColor" /></svg>
       </span>
+      <span className="font-display text-xl font-extrabold text-white">Digital Studio LF</span>
     </Link>
   );
+}
+
+/** The collapsed directory: every English service, or on French pages the
+    French sector pages (they used to list ~40 English links). */
+function directory(fr: boolean): { title: string; links: { label: string; href: string }[] }[] {
+  if (fr) {
+    return solutionsByGroup().map((g) => ({
+      title: g.group,
+      links: g.items.map((s) => ({ label: s.navLabel, href: solutionHref(s.slug) })),
+    }));
+  }
+  return serviceGroups.map((g) => ({
+    title: g.title,
+    links: g.items.map((i) => ({ label: i.label, href: resolveHref(i) })),
+  }));
 }
 
 export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}) {
@@ -130,105 +136,88 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
 
   const contact = [
     {
-      icon: <WhatsAppIcon className="h-4 w-4" />,
+      icon: <WhatsAppIcon className="h-5 w-5" />,
       label: "WhatsApp",
       href: whatsappHref(fr ? "Bonjour Digital Studio LF, je souhaite un devis pour mon projet." : undefined),
       external: true,
     },
-    { icon: <Mail className="h-4 w-4" aria-hidden="true" />, label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-    ...(phone ? [{ icon: <Phone className="h-4 w-4" aria-hidden="true" />, label: phone, href: `tel:${BUSINESS_PHONE}` }] : []),
+    { icon: <Mail className="h-5 w-5" aria-hidden="true" />, label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+    ...(phone ? [{ icon: <Phone className="h-5 w-5" aria-hidden="true" />, label: phone, href: `tel:${BUSINESS_PHONE}` }] : []),
   ];
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-white/10 bg-ink-deep text-sm">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px" style={{ background: "var(--gradient-brand)" }} />
-
-      <div className="relative container-site">
-        {/* 1. Brand + newsletter */}
-        <div className="grid gap-10 border-b border-white/10 py-14 lg:grid-cols-2 lg:items-end">
-          <div className="max-w-md">
+    <footer className="relative mt-20 border-t border-border-dark text-[15px]">
+      <div className="container-site">
+        {/* 1. Brand + contact, link columns */}
+        <div className="grid gap-14 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:py-20">
+          <div>
             <Logo />
-            <p className="mt-5 text-[15px] leading-relaxed text-white/70">
+            <p className="mt-6 max-w-xs leading-relaxed text-white/70">
               {fr
-                ? "Agence web à Marrakech. Sites web, boutiques en ligne, systèmes de réservation et CRM pour les entreprises au Maroc et à l'international."
-                : "Web design and development studio in Marrakech. Websites, online stores, booking systems and CRMs for businesses in Morocco and worldwide."}
+                ? "Agence web à Marrakech. Sites web, boutiques en ligne, réservation et CRM."
+                : "Web design studio in Marrakech. Websites, online stores, booking systems and CRMs."}
             </p>
-          </div>
-          <div className="w-full max-w-md lg:justify-self-end">
-            <p className="font-display text-lg font-bold text-white">
-              {fr ? "Des conseils web, une fois par mois" : "Web tips, once a month"}
-            </p>
-            <p className="mb-4 mt-1 text-white/65">
-              {fr ? "Pour les petites entreprises. Désinscription en un clic." : "For small businesses. Unsubscribe in one click."}
-            </p>
-            <NewsletterForm locale={locale} />
-          </div>
-        </div>
-
-        {/* 2. Link columns + contact */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-4">
-          {columns(locale).map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h2 className={headCls}>{col.title}</h2>
-              <ul className="space-y-3">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <FooterAnchor l={l} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-
-          <div className="col-span-2 md:col-span-1">
-            <h2 className={headCls}>{fr ? "Contact" : "Get in touch"}</h2>
-            <ul className="space-y-3">
+            <ul className="mt-6 space-y-1">
               {contact.map((c) => (
                 <li key={c.href}>
                   <a
                     href={c.href}
                     {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className={`inline-flex items-center gap-2.5 break-all ${linkCls}`}
+                    className="group inline-flex min-h-10 items-center gap-3 font-medium text-white hover:text-primary-soft"
                   >
-                    <span className="text-white/55">{c.icon}</span>
+                    <span className="text-primary-soft">{c.icon}</span>
                     {c.label}
                   </a>
                 </li>
               ))}
-              <li className="flex items-center gap-2.5 text-white/70">
-                <MapPin className="h-4 w-4 text-white/55" aria-hidden="true" />
-                {fr ? "Marrakech, Maroc" : "Marrakech, Morocco"}
-              </li>
-              <li className="flex items-start gap-2.5 text-white/70">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
-                {fr ? "Réponse sous 24 h" : "Reply within 24 hours"}
-                <span className="sr-only">. {RESPONSE_TIME.hours}</span>
-              </li>
             </ul>
-            <Link
-              href={fr ? "/fr/contact" : "/contact"}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold text-ink transition hover:bg-white/90"
-            >
-              {fr ? "Demander un devis" : "Get a free quote"}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <p className="sr-only">
+              {fr ? "Marrakech, Maroc" : "Marrakech, Morocco"}. {RESPONSE_TIME.hours}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3">
+            {columns(locale).map((col, i) => (
+              <nav key={col.title} aria-label={col.title} className={i === 2 ? "col-span-2 md:col-span-1" : ""}>
+                <p className="mb-5 font-sans text-[15px] font-semibold tracking-normal text-white">{col.title}</p>
+                <ul className="space-y-3">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <FooterAnchor l={l} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+
+        {/* 2. Newsletter: one line */}
+        <div className="grid items-center gap-5 border-t border-white/10 py-8 md:grid-cols-2">
+          <p className="text-white/70">
+            <span className="block font-display text-lg font-semibold text-white">
+              {fr ? "Des conseils web, une fois par mois" : "Web tips, once a month"}
+            </span>
+            {fr ? "Pour les petites entreprises. Désinscription en un clic." : "For small businesses. Unsubscribe in one click."}
+          </p>
+          <div className="w-full max-w-md md:justify-self-end md:pt-5">
+            <NewsletterForm locale={locale} />
           </div>
         </div>
 
         {/* 3. Full service directory — collapsed, still crawlable. */}
         <details className="group border-t border-white/10 py-6">
           <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-white/70 hover:text-white [&::-webkit-details-marker]:hidden">
-            {fr ? "Tous les services (en anglais)" : "All services"}
+            {fr ? "Toutes nos solutions par secteur" : "All services"}
             <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <nav aria-label={fr ? "Tous les services" : "All services"} lang={fr ? "en" : undefined} className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
-            {serviceGroups.map((group) => (
+          <nav aria-label={fr ? "Solutions par secteur" : "All services"} className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
+            {directory(fr).map((group) => (
               <div key={group.title} className="mb-6 break-inside-avoid">
-                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-white/55">{group.title}</p>
+                <p className="mb-2.5 text-sm font-semibold text-white">{group.title}</p>
                 <ul className="space-y-1.5">
-                  {group.items.map((item) => (
+                  {group.links.map((item) => (
                     <li key={item.href}>
-                      <Link href={resolveHref(item)} className="text-[13px] text-white/70 hover:text-white">
+                      <Link href={item.href} className="text-[13px] text-white/70 hover:text-white">
                         {item.label}
                       </Link>
                     </li>
@@ -261,21 +250,6 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
             </ul>
           </nav>
         </div>
-      </div>
-
-      {/* 5. Large wordmark (decorative) */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p
-          className="container-site translate-y-[12%] whitespace-nowrap text-center font-display font-black leading-none tracking-tight text-transparent"
-          style={{
-            fontSize: "clamp(2.25rem, 10.5vw, 10.5rem)",
-            backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0))",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-          }}
-        >
-          Digital Studio LF
-        </p>
       </div>
     </footer>
   );

@@ -12,7 +12,7 @@ export default function OurApproachSection() {
           {/* Left — editorial prose (60%) */}
           <FadeSection className="lg:max-w-[60%]">
             <Eyebrow>Our Story</Eyebrow>
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-8 leading-tight">
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-8 leading-tight">
               A studio built on craft and results
             </h2>
 

@@ -108,7 +108,7 @@ export default async function ContactPage() {
             <p className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
               Contact Digital Studio LF
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5 sm:mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 sm:mb-6">
               Let&apos;s Build Something That <span className="gradient-text">Grows Your Business.</span>
             </h1>
             <p className="text-white/65 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto">
@@ -228,7 +228,7 @@ export default async function ContactPage() {
         {proof.length > 0 && (
           <section data-section="contact_proof" className="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-              <h2 className="text-2xl sm:text-3xl font-black">Recent work</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold">Recent work</h2>
               <Link href="/portfolio" className="text-primary-soft text-sm font-semibold hover:underline">
                 See the full portfolio →
               </Link>
@@ -244,7 +244,7 @@ export default async function ContactPage() {
           <div className="grid lg:grid-cols-[1fr_380px] gap-8 items-start">
             {/* Form (feeds the CRM through /api/contact) */}
             <div id="project-form" data-section="contact_form" className="glass rounded-2xl p-6 sm:p-10 border border-white/10 scroll-mt-28">
-              <h2 className="text-2xl sm:text-3xl font-black mb-2">Request your free project quote</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-2">Request your free project quote</h2>
               <p className="text-white/60 text-sm mb-8">
                 Tell us what you need. You&apos;ll get a reply with next steps and, after a short call,
                 a fixed-price proposal. {RESPONSE_TIME.working} — {RESPONSE_TIME.ceiling}.
@@ -325,7 +325,7 @@ export default async function ContactPage() {
 
         {/* What happens after you reach out */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">What Happens After You Get in Touch</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">What Happens After You Get in Touch</h2>
           <p className="text-white/50 text-lg mb-12 max-w-3xl leading-relaxed">
             Contacting a web design agency shouldn&apos;t feel like shouting into a void. When you
             message Digital Studio LF — by WhatsApp, email, or the form above — you talk directly to
@@ -356,7 +356,7 @@ export default async function ContactPage() {
               },
             ].map((s) => (
               <div key={s.step} className="glass rounded-xl p-6 border border-white/10">
-                <span className="text-primary-soft text-2xl font-black">{s.step}</span>
+                <span className="text-primary-soft text-2xl font-extrabold">{s.step}</span>
                 <h3 className="text-white font-bold mt-3 mb-2">{s.title}</h3>
                 <p className="text-white/55 text-sm leading-relaxed">{s.desc}</p>
               </div>
@@ -368,7 +368,7 @@ export default async function ContactPage() {
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black mb-5">What to Include in Your Message</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">What to Include in Your Message</h2>
               <p className="text-white/55 leading-relaxed mb-5">
                 The more we know up front, the faster and more accurate your quote. You don&apos;t need
                 a full brief — just a few lines covering these points helps us give you a realistic
@@ -395,7 +395,7 @@ export default async function ContactPage() {
             </div>
 
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black mb-5">Who We Work With</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">Who We Work With</h2>
               <p className="text-white/55 leading-relaxed mb-5">
                 We&apos;re a Marrakech-based web design and development studio serving clients both
                 locally in Morocco and internationally across Europe and North America. Whether
@@ -425,7 +425,7 @@ export default async function ContactPage() {
         {/* Bilingual note */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="glass rounded-2xl p-8 border border-white/10 max-w-4xl">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">Prefer French or Arabic? Aucun problème.</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Prefer French or Arabic? Aucun problème.</h2>
             <p className="text-white/55 leading-relaxed mb-3">
               We work fluently in English, French, and Arabic — including Moroccan Darija — so
               you can brief your project, ask questions, and review everything in the language
@@ -444,7 +444,7 @@ export default async function ContactPage() {
         {/* Contact-specific FAQ — visible content only, no FAQPage schema (that
             lives on /faq) to avoid competing for the same rich result. */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-10">Contacting Us — Common Questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">Contacting Us — Common Questions</h2>
           <div className="space-y-4">
             {[
               {

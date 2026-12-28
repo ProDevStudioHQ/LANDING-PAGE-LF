@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 //   <Button href="https://wa.me/…" variant="whatsapp">WhatsApp</Button> → <a target=_blank>
 //   <Button type="submit">Send</Button>                           → <button>
 
-export type ButtonVariant = "primary" | "secondary" | "whatsapp";
+export type ButtonVariant = "primary" | "secondary" | "inverse" | "whatsapp";
 export type ButtonSize = "sm" | "md" | "lg";
 
 type Common = {

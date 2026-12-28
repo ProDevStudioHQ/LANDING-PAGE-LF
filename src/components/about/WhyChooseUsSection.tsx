@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 import { TIMELINE } from "@/config/pricing";
 
@@ -58,7 +58,7 @@ export default function WhyChooseUsSection() {
             {/* Left — statement */}
             <FadeSection className="lg:max-w-[52%]">
               <Eyebrow>No Middlemen</Eyebrow>
-              <h2 className="text-3xl lg:text-4xl font-black text-white mb-6 leading-tight">
+              <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-6 leading-tight">
                 You talk to the founder — <br className="hidden sm:block" />
                 not an account manager
               </h2>
@@ -127,12 +127,12 @@ export default function WhyChooseUsSection() {
         <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
           <FadeSection className="mb-12">
             <Eyebrow>Why Work With Us</Eyebrow>
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
               Direct, fast, and honest
             </h2>
           </FadeSection>
 
-          <motion.div
+          <m.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
@@ -140,7 +140,7 @@ export default function WhyChooseUsSection() {
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {whyCards.map((card) => (
-              <motion.div
+              <m.div
                 key={card.title}
                 variants={fadeUp}
                 className="group bg-surface-dark border border-white/8 rounded-[14px] p-7 hover:bg-surface-raised hover:border-white/15 hover:-translate-y-0.5 transition duration-200"
@@ -148,9 +148,9 @@ export default function WhyChooseUsSection() {
                 <div className="mb-4 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 border border-primary/15 text-primary-soft">{card.icon}</div>
                 <h3 className="text-[18px] font-bold text-white mb-2">{card.title}</h3>
                 <p className="text-muted-dark text-[15px] leading-relaxed">{card.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </>

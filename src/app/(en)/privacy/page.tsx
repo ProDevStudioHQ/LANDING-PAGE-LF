@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={[{ name: "Home", path: "" }, { name: "Privacy Policy", path: "/privacy" }]} />
-            <h1 className="text-4xl sm:text-5xl font-black text-white mb-4">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
               Privacy Policy
             </h1>
             <p className="text-white/60 text-lg">

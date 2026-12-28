@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
 import { Eyebrow, fadeUp, staggerContainer } from "./shared";
 import Image from "next/image";
@@ -22,7 +22,7 @@ export default function AboutHero() {
         <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
 
           {/* Left — text (60%) */}
-          <motion.div
+          <m.div
             className="flex-1 lg:max-w-[58%]"
             variants={staggerContainer}
             initial="hidden"
@@ -33,21 +33,21 @@ export default function AboutHero() {
               schema={false}
               items={[{ name: "Home", path: "" }, { name: "About", path: "/about" }]}
             />
-            <motion.div variants={fadeUp}>
+            <m.div variants={fadeUp}>
               <Eyebrow>About</Eyebrow>
-            </motion.div>
+            </m.div>
 
-            <motion.h1
+            <m.h1
               variants={fadeUp}
-              className="text-4xl lg:text-5xl xl:text-[52px] font-black leading-[1.1] tracking-tight text-white mb-5"
+              className="text-4xl lg:text-5xl xl:text-[52px] font-extrabold leading-[1.1] tracking-tight text-white mb-5"
             >
               Digital Studio LF —<br />
               <span className="text-white/90">a web development studio</span>
               <br />
               <span className="text-white/70">that grows businesses.</span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               variants={fadeUp}
               className="text-muted-dark text-lg leading-relaxed mb-8 max-w-[55ch]"
             >
@@ -55,10 +55,10 @@ export default function AboutHero() {
               global clients launch high-converting websites, landing pages, admin
               dashboards, and custom CRM systems — built to deliver real results,
               not just look good on a screen.
-            </motion.p>
+            </m.p>
 
             {FOUNDER.name && FOUNDER.story && (
-              <motion.p
+              <m.p
                 variants={fadeUp}
                 className="text-white/75 text-base leading-relaxed mb-8 max-w-[55ch] border-l-2 border-primary/50 pl-4"
               >
@@ -66,13 +66,13 @@ export default function AboutHero() {
                 <span className="block mt-2 text-sm text-muted-dark">
                   — {FOUNDER.name}, {FOUNDER.role}
                 </span>
-              </motion.p>
+              </m.p>
             )}
 
             {/* Founder bio + public profiles (src/config/founder.ts). Renders
                 nothing until the owner supplies real details. */}
             {FOUNDER.name && (FOUNDER.bio || founderProfiles().length > 0) && (
-              <motion.div variants={fadeUp} className="mb-8 max-w-[55ch]">
+              <m.div variants={fadeUp} className="mb-8 max-w-[55ch]">
                 {FOUNDER.bio && <p className="text-white/70 text-base leading-relaxed">{FOUNDER.bio}</p>}
                 {founderProfiles().length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
@@ -90,13 +90,13 @@ export default function AboutHero() {
                     ))}
                   </ul>
                 )}
-              </motion.div>
+              </m.div>
             )}
 
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
+            <m.div variants={fadeUp} className="flex flex-wrap gap-3">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-primary to-primary-hover text-white font-semibold rounded-full hover:shadow-xl hover:shadow-[#2F4BFF]/25 hover:scale-[1.02] transition duration-300 text-sm"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300 text-sm"
               >
                 View our work
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -107,10 +107,10 @@ export default function AboutHero() {
               >
                 Get in touch →
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* Trust signals — consistent with the figures shown across the site */}
-            <motion.div
+            <m.div
               variants={fadeUp}
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-muted-dark"
             >
@@ -132,20 +132,20 @@ export default function AboutHero() {
                 <span className="h-1 w-1 rounded-full bg-white/25" aria-hidden="true" />
                 Replies within 24 hours
               </span>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* Right — photo placeholder (40%) */}
-          <motion.div
+          <m.div
             ref={photoRef}
             className="w-full lg:max-w-[38%] lg:flex-shrink-0"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
           >
-            <motion.div
+            <m.div
               style={{ y: photoY }}
-              className="relative rounded-2xl overflow-hidden border border-white/8 shadow-2xl aspect-[4/5] max-h-[520px] hover:scale-[1.02] transition-transform duration-[600ms]"
+              className="relative rounded-2xl overflow-hidden border border-white/8 shadow-2xl aspect-[4/5] max-h-[520px] transition-transform duration-[600ms]"
             >
               {FOUNDER.name && FOUNDER.photo ? (
                 <>
@@ -167,7 +167,7 @@ export default function AboutHero() {
               <div className="absolute inset-0 bg-gradient-to-br from-surface-dark via-surface-raised to-ink flex flex-col items-center justify-center select-none">
                 <div className="w-24 h-24 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
                   <svg width="34" height="52" viewBox="0 0 18 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#2F4BFF" />
+                    <path d="M5 0H13L13 1L5 28H0L0 27L5 0Z" fill="#FF6A1F" />
                   </svg>
                 </div>
                 <p className="text-white/55 text-sm font-bold tracking-tight">Digital <span className="text-primary-soft">Studio LF</span></p>
@@ -177,8 +177,8 @@ export default function AboutHero() {
                 <div className="absolute bottom-8 right-8 w-3 h-3 rounded-full bg-primary/15" />
               </div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
         </div>
       </div>

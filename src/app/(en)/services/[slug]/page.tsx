@@ -9,7 +9,10 @@ export function generateStaticParams() {
   return getTemplatedSlugs().map((slug) => ({ slug }));
 }
 
-export const dynamicParams = false;
+// dynamicParams is deliberately left at its default (true). With `false`, all
+// 34 of these pages answered 404 in production (audit of 25 Dec 2026) while
+// /fr/solutions/[slug], the same setup without it, kept working. An unknown
+// slug still returns a real 404: ServiceRoute calls notFound().
 export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };

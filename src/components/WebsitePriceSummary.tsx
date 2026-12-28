@@ -19,8 +19,8 @@ const rows = ([
 
 export default function WebsitePriceSummary() {
   return (
-    <aside className="mb-12 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-7 sm:px-8">
-      <h2 className="text-xl font-black text-white mb-2">Our website prices in Morocco</h2>
+    <aside className="mb-12 rounded-2xl bg-surface-dark px-6 py-7 sm:px-8">
+      <h2 className="text-xl font-extrabold text-white mb-2">Our website prices in Morocco</h2>
       <p className="text-white/60 text-sm mb-5">
         Fixed starting prices, agreed in writing before work starts. The factors below explain what
         moves a project above them.

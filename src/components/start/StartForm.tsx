@@ -155,7 +155,7 @@ export default function StartForm({ locale = "en", defaultNeed }: { locale?: "en
         type="submit"
         disabled={busy}
         aria-busy={busy}
-        className="w-full min-h-12 px-8 py-3.5 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/25 transition disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full min-h-12 px-8 py-3.5 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {busy ? t.sending : t.submit}
       </button>

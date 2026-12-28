@@ -325,12 +325,10 @@ function onClick(e: MouseEvent) {
                 page,
             });
         }
-        // Legacy names, kept so the series since 13 Nov stays unbroken. The SOP
-        // events above (click_whatsapp / click_email / click_phone) are the ones
-        // to mark as key events; these three can be removed once GA4 has enough
-        // history under the new names.
-        if (/wa\.me|whatsapp/i.test(href)) ga("whatsapp_click", { section: location, page });
-        else if (/^tel:/i.test(href)) ga("call_click", { section: location, page });
+        // Legacy names for phone and email, kept so the series since 13 Nov
+        // stays unbroken. WhatsApp is sent once, above (whatsapp_click), and
+        // only for contact links — not for the "share on WhatsApp" button.
+        if (/^tel:/i.test(href)) ga("call_click", { section: location, page });
         else if (/^mailto:/i.test(href)) ga("email_click", { section: location, page });
     });
 }

@@ -58,7 +58,7 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
   };
 
   const arrowClass =
-    "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white text-black shadow-lg flex items-center justify-center hover:scale-105 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white text-black shadow-lg flex items-center justify-center transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
   return (
     <div className="flex flex-col-reverse md:flex-row gap-3 min-w-0">
@@ -94,7 +94,7 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
       {/* Main image */}
       <div className="relative flex-1 min-w-0">
         <div
-          className="group relative aspect-square md:aspect-[4/3.4] rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 cursor-zoom-in"
+          className="group relative aspect-square md:aspect-[4/3.4] rounded-2xl overflow-hidden bg-surface-dark cursor-zoom-in"
           onClick={() => setZoomed(true)}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -108,12 +108,12 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 60vw, 640px"
             className="object-contain gallery-fade"
           />
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white/90 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink text-white/90 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
             <HiMagnifyingGlassPlus className="w-3.5 h-3.5" aria-hidden="true" />
             Click to zoom
           </span>
           {count > 1 && (
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs tabular-nums">
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink text-white text-xs tabular-nums">
               {index + 1} / {count}
             </span>
           )}

@@ -107,7 +107,7 @@ export default function ContactFrPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Devis gratuit — sans engagement
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Parlons de <span className="gradient-text">votre projet</span>
           </h1>
           <p className="text-white/55 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">

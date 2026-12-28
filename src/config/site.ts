@@ -24,6 +24,6 @@ export function whatsappHref(text = "Hi Digital Studio LF, I'd like a quote for 
 }
 
 // ── Homepage SEO copy (built from the pricing config so it can't drift) ──
-export const HOME_DESCRIPTION = `Web design agency in Marrakech, Morocco. Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores, booking systems and CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. EN/FR/AR. Free quote in 24h.`;
+export const HOME_DESCRIPTION = `Web design agency in Marrakech, Morocco. Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores from ${formatUsd(PLANS.ecommerce.fromUsd!)}, CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. Fixed price, free quote in 24h.`;
 /** Shorter variant for social cards (≤ ~125 chars). */
-export const HOME_SOCIAL_DESCRIPTION = `Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores and CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. Free quote in 24h.`;
+export const HOME_SOCIAL_DESCRIPTION = `Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores from ${formatUsd(PLANS.ecommerce.fromUsd!)}, CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. Free quote in 24h.`;

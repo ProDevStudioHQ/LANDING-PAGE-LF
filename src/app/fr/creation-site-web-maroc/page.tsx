@@ -135,7 +135,7 @@ export default function CreationSiteWebMarocPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Agence Web — Marrakech, Maroc
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Création Site Web{" "}
             <span className="gradient-text">Maroc</span>
           </h1>
@@ -148,13 +148,13 @@ export default function CreationSiteWebMarocPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/fr/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Demander un Devis Gratuit
             </Link>
             <Link
               href="/fr/prix-creation-site-web-maroc"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               Voir les tarifs →
             </Link>
@@ -164,7 +164,7 @@ export default function CreationSiteWebMarocPage() {
         {/* Why us */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
               Pourquoi Choisir Digital Studio LF pour Votre Site Web au Maroc ?
             </h2>
             <p className="text-white/60 leading-relaxed mb-4">
@@ -181,7 +181,7 @@ export default function CreationSiteWebMarocPage() {
 
         {/* Services */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             Nos Services de Création Web
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -200,7 +200,7 @@ export default function CreationSiteWebMarocPage() {
 
         {/* Our process */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">
             Notre Processus de Travail
           </h2>
           <div className="space-y-4">
@@ -212,7 +212,7 @@ export default function CreationSiteWebMarocPage() {
               { step: "05", title: "Support Continu", desc: "Nous restons disponibles après la livraison pour les modifications, les mises à jour de contenu, et le support technique." },
             ].map((item) => (
               <div key={item.step} className="glass rounded-xl p-6 border border-white/10 flex gap-5">
-                <div className="text-primary-soft/40 font-black text-2xl flex-shrink-0 w-10">{item.step}</div>
+                <div className="text-primary-soft/40 font-extrabold text-2xl flex-shrink-0 w-10">{item.step}</div>
                 <div>
                   <h3 className="font-bold text-white mb-1">{item.title}</h3>
                   <p className="text-white/50 text-sm leading-relaxed">{item.desc}</p>
@@ -224,7 +224,7 @@ export default function CreationSiteWebMarocPage() {
 
         {/* Sectors */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-black text-center mb-8">Secteurs que Nous Servons au Maroc</h2>
+          <h2 className="text-3xl font-extrabold text-center mb-8">Secteurs que Nous Servons au Maroc</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {[
               "Riads & Hôtels",
@@ -252,7 +252,7 @@ export default function CreationSiteWebMarocPage() {
             of the things we build, so it should be a link. */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 border border-primary/20 bg-primary/[0.03] text-center">
-            <h2 className="text-2xl font-black mb-3">Combien Coûte un Site Web au Maroc ?</h2>
+            <h2 className="text-2xl font-extrabold mb-3">Combien Coûte un Site Web au Maroc ?</h2>
             <p className="text-white/55 mb-6 max-w-xl mx-auto">
               Landing page, site vitrine, e-commerce, CRM — consultez notre guide complet des tarifs 2026
               avec les fourchettes de prix réelles du marché marocain.
@@ -260,7 +260,7 @@ export default function CreationSiteWebMarocPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/prix-creation-site-web-maroc"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
               >
                 Voir le Guide des Prix 2026 →
               </Link>
@@ -276,7 +276,7 @@ export default function CreationSiteWebMarocPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">Questions Fréquentes</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Questions Fréquentes</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">
@@ -290,20 +290,20 @@ export default function CreationSiteWebMarocPage() {
         {/* CTA */}
         <section className="pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
           <div className="glass rounded-2xl p-10 border border-primary/20 bg-primary/[0.03]">
-            <h2 className="text-3xl font-black mb-4">Prêt à Lancer Votre Projet ?</h2>
+            <h2 className="text-3xl font-extrabold mb-4">Prêt à Lancer Votre Projet ?</h2>
             <p className="text-white/55 mb-8 max-w-lg mx-auto">
               Contactez-nous aujourd&apos;hui pour discuter de votre site web. Devis gratuit, réponse sous 24 heures, sans engagement.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
               >
                 Obtenir un Devis Gratuit
               </Link>
               <Link
                 href="/fr/agence-web-marrakech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold transition duration-300"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
               >
                 Agence Web Marrakech →
               </Link>

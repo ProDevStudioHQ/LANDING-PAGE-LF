@@ -124,7 +124,9 @@ function trackContactClick(eventName: string, url: string, ctx: LinkContext): bo
 }
 
 export function trackWhatsAppClick(url: string, ctx: LinkContext = {}): boolean {
-  return trackContactClick("click_whatsapp", url, ctx);
+  // The one WhatsApp event (25 Dec 2026): it used to go out twice per click, as
+  // click_whatsapp here and as whatsapp_click from src/lib/tracker.ts.
+  return trackContactClick("whatsapp_click", url, ctx);
 }
 
 export function trackEmailClick(url: string, ctx: LinkContext = {}): boolean {
@@ -171,7 +173,7 @@ export function trackGetQuoteClick(href: string, ctx: LinkContext = {}): boolean
 export function trackGenerateLead(parameters: {
   formId: string;
   service?: string;
-  /** Free text the visitor typed; sent as given (no value/currency is derived from it). */
+  /** Free text the visitor typed; never sent, only whether it was filled in. */
   budget?: string;
   utmCampaign?: string;
 }): boolean {
@@ -181,7 +183,9 @@ export function trackGenerateLead(parameters: {
     form_id: parameters.formId,
     lead_source: `website_${parameters.formId}`,
     service: parameters.service,
-    budget: parameters.budget ? scrubText(parameters.budget).slice(0, 60) : "(none)",
+    // The budget is free text a visitor types, so it could hold a name or a phone
+    // number: only whether one was given is sent. The CRM lead has the text.
+    budget: parameters.budget ? "(given)" : "(none)",
     utm_campaign: parameters.utmCampaign || "(none)",
     page: page(),
   });

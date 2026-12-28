@@ -1,4 +1,4 @@
-import { madFrOf } from "@/config/pricing";
+import { madFrOf, usdOf } from "@/config/pricing";
 // SERP title, meta description and on-page heading overrides for CRM blog posts,
 // keyed by PUBLIC slug (src/config/blog-slugs.ts).
 //
@@ -16,14 +16,30 @@ export type BlogSeoOverride = {
   description?: string;
   /** visible H1, JSON-LD headline, breadcrumb, blog index card */
   heading?: string;
+  /** Short direct answer shown above the CRM article, with one service link. */
+  intro?: { text: string; link: { href: string; label: string } };
 };
 
 export const BLOG_SEO: Record<string, BlogSeoOverride> = {
   "website-cost-morocco": {
-    title: "Website Cost in Morocco (2026): What Affects the Price",
+    title: "How Much Does a Website Cost in Morocco? 2026 Prices",
     description:
-      `How much does a website cost in Morocco? Our published prices from ${madFrOf("landing")}, the factors that change the price, and how to get an accurate fixed quote.`,
-    heading: "Website Cost in Morocco: What Affects the Price",
+      `Website cost in Morocco in 2026: a landing page from ${usdOf("landing")}, a business site or online store from ${usdOf("website")}. See what changes the price and how to compare.`,
+    heading: "How Much Does a Website Cost in Morocco in 2026?",
+    intro: {
+      text: `In short: with us, a landing page starts at ${usdOf("landing")} (${madFrOf("landing")}), and a 5–7 page business website or a simple online store at ${usdOf("website")} (${madFrOf("website")}). Pages, languages, booking and payments move the price up.`,
+      link: { href: "/web-design-morocco", label: "See our web design service in Morocco" },
+    },
+  },
+  "local-business-website-seo-7-practical-optimization-tips": {
+    title: "Local SEO in Morocco: 7 Practical Tips for Small Businesses",
+    description:
+      "Local SEO for small businesses in Morocco: 7 practical tips to appear on Google and Google Maps, from page titles and reviews to speed on mobile phones.",
+    heading: "Local SEO in Morocco: 7 Practical Tips for Small Businesses",
+    intro: {
+      text: "In short: to be found by nearby customers, complete your Google Business Profile, keep your name, address and phone number the same everywhere, name your city on your key pages, and make the site fast on a phone. The guide below explains each step.",
+      link: { href: "/web-design-marrakech", label: "Need a site built for local search? See our web design service in Marrakech" },
+    },
   },
   "on-page-seo-beginner-morocco": {
     title: "On-Page SEO Guide for Businesses in Morocco",
@@ -65,10 +81,14 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
   // (cannibalization Group B): /fr/agence-web-marrakech owns "agence web
   // marrakech" and links here with the anchor "comment choisir une agence web".
   "meilleure-agence-web-design-2026-choisir-le-bon-partenaire": {
-    title: "Comment Choisir une Agence Web : Guide et Critères 2026",
+    title: "Comment Choisir la Meilleure Agence Web Design en 2026",
     description:
-      "Comment choisir une agence web : les critères à vérifier, les questions à poser, les erreurs à éviter et comment comparer les devis avant de signer.",
-    heading: "Comment Choisir une Agence Web : Le Guide pour Choisir le Bon Partenaire",
+      "Quelle est la meilleure agence web design pour votre projet ? Les critères à vérifier, les questions à poser et comment comparer les devis avant de signer.",
+    heading: "Comment choisir la meilleure agence web design pour votre projet",
+    intro: {
+      text: "En bref : la meilleure agence web design est celle qui comprend votre objectif, montre des projets que vous pouvez tester, et fixe par écrit le prix, le délai et ce qui vous appartient à la livraison. Demandez deux ou trois devis et comparez ce qu'ils incluent, pas seulement le total.",
+      link: { href: "/fr/agence-web-marrakech", label: "Découvrir notre agence web à Marrakech" },
+    },
   },
 };
 

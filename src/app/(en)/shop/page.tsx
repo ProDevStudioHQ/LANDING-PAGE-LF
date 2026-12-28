@@ -136,7 +136,6 @@ export default async function ShopPage() {
       <main id="main" className="relative min-h-screen blog-surface text-white overflow-x-hidden">
         {/* Hero */}
         <section className="relative pt-36 sm:pt-40 pb-12 px-4 sm:px-6 lg:px-8">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.14),transparent_65%)]" />
           <div className="relative max-w-7xl mx-auto">
             <nav className="text-sm text-white/60 mb-8 flex gap-2" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -146,11 +145,11 @@ export default async function ShopPage() {
 
             <div className="grid lg:grid-cols-[1fr_auto] gap-8 items-end">
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold uppercase tracking-wider text-white/70 mb-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-dark text-xs font-semibold uppercase tracking-wider text-white/70 mb-5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                   Digital Studio LF Shop
                 </span>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] mb-5">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mb-5">
                   Ready-made apps &amp;{" "}
                   <span className="gradient-text">templates</span> for small businesses
                 </h1>
@@ -174,8 +173,8 @@ export default async function ShopPage() {
             {bestDeal > 0 && (
               <div className="mt-10 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-transparent px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="font-semibold">
-                  <span className="text-emerald-300 font-black text-lg mr-2">Sale</span>
-                  Save up to <span className="text-emerald-300 font-black">{bestDeal}%</span> on selected
+                  <span className="text-emerald-300 font-extrabold text-lg mr-2">Sale</span>
+                  Save up to <span className="text-emerald-300 font-extrabold">{bestDeal}%</span> on selected
                   products
                 </p>
                 <p className="text-sm text-white/60">Prices shown include the discount.</p>
@@ -190,7 +189,7 @@ export default async function ShopPage() {
           {cards.length > 0 ? (
             <ShopGrid cards={cards} />
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] py-20 text-center">
+            <div className="rounded-2xl bg-surface-dark py-20 text-center">
               <p className="text-white/70 text-lg mb-2">New digital products are coming soon.</p>
               <p className="text-white/55 text-sm">Meanwhile, browse what&apos;s live on our Etsy shop.</p>
             </div>
@@ -203,7 +202,7 @@ export default async function ShopPage() {
           <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {perks.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <div key={title} className="rounded-2xl bg-surface-dark p-5">
                 <Icon className="w-6 h-6 text-white/80 mb-3" aria-hidden="true" />
                 <p className="font-semibold mb-1">{title}</p>
                 <p className="text-sm text-white/55 leading-relaxed">{text}</p>
@@ -216,9 +215,9 @@ export default async function ShopPage() {
         {/* About the products (kept for search: describes the catalog in text) */}
         <section className="px-4 sm:px-6 lg:px-8 pb-24">
           <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">
+          <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 rounded-2xl bg-surface-dark p-6 sm:p-10">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black mb-3">Need it custom? We build it.</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Need it custom? We build it.</h2>
               <p className="text-white/55 leading-relaxed mb-6">
                 Every product here started as a custom build. If a template is close but not quite
                 right, we can adapt it or build your own version.

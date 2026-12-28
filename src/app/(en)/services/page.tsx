@@ -95,7 +95,7 @@ export default function ServicesIndexPage() {
               <span className="text-muted-dark">Services</span>
             </nav>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-soft">Services</p>
-            <h1 className="max-w-3xl text-4xl font-black leading-tight text-white sm:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">
               Our Services — Websites, Dashboards, CRMs &amp; More
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
@@ -118,7 +118,7 @@ export default function ServicesIndexPage() {
             that supports the hub's target keywords (visible content, SSR). */}
         <section className="border-t border-white/[0.08]">
           <div className="mx-auto max-w-[1240px] px-6 py-20 lg:px-12">
-            <h2 className="max-w-2xl text-2xl font-black text-white sm:text-3xl">
+            <h2 className="max-w-2xl text-2xl font-extrabold text-white sm:text-3xl">
               Custom web development, from a single landing page to a full business system
             </h2>
             <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -190,13 +190,13 @@ export default function ServicesIndexPage() {
             <div className="absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
           </div>
           <div className="relative mx-auto max-w-[1240px] px-6 py-20 text-center lg:px-12">
-            <h2 className="text-2xl font-black text-white sm:text-3xl">Not sure which service you need?</h2>
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Not sure which service you need?</h2>
             <p className="mx-auto mt-3 max-w-xl text-white/70">
               Book a free 30-minute consultation and we&apos;ll help you scope the right solution — no commitment.
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-dark px-8 py-4 font-bold text-white transition duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark px-8 py-4 font-bold text-white transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               Book a free consultation
               <span aria-hidden="true">→</span>

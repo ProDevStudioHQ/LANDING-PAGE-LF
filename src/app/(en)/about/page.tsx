@@ -87,11 +87,6 @@ export default function AboutPage() {
       <main id="main" className="text-white">
         {/* Hero */}
         <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="hero-blob hero-blob-a" />
-            <div className="hero-blob hero-blob-b" />
-            <div className="absolute inset-0 bg-grid-60 opacity-50" />
-          </div>
           <div className="container-site">
             <nav aria-label="Breadcrumb" className="text-sm text-white/65 mb-8 flex gap-2">
               <Link href="/" className="hover:text-white">Home</Link>
@@ -258,15 +253,14 @@ export default function AboutPage() {
         {/* CTA */}
         <section className="section-padding">
           <div className="container-site">
-            <div className="relative overflow-hidden rounded-[28px] p-8 sm:p-12 text-center" style={{ background: "var(--gradient-cta)" }}>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-60 opacity-30" />
+            <div className="rounded-[32px] bg-primary px-6 py-14 sm:p-20 text-center">
               <div className="relative">
                 <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white">Let&apos;s build something that works</h2>
                 <p className="mt-4 text-lg text-white max-w-xl mx-auto">
                   Free 30-minute consultation and a fixed-price quote within 24 hours.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button href="/#contact" variant="secondary" size="lg" arrow>Get a quote</Button>
+                  <Button href="/#contact" variant="inverse" size="lg" arrow>Get a quote</Button>
                   <Button href={whatsappHref()} variant="whatsapp" size="lg">Chat on WhatsApp</Button>
                 </div>
               </div>

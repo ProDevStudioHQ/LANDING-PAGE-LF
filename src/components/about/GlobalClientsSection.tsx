@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { FadeSection, Eyebrow, fadeUp, staggerContainer } from "./shared";
 
 export default function GlobalClientsSection() {
@@ -9,7 +9,7 @@ export default function GlobalClientsSection() {
       <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
         <FadeSection className="mb-12">
           <Eyebrow>Multilingual Team</Eyebrow>
-          <h2 className="text-3xl lg:text-4xl font-black text-white mb-4 leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
             We speak your language
           </h2>
           <p className="text-muted-dark text-lg max-w-[52ch]">
@@ -19,7 +19,7 @@ export default function GlobalClientsSection() {
           </p>
         </FadeSection>
 
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
@@ -49,7 +49,7 @@ export default function GlobalClientsSection() {
               dir: "rtl" as const,
             },
           ].map((lang) => (
-            <motion.div
+            <m.div
               key={lang.name}
               variants={fadeUp}
               dir={lang.dir}
@@ -63,9 +63,9 @@ export default function GlobalClientsSection() {
                 </div>
               </div>
               <p className="text-[17px] font-semibold text-white/90 leading-snug">{lang.greeting}</p>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

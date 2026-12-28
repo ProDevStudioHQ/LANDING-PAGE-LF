@@ -2,20 +2,23 @@
 // src/config/pricing.ts (prices follow the CRM). Items marked TODO(owner) or
 // TODO(proof) stay hidden until filled — nothing here is invented.
 
-import { RefreshCw } from "lucide-react";
+import {
+  BedDouble, Building2, Dumbbell, Flower2, GraduationCap, Plane, RefreshCw, Scale, Stethoscope, Utensils,
+  type LucideIcon,
+} from "lucide-react";
 import { CORE_SERVICES, type CoreService } from "@/config/navigation";
 import { TIMELINE, FREE_SUPPORT_DAYS } from "@/config/pricing";
 
 // ── 1 Hero ──────────────────────────────────────────────────────────────
 export const HERO = {
-  eyebrow: "Web design agency · Marrakech, Morocco",
+  eyebrow: "Web design agency in Marrakech, Morocco",
   headline: "Websites and tools that bring small businesses more clients",
-  subline: "Fast websites, online booking, CRM and automation. Fixed price, reply within 24 hours.",
-  /** Shown below lg only: jumps to the hero quote form (#contact). */
+  subline: "We design and build fast websites, online stores, booking systems and CRMs, from first idea to launch.",
+  /** Jumps to the quote form in the hero (#contact). */
   primaryCta: { label: "Get a free quote", href: "#contact" },
   secondaryCta: { label: "See our work", href: "/portfolio" },
   /** Only true statements (see /faq: fixed written price, 24 h reply, Marrakech). */
-  trust: ["✓ Fixed price in writing", "✓ Reply within 24 h on WhatsApp", "✓ Based in Marrakech"],
+  trust: ["Fixed price in writing", "Reply within 24 h on WhatsApp", "English, French or Arabic"],
 };
 
 // ── 2 Proof strip ───────────────────────────────────────────────────────
@@ -82,27 +85,26 @@ export const FEATURED_WORK_SLUGS = [
   "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience",
 ];
 
-/** Display extras for the showcase bands. `name` replaces a CRM title that is
-    really a tagline (the sneaker store). `accent` tints the band. No result
-    numbers: these are concepts (SOP rule 2). */
-export const FEATURED_WORK_DISPLAY: Record<string, { name?: string; accent: string }> = {
-  "gym-landing-page-morocco": { name: "Gym Landing Page", accent: "#F26B3A" },
-  "aurum-luxury-exotic-car-rental-website": { name: "AURUM", accent: "#C9A44C" },
-  "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience": { name: "Sneaker Store", accent: "#7B5CFF" },
+/** `name` replaces a CRM title that is really a tagline (the sneaker store).
+    No result numbers: these are concepts (SOP rule 2). */
+export const FEATURED_WORK_DISPLAY: Record<string, { name?: string }> = {
+  "gym-landing-page-morocco": { name: "Gym Landing Page" },
+  "aurum-luxury-exotic-car-rental-website": { name: "AURUM" },
+  "premium-sneakers-modern-shopping-and-effortless-style-in-one-digital-experience": { name: "Sneaker Store" },
 };
 
 // ── 5 Industries we know ────────────────────────────────────────────────
 /** Existing industry pages. `lang: "fr"` = the page is in French only. */
-export const HOME_INDUSTRIES: { label: string; text: string; href: string; lang?: "fr" }[] = [
-  { label: "Dentists & clinics", text: "Online appointments and clear treatment pages.", href: "/services/medical-websites" },
-  { label: "Riads & hotels", text: "Direct bookings on your own site, in your guests' languages.", href: "/services/hotel-riad-websites" },
-  { label: "Restaurants & cafés", text: "A real online menu, table booking and WhatsApp.", href: "/services/restaurant-websites" },
-  { label: "Spas & hammams", text: "Treatment booking and gift vouchers.", href: "/services/spa-hammam-websites" },
-  { label: "Gyms & fitness", text: "Memberships and class timetables online.", href: "/services/gym-fitness-websites" },
-  { label: "Lawyers & notaries", text: "A professional profile and structured contact.", href: "/services/law-firm-websites" },
-  { label: "Real estate", text: "Property listings, search and viewing requests.", href: "/services/real-estate-websites" },
-  { label: "Schools & training", text: "Programme pages and online enrolment.", href: "/services/educational-websites" },
-  { label: "Travel agencies", text: "Tour catalogue, quote requests and a CRM.", href: "/services/crm-for-travel-agencies" },
+export const HOME_INDUSTRIES: { label: string; icon: LucideIcon; text: string; href: string; lang?: "fr" }[] = [
+  { label: "Dentists & clinics", icon: Stethoscope, text: "Online appointments and clear treatment pages.", href: "/services/medical-websites" },
+  { label: "Riads & hotels", icon: BedDouble, text: "Direct bookings on your own site, in your guests' languages.", href: "/services/hotel-riad-websites" },
+  { label: "Restaurants & cafés", icon: Utensils, text: "A real online menu, table booking and WhatsApp.", href: "/services/restaurant-websites" },
+  { label: "Spas & hammams", icon: Flower2, text: "Treatment booking and gift vouchers.", href: "/services/spa-hammam-websites" },
+  { label: "Gyms & fitness", icon: Dumbbell, text: "Memberships and class timetables online.", href: "/services/gym-fitness-websites" },
+  { label: "Lawyers & notaries", icon: Scale, text: "A professional profile and structured contact.", href: "/services/law-firm-websites" },
+  { label: "Real estate", icon: Building2, text: "Property listings, search and viewing requests.", href: "/services/real-estate-websites" },
+  { label: "Schools & training", icon: GraduationCap, text: "Programme pages and online enrolment.", href: "/services/educational-websites" },
+  { label: "Travel agencies", icon: Plane, text: "Tour catalogue, quote requests and a CRM.", href: "/services/crm-for-travel-agencies" },
 ];
 
 // ── 6 How we work (5 steps) ─────────────────────────────────────────────

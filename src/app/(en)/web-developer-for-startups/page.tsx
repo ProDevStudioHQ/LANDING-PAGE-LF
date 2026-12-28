@@ -155,7 +155,7 @@ export default function StartupDeveloperPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Remote Development
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Remote Web Developer{" "}
             <span className="gradient-text">for Startups</span>
           </h1>
@@ -165,13 +165,13 @@ export default function StartupDeveloperPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Start a Project
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.06] text-white/90 font-semibold text-base transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
               See All Services →
             </Link>
@@ -181,7 +181,7 @@ export default function StartupDeveloperPage() {
         {/* How we work */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">How We Work with Startups</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">How We Work with Startups</h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Most agencies make you wait two weeks for a discovery phase before a line of code is written. We don&apos;t work that way. Within 24 hours of your first message, you&apos;ll have a clear proposal with scope, price, and timeline. Work begins as soon as you sign off.
             </p>
@@ -196,7 +196,7 @@ export default function StartupDeveloperPage() {
 
         {/* Deliverables */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
             What We Build for Startups
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
@@ -215,7 +215,7 @@ export default function StartupDeveloperPage() {
 
         {/* Why remote */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">
             Why Remote Works Better for Startups
           </h2>
           <div className="space-y-4">
@@ -235,7 +235,7 @@ export default function StartupDeveloperPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black text-center mb-12">Frequently Asked Questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">

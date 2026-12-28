@@ -221,7 +221,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
 
   const mailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent("unsubscribe")}&body=${encodeURIComponent(t.mailBody)}`;
   const btn =
-    "w-full min-h-12 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+    "w-full min-h-12 px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
   return (
     <div className="glass rounded-2xl border border-white/10 p-6 sm:p-8 w-full max-w-md" aria-live="polite">
@@ -229,7 +229,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
 
       {phase === "confirm" && (
         <>
-          <h1 className="text-2xl font-black mb-4">{t.title}</h1>
+          <h1 className="text-2xl font-extrabold mb-4">{t.title}</h1>
           <p className="text-white/75 text-lg leading-relaxed mb-6">
             {masked ? (
               <>
@@ -248,7 +248,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
 
       {phase === "form" && (
         <form onSubmit={submitEmail}>
-          <h1 className="text-2xl font-black mb-3">{t.title}</h1>
+          <h1 className="text-2xl font-extrabold mb-3">{t.title}</h1>
           {invalidLink && <p className="text-amber-300 text-sm mb-3">{t.invalidLink}</p>}
           <p className="text-white/65 mb-5">{t.formIntro}</p>
           <label htmlFor="unsub-email" className="block text-sm text-white/70 mb-2">
@@ -280,7 +280,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 text-2xl" aria-hidden="true">
             ✓
           </div>
-          <h1 className="text-2xl font-black mb-2">{t.doneTitle}</h1>
+          <h1 className="text-2xl font-extrabold mb-2">{t.doneTitle}</h1>
           <p className="text-white/70 leading-relaxed mb-6">{t.doneBody}</p>
           <Link href="/portfolio" className="text-sm text-white/55 hover:text-primary-soft underline underline-offset-4">
             {t.softLink}
@@ -290,7 +290,7 @@ export default function UnsubscribeFlow({ locale = "en" }: { locale?: Locale }) 
 
       {phase === "error" && (
         <div>
-          <h1 className="text-2xl font-black mb-3">{t.title}</h1>
+          <h1 className="text-2xl font-extrabold mb-3">{t.title}</h1>
           <p className="text-white/75 leading-relaxed mb-6" role="alert">{t.errorBody}</p>
           <a href={mailto} className={`${btn} inline-flex items-center justify-center`}>
             {t.errorButton}

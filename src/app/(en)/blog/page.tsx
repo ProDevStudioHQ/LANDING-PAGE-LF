@@ -119,7 +119,7 @@ export default async function BlogIndexPage() {
             <span className="text-white/70">Blog</span>
           </nav>
           <p className="text-primary-soft text-sm font-medium uppercase tracking-wider mb-4">Insights</p>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-5">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
             Web design &amp; CRM insights, guides &amp; case studies
           </h1>
           <p className="text-white/55 text-lg leading-relaxed max-w-2xl">

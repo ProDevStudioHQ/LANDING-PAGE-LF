@@ -67,82 +67,18 @@ export type Accent = {
   ring: string;
 };
 
-export const categoryAccent: Record<string, Accent> = {
-  Websites: {
-    text: "text-orange-400",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/30",
-    hoverBorder: "hover:border-orange-500/30",
-    gradient: "from-orange-500 to-orange-600",
-    ring: "focus-visible:ring-orange-500/60",
-  },
-  "E-Commerce": {
-    text: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/30",
-    hoverBorder: "hover:border-emerald-500/30",
-    gradient: "from-emerald-500 to-emerald-600",
-    ring: "focus-visible:ring-emerald-500/60",
-  },
-  "Dashboards & Portals": {
-    text: "text-blue-400",
-    bg: "bg-blue-500/10",
-    border: "border-blue-500/30",
-    hoverBorder: "hover:border-blue-500/30",
-    gradient: "from-blue-500 to-blue-600",
-    ring: "focus-visible:ring-blue-500/60",
-  },
-  "CRM & Business Systems": {
-    text: "text-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/30",
-    hoverBorder: "hover:border-amber-500/30",
-    gradient: "from-amber-500 to-amber-600",
-    ring: "focus-visible:ring-amber-500/60",
-  },
-  "Booking & Reservations": {
-    text: "text-rose-400",
-    bg: "bg-rose-500/10",
-    border: "border-rose-500/30",
-    hoverBorder: "hover:border-rose-500/30",
-    gradient: "from-rose-500 to-rose-600",
-    ring: "focus-visible:ring-rose-500/60",
-  },
-  "AI & Automation": {
-    text: "text-purple-400",
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/30",
-    hoverBorder: "hover:border-purple-500/30",
-    gradient: "from-purple-500 to-purple-600",
-    ring: "focus-visible:ring-purple-500/60",
-  },
-  Authentication: {
-    text: "text-cyan-400",
-    bg: "bg-cyan-500/10",
-    border: "border-cyan-500/30",
-    hoverBorder: "hover:border-cyan-500/30",
-    gradient: "from-cyan-500 to-cyan-600",
-    ring: "focus-visible:ring-cyan-500/60",
-  },
-  "Niche Solutions": {
-    text: "text-pink-400",
-    bg: "bg-pink-500/10",
-    border: "border-pink-500/30",
-    hoverBorder: "hover:border-pink-500/30",
-    gradient: "from-pink-500 to-pink-600",
-    ring: "focus-visible:ring-pink-500/60",
-  },
-  Enterprise: {
-    text: "text-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/30",
-    hoverBorder: "hover:border-amber-500/30",
-    gradient: "from-amber-500 to-amber-600",
-    ring: "focus-visible:ring-amber-500/60",
-  },
+// One accent for every category (2027 redesign). The map stays so a category
+// can be given its own colour again without touching the components.
+export const DEFAULT_ACCENT: Accent = {
+  text: "text-primary-soft",
+  bg: "bg-primary/10",
+  border: "border-transparent",
+  hoverBorder: "hover:border-primary/30",
+  gradient: "from-primary to-primary",
+  ring: "focus-visible:ring-primary/60",
 };
 
-export const DEFAULT_ACCENT: Accent = categoryAccent["Websites"];
+export const categoryAccent: Record<string, Accent> = {};
 
 export function getAccent(category: string): Accent {
   return categoryAccent[category] ?? DEFAULT_ACCENT;
@@ -791,12 +727,12 @@ export const servicesContent: ServiceContent[] = [
   {
     slug: "hr-systems",
     href: "/services/hr-systems",
-    label: "HR Systems",
+    label: "HR Software",
     category: "CRM & Business Systems",
-    headline: "HR Systems That Automate Admin and Keep Your Team Organized",
-    subheadline: "Employee records, leave, onboarding, and performance in one place.",
-    seoTitle: "Custom HR System Development Morocco | Digital Studio LF",
-    seoDescription: "Custom HR system development with employee records, leave, payroll data, onboarding, and performance. Automate HR admin.",
+    headline: "Custom HR Software That Automates Admin and Keeps Your Team Organized",
+    subheadline: "Software we build for your team: employee records, leave, onboarding and performance. Not HR consulting or recruitment.",
+    seoTitle: "Custom HR Software Development | Digital Studio LF",
+    seoDescription: "Custom HR software for small businesses: employee records, leave requests, onboarding and payroll exports. We build the software, not HR services.",
     focusKeyword: "custom HR system development",
     secondaryKeywords: ["HR management software development", "custom HRMS development", "employee management system", "leave management software", "HR software for small business"],
     price: null,

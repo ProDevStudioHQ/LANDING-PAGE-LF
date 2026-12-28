@@ -51,7 +51,7 @@ export default function NewsletterCTA({
   return (
     <section className="bg-white/[0.03] border-t border-white/10">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
-        <h2 className="text-2xl sm:text-3xl font-black mb-3">{title}</h2>
+        <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">{title}</h2>
         <p className="text-white/50 mb-7">{description}</p>
 
         {status === "done" ? (

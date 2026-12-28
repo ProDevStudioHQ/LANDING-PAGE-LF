@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 // form is on screen (never covers a field or the submit button), and while
 // any form field has focus (the on-screen keyboard is open).
 // Clicks are tracked by the one delegated listener in src/lib/tracker.ts
-// (click_whatsapp / click_phone / click_email, cta_location=contact_sticky_bar).
+// (whatsapp_click / click_phone / click_email, cta_location=contact_sticky_bar).
 
 export default function ContactStickyBar({
   whatsappUrl,

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
 
 /* ─── Animation helpers ─────────────────────────────────────────────────── */
 export const fadeUp: Variants = {
@@ -24,7 +24,7 @@ export function FadeSection({
   delay?: number;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -32,7 +32,7 @@ export function FadeSection({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -73,7 +73,7 @@ export function AboutSubHero({
             </Link>
           </nav>
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="text-4xl lg:text-5xl font-black text-white mb-5 leading-tight">
+          <h1 className="text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
             {title}
           </h1>
           <p className="text-muted-dark text-lg max-w-[62ch] leading-relaxed">{intro}</p>
@@ -94,7 +94,7 @@ export function AboutCta() {
 
       <div className="relative max-w-[1240px] mx-auto px-6 lg:px-12 text-center">
         <FadeSection>
-          <h2 className="text-3xl lg:text-5xl font-black text-white mb-4 leading-tight">
+          <h2 className="text-3xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
             Have a project in mind?
           </h2>
           <p className="text-muted-dark text-lg mb-10 max-w-[40ch] mx-auto">
@@ -104,7 +104,7 @@ export function AboutCta() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-hover text-white font-bold rounded-full hover:shadow-xl hover:shadow-[#2F4BFF]/30 hover:scale-[1.02] transition duration-300"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-full transition duration-300"
             >
               Book a call →
             </Link>

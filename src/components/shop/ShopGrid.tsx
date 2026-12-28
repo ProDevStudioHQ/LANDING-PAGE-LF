@@ -59,7 +59,7 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
     `px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
       active
         ? "bg-white text-black"
-        : "bg-white/[0.05] text-white/70 border border-white/10 hover:bg-white/10 hover:text-white"
+        : "bg-surface-dark text-white/70 hover:bg-surface-raised hover:text-white"
     }`;
 
   return (
@@ -107,7 +107,7 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
           <Link
             key={p.slug}
             href={`/shop/${p.slug}`}
-            className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-white/25 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40 transition duration-300"
+            className="group flex flex-col rounded-2xl overflow-hidden bg-surface-dark hover:-translate-y-1 hover:shadow-black/40 transition duration-300"
           >
             <div className="relative aspect-square bg-white/5 overflow-hidden">
               {p.image && (
@@ -122,12 +122,12 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
               )}
               <div className="absolute top-3 left-3 flex flex-col items-start gap-2">
                 {p.price.percentOff != null && (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-black text-xs font-black shadow-lg">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-black text-xs font-extrabold shadow-lg">
                     -{p.price.percentOff}%
                   </span>
                 )}
                 {p.isFree && (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-black text-xs font-black">FREE</span>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-black text-xs font-extrabold">FREE</span>
                 )}
                 {p.featured && (
                   <span className="px-2.5 py-1 rounded-full bg-white text-black text-xs font-bold">Featured</span>
@@ -153,7 +153,7 @@ export default function ShopGrid({ cards }: { cards: ShopCard[] }) {
               </p>
               <div className="mt-auto flex items-end justify-between gap-2">
                 <PriceTag info={p.price} />
-                <span className="hidden sm:flex flex-shrink-0 w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                <span className="hidden sm:flex flex-shrink-0 w-9 h-9 rounded-full bg-surface-dark items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
                   <HiOutlineArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>

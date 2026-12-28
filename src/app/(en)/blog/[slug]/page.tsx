@@ -73,7 +73,7 @@ export async function generateMetadata({
     },
     robots: post.noindex ? { index: false, follow: false } : undefined,
     openGraph: {
-      locale: "en_US",
+      locale: blogLanguage(slug, post.language) === "fr" ? "fr_MA" : "en_US",
       siteName: "Digital Studio LF",
       title: { absolute: title },
       description,
@@ -122,9 +122,9 @@ function modernizeLegacyLinks(html: string): string {
     .replace(REDIRECTED_POST_LINK, (_m, href: string, slug: string) => href + BLOG_LINK_TARGETS[slug]);
 }
 
-function formatDate(iso: string | null) {
+function formatDate(iso: string | null, lang: "en" | "fr") {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
 export default async function BlogPostPage({
@@ -141,6 +141,7 @@ export default async function BlogPostPage({
   const heading = blogHeading(slug, post.title);
   const description = BLOG_SEO[slug]?.description || post.seo_description || post.excerpt || undefined;
   const lang = blogLanguage(slug, post.language);
+  const intro = BLOG_SEO[slug]?.intro;
   const byline = articleByline(post.author_display_name);
 
   // Every post links to the local money pages with descriptive anchors (in the
@@ -151,6 +152,7 @@ export default async function BlogPostPage({
       ? [
           { href: "/fr/agence-web-marrakech", label: "Agence web à Marrakech" },
           { href: "/fr/prix-creation-site-web-maroc", label: "Prix d'un site web au Maroc" },
+          { href: "/fr/creation-site-ecommerce-maroc", label: "Création de site e-commerce au Maroc" },
         ]
       : [
           { href: "/web-design-marrakech", label: "Web design agency in Marrakech" },
@@ -233,7 +235,7 @@ export default async function BlogPostPage({
       <main id="main" className="relative min-h-screen blog-surface text-white">
         <article lang={lang} className="pt-40 pb-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
           <nav className="text-sm text-white/60 mb-8 flex gap-2 flex-wrap">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <Link href="/" className="hover:text-white transition-colors">{lang === "fr" ? "Accueil" : "Home"}</Link>
             <span>/</span>
             <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
             <span>/</span>
@@ -245,7 +247,7 @@ export default async function BlogPostPage({
               {post.category_name}
             </span>
           )}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 leading-tight">{heading}</h1>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">{heading}</h1>
           <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-white/55 text-sm mb-10">
             {byline &&
               (byline.href ? (
@@ -258,13 +260,13 @@ export default async function BlogPostPage({
             {post.published_at && (
               <>
                 <span>·</span>
-                <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+                <time dateTime={post.published_at}>{formatDate(post.published_at, lang)}</time>
               </>
             )}
             {post.reading_time_minutes && (
               <>
                 <span>·</span>
-                <span>{post.reading_time_minutes} min read</span>
+                <span>{post.reading_time_minutes} {lang === "fr" ? "min de lecture" : "min read"}</span>
               </>
             )}
           </div>
@@ -280,6 +282,15 @@ export default async function BlogPostPage({
               element itself so the .article-prose child selectors style it. */}
           {/* The CRM article explains what drives the price but quotes no
               figures, and it is the site's English price page. */}
+          {intro && (
+            <p className="mb-8 text-lg leading-relaxed text-white/80">
+              {intro.text}{" "}
+              <Link href={intro.link.href} className="text-primary-soft underline underline-offset-2 hover:text-white">
+                {intro.link.label}
+              </Link>
+              .
+            </p>
+          )}
           {slug === "website-cost-morocco" && <WebsitePriceSummary />}
 
           <div className="article-prose" dangerouslySetInnerHTML={{ __html: modernizeLegacyLinks(post.content_html) }} />
@@ -292,15 +303,15 @@ export default async function BlogPostPage({
             </div>
           )}
 
-          <ShareButtons title={heading} />
+          <ShareButtons title={heading} locale={lang} />
 
           {/* Editorial links from the article to the matching sector pages.
               The other half of the internal-linking fix: without these the
               blog only ever linked deeper into itself, and the sector pages
               received nothing from the content that supports them. */}
           {solutionLinks.length > 0 && (
-            <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-7 sm:px-8">
-              <h2 className="text-lg font-black text-white mb-4">
+            <div className="mt-16 rounded-2xl bg-surface-dark px-6 py-7 sm:px-8">
+              <h2 className="text-lg font-extrabold text-white mb-4">
                 {lang === "fr" ? "Services associés" : "Related services"}
               </h2>
               <ul className="space-y-2.5">
@@ -319,11 +330,20 @@ export default async function BlogPostPage({
             </div>
           )}
 
-          <ArticleCTA />
+          {lang === "fr" ? (
+            <ArticleCTA
+              heading="Un projet de site web ?"
+              body="Dites-nous ce que vous préparez : le premier échange est gratuit, et le devis arrive sous 24 heures."
+              href="/fr/contact"
+              label="Parlons-en →"
+            />
+          ) : (
+            <ArticleCTA />
+          )}
 
           {related.length > 0 && (
             <div className="mt-16 pt-10 border-t border-white/10">
-              <h2 className="text-xl font-black mb-6">Keep reading</h2>
+              <h2 className="text-xl font-extrabold mb-6">{lang === "fr" ? "À lire aussi" : "Keep reading"}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {related.map((r) => (
                   <Link key={r.slug} href={`/blog/${publicBlogSlug(r.slug)}`} className="glass rounded-xl p-4 border border-white/10 hover:border-primary/30 transition text-sm text-white/70 hover:text-primary-soft">
@@ -335,7 +355,7 @@ export default async function BlogPostPage({
           )}
         </article>
       </main>
-      <Footer />
+      <Footer locale={lang} />
     </>
   );
 }

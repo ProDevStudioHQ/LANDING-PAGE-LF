@@ -44,7 +44,7 @@ function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] hover:border-primary/40 hover:bg-white/[0.04] transition duration-300"
+      className="group flex flex-col rounded-2xl overflow-hidden bg-surface-dark hover:bg-surface-raised transition duration-300"
     >
       {/* Cover — real image when available, otherwise a category gradient */}
       <div className={`relative h-44 overflow-hidden ${showImage ? "bg-white/5" : `bg-gradient-to-br ${grad}`}`}>
@@ -65,7 +65,7 @@ function PostCard({ post }: { post: Post }) {
           />
         )}
         {post.category && (
-          <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-wide">
+          <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-ink text-white text-xs font-semibold uppercase tracking-wide">
             {post.category}
           </span>
         )}
@@ -79,7 +79,7 @@ function PostCard({ post }: { post: Post }) {
         <p className="text-white/50 text-sm leading-relaxed line-clamp-2 mb-4">{post.desc}</p>
         <div className="mt-auto flex items-center gap-3 pt-3 border-t border-white/5">
           <span
-            className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-soft text-xs font-black flex-shrink-0"
+            className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-soft text-xs font-extrabold flex-shrink-0"
             aria-hidden="true"
           >
             LF
@@ -106,7 +106,7 @@ function PromoBand() {
   ];
   return (
     <div className="my-12 rounded-3xl bg-ink border border-white/10 p-7 sm:p-10">
-      <h2 className="text-2xl sm:text-3xl font-black text-center mb-2">
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-2">
         Level up your digital presence
       </h2>
       <p className="text-white/50 text-center max-w-xl mx-auto mb-8">
@@ -114,7 +114,7 @@ function PromoBand() {
       </p>
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
-          <div key={c.title} className="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col">
+          <div key={c.title} className="rounded-2xl bg-surface-dark p-5 flex flex-col">
             <h3 className="font-bold mb-1">{c.title}</h3>
             <p className="text-white/50 text-sm leading-relaxed mb-4 flex-1">{c.desc}</p>
             <Link href={c.href} className="text-primary-soft text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition">

@@ -63,7 +63,7 @@ export default function SolutionsHubPage() {
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
             Par Secteur
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Un site conçu pour{" "}
             <span className="gradient-text">votre métier</span>
           </h1>
@@ -104,7 +104,7 @@ export default function SolutionsHubPage() {
           {/* The escape hatch for the undecided visitor — often the best lead. */}
           <div className="mt-12 text-center">
             <div className="glass rounded-2xl p-8 border border-white/10 max-w-2xl mx-auto">
-              <h2 className="text-2xl font-black mb-3">Votre secteur n&apos;est pas dans la liste ?</h2>
+              <h2 className="text-2xl font-extrabold mb-3">Votre secteur n&apos;est pas dans la liste ?</h2>
               <p className="text-white/55 mb-6 leading-relaxed">
                 Nous construisons aussi des sites e-commerce, des tableaux de bord et des
                 CRM sur mesure. Dites-nous votre activité — nous vous dirons franchement
@@ -113,7 +113,7 @@ export default function SolutionsHubPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/fr/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 shadow-lg shadow-primary/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                   Parlons-en
                 </Link>

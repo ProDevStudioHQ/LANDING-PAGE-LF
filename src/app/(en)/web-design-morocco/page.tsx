@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LangBadge from "@/components/ui/LangBadge";
+import ProjectExamples from "@/components/ProjectExamples";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -24,9 +25,12 @@ import { hreflangFor } from "@/config/hreflang-pairs";
 // targets Morocco as a whole: services, process, prices, work, FAQ.
 const PATH = "/web-design-morocco";
 
-const TITLE = `Web Design in Morocco from ${usdOf("landing")} | Digital Studio LF`;
+// The project images come from the CRM.
+export const revalidate = 300;
+
+const TITLE = `Web Design Agency in Morocco from ${usdOf("landing")} | Digital Studio LF`;
 const DESCRIPTION =
-  `Web design agency in Morocco: custom websites, e-commerce and booking systems in English, French & Arabic. From ${usdOf("landing")}, fixed price, free quote in 24h.`;
+  `Website design in Morocco: custom business websites, online stores and booking systems from ${usdOf("landing")}. Fixed price in writing, free quote in 24 hours.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -78,7 +82,7 @@ const faqs = [
   {
     question: "How much does a website cost in Morocco?",
     answer:
-      `Our packages start from ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} for a full 5–7 page business website, ${usdOf("dashboard")} for an admin dashboard and ${usdOf("crm")} for a custom CRM. We quote in MAD, EUR or USD. Every price is fixed before work starts, with no hidden fees.`,
+      `Our packages start from ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} for a full 5–7 page business website, ${usdOf("ecommerce")} for an online store, ${usdOf("dashboard")} for an admin dashboard and ${usdOf("crm")} for a custom CRM. We quote in MAD, EUR or USD. Every price is fixed before work starts, with no hidden fees.`,
   },
   {
     question: "Do you build websites in French and Arabic for Moroccan clients?",
@@ -125,7 +129,7 @@ const graph = pageGraphJson(
     description:
       "Custom website design and development for Moroccan businesses: business websites, online stores, booking systems and dashboards in English, French and Arabic.",
     path: PATH,
-    price: "250",
+    price: PLANS.landing.fromUsd != null ? String(PLANS.landing.fromUsd) : null,
     keywords: ["web design Morocco", "website design Morocco", "web design agency Morocco"],
   }),
   faqNode(faqs, PATH),
@@ -148,8 +152,8 @@ export default function WebDesignMoroccoPage() {
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
               Web Design Agency · Morocco
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
-              Web design in <span className="text-primary-soft">Morocco</span> for businesses that want customers, not just a website
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+              Web design agency in <span className="text-primary-soft">Morocco</span> for businesses that want customers
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
               Digital Studio LF is a web design and development agency based in Marrakech. We build
@@ -163,7 +167,7 @@ export default function WebDesignMoroccoPage() {
               </Link>
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 hover:scale-[1.03] transition duration-300">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
                 Get a free quote in 24h
               </Link>
               <a
@@ -180,7 +184,7 @@ export default function WebDesignMoroccoPage() {
 
         {/* Custom website design for local businesses */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">
             Custom website design for local businesses in Morocco
           </h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
@@ -213,14 +217,34 @@ export default function WebDesignMoroccoPage() {
               <Link href="/web-design-marrakech" className="text-primary-soft hover:underline">
                 affordable web design in Marrakech
               </Link>{" "}
-              packages for small businesses.
+              packages for small businesses. Want to be found on Google Maps too? Start with our{" "}
+              <Link href="/blog/local-business-website-seo-7-practical-optimization-tips" className="text-primary-soft hover:underline">
+                local SEO tips for Moroccan businesses
+              </Link>
+              .
             </p>
+          </div>
+        </section>
+
+        {/* Project examples */}
+        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Website design examples for Moroccan businesses</h2>
+          <p className="text-white/60 text-lg mb-10 max-w-3xl leading-relaxed">
+            These are concept projects: designed and built by the studio to show what we do, not for a
+            client. Each one has a live demo you can open and test on your phone.
+          </p>
+          <ProjectExamples locale="en" slugs={["dar-atlas-immobilier", "dar-zahra-modern-moroccan-restaurant", "atlas-mountains-adventures"]} />
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
+            <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
+              Get a quote for a site like these
+            </Link>
+            <Link href="/portfolio" className="text-primary-soft text-sm hover:underline">See our full web design portfolio →</Link>
           </div>
         </section>
 
         {/* Services / sectors */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
             Websites for every kind of Moroccan business
           </h2>
           <p className="text-white/50 text-lg mb-12 max-w-3xl leading-relaxed">
@@ -246,7 +270,7 @@ export default function WebDesignMoroccoPage() {
 
         {/* Pricing */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-4">Website prices in Morocco</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Website prices in Morocco</h2>
           <p className="text-white/50 text-lg mb-10 max-w-3xl leading-relaxed">
             Fixed prices, agreed in writing before any work starts. Quotes in MAD, EUR or USD.
           </p>
@@ -288,7 +312,7 @@ export default function WebDesignMoroccoPage() {
 
         {/* Process */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-8">Our web design process</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-8">Our web design process</h2>
           <ol className="space-y-4">
             {[
               { t: "Discovery", d: "A free call or WhatsApp chat about what the site must achieve. You get a fixed quote and timeline within 24 hours." },
@@ -297,7 +321,7 @@ export default function WebDesignMoroccoPage() {
               { t: "Launch & handover", d: "Launch, sitemap submitted to Google, Google Business Profile guidance, and every login handed over to you." },
             ].map((step, i) => (
               <li key={step.t} className="glass rounded-xl p-6 border border-white/10 flex gap-4">
-                <span className="text-primary-soft font-black text-xl">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-primary-soft font-extrabold text-xl">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-bold mb-1">{step.t}</h3>
                   <p className="text-white/55 text-sm leading-relaxed">{step.d}</p>
@@ -307,37 +331,11 @@ export default function WebDesignMoroccoPage() {
           </ol>
         </section>
 
-        {/* Portfolio */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-12">Recent websites we built in Morocco</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link href="/portfolio/dar-atlas-immobilier" className="glass rounded-2xl p-7 border border-white/10 hover:border-primary/30 transition duration-300">
-              <p className="text-white/55 text-xs uppercase tracking-wider mb-2">Real estate · built in 14 days</p>
-              <h3 className="text-xl font-bold mb-2">Dar Atlas Immobilier</h3>
-              <p className="text-white/55 text-sm leading-relaxed">
-                A real estate website for finding property in Morocco: clear listings, simple search and
-                a direct path to contacting the agency.
-              </p>
-            </Link>
-            <Link href="/portfolio/dar-zahra-modern-moroccan-restaurant" className="glass rounded-2xl p-7 border border-white/10 hover:border-primary/30 transition duration-300">
-              <p className="text-white/55 text-xs uppercase tracking-wider mb-2">Restaurant · built in 10 days</p>
-              <h3 className="text-xl font-bold mb-2">Dar Zahra — modern Moroccan restaurant</h3>
-              <p className="text-white/55 text-sm leading-relaxed">
-                A restaurant website that brings the story, cuisine and atmosphere online and leads
-                guests to a table reservation.
-              </p>
-            </Link>
-          </div>
-          <p className="text-white/50 text-sm mt-8">
-            <Link href="/portfolio" className="text-primary-soft hover:underline">See our full web design portfolio →</Link>
-          </p>
-        </section>
-
         {/* Why local */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black mb-6">
+              <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">
                 Why choose a Moroccan web design agency?
               </h2>
               <div className="space-y-4 text-white/60 leading-relaxed">
@@ -381,7 +379,7 @@ export default function WebDesignMoroccoPage() {
             French twin (declared via hreflang) instead. */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">Prefer to read in French?</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Prefer to read in French?</h2>
             <p className="text-white/60 leading-relaxed">
               Everything on this page is also available in French, including prices in MAD, for
               businesses that work in French.{" "}
@@ -394,7 +392,7 @@ export default function WebDesignMoroccoPage() {
 
         {/* FAQ */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-12 text-center">Web design in Morocco: FAQ</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-12 text-center">Web design in Morocco: FAQ</h2>
           <div className="space-y-6">
             {faqs.map(({ question, answer }) => (
               <div key={question} className="glass rounded-xl p-6 border border-white/10">
@@ -407,9 +405,9 @@ export default function WebDesignMoroccoPage() {
 
         {/* CTA + internal links */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5 text-center">
-          <h2 className="text-3xl font-black mb-4">Get a fixed quote for your website</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Get a fixed quote for your website</h2>
           <p className="text-white/55 mb-8">Tell us what you need. You get a clear price and timeline within 24 hours.</p>
-          <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full shadow-lg hover:shadow-primary/30 transition duration-300">
+          <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
             Request a free quote
           </Link>
           <div className="flex flex-wrap gap-3 justify-center mt-12">

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SectionHeader from "@/components/home/SectionHeader";
 import { HOME_INDUSTRIES } from "@/config/home";
 
-// Section 5 — "Industries we know": links to the existing industry pages.
+// Section 5 — "Industries we know": one icon card per existing industry page.
 // Pages that exist only in French carry a visible "FR" badge and hrefLang.
 export default function Industries() {
   return (
@@ -11,30 +11,28 @@ export default function Industries() {
       <div className="container-site">
         <SectionHeader
           id="industries-title"
-          eyebrow="Industries"
-          title="Industries we know"
-          intro="Each business type needs different things from its website. These are the ones we build for most."
+          title="Made for your type of business"
+          intro="A riad and a dentist need different websites. These are the businesses we know best."
         />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {HOME_INDUSTRIES.map((ind) => (
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {HOME_INDUSTRIES.map(({ icon: Icon, ...ind }) => (
             <li key={ind.href} className="flex">
-              <Link
-                href={ind.href}
-                hrefLang={ind.lang}
-                className="card group flex w-full items-start justify-between gap-4 p-5 hover:border-primary-soft/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <span>
-                  <span className="flex items-center gap-2 font-display text-lg font-bold text-white">
+              <Link href={ind.href} hrefLang={ind.lang} className="industry-card group">
+                <span aria-hidden="true" className="tone-icon h-14 w-14 shrink-0 rounded-[18px]">
+                  <Icon className="h-6 w-6" strokeWidth={1.75} />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-display text-lg font-semibold tracking-tight">
                     {ind.label}
                     {ind.lang === "fr" && (
-                      <span className="rounded border border-white/25 px-1.5 py-0.5 text-[11px] font-semibold text-white/75">
+                      <span className="ms-2 rounded bg-surface-raised px-1.5 py-0.5 align-middle text-xs font-semibold">
                         FR<span className="sr-only"> (page in French)</span>
                       </span>
                     )}
                   </span>
-                  <span className="mt-1 block text-sm text-white/75">{ind.text}</span>
+                  <span className="mt-1 block leading-snug text-white/70">{ind.text}</span>
                 </span>
-                <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-primary-soft transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                <ArrowUpRight className="h-5 w-5 shrink-0 self-start text-white/60 transition-colors group-hover:text-primary-soft" aria-hidden="true" />
               </Link>
             </li>
           ))}

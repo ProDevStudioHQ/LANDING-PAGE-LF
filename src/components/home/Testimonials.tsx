@@ -12,7 +12,7 @@ export default function Testimonials() {
   return (
     <section aria-labelledby="testimonials-title" className="section-padding">
       <div className="container-site">
-        <SectionHeader id="testimonials-title" eyebrow="Clients" title="What clients say" align="center" />
+        <SectionHeader id="testimonials-title" title="What clients say" align="center" />
         <ul className="grid md:grid-cols-3 gap-6">
           {TESTIMONIALS.slice(0, 3).map((t) => (
             <li key={t.name} className="flex">

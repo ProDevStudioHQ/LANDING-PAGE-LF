@@ -8,7 +8,9 @@ const SITE_URL = "https://digitalstudiolf.online";
 // Lightweight social share row for articles. Encourages off-page shares/links.
 // Uses the native share sheet on mobile when available, with explicit network
 // links as the desktop fallback.
-export default function ShareButtons({ title, label = "Share this article" }: { title?: string; label?: string }) {
+export default function ShareButtons({ title, locale = "en" }: { title?: string; locale?: "en" | "fr" }) {
+  const fr = locale === "fr";
+  const label = fr ? "Partager cet article" : "Share this article";
   const pathname = usePathname();
   const url = `${SITE_URL}${pathname}`;
   const text = title || "Digital Studio LF";
@@ -53,7 +55,7 @@ export default function ShareButtons({ title, label = "Share this article" }: { 
           <a
             key={l.label}
             href={l.href}
-            title={`Share on ${l.label}`}
+            title={`${fr ? "Partager sur" : "Share on"} ${l.label}`}
             target="_blank"
             rel="noopener noreferrer nofollow"
             onClick={(e) => {
@@ -73,7 +75,7 @@ export default function ShareButtons({ title, label = "Share this article" }: { 
           onClick={copy}
           className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:border-primary/30 hover:text-primary-soft transition-colors"
         >
-          {copied ? "Copied!" : "Copy link"}
+          {copied ? (fr ? "Copié !" : "Copied!") : fr ? "Copier le lien" : "Copy link"}
         </button>
       </div>
     </div>

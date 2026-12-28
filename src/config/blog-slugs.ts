@@ -81,8 +81,8 @@ export const blogSlugRedirects = [
   { source: `/news/${crm}`, destination, permanent: true },
 ]);
 
-// English blog posts with a French translation of the same topic. Emitted as
-// reciprocal hreflang by the blog page and by the French page.
-export const BLOG_HREFLANG_FR: Record<string, string> = {
-  "website-cost-morocco": "/fr/prix-creation-site-web-maroc",
-};
+// English blog posts with a real French translation. Emitted as reciprocal
+// hreflang by the blog page and by the French page. /blog/website-cost-morocco
+// and /fr/prix-creation-site-web-maroc were paired until 25 Dec 2026: same
+// topic, but separate texts, so they are linked in the copy instead.
+export const BLOG_HREFLANG_FR: Record<string, string> = {};

@@ -194,7 +194,7 @@ export default function StartLanding({
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-6">
               {t.eyebrow}
             </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-6">
               {t.h1a} <span className="gradient-text">{t.h1b}</span>
             </h1>
             <p className="text-white/65 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-8">{t.lead}</p>
@@ -202,7 +202,7 @@ export default function StartLanding({
               <a
                 href="#work"
                 data-cta="start_hero_work"
-                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold hover:shadow-lg hover:shadow-primary/25 transition"
+                className="inline-flex min-h-12 items-center justify-center px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition"
               >
                 {t.seeWork}
               </a>
@@ -231,7 +231,7 @@ export default function StartLanding({
         <section id="work" data-section="start_work" className="scroll-mt-24 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black mb-2">{t.workTitle}</h2>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mb-2">{t.workTitle}</h2>
               <p className="text-white/55 max-w-2xl">{t.workNote}</p>
             </div>
             <Link href="/portfolio" className="text-primary-soft font-semibold text-sm hover:underline whitespace-nowrap">
@@ -243,7 +243,7 @@ export default function StartLanding({
 
         {/* Offers */}
         <section id="offers" data-section="start_offers" className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-2">{t.offersTitle}</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-2">{t.offersTitle}</h2>
           <p className="text-white/55 mb-8 max-w-2xl">{t.offersLead}</p>
           <div className="grid md:grid-cols-3 gap-5">
             {OFFERS.map((o) => {
@@ -262,7 +262,7 @@ export default function StartLanding({
                   <p className="text-white/60 text-sm mb-5">{c.desc}</p>
                   <p className="text-sm text-white/55">{t.from}</p>
                   <p className="mb-1">
-                    <span className="text-4xl font-black">{p.price}</span>
+                    <span className="text-4xl font-extrabold">{p.price}</span>
                     {p.was && (
                       <span className="ml-2 text-white/60 text-sm">
                         {t.was} <s>{p.was}</s>
@@ -316,7 +316,7 @@ export default function StartLanding({
         <section id="form" data-section="start_form" className="scroll-mt-24 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
           <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black mb-3">{t.formTitle}</h2>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">{t.formTitle}</h2>
               <p className="text-white/60 mb-6 leading-relaxed">{t.formLead}</p>
               <ol className="space-y-3 mb-8">
                 {t.steps.map((s, i) => (
@@ -343,7 +343,7 @@ export default function StartLanding({
 
         {/* FAQ */}
         <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-black mb-8">{t.faqTitle}</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-8">{t.faqTitle}</h2>
           <div className="space-y-3">
             {faq.map(({ q, a }) => (
               <details key={q} className="group glass rounded-xl border border-white/10 p-5 open:border-primary/25">
@@ -374,7 +374,7 @@ export default function StartLanding({
           <a
             href="#form"
             data-cta="start_sticky_quote"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary hover:bg-primary-dark text-white font-semibold"
           >
             {t.stickyQuote}
           </a>
