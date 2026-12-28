@@ -14,7 +14,7 @@ import { furtherReadingForService, postsForSolution } from "@/config/content-lin
 import { SERVICE_PAGES, type ServicePageData } from "@/data/service-pages";
 import { solutions, solutionHref, type Solution } from "@/config/solutions";
 import {
-  PLANS, TIMELINE, FREE_SUPPORT_DAYS, CUSTOM_DELIVERY, deliveryClause, planPrice, contactHref, formatMadFr, formatUsd, type PlanKey,
+  PLANS, TIMELINE, FREE_SUPPORT_DAYS, CUSTOM_DELIVERY, deliveryClause, contactHref, type PlanKey,
 } from "@/config/pricing";
 import { isConceptProject, portfolioCategoryLabel, type PortfolioItem, type PortfolioDetail, type Testimonial } from "@/lib/crm-content";
 import { PORTFOLIO_METRICS, formatTimeline, goalLabel } from "@/data/portfolio-metrics";
@@ -113,14 +113,6 @@ function relatedProjects(items: PortfolioItem[]) {
   }));
 }
 
-function priceValue(plan: PlanKey | undefined, locale: "en" | "fr"): string {
-  const p = plan ? planPrice(plan) : null;
-  if (!p) return locale === "fr" ? "Sur devis" : "Custom quote";
-  return locale === "fr"
-    ? `${formatMadFr(PLANS[plan!].fromUsd!)} (${p.usd})`
-    : `${p.usd} · ${p.mad}`;
-}
-
 // ── Services ────────────────────────────────────────────────────────────
 
 export function servicePageData(
@@ -172,7 +164,7 @@ export function servicePageData(
     meta: [
       { label: "Type", value: category, icon: "type" },
       { label: "Timeline", value: delivery, icon: "timeline" },
-      { label: "Starting price", value: priceValue(plan, "en"), icon: "price" },
+      { label: "Price", value: "Quoted after a free call", icon: "price" },
       { label: "Support", value: `${FREE_SUPPORT_DAYS} days free`, icon: "support" },
     ],
     longform: deepDive.length ? deepDive : undefined,
@@ -214,7 +206,6 @@ export function solutionPageData(
 ): InnerPageData {
   const path = solutionHref(s.slug);
   const project = s.featuredProject ? opts.portfolio.find((p) => p.slug === s.featuredProject!.slug) : undefined;
-  const fromUsd = Math.min(...s.packages.map((p) => Number(p.priceUsd.replace(/\D/g, "")) || Infinity));
   const related = s.related
     .map((slug) => solutions.find((x) => x.slug === slug))
     .filter((x): x is Solution => Boolean(x))
@@ -239,12 +230,12 @@ export function solutionPageData(
         ? { src: (project.hero_image_url || project.thumbnail_url)!, alt: `${project.title}, projet réalisé par Digital Studio LF` }
         : undefined,
       primary: { label: "Demander un devis gratuit", href: "/fr/contact" },
-      secondary: { label: "Voir les tarifs", href: "/fr/prix-creation-site-web-maroc" },
+      secondary: { label: "Comprendre le prix", href: "/fr/prix-creation-site-web-maroc" },
     },
     meta: [
       { label: "Secteur", value: s.navLabel, icon: "industry" },
       { label: "Délai", value: TIMELINE.rangeFr, icon: "timeline" },
-      { label: "À partir de", value: Number.isFinite(fromUsd) ? `${formatMadFr(fromUsd)} (${formatUsd(fromUsd)})` : "Sur devis", icon: "price" },
+      { label: "Prix", value: "Sur devis", icon: "price" },
       { label: "Langues", value: "FR · EN · AR", icon: "languages" },
     ],
     challenge: {
@@ -263,12 +254,10 @@ export function solutionPageData(
     results: { heading: "Nos engagements", items: benefits("fr") },
     process: s.process.map((p) => ({ title: p.title, text: p.desc })),
     packages: {
-      heading: "Tarifs",
+      heading: "Formules",
       intro: s.pricingIntro,
       items: s.packages.map((p) => ({
         name: p.name,
-        price: p.priceMad,
-        priceSub: p.priceUsd,
         delay: p.delay,
         items: p.items,
         featured: p.featured,

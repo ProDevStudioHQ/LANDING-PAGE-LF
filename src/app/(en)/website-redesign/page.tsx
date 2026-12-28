@@ -11,7 +11,6 @@ import {
   faqNode,
   SITE_URL,
 } from "@/lib/schema";
-import { usdOf } from "@/config/pricing";
 
 // Built for the Search Console query "website redesign for small business
 // morocco". Before this page, the word "redesign" appeared in exactly one source
@@ -66,7 +65,7 @@ const faqs = [
   {
     question: "What does a website redesign cost?",
     answer:
-      `A redesign starts from ${usdOf("website")}, the same base as a new business website, because the build work is comparable. Migrating a large page count or adding functionality that was not there before raises it. You get a fixed quote within 24 hours — not an hourly rate that drifts.`,
+      "It depends on the number of pages to move, whether the text is rewritten and which features you add. After a free call you get a fixed price in writing within 24 hours, not an hourly rate that drifts.",
   },
   {
     question: "How do I know a redesign is what I need?",
@@ -88,7 +87,6 @@ const jsonLd = pageGraphJson(
     serviceType: "Website Redesign",
     description: DESCRIPTION,
     path: PATH,
-    price: "700",
     keywords: [
       "website redesign for small business morocco",
       "website redesign",
@@ -268,8 +266,8 @@ export default function WebsiteRedesignPage() {
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">What it costs</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
-              A redesign starts from {usdOf("website")} — the same base as a new business website, because the
-              build effort is comparable once migration is accounted for. What moves the number is
+              A redesign takes about as much work as a new business website, because the content and
+              the rankings have to be moved safely. What changes the quote is
               page count, whether copy is being rewritten, and whether you are adding functionality
               the old site never had, such as booking or a second language.
             </p>
@@ -279,9 +277,6 @@ export default function WebsiteRedesignPage() {
               and we will come back within 24 hours with a fixed number and an honest view of
               whether the rebuild is worth doing at all.
             </p>
-            {/* TODO: confirm with owner — do you want a published redesign-specific
-                price band (e.g. "redesigns from $X for up to N pages")? Anchored to
-                the existing {usdOf("website")} business-website figure rather than inventing one. */}
           </div>
         </section>
 

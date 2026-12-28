@@ -4,12 +4,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProjectExamples from "@/components/ProjectExamples";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId, serviceNode } from "@/lib/schema";
-import { CUSTOM_DELIVERY, madFrOf, PLANS, usdFrOf, usdOf } from "@/config/pricing";
+import { CUSTOM_DELIVERY, PLANS } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création de Site E-commerce au Maroc",
   description:
-    `Création de site e-commerce au Maroc et à Marrakech : paiement à la livraison, carte CMI, suivi des colis. Boutique dès ${madFrOf("ecommerce")}, devis sous 24 h.`,
+    `Création de site e-commerce au Maroc et à Marrakech : paiement à la livraison, carte CMI, suivi des colis. Devis gratuit sous 24 h.`,
   alternates: {
     // Single-language (French) page — no English counterpart. The EN
     // e-commerce intent is served by /services/online-stores, which is not a
@@ -63,7 +63,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "Combien coûte la création d'un site e-commerce au Maroc ?",
-    a: `Une boutique en ligne simple démarre à ${madFrOf("ecommerce")}. Une boutique complète avec paiement en ligne, gestion de stock et tableau de bord démarre à ${madFrOf("dashboard")}. Une plateforme sur mesure (multi-vendeurs, abonnements, logistique intégrée) démarre à ${madFrOf("crm")}. Le prix est fixé par écrit avant de commencer.`,
+    a: "Cela dépend du nombre de produits, des moyens de paiement, de la livraison et des outils à connecter (stock, comptabilité). Nous en parlons lors d'un appel gratuit, puis vous recevez un prix fixe par écrit avant de commencer.",
   },
   {
     q: "Le paiement à la livraison est-il possible ?",
@@ -103,7 +103,6 @@ const serviceSchema = serviceNode({
   description:
     "Boutiques en ligne pour les commerçants marocains : paiement à la livraison, paiement par carte en dirhams et intégration des transporteurs.",
   path: PATH,
-  price: PLANS.ecommerce.fromUsd != null ? String(PLANS.ecommerce.fromUsd) : null,
   areaServed: [{ "@type": "Country", name: "Maroc" }, { "@type": "City", name: "Marrakech" }],
 });
 
@@ -143,8 +142,6 @@ const features = [
 const packages = [
   {
     name: "Boutique Essentielle",
-    price: `${madFrOf("ecommerce")}`,
-    usd: `${usdOf("ecommerce")}`,
     delay: PLANS.ecommerce.deliveryFr,
     items: [
       "Jusqu'à 50 produits",
@@ -158,8 +155,6 @@ const packages = [
   },
   {
     name: "Boutique Complète",
-    price: `${madFrOf("dashboard")}`,
-    usd: `${usdFrOf("dashboard")}`,
     delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout l'essentiel, plus :",
@@ -173,8 +168,6 @@ const packages = [
   },
   {
     name: "Plateforme Sur Mesure",
-    price: `${madFrOf("crm")}`,
-    usd: `${usdFrOf("crm")}`,
     delay: CUSTOM_DELIVERY.fr,
     items: [
       "Tout la boutique complète, plus :",
@@ -230,7 +223,7 @@ export default function CreationSiteEcommerceMarocPage() {
               href="/fr/prix-creation-site-web-maroc"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
-              Voir les Prix →
+              Comprendre le Prix →
             </Link>
           </div>
         </section>
@@ -318,7 +311,7 @@ export default function CreationSiteEcommerceMarocPage() {
         {/* Pricing */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
-            Tarifs E-commerce
+            Nos Formules E-commerce
           </h2>
           <p className="text-white/50 text-center max-w-xl mx-auto mb-12">
             Prix fixes, convenus par écrit avant de commencer. Pas de frais cachés.
@@ -339,12 +332,8 @@ export default function CreationSiteEcommerceMarocPage() {
                   </span>
                 )}
                 <h3 className="text-xl font-bold mb-1">{p.name}</h3>
-                <div className="flex items-end gap-2 mb-1">
-                  <span className="text-3xl font-extrabold">{p.price}</span>
-                  <span className="text-white/55 text-sm mb-1">/ {p.usd}</span>
-                </div>
                 <p className="text-white/55 text-xs uppercase tracking-wider mb-5">
-                  À partir de · {p.delay}
+                  {p.delay}
                 </p>
                 <ul className="space-y-2.5">
                   {p.items.map((it) => (
@@ -358,7 +347,7 @@ export default function CreationSiteEcommerceMarocPage() {
             ))}
           </div>
           <p className="text-center text-white/55 text-sm mt-8">
-            Pour le détail des prix par type de projet :{" "}
+            Pour savoir ce qui fait varier un devis :{" "}
             <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
               Combien coûte un site web au Maroc ?
             </Link>

@@ -8,7 +8,7 @@ import { pageGraphJson, webPageNode, faqNode, breadcrumbNode, faqId } from "@/li
 export const metadata: Metadata = {
   title: { absolute: "Web Design FAQ Morocco | Digital Studio LF" },
   description:
-    "Web design in Morocco, answered: website prices, timelines, languages, hosting, SEO and support. Read the FAQ before you ask Digital Studio LF for a quote.",
+    "Web design in Morocco, answered: how quotes work, timelines, languages, hosting, SEO and support. Read the FAQ before you ask Digital Studio LF for a quote.",
   alternates: { canonical: "/faq" },
   openGraph: {
     locale: "en_US",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: "Frequently Asked Questions — Digital Studio LF",
     description:
-      "Pricing, timelines, technology, support, and multilingual websites for Morocco — answered.",
+      "Quotes, timelines, technology, support, and multilingual websites for Morocco — answered.",
     url: "https://digitalstudiolf.online/faq",
   },
 };
@@ -30,7 +30,7 @@ const jsonLd = pageGraphJson(
     path: "/faq",
     name: "Frequently Asked Questions",
     description:
-      "Web design in Morocco, answered: website prices, timelines, languages, hosting, SEO and support. Read the FAQ before you ask Digital Studio LF for a quote.",
+      "Web design in Morocco, answered: how quotes work, timelines, languages, hosting, SEO and support. Read the FAQ before you ask Digital Studio LF for a quote.",
     breadcrumb: true,
     mainEntity: faqId("/faq"),
   }),
@@ -62,7 +62,7 @@ export default function FaqPage() {
           </h1>
           <p className="text-white/60 text-xl leading-relaxed max-w-2xl">
             Everything you need to know about our web design and development
-            services — pricing, timelines, technology, support, and building
+            services — quotes, timelines, technology, support, and building
             multilingual websites for Morocco and worldwide.
           </p>
         </section>

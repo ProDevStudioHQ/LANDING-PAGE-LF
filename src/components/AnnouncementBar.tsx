@@ -19,8 +19,8 @@ export default function AnnouncementBar({ locale, promo = null }: { locale: "en"
   const builtIn = isAnnouncementActive(ANNOUNCEMENT) ? ANNOUNCEMENT : null;
   const promoMessage: AnnouncementMessage | null = promo
     ? locale === "fr"
-      ? { text: promo.text, linkLabel: "Voir les prix", href: "/fr/prix-creation-site-web-maroc" }
-      : { text: promo.text, linkLabel: "See prices", href: "/pricing" }
+      ? { text: promo.text, linkLabel: "Demander un devis", href: "/fr/contact" }
+      : { text: promo.text, linkLabel: "Get a quote", href: "/#contact" }
     : null;
   // Dismissal is remembered per id: a promotion has its own (promo-<n>).
   const ann = promo ? { id: promo.id } : builtIn;

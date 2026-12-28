@@ -10,7 +10,7 @@ const SITE = "https://digitalstudiolf.online";
 export const metadata: Metadata = {
   title: { absolute: "Solutions Web par Secteur d'Activité | Digital Studio LF" },
   description:
-    "Sites web par secteur au Maroc : riad, hôtel, restaurant, agence de voyage, spa. Réservation directe, multilingue, prix en MAD. Devis gratuit sous 24h.",
+    "Sites web par secteur au Maroc : riad, hôtel, restaurant, agence de voyage, spa. Réservation directe, multilingue, adapté à votre métier. Devis gratuit sous 24h.",
   alternates: { canonical: "/fr/solutions" },
   openGraph: {
     type: "website",
@@ -92,7 +92,7 @@ export default function SolutionsHubPage() {
                     <p className="text-primary-soft/80 text-[13px] font-medium mb-3">{s.navNote}</p>
                     <p className="text-white/50 text-sm leading-relaxed flex-1">{s.promise}</p>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-primary-soft text-[13px] font-semibold">
-                      À partir de {s.packages[0].priceMad}
+                      Voir la solution
                       <span className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                     </span>
                   </Link>

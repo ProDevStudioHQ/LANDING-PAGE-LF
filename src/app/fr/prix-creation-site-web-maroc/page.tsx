@@ -4,13 +4,13 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing";
+import { PLANS, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   // absolute: the " | Digital Studio LF" template suffix would push this past 80 chars.
-  title: { absolute: `Prix Création Site Web Maroc 2026 : dès ${madFrOf("landing")}` },
+  title: { absolute: "Prix d'un Site Web au Maroc : Comprendre un Devis" },
   description:
-    `Combien coûte un site internet au Maroc ? Landing page dès ${madFrOf("landing")}, site vitrine ou boutique dès ${madFrOf("website")}. Tableau des prix et exemples par budget.`,
+    "Prix de création d'un site web au Maroc : ce qui fait varier un devis, les coûts annexes à prévoir et les questions à poser avant de signer. Devis gratuit.",
   alternates: {
     canonical: "/fr/prix-creation-site-web-maroc",
     // No English translation of this page exists, so this is undefined today
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Prix Création Site Web Maroc 2026 — Tarifs & Guide Complet",
+    title: "Prix d'un Site Web au Maroc : Comprendre un Devis",
     description:
-      "Guide des prix de création de site web au Maroc en 2026 : landing pages, sites vitrines, e-commerce, CRM. Tarifs transparents et devis gratuit sous 24h.",
+      "Ce qui fait varier le prix d'un site web au Maroc, les coûts annexes à prévoir et les questions à poser avant de signer un devis.",
     url: "https://digitalstudiolf.online/fr/prix-creation-site-web-maroc",
     locale: "fr_MA",
     images: [{ url: "https://digitalstudiolf.online/images/idea-digital.png", width: 1200, height: 630, alt: "Digital Studio LF" }],
@@ -37,7 +37,7 @@ const webPage = webPageNode({
   path: PATH,
   name: "Prix Création Site Web Maroc",
   description:
-    "Prix de la création d'un site web au Maroc : tarifs détaillés par type de site, en dirhams, fixés par écrit avant de commencer.",
+    "Guide pour comprendre le prix d'un site web au Maroc : facteurs, coûts annexes et questions à poser avant de signer.",
   inLanguage: "fr",
   breadcrumb: true,
   mainEntity: faqId(PATH),
@@ -56,7 +56,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "Combien coûte un site web au Maroc en 2026 ?",
-    a: `Le prix dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation. Chez nous, une landing page démarre à ${madFrOf("landing")}, un site vitrine à ${madFrOf("website")}, un site e-commerce à ${madFrOf("ecommerce")} et un CRM sur mesure à ${madFrOf("crm")}. Le prix final est fixé par écrit avant de commencer.`,
+    a: "Le prix dépend du nombre de pages, des langues, des fonctionnalités et du niveau de personnalisation. Chez nous, il n'y a pas de tarif unique : nous parlons d'abord de votre projet lors d'un appel gratuit, puis vous recevez un prix fixe par écrit avant de commencer.",
   },
   {
     q: "Pourquoi les prix varient-ils autant d'une agence à l'autre ?",
@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: "Un site web très bon marché est-il une bonne affaire ?",
-    a: `Pas toujours. Un site complet vendu très bas est souvent un template générique installé en quelques heures, lent, mal référencé sur Google et difficile à faire évoluer. Comparez ce qui est inclus, pas seulement le prix : chez nous, une landing page sur mesure démarre à ${madFrOf("landing")} et un site vitrine complet à ${madFrOf("website")}, avec les fondations SEO incluses et un prix fixé par écrit.`,
+    a: "Pas toujours. Un site complet vendu très bas est souvent un template générique installé en quelques heures, lent, mal référencé sur Google et difficile à faire évoluer. Comparez ce qui est inclus, pas seulement le prix : pages, textes, langues, fondations SEO, support et propriété du code.",
   },
   {
     q: "Le référencement (SEO) est-il inclus dans le prix ?",
@@ -94,23 +94,21 @@ const faqSchema = {
   })),
 };
 
-// Our starting prices, all from the CRM (no market figures: we have no source for them).
-const pricingRows = [
-  { type: "Landing page", our: `dès ${madFrOf("landing")} (${usdFrOf("landing")})`, delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
-  { type: "Site vitrine (5–7 pages)", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
-  // Same prices as the packages on the riad and hotel pages (src/config/solutions.ts).
-  { type: "Site de riad avec réservation directe", our: `dès ${madFrOf("website")} (${usdFrOf("website")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
-  { type: "Site d'hôtel avec réservation et tarifs par saison", our: `dès ${madFrOf("dashboard")} (${usdFrOf("dashboard")})`, delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-hotel-maroc" },
-  { type: "Site e-commerce", our: `dès ${madFrOf("ecommerce")} (${usdFrOf("ecommerce")})`, delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
-  { type: "Dashboard / admin sur mesure", our: `dès ${madFrOf("dashboard")} (${usdFrOf("dashboard")})`, delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
-  { type: "CRM sur mesure", our: `dès ${madFrOf("crm")} (${usdFrOf("crm")})`, delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
+// Type of project → what moves the quote. No figures (owner decision, 28 Dec 2026).
+const projectRows = [
+  { type: "Landing page", varies: "Textes à rédiger, formulaire, nombre de langues", delai: PLANS.landing.deliveryFr, href: "/services/landing-pages" },
+  { type: "Site vitrine (5–7 pages)", varies: "Nombre de pages, langues, blog, photos à préparer", delai: PLANS.website.deliveryFr, href: "/services/business-websites" },
+  { type: "Site de riad avec réservation directe", varies: "Calendrier, acompte en ligne, tarifs par saison", delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-riad-marrakech" },
+  { type: "Site d'hôtel avec réservation", varies: "Catégories de chambres, saisons, connexion à vos outils", delai: TIMELINE.rangeFr, href: "/fr/solutions/site-web-hotel-maroc" },
+  { type: "Site e-commerce", varies: "Nombre de produits, variantes, paiement par carte, transporteurs", delai: PLANS.ecommerce.deliveryFr, href: "/fr/creation-site-ecommerce-maroc" },
+  { type: "Dashboard / admin sur mesure", varies: "Sources de données, nombre d'écrans, rôles des utilisateurs", delai: PLANS.dashboard.deliveryFr, href: "/services/admin-dashboards" },
+  { type: "CRM sur mesure", varies: "Étapes de vente, relances automatiques, reprise des données", delai: PLANS.crm.deliveryFr, href: "/services/crm-systems" },
 ];
 
-// What each budget buys. The lists are the ones already published for these
-// packages (riad and e-commerce pages, CRM service page).
+// What each kind of project includes. The lists are the ones already published
+// for these packages (riad and e-commerce pages, CRM service page).
 const budgets = [
   {
-    price: madFrOf("landing"),
     title: "Landing page ou petit site vitrine",
     example: "Exemple : un riad qui veut présenter ses chambres et recevoir des demandes.",
     items: ["Présentation de l'activité sur une page", "Galerie photo optimisée", "Formulaire de demande", "Google Maps", "Référencement local de base"],
@@ -118,7 +116,6 @@ const budgets = [
     link: "Voir un concept de landing page",
   },
   {
-    price: madFrOf("website"),
     title: "Site vitrine complet ou première boutique",
     example: "Exemple : une agence immobilière, ou un commerce qui vend jusqu'à 50 produits.",
     items: ["5 à 7 pages", "Ou boutique jusqu'à 50 produits", "Paiement à la livraison", "Gestion de stock simple", "Fondations SEO"],
@@ -126,7 +123,6 @@ const budgets = [
     link: "Voir un concept de site immobilier",
   },
   {
-    price: madFrOf("dashboard"),
     title: "Boutique complète ou réservation avancée",
     example: "Exemple : une marque de mode qui encaisse par carte et gère ses livraisons.",
     items: ["Paiement par carte (CMI / Payzone)", "Catalogue illimité et variantes", "Intégration des transporteurs", "Tableau de bord et statistiques", "Codes promo"],
@@ -134,7 +130,6 @@ const budgets = [
     link: "Voir un concept de boutique",
   },
   {
-    price: madFrOf("crm"),
     title: "CRM ou plateforme sur mesure",
     example: "Exemple : une équipe commerciale qui suit ses prospects dans un seul outil.",
     items: ["Gestion des contacts et entreprises", "Pipeline de vente sur mesure", "Relances automatiques", "Rapports et tableaux de bord", "Accès par rôle"],
@@ -167,7 +162,7 @@ const comparison = [
   },
   {
     title: "Studio spécialisé (nous)",
-    price: `${madFrNumOf("landing")} – ${madFrOf("crm")}`,
+    price: "Prix fixe, sur devis",
     pros: "Sur mesure, SEO inclus, contact direct avec le développeur, prix fixe, support 30 jours",
     cons: "Plus cher qu'un template — c'est un investissement, pas une dépense",
   },
@@ -198,15 +193,15 @@ export default function PrixCreationSiteWebMarocPage() {
             <span className="text-white/70">Prix</span>
           </nav>
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
-            Guide des Tarifs 2026
+            Guide 2026
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Prix de la Création d&apos;un Site Web au <span className="gradient-text">Maroc</span> en 2026
           </h1>
           <p className="text-white/60 text-lg sm:text-xl leading-relaxed mb-6">
-            Combien coûte un site internet au Maroc ? En bref : chez nous, une landing page démarre à <strong className="text-white">{madFrOf("landing")}</strong>,
-            un site vitrine professionnel à <strong className="text-white">{madFrOf("website")}</strong> et un site e-commerce
-            à <strong className="text-white">{madFrOf("ecommerce")}</strong>. Le prix est fixé par écrit avant de commencer.
+            Combien coûte un site internet au Maroc ? Cela dépend de ce que le site doit faire. Ce guide explique ce qui
+            fait varier un devis, ce qu&apos;il doit contenir et les pièges à éviter. Chez nous, vous parlez d&apos;abord de votre
+            projet, puis vous recevez un prix fixe par écrit.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
@@ -226,49 +221,48 @@ export default function PrixCreationSiteWebMarocPage() {
 
         {/* Pricing table */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Tarifs de Création de Site Web au Maroc : le Tableau Complet</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Ce qui Fait Varier le Devis, Projet par Projet</h2>
           <p className="text-white/50 mb-8 max-w-2xl">
-            Nos tarifs de départ, fixés par écrit avant le début du projet, sans frais cachés.
+            Le prix est fixé par écrit avant le début du projet, sans frais cachés.
           </p>
-          <div className="overflow-x-auto glass rounded-2xl border border-white/10">
-            <table className="w-full text-left text-sm min-w-[640px]">
+          <div className="article-table">
+            <table>
               <thead>
-                <tr className="border-b border-white/10 text-white/55 uppercase tracking-wider text-xs">
-                  <th className="p-5">Type de site</th>
-                  <th className="p-5">Notre tarif</th>
-                  <th className="p-5">Délai</th>
+                <tr>
+                  <th scope="col">Type de site</th>
+                  <th scope="col">Ce qui change le prix</th>
+                  <th scope="col">Délai</th>
                 </tr>
               </thead>
               <tbody>
-                {pricingRows.map((row) => (
-                  <tr key={row.type} className="border-b border-white/5 last:border-0">
-                    <td className="p-5 font-semibold">
+                {projectRows.map((row) => (
+                  <tr key={row.type}>
+                    <th scope="row">
                       <Link href={row.href} className="hover:text-primary-soft transition-colors">{row.type}</Link>
-                    </td>
-                    <td className="p-5 text-primary-soft font-semibold">{row.our}</td>
-                    <td className="p-5 text-white/60">{row.delai}</td>
+                    </th>
+                    <td data-label="Ce qui change le prix" className="text-white/70">{row.varies}</td>
+                    <td data-label="Délai" className="text-white/70">{row.delai}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="text-white/55 text-sm mt-4">
-            Tous nos tarifs incluent : design sur mesure, version mobile, fondations SEO, formulaire de contact,
+            Tous nos projets incluent : design sur mesure, version mobile, fondations SEO, formulaire de contact,
             mise en ligne, et 30 jours de support gratuit après livraison.
           </p>
         </section>
 
         {/* What each budget includes */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Que comprend chaque budget ?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Que comprend chaque type de projet ?</h2>
           <p className="text-white/60 mb-10 max-w-2xl">
-            Des exemples concrets de ce que vous obtenez à chaque niveau de prix. Les projets liés sont des concepts
+            Des exemples concrets de ce que vous obtenez. Les projets liés sont des concepts
             conçus par le studio, présentés en anglais.
           </p>
           <div className="grid sm:grid-cols-2 gap-6">
             {budgets.map((b) => (
               <div key={b.title} className="glass rounded-xl p-6 border border-white/10 flex flex-col">
-                <p className="text-primary-soft font-semibold text-sm mb-1">dès {b.price}</p>
                 <h3 className="font-bold text-lg mb-2">{b.title}</h3>
                 <p className="text-white/60 text-sm leading-relaxed mb-4">{b.example}</p>
                 <ul className="space-y-2 mb-5">

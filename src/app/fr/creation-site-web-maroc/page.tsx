@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { madFrOf, TIMELINE } from "@/config/pricing";
+import { TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Création Site Web Maroc — Agence Web",
@@ -58,7 +58,7 @@ const faqSchema = {
       name: "Combien coûte la création d'un site web au Maroc ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à ${madFrOf("landing")}. Un site vitrine professionnel de 5 à 8 pages démarre à ${madFrOf("website")}. Un site e-commerce démarre à ${madFrOf("website")} et un CRM sur mesure à ${madFrOf("crm")}. Contactez-nous pour un devis gratuit adapté à votre projet.`,
+        text: "Le prix d'un site web au Maroc dépend du type de projet, du nombre de pages, des langues et des fonctionnalités (réservation, paiement, espace client). Nous en parlons lors d'un appel gratuit, puis vous recevez un prix fixe par écrit.",
       },
     },
     {
@@ -100,7 +100,7 @@ const services = [
 const faqs = [
   {
     q: "Combien coûte la création d'un site web au Maroc ?",
-    a: `Le prix d'un site web au Maroc varie selon le type de projet. Une landing page démarre à ${madFrOf("landing")}. Un site vitrine professionnel de 5 à 8 pages démarre à ${madFrOf("website")}. Un site e-commerce démarre à ${madFrOf("website")} et un CRM sur mesure à ${madFrOf("crm")}. Contactez-nous pour un devis gratuit adapté à votre projet.`,
+    a: "Le prix d'un site web au Maroc dépend du type de projet, du nombre de pages, des langues et des fonctionnalités (réservation, paiement, espace client). Nous en parlons lors d'un appel gratuit, puis vous recevez un prix fixe par écrit.",
   },
   {
     q: "Faites-vous des sites web en français pour les entreprises marocaines ?",
@@ -156,7 +156,7 @@ export default function CreationSiteWebMarocPage() {
               href="/fr/prix-creation-site-web-maroc"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold text-base transition duration-300"
             >
-              Voir les tarifs →
+              Comprendre le prix →
             </Link>
           </div>
         </section>
@@ -254,15 +254,15 @@ export default function CreationSiteWebMarocPage() {
           <div className="glass rounded-2xl p-8 border border-primary/20 bg-primary/[0.03] text-center">
             <h2 className="text-2xl font-extrabold mb-3">Combien Coûte un Site Web au Maroc ?</h2>
             <p className="text-white/55 mb-6 max-w-xl mx-auto">
-              Landing page, site vitrine, e-commerce, CRM — consultez notre guide complet des tarifs 2026
-              avec les fourchettes de prix réelles du marché marocain.
+              Landing page, site vitrine, e-commerce, CRM : découvrez ce qui fait varier un devis
+              et les questions à poser avant de signer.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/fr/prix-creation-site-web-maroc"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
               >
-                Voir le Guide des Prix 2026 →
+                Lire le Guide →
               </Link>
               <Link
                 href="/fr/creation-site-ecommerce-maroc"

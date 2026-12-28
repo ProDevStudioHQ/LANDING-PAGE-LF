@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { planPrice, contactHref } from "@/config/pricing";
+import { contactHref } from "@/config/pricing";
 import { FaCheck } from "react-icons/fa6";
 import { HiOutlineArrowRight, HiOutlineArrowTopRightOnSquare } from "react-icons/hi2";
 import { ETSY_SHOP_URL } from "@/lib/schema";
@@ -78,7 +78,7 @@ export default function CrmTemplatesSection() {
             </p>
             <h3 className="text-2xl font-bold text-white mb-2">Built for your workflow</h3>
             <p className="text-white/50 text-sm mb-6">
-              From {planPrice("crm")!.usd} · {planPrice("crm")!.mad}, price fixed in writing before we start.
+              Quoted after a free call. Price fixed in writing before we start.
             </p>
             <ul className="space-y-2.5 mb-8 flex-1">
               {customPoints.map((p) => (

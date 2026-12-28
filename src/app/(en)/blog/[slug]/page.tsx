@@ -9,11 +9,12 @@ import ArticleTOC from "@/components/ArticleTOC";
 import ArticleCTA from "@/components/ArticleCTA";
 import { solutionsForPost } from "@/config/content-links";
 import ArticleCover from "@/components/ArticleCover";
-import { getNewsPost } from "@/lib/crm-content";
+import { getNewsList, getNewsPost } from "@/lib/crm-content";
 import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
 import { BLOG_SEO, blogHeading, blogLanguage } from "@/config/blog-seo";
 import { isRetiredBlogSlug } from "@/config/retired-content";
-import WebsitePriceSummary from "@/components/WebsitePriceSummary";
+import ArticleExtra from "@/components/ArticleExtra";
+import { BLOG_EXTRAS, BLOG_RELATED, blogUpdatedAt } from "@/config/blog-extras";
 import { articleAuthor, articleByline, pageGraphJson } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
@@ -80,7 +81,7 @@ export async function generateMetadata({
       url: `${SITE_URL}/blog/${slug}`,
       type: "article",
       publishedTime: post.published_at || undefined,
-      modifiedTime: post.updated_at || undefined,
+      modifiedTime: blogUpdatedAt(slug, post.updated_at),
       images: image ? [image] : undefined,
     },
     twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
@@ -136,8 +137,15 @@ export default async function BlogPostPage({
   const data = await getPost(slug);
   if (!data) notFound();
   const { post } = data;
-  // The CRM keeps suggesting posts that were merged away and now redirect.
-  const related = data.related.filter((r) => !isRetiredBlogSlug(r.slug));
+  // Same-topic posts first (BLOG_RELATED); the CRM's own list is the fallback.
+  // Retired posts are filtered out: the CRM keeps suggesting ones that redirect.
+  const topical = BLOG_RELATED[slug];
+  const pool = topical ? (await getNewsList("limit=100")).items : [];
+  const picked = (topical ?? [])
+    .map((s) => pool.find((p) => publicBlogSlug(p.slug) === s))
+    .filter((p): p is (typeof pool)[number] => Boolean(p));
+  const related = (picked.length ? picked : data.related).filter((r) => !isRetiredBlogSlug(r.slug));
+  const extra = BLOG_EXTRAS[slug];
   const heading = blogHeading(slug, post.title);
   const description = BLOG_SEO[slug]?.description || post.seo_description || post.excerpt || undefined;
   const lang = blogLanguage(slug, post.language);
@@ -151,12 +159,12 @@ export default async function BlogPostPage({
     lang === "fr"
       ? [
           { href: "/fr/agence-web-marrakech", label: "Agence web à Marrakech" },
-          { href: "/fr/prix-creation-site-web-maroc", label: "Prix d'un site web au Maroc" },
+          { href: "/fr/prix-creation-site-web-maroc", label: "Comprendre le prix d'un site web au Maroc" },
           { href: "/fr/creation-site-ecommerce-maroc", label: "Création de site e-commerce au Maroc" },
         ]
       : [
           { href: "/web-design-marrakech", label: "Web design agency in Marrakech" },
-          { href: "/blog/website-cost-morocco", label: "Website prices in Morocco" },
+          { href: "/blog/website-cost-morocco", label: "What affects website cost in Morocco" },
           { href: "/web-design-morocco", label: "Web design in Morocco" },
         ];
   const solutionLinks = [
@@ -177,7 +185,7 @@ export default async function BlogPostPage({
     description,
     image: post.og_image_url || post.cover_image_url || undefined,
     datePublished: post.published_at || undefined,
-    dateModified: post.updated_at || post.published_at || undefined,
+    dateModified: blogUpdatedAt(slug, post.updated_at || post.published_at),
     // Never the company typed as a Person: a real CRM byline → Person, the
     // brand byline → the founder (src/config/founder.ts) once named, otherwise
     // the business node by @id. See articleAuthor in src/lib/schema.ts.
@@ -263,6 +271,15 @@ export default async function BlogPostPage({
                 <time dateTime={post.published_at}>{formatDate(post.published_at, lang)}</time>
               </>
             )}
+            {extra && (
+              <>
+                <span>·</span>
+                <span>
+                  {lang === "fr" ? "Mis à jour le " : "Updated "}
+                  <time dateTime={extra.updated}>{formatDate(extra.updated, lang)}</time>
+                </span>
+              </>
+            )}
             {post.reading_time_minutes && (
               <>
                 <span>·</span>
@@ -280,8 +297,6 @@ export default async function BlogPostPage({
 
           {/* content_html is sanitized at source (CRM). Rendered as the prose
               element itself so the .article-prose child selectors style it. */}
-          {/* The CRM article explains what drives the price but quotes no
-              figures, and it is the site's English price page. */}
           {intro && (
             <p className="mb-8 text-lg leading-relaxed text-white/80">
               {intro.text}{" "}
@@ -291,7 +306,7 @@ export default async function BlogPostPage({
               .
             </p>
           )}
-          {slug === "website-cost-morocco" && <WebsitePriceSummary />}
+          {extra && <ArticleExtra sections={extra.sections} />}
 
           <div className="article-prose" dangerouslySetInnerHTML={{ __html: modernizeLegacyLinks(post.content_html) }} />
 

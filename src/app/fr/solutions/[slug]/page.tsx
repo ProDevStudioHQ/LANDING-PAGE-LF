@@ -90,12 +90,6 @@ function graphFor(slug: string) {
               { "@type": "AdministrativeArea", name: "Marrakech-Safi" },
             ],
         availableLanguage: ["Français", "Anglais", "Arabe"],
-        offers: {
-          "@type": "Offer",
-          price: s.packages[0].priceMad.replace(/[^\d]/g, ""),
-          priceCurrency: "MAD",
-          description: `${s.packages[0].name} — à partir de ${s.packages[0].priceMad}`,
-        },
       },
       {
         "@type": "FAQPage",

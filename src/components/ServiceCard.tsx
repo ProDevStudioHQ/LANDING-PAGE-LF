@@ -7,8 +7,7 @@ export type ServiceCardProps = {
   href: string;
   title: string;
   description?: string;
-  price: string; // already resolved label, e.g. "From $250" / "Contact"
-  /** per-category accent — colors the price, arrow, hover border & focus ring */
+  /** per-category accent — colors the arrow, hover border & focus ring */
   accent?: Accent;
   /** per-service glyph, from @/config/service-icons */
   icon?: IconType;
@@ -20,13 +19,13 @@ export type ServiceCardProps = {
  * Shared service card for the /services hub.
  *
  * One dark surface, one subtle border, ONE accent effect on hover (border
- * brightens + arrow nudges). Per-category accent color is applied to the price
- * chip, the "Learn more" arrow, the hover border, and the focus ring.
+ * brightens + arrow nudges). Per-category accent color is applied to the
+ * "Learn more" arrow, the hover border, and the focus ring.
  */
 // One brand tone per card (src/config/tones.ts), rotating by position so
 // neighbouring cards never share a colour. `accent` is kept in the props for
 // compatibility but no longer used.
-export default function ServiceCard({ href, title, description, price, icon: Icon, index = 0 }: ServiceCardProps) {
+export default function ServiceCard({ href, title, description, icon: Icon, index = 0 }: ServiceCardProps) {
   return (
     <Link
       href={href}
@@ -43,9 +42,6 @@ export default function ServiceCard({ href, title, description, price, icon: Ico
           )}
           <h3 className="text-lg font-bold leading-snug text-white">{title}</h3>
         </div>
-        <span className="tone-label shrink-0 rounded-full bg-surface-dark px-2.5 py-1 text-[13px] font-semibold">
-          {price}
-        </span>
       </div>
 
       {description && (

@@ -183,6 +183,32 @@ const solutionPosts: Record<string, PostLink[]> = {
 export type FurtherReadingLink = { href: string; label: string };
 
 const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
+  "appointment-booking": [
+    { href: "/shop/crm-application-for-hair-salons-tracking-of-barber-clients-coloring-formulas-and-booking-register-windows-pc", label: "Ready-made client and booking app for hair salons (Windows)" },
+  ],
+  "workflow-automation": [
+    { href: "/blog/7-reasons-to-choose-custom-crm-vs-excel-for-growth", label: "Custom CRM or Excel: when to switch" },
+    { href: "/blog/ai-document-privacy-morocco", label: "AI and document privacy: where your files actually go" },
+  ],
+  "crm-systems": [
+    { href: "/blog/crm-systems-cost-timeline-morocco", label: "What changes the cost of a custom CRM, and how long it takes" },
+    { href: "/blog/7-reasons-to-choose-custom-crm-vs-excel-for-growth", label: "Custom CRM or Excel: when to switch" },
+    { href: "/shop", label: "Ready-made CRM applications for Windows" },
+  ],
+  "online-stores": [
+    { href: "/blog/reduce-payment-failure-rate-woocommerce", label: "Why card payments fail, and how to recover the sale" },
+  ],
+  "business-websites": [
+    { href: "/blog/on-page-seo-beginner-morocco", label: "On-page SEO for businesses in Morocco, with an example" },
+  ],
+  "spa-hammam-websites": [
+    { href: "/fr/solutions/site-web-spa-marrakech", label: "Spa and hammam websites in Marrakech" },
+    { href: "/shop/crm-application-for-massage-therapists-soap-notes-and-client-admission-spa-booking-planner-windows-pc", label: "Ready-made massage and spa client app for Windows" },
+  ],
+  "gym-fitness-websites": [
+    { href: "/fr/solutions/site-web-salle-de-sport-maroc", label: "Gym websites in Morocco" },
+    { href: "/shop/crm-application-for-personal-trainers-client-tracking-sessions-packages-progress-monitoring-windows-pc", label: "Ready-made client app for personal trainers (Windows)" },
+  ],
   "real-estate-websites": [
     {
       href: "/fr/solutions/site-web-agence-immobiliere-maroc",
@@ -190,8 +216,9 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
     },
     {
       href: "/blog/crm-systems-cost-timeline-morocco",
-      label: "What a custom CRM costs and how long it takes",
+      label: "What changes the cost of a custom CRM, and how long it takes",
     },
+    { href: "/shop/application-for-landlords-rent-tracking-and-tenant-management-expense-log-for-rental-properties-windows-pc", label: "Ready-made rent and tenant tracking app for landlords (Windows)" },
   ],
   "law-firm-websites": [
     {
@@ -204,6 +231,10 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
     },
   ],
   "hotel-riad-websites": [
+    {
+      href: "/blog/riad-website-cost-marrakesh",
+      label: "What changes the cost of a riad website in Marrakech",
+    },
     {
       href: "/blog/riad-booking-website-cut-ota-commissions",
       label: "Cutting OTA commissions with direct bookings",

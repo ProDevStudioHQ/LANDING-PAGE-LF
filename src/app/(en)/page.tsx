@@ -29,7 +29,7 @@ import { FEATURED_WORK_SLUGS, HOME_FAQ } from "@/config/home";
 //  9 Closing call to action
 // Real client testimonials render between 7 and 8 once they exist
 // (config/testimonials.ts); until then that component renders nothing.
-// Pricing lives on /pricing (service cards show the CRM "from" prices).
+// No service prices on the site (owner decision, 28 Dec 2026).
 
 // Brand-first title, pinned here (not CRM-editable). Canonical/noindex still
 // come from the CRM.

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageGraphJson, ETSY_SHOP_URL, WHATSAPP_NUMBER } from "@/lib/schema";
-import { getProduct, type ProductDetail } from "@/lib/crm-content";
+import { getProduct, getProductsList, type ProductDetail } from "@/lib/crm-content";
 import ProductGallery from "@/components/shop/ProductGallery";
 import ExpandableDescription from "@/components/shop/ExpandableDescription";
 import PriceTag from "@/components/shop/PriceTag";
@@ -125,7 +125,13 @@ export default async function ProductDetailPage({
   const { slug } = await params;
   const data = await getProduct(slug);
   if (!data) notFound();
-  const { item, related } = data;
+  const { item } = data;
+  // The next eight products in catalogue order, wrapping round, so every
+  // product is linked from eight others. The CRM's own "related" list returned
+  // the same few products on every page and left most with no link but /shop.
+  const { items: catalogue } = await getProductsList("limit=100");
+  const at = catalogue.findIndex((p) => p.slug === item.slug);
+  const related = (at < 0 ? data.related : [...catalogue.slice(at + 1), ...catalogue.slice(0, at)]).slice(0, 8);
   const price = priceInfo(item);
   const buy = buyAction(item);
 
@@ -150,7 +156,8 @@ export default async function ProductDetailPage({
     image: item.main_image_url || undefined,
     // Human label ("Dashboard template"), not the CRM slug ("dashboard_template").
     category: categoryLabel(item.category) || undefined,
-    brand: { "@id": "https://digitalstudiolf.online/#business" },
+    // Google accepts only a Brand here, not a reference to the business node.
+    brand: { "@type": "Brand", name: "Digital Studio LF" },
     ...(schemaPrice != null
       ? {
           offers: {
@@ -413,7 +420,7 @@ export default async function ProductDetailPage({
                 </Link>
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                {related.slice(0, 8).map((r) => (
+                {related.map((r) => (
                   <Link key={r.slug} href={`/shop/${r.slug}`} className="group">
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-white/5 border border-white/10 mb-3">
                       {r.main_image_url && (

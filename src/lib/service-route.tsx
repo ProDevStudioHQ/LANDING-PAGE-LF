@@ -5,7 +5,6 @@ import GaOnMount from "@/components/GaOnMount";
 import { servicePageData } from "@/lib/inner-adapters";
 import { getServiceContent } from "@/config/services-content";
 import { SERVICE_PAGES } from "@/data/service-pages";
-import { PLANS } from "@/config/pricing";
 import { getPortfolioList } from "@/lib/crm-content";
 import { pageMetadata } from "@/lib/seo";
 import { pageGraphJson, webPageNode, serviceNode, breadcrumbNode, faqNode, serviceId } from "@/lib/schema";
@@ -38,8 +37,6 @@ export async function ServiceRoute({ slug }: { slug: string }) {
   if (!svc && !custom) notFound();
   const path = svc?.href ?? `/services/${slug}`;
   const label = svc?.label ?? custom!.eyebrow;
-  const plan = custom?.plan ?? svc?.plan;
-  const fromUsd = plan ? PLANS[plan].fromUsd : null;
   const faq = (custom?.faq.length ? custom.faq : svc?.faq ?? []).slice(0, 5);
   const description = custom?.seoDescription ?? svc!.seoDescription;
 
@@ -52,7 +49,6 @@ export async function ServiceRoute({ slug }: { slug: string }) {
       serviceType: svc?.jsonLdServiceType ?? label,
       description,
       path,
-      price: fromUsd != null ? String(fromUsd) : null,
       keywords: svc ? [svc.focusKeyword, ...(svc.secondaryKeywords ?? [])] : undefined,
     }),
     breadcrumbNode([

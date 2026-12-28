@@ -350,9 +350,7 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
                   <Reveal as="li" key={p.name} index={i} className="flex">
                     <div className={`tone-card tone-hover w-full p-8 flex flex-col overflow-hidden ${p.featured ? "tone-featured" : ""}`} style={toneStyle(i)}>
                       <h3 className="font-display font-bold text-xl">{p.name}</h3>
-                      <p className="mt-4 font-display font-extrabold text-3xl">{p.price}</p>
-                      {p.priceSub && <p className="text-sm text-white/65">{p.priceSub}</p>}
-                      <p className="mt-1 text-sm text-white/65">{p.delay}</p>
+                      <p className="mt-2 text-sm text-white/65">{p.delay}</p>
                       <ul className="mt-6 mb-8 space-y-2.5 flex-1">
                         {p.items.map((x) => (
                           <li key={x} className="flex gap-2.5 text-white/80">

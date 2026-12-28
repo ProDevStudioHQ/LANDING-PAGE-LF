@@ -1,4 +1,3 @@
-import { PLANS } from "@/config/pricing";
 import { FOUNDER, FOUNDER_ID, founderIsPublished, founderPersonNode } from "@/config/founder";
 // Centralized JSON-LD graph builder.
 //
@@ -32,15 +31,9 @@ export const LEGAL_IDS: { label: string; value: string }[] = [
   // { label: "Auto-entrepreneur", value: "000000" },
 ];
 
-// Offer with a "from" price taken from the one pricing config.
-function offerFrom(name: string, fromUsd: number | null) {
-  return {
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name },
-    ...(fromUsd != null
-      ? { priceSpecification: { "@type": "PriceSpecification", minPrice: fromUsd, priceCurrency: "USD" } }
-      : {}),
-  };
+// Service in the business catalogue. No price: quotes are given after a call.
+function offerOf(name: string) {
+  return { "@type": "Offer", itemOffered: { "@type": "Service", name } };
 }
 
 // The single business identity. One node typed Organization + LocalBusiness +
@@ -79,7 +72,6 @@ export const businessNode = {
     { "@type": "Country", name: "Morocco" },
     "Worldwide",
   ],
-  priceRange: "$$",
   currenciesAccepted: "USD, MAD, EUR",
   paymentAccepted: "Bank transfer, Credit Card, PayPal",
   // Kept the legacy string for compatibility; the spec form is what Google
@@ -122,12 +114,12 @@ export const businessNode = {
     "@type": "OfferCatalog",
     name: "Web Development Services",
     itemListElement: [
-      offerFrom("Landing Page Development", PLANS.landing.fromUsd),
-      offerFrom("Business Website Development", PLANS.website.fromUsd),
-      offerFrom("E-commerce Website Development", PLANS.ecommerce.fromUsd),
-      offerFrom("Admin Dashboard Development", PLANS.dashboard.fromUsd),
-      offerFrom("Custom CRM Development", PLANS.crm.fromUsd),
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Authentication System Development" } },
+      offerOf("Landing Page Development"),
+      offerOf("Business Website Development"),
+      offerOf("E-commerce Website Development"),
+      offerOf("Admin Dashboard Development"),
+      offerOf("Custom CRM Development"),
+      offerOf("Authentication System Development"),
     ],
   },
 };
@@ -239,7 +231,6 @@ export function serviceNode(opts: {
   serviceType: string;
   description: string;
   path: string;
-  price?: string | null; // numeric string, e.g. "250"
   keywords?: string[];
   /** City pages: where the service is delivered (default: Morocco + worldwide). */
   areaServed?: object[];
@@ -255,22 +246,6 @@ export function serviceNode(opts: {
     mainEntityOfPage: { "@id": webPageId(opts.path) },
     provider: { "@id": BUSINESS_ID },
     areaServed: opts.areaServed ?? [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
-    // The page shows a "from" price, so the offer states a minimum, not an
-    // exact price (an exact `price` claimed every project costs exactly that).
-    // Same shape as offerFrom() in the business catalog.
-    ...(opts.price && Number.isFinite(Number(opts.price))
-      ? {
-          offers: {
-            "@type": "Offer",
-            url: `${SITE_URL}${opts.path}`,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: Number(opts.price),
-              priceCurrency: "USD",
-            },
-          },
-        }
-      : {}),
   };
 }
 

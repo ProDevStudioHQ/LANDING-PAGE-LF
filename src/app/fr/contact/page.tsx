@@ -160,7 +160,7 @@ export default function ContactFrPage() {
             </Link>{" "}
             ou{" "}
             <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft hover:underline">
-              consulter les prix
+              comprendre ce qui fait varier le prix
             </Link>
             .
           </p>

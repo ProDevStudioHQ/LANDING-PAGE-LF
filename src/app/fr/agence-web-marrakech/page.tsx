@@ -9,7 +9,7 @@ import RelatedArticles from "@/components/RelatedArticles";
 import ProjectExamples from "@/components/ProjectExamples";
 import { TestimonialSlot } from "@/components/ProofCards";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { madFrNumOf, madFrOf, PLANS, TIMELINE, usdFrOf } from "@/config/pricing";
+import { PLANS, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Agence Web & Digitale à Marrakech",
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: "Combien coûte un site web à Marrakech ?",
-    a: `Une landing page démarre à ${madFrOf("landing")} (${usdFrOf("landing")}), un site vitrine complet à ${madFrOf("website")} (${usdFrOf("website")}) et un dashboard sur mesure à ${madFrOf("dashboard")} (${usdFrOf("dashboard")}). Pour un riad, comptez entre ${madFrNumOf("landing")} et ${madFrOf("dashboard")} selon les fonctionnalités : un système de réservation avec paiement en ligne démarre à ${madFrOf("website")}. Le prix est fixé par écrit avant le début du projet.`,
+    a: "Cela dépend du nombre de pages, des langues et des fonctionnalités : réservation, paiement en ligne, espace client. Nous en parlons lors d'un appel gratuit, puis vous recevez un prix fixe par écrit avant le début du projet.",
   },
   {
     q: "Combien de temps faut-il pour créer un site web ?",
@@ -109,7 +109,6 @@ const serviceSchema = serviceNode({
   description:
     "Création de sites web sur mesure pour les entreprises de Marrakech, en français, anglais et arabe.",
   path: PATH,
-  price: PLANS.landing.fromUsd != null ? String(PLANS.landing.fromUsd) : null,
   keywords: ["agence web Marrakech", "création site web Marrakech", "site internet Marrakech"],
   areaServed: [
     { "@type": "City", name: "Marrakech" },
@@ -340,9 +339,7 @@ export default function AgenceWebMarrakechPage() {
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
             <h2 className="text-3xl font-extrabold mb-4">Combien Coûte un Site Web à Marrakech ?</h2>
             <p className="text-white/60 leading-relaxed mb-4">
-              Nos tarifs démarrent à <strong className="text-white">{madFrOf("landing")}</strong> pour une landing page,{" "}
-              <strong className="text-white">{madFrOf("website")}</strong> pour un site vitrine complet et{" "}
-              <strong className="text-white">{madFrOf("dashboard")}</strong> pour un dashboard sur mesure. Le prix final dépend de :
+              Chaque projet est différent : nous vous écoutons d&apos;abord, puis nous vous envoyons un prix fixe. Il dépend de :
             </p>
             <ul className="list-disc pl-6 space-y-1 text-white/60 text-sm mb-6">
               {priceFactors.map((f) => (
@@ -352,7 +349,7 @@ export default function AgenceWebMarrakechPage() {
             <p className="text-white/60 leading-relaxed">
               Le prix est fixé par écrit avant de commencer. Consultez notre{" "}
               <Link href="/fr/prix-creation-site-web-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">
-                guide des prix de création de site web au Maroc
+                guide pour comprendre le prix d&apos;un site web au Maroc
               </Link>{" "}
               pour le détail par type de projet.
             </p>
@@ -378,7 +375,7 @@ export default function AgenceWebMarrakechPage() {
           lang="fr"
           services={[
             { href: "/fr/creation-site-web-maroc", label: "Création Site Web Maroc" },
-            { href: "/fr/prix-creation-site-web-maroc", label: "Prix Création Site Web Maroc 2026" },
+            { href: "/fr/prix-creation-site-web-maroc", label: "Comprendre le Prix d'un Site Web au Maroc" },
             { href: "/web-design-marrakech", label: "Web Design Marrakech (English)" },
             { href: "/booking-websites-for-hotels", label: "Sites de Réservation pour Hôtels" },
           ]}

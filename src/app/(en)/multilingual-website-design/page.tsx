@@ -11,7 +11,6 @@ import {
   faqNode,
   SITE_URL,
 } from "@/lib/schema";
-import { usdOf } from "@/config/pricing";
 
 // Built for two Search Console queries the site already gets impressions for but
 // had no page to answer: "arabic french website design agency" and "multilingual
@@ -75,7 +74,7 @@ const faqs = [
   {
     question: "What does a multilingual website cost?",
     answer:
-      `A multilingual build starts from the same base as a standard business website — from ${usdOf("website")} — with the additional cost driven by how much content is duplicated per language. We give a fixed quote within 24 hours of seeing your page list.`,
+      "It depends on the number of pages and how much content has to exist in each language. Send us your page list and we give you a fixed price in writing within 24 hours of a free call.",
   },
   {
     question: "Will the wrong language show up in Google?",
@@ -97,7 +96,6 @@ const jsonLd = pageGraphJson(
     serviceType: "Multilingual Web Design",
     description: DESCRIPTION,
     path: PATH,
-    price: "700",
     keywords: [
       "multilingual website design morocco",
       "arabic french website design agency",
@@ -303,11 +301,11 @@ export default function MultilingualWebsiteDesignPage() {
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">What it costs</h2>
           <div className="space-y-5 text-white/60 text-[17px] leading-[1.8]">
             <p>
-              A multilingual build starts from the same base as a standard{" "}
+              A multilingual build starts with the same work as a standard{" "}
               <Link href="/services/business-websites" className="text-primary-soft hover:underline">
                 business website
-              </Link>{" "}
-              — from {usdOf("website")} — and rises with the amount of content that has to exist in each language.
+              </Link>
+              . The quote then depends on the amount of content that has to exist in each language.
               Two languages across a small page set is a modest addition; three languages across
               thirty pages is a larger project.
             </p>
@@ -316,9 +314,6 @@ export default function MultilingualWebsiteDesignPage() {
               list rather than an hourly estimate. The delivery timeline is agreed in the same written proposal.
               Send us the pages you need and we will come back within 24 hours with a fixed number.
             </p>
-            {/* TODO: confirm with owner — is there a specific per-language uplift
-                (flat fee or percentage) you want published here? Left as a range
-                deliberately rather than inventing a figure. */}
           </div>
         </section>
 

@@ -22,7 +22,7 @@ export type CoreService = {
   href: string;
   /** Where the FR menu links (an EN page gets an "EN" badge). */
   hrefFr?: string;
-  /** Plan whose "from" price this service shows (none = quote). */
+  /** Package this service belongs to (src/config/pricing.ts). */
   plan?: PlanKey;
 };
 
@@ -116,12 +116,12 @@ export type NavCopy = {
 
 export const NAV_COPY: Record<"en" | "fr", NavCopy> = {
   en: {
-    services: "Services", work: "Work", pricing: "Pricing", about: "About", blog: "Blog",
+    services: "Services", work: "Work", pricing: "Packages", about: "About", blog: "Blog",
     byIndustry: "By industry", allServices: "All services", allIndustries: "Sector pages (French)",
     getQuote: "Get a quote", whatsapp: "Chat on WhatsApp", menu: "Open menu", close: "Close menu", language: "Language",
   },
   fr: {
-    services: "Services", work: "Réalisations", pricing: "Tarifs", about: "À propos", blog: "Blog",
+    services: "Services", work: "Réalisations", pricing: "Formules", about: "À propos", blog: "Blog",
     byIndustry: "Par secteur", allServices: "Tous les services", allIndustries: "Tous les secteurs",
     getQuote: "Demander un devis", whatsapp: "Écrire sur WhatsApp", menu: "Ouvrir le menu", close: "Fermer le menu", language: "Langue",
   },

@@ -227,7 +227,7 @@ export default async function PortfolioPage() {
               Start your project
             </Link>
             <Link href="/services" className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/15 text-white/70 font-semibold hover:border-white/30 hover:text-white transition">
-              See pricing & services
+              See our services
             </Link>
           </div>
         </section>

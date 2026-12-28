@@ -13,10 +13,10 @@
 - [Secure Auth Systems](https://digitalstudiolf.online/services/auth-systems) — 2FA/SSO, role-based access, secure sessions and audit logs.
 - [Enterprise Solutions](https://digitalstudiolf.online/services/enterprise-solutions) — Multi-role platforms, API integrations, scalable architecture.
 
-## Pricing
+## Packages
 
-- [Pricing](https://digitalstudiolf.online/pricing) — Starting prices for landing pages, websites, e-commerce, dashboards and CRM systems, in USD with the MAD equivalent. The final price depends on scope and is fixed in a written quote before work starts.
-- [FAQ](https://digitalstudiolf.online/faq) — Costs, timelines, revisions, ownership and support answered directly.
+- [Packages](https://digitalstudiolf.online/pricing) — What each package includes and how long it takes. Service prices are not published: the studio quotes a fixed price in writing after a free call.
+- [FAQ](https://digitalstudiolf.online/faq) — How quotes work, timelines, revisions, ownership and support answered directly.
 
 ## Portfolio
 
@@ -35,7 +35,7 @@
 ## Solutions par Secteur (French sector pages)
 
 Sector-specific service pages in French, each covering the problems, deliverables,
-pricing in MAD and FAQs for one trade. These are the primary pages for Moroccan
+packages and FAQs for one trade. These are the primary pages for Moroccan
 and French-language queries about having a website built for a specific business type.
 
 - [Toutes les solutions](https://digitalstudiolf.online/fr/solutions) — Hub listing all twelve sector pages.

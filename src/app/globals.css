@@ -415,6 +415,35 @@ img, video {
 /* A heading that opens a <section> shouldn't carry the big top gap. */
 .article-prose section > h2:first-child { margin-top: 0; }
 
+/* Sections the site adds above a CRM article (ArticleExtra). */
+.article-extra + .article-extra { margin-top: 3em; }
+.article-extra > ul,
+.article-extra > ol { margin-block: 1.4em; padding-left: 1.4em; }
+.article-extra > ul { list-style: disc; }
+.article-extra > ol { list-style: decimal; }
+.article-extra > :is(ul, ol) > li { margin-block: 0.55em; padding-left: 0.3em; }
+.article-extra > :is(ul, ol) > li::marker { color: var(--color-primary-soft); }
+.article-table {
+  margin-block: 1.5em;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 1rem;
+}
+.article-table table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.article-table :is(th, td) { padding: 0.85rem 1rem; text-align: left; vertical-align: top; }
+.article-table thead th { background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); font-size: 0.875rem; font-weight: 700; }
+.article-table tbody tr { border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+.article-table tbody th { color: var(--fg); font-weight: 600; }
+/* Phones: each row becomes a small card, so no column hides off-screen. */
+@media (max-width: 639px) {
+  .article-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .article-table :is(table, tbody, tr, tbody th, td) { display: block; }
+  .article-table tbody tr { padding: 0.85rem 1rem; }
+  .article-table tbody tr:first-child { border-top: 0; }
+  .article-table :is(tbody th, td) { padding: 0.2rem 0; }
+  .article-table td::before { content: attr(data-label) ": "; color: var(--color-primary-soft); font-size: 0.875rem; font-weight: 600; }
+}
+
 .article-prose > ul,
 .article-prose > ol {
   margin-block: 1.4em;

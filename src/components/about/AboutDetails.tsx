@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FREE_SUPPORT_DAYS, PLANS, TIMELINE, usdOf } from "@/config/pricing";
+import { FREE_SUPPORT_DAYS, PLANS, TIMELINE } from "@/config/pricing";
 
 // Plain-text detail for the short /about/* pages (server component). Facts only:
 // prices and delivery come from src/config/pricing.ts, the rest repeats what
@@ -11,10 +11,10 @@ const DETAILS: Record<string, { heading: string; blocks: Block[] }> = {
   "our-expertise": {
     heading: "What each service is for",
     blocks: [
-      { h: "Landing pages", p: `One page for one offer: a launch, an ad campaign or a single service. They start at ${usdOf("landing")} and take ${PLANS.landing.delivery}.`, link: { href: "/services/landing-pages", label: "Landing page design" } },
-      { h: "Business websites", p: `A 5–7 page site that explains what you do and turns visits into calls, messages or quote requests. From ${usdOf("website")}, in ${PLANS.website.delivery}.`, link: { href: "/services/business-websites", label: "Business website development" } },
-      { h: "Dashboards", p: `One screen for the numbers your team checks every day, with a different level of access for each role. From ${usdOf("dashboard")}, in ${PLANS.dashboard.delivery}.`, link: { href: "/services/admin-dashboards", label: "Admin dashboard development" } },
-      { h: "CRM systems", p: `Contacts, pipeline and follow-ups in a tool shaped around the way you already sell. From ${usdOf("crm")}, in ${PLANS.crm.delivery}, with no monthly fee per user.`, link: { href: "/services/crm-systems", label: "Custom CRM development" } },
+      { h: "Landing pages", p: `One page for one offer: a launch, an ad campaign or a single service. Delivered in ${PLANS.landing.delivery}.`, link: { href: "/services/landing-pages", label: "Landing page design" } },
+      { h: "Business websites", p: `A 5–7 page site that explains what you do and turns visits into calls, messages or quote requests. Delivered in ${PLANS.website.delivery}.`, link: { href: "/services/business-websites", label: "Business website development" } },
+      { h: "Dashboards", p: `One screen for the numbers your team checks every day, with a different level of access for each role. Delivered in ${PLANS.dashboard.delivery}.`, link: { href: "/services/admin-dashboards", label: "Admin dashboard development" } },
+      { h: "CRM systems", p: `Contacts, pipeline and follow-ups in a tool shaped around the way you already sell. Delivered in ${PLANS.crm.delivery}, with no monthly fee per user.`, link: { href: "/services/crm-systems", label: "Custom CRM development" } },
     ],
   },
   "our-technologies": {
@@ -41,7 +41,7 @@ const DETAILS: Record<string, { heading: string; blocks: Block[] }> = {
       { h: "Before we start", p: "A written proposal with the price, the timeline and the list of what is included. Payment is usually 50% on approval and 50% at delivery." },
       { h: "During the work", p: "A private preview link, so you see the site progress and can comment before anything is final." },
       { h: "At launch", p: "Your domain, hosting and code in your name, with every login handed over to you." },
-      { h: "After launch", p: `${FREE_SUPPORT_DAYS} days of free support for fixes and small adjustments. After that, changes are quoted on request, with no subscription.`, link: { href: "/pricing", label: "See our prices" } },
+      { h: "After launch", p: `${FREE_SUPPORT_DAYS} days of free support for fixes and small adjustments. After that, changes are quoted on request, with no subscription.`, link: { href: "/pricing", label: "See what each package includes" } },
     ],
   },
   "our-approach": {

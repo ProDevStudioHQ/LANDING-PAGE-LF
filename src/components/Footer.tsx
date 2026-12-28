@@ -38,7 +38,7 @@ function columns(locale: FooterLocale): { title: string; links: FooterLink[] }[]
       links: [
         { label: fr ? "À propos" : "About", href: "/about", lang: en },
         { label: fr ? "Réalisations" : "Work", href: "/portfolio", lang: en },
-        { label: fr ? "Tarifs" : "Pricing", href: fr ? "/fr/prix-creation-site-web-maroc" : "/pricing" },
+        { label: fr ? "Formules" : "Packages", href: fr ? "/fr/prix-creation-site-web-maroc" : "/pricing" },
         { label: "Blog", href: "/blog", lang: en },
         { label: "FAQ", href: "/faq", lang: en },
         { label: "Contact", href: fr ? "/fr/contact" : "/contact" },
@@ -62,9 +62,9 @@ function columns(locale: FooterLocale): { title: string; links: FooterLink[] }[]
         : [
             { label: "Web Design Morocco", href: "/web-design-morocco" },
             { label: "Web Design Marrakech", href: "/web-design-marrakech" },
-            { label: "Website Prices in Morocco", href: "/blog/website-cost-morocco" },
+            { label: "What Affects Website Cost", href: "/blog/website-cost-morocco" },
             { label: "Web Agency in Marrakech", href: "/fr/agence-web-marrakech", lang: "fr" },
-            { label: "Website Price Guide", href: "/fr/prix-creation-site-web-maroc", lang: "fr" },
+            { label: "How Website Quotes Work", href: "/fr/prix-creation-site-web-maroc", lang: "fr" },
             { label: "Riad Websites", href: "/fr/solutions/site-web-riad-marrakech", lang: "fr" },
             { label: "Sector pages", href: "/fr/solutions", lang: "fr" },
           ],

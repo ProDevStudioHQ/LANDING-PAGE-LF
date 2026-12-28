@@ -310,6 +310,18 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       heading: "Built to be maintained, not to break quietly",
       body: "An automation that fails silently is worse than the manual process it replaced, because nobody notices until the damage is a month deep. We build error monitoring and alerting into every workflow, so a failed run tells someone instead of disappearing. Data sync between tools is built to be idempotent, so a retry does not quietly create duplicate records. Scheduled jobs handle the recurring work — nightly reports, weekly digests, renewal reminders — and everything is documented so your team can adjust a trigger later without calling us back. We consistently favour a small number of reliable automations over a sprawl of clever ones.",
     },
+    {
+      heading: "Three good first automations for a small business",
+      body: "First, new enquiries: a form on your website creates the contact in your CRM, sends the client a confirmation and alerts the right person on WhatsApp or by email. Second, quote follow-up: if a quote has had no answer after three days, the person in charge gets a reminder with the client's number, and decides whether to call. Third, booking reminders: the client receives a message the day before, with a way to confirm or move the appointment. Each one follows a clear rule, touches few tools and is easy to check, which is why they make sensible starting points.",
+    },
+    {
+      heading: "n8n, Zapier or Make: how to choose",
+      body: "Zapier is the quickest to set up and connects to a very wide range of apps, but its price rises with the number of tasks you run. Make suits workflows with several branches, and is also billed by usage. n8n can run on your own server, so your data stays with you and a high volume does not raise the bill in the same way, but someone has to maintain that server. We recommend one after listing your tools, your monthly volume and how sensitive the data is. Whichever you choose, have the account opened in your company's name, so you keep everything if you change provider.",
+    },
+    {
+      heading: "When not to automate",
+      body: "Some tasks are better left alone. If a step happens twice a month, automating it may cost more than doing it. If the rule changes every time, a person will decide better than a workflow. And if the process is already confused, automation only makes the confusion faster: fix the process first. On the free call we go through your list and mark what is worth automating now, what can wait and what should stay manual.",
+    },
   ],
   "ai-crm": [
     {

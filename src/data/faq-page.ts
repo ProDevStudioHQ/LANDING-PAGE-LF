@@ -16,7 +16,7 @@ export type FaqCategory = {
 
 export const faqCategories: FaqCategory[] = [
   {
-    category: "Pricing & Packages",
+    category: "Quotes & Packages",
     items: [
       {
         question: "How much does a website cost?",

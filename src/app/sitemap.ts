@@ -5,6 +5,7 @@ import { solutions, solutionHref } from "@/config/solutions";
 import { getPortfolioList, getNewsList, getProductsList } from "@/lib/crm-content";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import { publicBlogSlug } from "@/config/blog-slugs";
+import { blogUpdatedAt } from "@/config/blog-extras";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import pageLastmod from "@/config/page-lastmod.json";
 
@@ -73,10 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const crmNews: MetadataRoute.Sitemap = news
     .filter((p) => !isRetiredBlogSlug(p.slug))
-    .map((p) => ({
-      url: `${SITE_URL}/blog/${publicBlogSlug(p.slug)}`,
-      ...(p.updated_at || p.published_at ? { lastModified: (p.updated_at || p.published_at)! } : {}),
-    }));
+    .map((p) => {
+      const slug = publicBlogSlug(p.slug);
+      const updated = blogUpdatedAt(slug, p.updated_at || p.published_at);
+      return { url: `${SITE_URL}/blog/${slug}`, ...(updated ? { lastModified: updated } : {}) };
+    });
   const crmProducts: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${SITE_URL}/shop/${p.slug}`,
     ...(p.published_at ? { lastModified: p.published_at } : {}),

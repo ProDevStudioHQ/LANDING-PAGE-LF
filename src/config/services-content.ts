@@ -1,10 +1,6 @@
 // Service page content — single source of truth for every individual service page.
-import { TIMELINE, PLANS, CUSTOM_DELIVERY, formatUsd, type PlanKey } from "@/config/pricing";
+import { TIMELINE, PLANS, CUSTOM_DELIVERY, type PlanKey } from "@/config/pricing";
 
-/** "From $700" — from the one pricing config. */
-function fromPrice(plan: PlanKey): string {
-  return `From ${formatUsd(PLANS[plan].fromUsd!)}`;
-}
 //
 // The dynamic route /services/[slug] reads this config and renders the shared template.
 // Add a new service page: add one entry here (and flip live:true in config/services.ts).
@@ -27,10 +23,9 @@ export type ServiceContent = {
   seoDescription: string;
   focusKeyword: string;
   secondaryKeywords?: string[];
-  /** Pricing plan this service starts from (src/config/pricing.ts). */
+  /** Package this service belongs to (src/config/pricing.ts): delivery time and form pre-selection. */
   plan?: PlanKey;
-  price: string | null; // null => "Contact us" (derived from `plan` when set)
-  isContactOnly?: boolean; // Enterprise => never show a price
+  isContactOnly?: boolean; // Enterprise
   /**
    * Only for a value taken from src/config/pricing.ts (e.g. TIMELINE.range).
    * Never a hard-coded number: services with a `plan` use the plan's delivery,
@@ -115,7 +110,6 @@ export const servicesContent: ServiceContent[] = [
     focusKeyword: "landing page design service",
     secondaryKeywords: ["high converting landing page", "landing page designer for hire", "custom landing page development", "landing page design Morocco", "sales page design service", "landing page for Google Ads"],
     plan: "landing",
-    price: fromPrice("landing"),
     heroDescription: "Our landing page design service builds fast, focused pages engineered to convert. Every section guides visitors toward one clear action — book, buy, or sign up.",
     whatYouGet: ["Conversion-focused custom design", "Lead capture form wired to your inbox/CRM", "Mobile-first responsive layout", "Sub-2s load speed", "A/B-test ready structure", "SEO basics + analytics"],
     useCases: ["Product launches", "Free-consultation offers", "Paid ad destinations", "Event signups", "Lead-gen campaigns"],
@@ -141,7 +135,6 @@ export const servicesContent: ServiceContent[] = [
     focusKeyword: "business website development",
     secondaryKeywords: ["small business website design", "professional company website", "affordable business website", "business website design Morocco", "company website developer", "SEO-ready business website"],
     plan: "website",
-    price: fromPrice("website"),
     heroDescription: "Our business website development gives small and growing companies a professional online presence that builds trust and turns visitors into inquiries.",
     whatYouGet: ["5–8 custom-designed pages", "Contact + inquiry forms", "Mobile-responsive build", "On-page SEO foundations", "Fast, secure hosting setup", "Self-edit CMS option"],
     useCases: ["Accountants & consultants", "Local service businesses", "Professional firms", "Local shops", "B2B suppliers"],
@@ -166,7 +159,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Corporate website design and development for established firms. Brand-consistent, multi-page sites with case studies and team sections.",
     focusKeyword: "corporate website design",
     secondaryKeywords: ["corporate web development company", "professional corporate site design", "corporate website redesign", "corporate website agency Morocco", "multi-page company website"],
-    price: null,
     heroDescription: "Our corporate website design gives mid-size companies and professional firms a polished, brand-consistent presence that reinforces credibility with clients, partners, and investors.",
     whatYouGet: ["Multi-page information architecture", "About, team & leadership sections", "Case studies / client work", "Brand-consistent design system", "News / press area", "On-page SEO + analytics"],
     useCases: ["Law firms", "Financial & consulting firms", "HR companies", "Mid-size corporates", "Professional groups"],
@@ -190,7 +182,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Portfolio website design for creatives — fast, image-optimized galleries that showcase your work. Get a free quote today.",
     focusKeyword: "portfolio website design",
     secondaryKeywords: ["portfolio site for photographers", "personal portfolio website developer", "creative portfolio web design", "portfolio website with CMS", "architect portfolio website design"],
-    price: null,
     heroDescription: "Our portfolio website design puts your work front and center with fast, image-optimized galleries that turn browsers into clients. Built for designers, photographers, architects, and studios.",
     whatYouGet: ["Project gallery with case studies", "Image optimization (WebP, lazy-load)", "About & contact pages", "Fast-loading, responsive build", "Optional CMS for new projects", "On-page SEO foundations"],
     useCases: ["Designers & illustrators", "Photographers", "Architects", "Developers", "Creative studios & agencies"],
@@ -214,7 +205,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Restaurant website design with online menus, reservations, and maps. Mobile-first sites that rank locally and fill tables.",
     focusKeyword: "restaurant website design",
     secondaryKeywords: ["restaurant web design agency", "website with online menu", "restaurant website Marrakech", "cafe website design", "restaurant website with reservations", "local SEO for restaurants"],
-    price: null,
     heroDescription: "Our restaurant website design gives cafes and restaurants a mobile-first site with online menus, reservations, and local Google visibility — so diners find you and book directly.",
     whatYouGet: ["Digital menu display", "Reservation / booking integration", "Google Maps & local SEO", "Photo gallery", "Mobile-first responsive design", "Multilingual (EN/FR/AR)"],
     useCases: ["Marrakech restaurants", "Cafes & bakeries", "Catering companies", "Dark / cloud kitchens", "Food delivery brands"],
@@ -238,7 +228,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Spa and hammam website design with online treatment booking, a clear treatment menu, packages and gift vouchers. Built in Marrakech, in EN, FR and AR.",
     focusKeyword: "spa website design",
     secondaryKeywords: ["hammam website Marrakech", "spa booking website", "beauty salon website design", "massage booking website", "spa website with gift vouchers"],
-    price: null,
     heroDescription: "Our spa and hammam website design lets clients book a treatment and a time slot online, even while you are with another client, and lets visitors from abroad book before they arrive.",
     whatYouGet: ["Online booking by treatment and time slot", "Treatment menu with duration and price", "Packages and gift vouchers", "Schedule by room and therapist", "Fast-loading photo gallery", "Multilingual (EN/FR/AR)"],
     useCases: ["Hammams in Marrakech", "Day spas", "Beauty salons", "Riad and hotel spas", "Massage studios"],
@@ -263,7 +252,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Gym and fitness studio website design with online memberships, class timetables, sign-up and renewal reminders. Built in Marrakech, in EN, FR and AR.",
     focusKeyword: "gym website design",
     secondaryKeywords: ["fitness studio website", "gym website Morocco", "personal trainer website", "gym membership website", "class booking website"],
-    price: null,
     heroDescription: "Our gym and fitness website design lets people choose a membership and sign up online the moment they decide, and keeps your class timetable in one place your members can check.",
     whatYouGet: ["Online memberships and sign-up", "Class timetable by day, coach and level", "Renewal reminders before expiry", "Clear prices and what's included", "Member area for class booking", "Google Maps & reviews"],
     useCases: ["Gyms", "CrossFit and functional training boxes", "Yoga and pilates studios", "Personal trainers", "Martial arts clubs"],
@@ -288,7 +276,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Hotel and riad website design with direct booking. Cut Booking.com commission, take direct reservations, and own your guest relationships. Built in Marrakech.",
     focusKeyword: "hotel riad website direct booking",
     secondaryKeywords: ["riad website design Marrakech", "hotel website with booking engine", "boutique hotel web design", "direct booking website for riads", "hotel website design Morocco", "commission-free hotel bookings"],
-    price: null,
     heroDescription: "Our hotel and riad website design with direct booking lets you take reservations on your own site and stop paying OTA commission on the guests who book with you directly.",
     whatYouGet: ["Direct booking system", "Room gallery & descriptions", "Availability calendar", "Online payment integration", "Multilingual (EN/FR/AR)", "Local + worldwide SEO"],
     useCases: ["Marrakech riads", "Fes medina hotels", "Boutique hotels in Europe", "Guesthouses & B&Bs", "Resorts"],
@@ -313,7 +300,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Real estate website design in Morocco: property listings, search filters, maps and lead capture for agencies and developers.",
     focusKeyword: "real estate website development",
     secondaryKeywords: ["real estate web design agency", "property listing website development", "real estate website Morocco", "property search website with filters", "website for real estate agents", "real estate lead generation website"],
-    price: null,
     heroDescription: "Our real estate website development gives agents and developers a searchable, lead-generating listing site with map search, filters, and CRM integration to capture and follow up every inquiry.",
     whatYouGet: ["Property listing pages", "Search & filter by criteria", "Map-based search", "Lead capture forms", "CRM integration", "Agent / agency profiles"],
     useCases: ["Moroccan real estate agencies", "International property listings", "Property developers", "Letting agents", "Property managers"],
@@ -337,7 +323,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Medical and dental website design with appointment booking, doctor profiles, and secure contact. Build patient trust and grow bookings.",
     focusKeyword: "medical dental website design",
     secondaryKeywords: ["dental clinic website design", "medical practice web design", "doctor website with appointment booking", "clinic website Morocco", "healthcare website development", "physiotherapy website design"],
-    price: null,
     heroDescription: "Our medical and dental website design helps clinics build patient trust and grow bookings with clear service pages, doctor profiles, and online appointment scheduling.",
     whatYouGet: ["Online appointment booking", "Service & treatment pages", "Doctor / staff profiles", "Secure contact forms", "Mobile-first responsive design", "Local SEO setup"],
     useCases: ["Clinics in Morocco", "Dental practices", "Physiotherapy", "Dermatology & aesthetics", "Specialist consultants"],
@@ -361,7 +346,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Law firm website design with practice-area pages, attorney profiles, and consultation forms that establish authority and generate inquiries.",
     focusKeyword: "law firm website design",
     secondaryKeywords: ["attorney website design", "legal website development", "lawyer website with consultation form", "law firm web design Morocco", "notary website design"],
-    price: null,
     heroDescription: "Our law firm website design establishes authority and generates qualified inquiries with clear practice-area pages, attorney profiles, and trust signals that reassure prospective clients.",
     whatYouGet: ["Practice-area pages", "Attorney / partner profiles", "Consultation request forms", "Trust signals & credentials", "Professional, restrained design", "On-page SEO foundations"],
     useCases: ["Moroccan law firms", "International legal practices", "Notaries", "Legal consultants", "Boutique chambers"],
@@ -385,7 +369,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Educational website development for schools, tutors, and course creators. Course pages, student portals, and online enrollment.",
     focusKeyword: "educational website development",
     secondaryKeywords: ["school website design", "e-learning website development", "course website with enrollment", "training center website Morocco", "language school web design", "student portal development"],
-    price: null,
     heroDescription: "Our educational website development helps schools, tutors, and course creators present programs clearly and enroll students online, with optional student portals and content management.",
     whatYouGet: ["Course / program pages", "Online enrollment forms", "Optional student portal", "Content management system", "Mobile-first responsive design", "Local + program SEO"],
     useCases: ["Moroccan schools", "Language schools", "Online tutors", "Coaching programs", "Training centers"],
@@ -412,7 +395,6 @@ export const servicesContent: ServiceContent[] = [
     focusKeyword: "custom online store development",
     secondaryKeywords: ["e-commerce website development", "online shop design Morocco", "custom ecommerce developer", "online store with payment gateway", "mobile-first ecommerce website", "ecommerce website for small business"],
     plan: "ecommerce",
-    price: fromPrice("ecommerce"),
     heroDescription: "Our custom online store development builds fast, conversion-focused e-commerce with smooth product browsing, secure checkout, and inventory management — designed to sell, not just look good.",
     whatYouGet: ["Product catalog & pages", "Cart & secure checkout", "Payment gateway integration", "Inventory management", "Order & customer admin", "Mobile-first, fast storefront"],
     useCases: ["Moroccan artisans", "Fashion brands", "Beauty & cosmetics", "DTC startups", "Specialty retailers"],
@@ -436,7 +418,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Multi-vendor marketplace development with vendor registration, product listings, payments, and commission management. Built to scale.",
     focusKeyword: "multi-vendor marketplace development",
     secondaryKeywords: ["marketplace website development", "multi seller platform development", "custom marketplace builder", "B2B marketplace development", "marketplace with split payments"],
-    price: null,
     heroDescription: "Our multi-vendor marketplace development powers platform businesses where many sellers list products under one roof, with vendor onboarding, split payments, and commission management built in.",
     whatYouGet: ["Vendor registration & dashboards", "Product listing management", "Split payments & payouts", "Commission system", "Buyer storefront & search", "Admin moderation tools"],
     useCases: ["Niche marketplaces", "Local artisan platforms", "B2B marketplaces", "Rental platforms", "Service marketplaces"],
@@ -460,7 +441,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Subscription website development with recurring billing, member portals, content gating, and automated emails. Build recurring revenue.",
     focusKeyword: "subscription website development",
     secondaryKeywords: ["membership website development", "recurring billing website", "subscription platform developer", "content gating website", "membership site with member portal"],
-    price: null,
     heroDescription: "Our subscription website development builds recurring-revenue platforms with automated billing, member-only areas, and content gating for membership communities, SaaS, and creators. Every build includes secure payment flows, a self-service member portal, and the admin tools you need to track plans, churn, and revenue from day one — so you launch with a platform that runs itself instead of a site you babysit.",
     whatYouGet: ["Recurring billing integration", "Member portal & accounts", "Content gating by plan", "Automated emails & renewals", "Plan & pricing management", "Churn & revenue admin"],
     useCases: ["Membership communities", "SaaS products", "Content creators", "Online courses", "Subscription boxes"],
@@ -486,7 +466,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Digital product store development with instant delivery, license management, payments, and upsells. Sell downloads, templates, and courses. Built in Marrakech.",
     focusKeyword: "digital product store development",
     secondaryKeywords: ["sell digital downloads website", "digital download store development", "website to sell templates and courses", "instant delivery ecommerce", "license key store development"],
-    price: null,
     heroDescription: "Our digital product store development lets you sell downloads, templates, and courses with instant delivery, license management, and upsells — no manual fulfilment.",
     whatYouGet: ["Instant digital delivery", "License key management", "Payment integration", "Upsells & order bumps", "Customer download area", "Sales & revenue admin"],
     useCases: ["Designers selling templates", "Developers selling code", "Educators selling courses", "Stock asset sellers", "eBook & guide authors"],
@@ -513,7 +492,6 @@ export const servicesContent: ServiceContent[] = [
     focusKeyword: "custom admin dashboard development",
     secondaryKeywords: ["admin panel development", "custom dashboard developer", "React admin dashboard development", "business dashboard development", "dashboard with role-based access", "internal tool development"],
     plan: "dashboard",
-    price: fromPrice("dashboard"),
     heroDescription: "Our custom admin dashboard development gives you full control of your business with real-time data, user management, and role-based access in one clean interface.",
     whatYouGet: ["Real-time data views", "Role-based access control", "User & content management", "Charts & KPI widgets", "Search, filter & export", "Secure authentication"],
     useCases: ["SaaS products", "Internal ops tools", "Multi-location businesses", "Operations teams", "Marketplaces"],
@@ -538,7 +516,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Analytics dashboard development with KPI tracking, charts, filters, real-time updates, and export. Turn data into decisions.",
     focusKeyword: "analytics dashboard development",
     secondaryKeywords: ["KPI dashboard development", "business intelligence dashboard", "custom data visualization dashboard", "real-time analytics dashboard", "marketing analytics dashboard development"],
-    price: null,
     heroDescription: "Our analytics dashboard development turns scattered data into clear, actionable insights with KPI tracking, interactive charts, and real-time updates tailored to your business.",
     whatYouGet: ["Custom KPI tracking", "Interactive charts & graphs", "Filters & date ranges", "Real-time data updates", "Export to CSV/PDF", "Multi-source integration"],
     useCases: ["Marketing teams", "Operations", "Executives", "Agencies", "E-commerce analytics"],
@@ -562,7 +539,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Customer portal development with client login, order history, file sharing, support tickets, and invoices. Improve service, cut support load.",
     focusKeyword: "customer portal development",
     secondaryKeywords: ["client portal development", "self-service portal development", "customer portal with support tickets", "client login area for website", "B2B customer portal development"],
-    price: null,
     heroDescription: "Our customer portal development gives your clients a secure self-service area for orders, files, invoices, and support — improving service while reducing your support load.",
     whatYouGet: ["Secure client login", "Order & service history", "File sharing & documents", "Support ticket system", "Invoice & payment access", "Notifications"],
     useCases: ["Service businesses", "Agencies", "SaaS products", "Professional firms", "Wholesalers"],
@@ -586,7 +562,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Employee portal development with HR documents, leave requests, announcements, and task management. Streamline internal operations.",
     focusKeyword: "employee portal development",
     secondaryKeywords: ["intranet development", "internal employee portal development", "HR portal development", "staff portal with leave requests", "company intranet design"],
-    price: null,
     heroDescription: "Our employee portal development gives your team one internal hub for HR documents, leave requests, announcements, and tasks — replacing scattered emails and spreadsheets.",
     whatYouGet: ["HR document access", "Leave & request workflows", "Company announcements", "Task & project views", "Role-based permissions", "Secure login"],
     useCases: ["Mid-size businesses", "HR teams", "Multi-department companies", "Remote teams", "Operations"],
@@ -610,7 +585,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Custom reporting system development with scheduled reports, custom metrics, PDF/CSV export, and alerts. Automate reporting and save hours. Built in Marrakech.",
     focusKeyword: "custom reporting system development",
     secondaryKeywords: ["automated reporting software development", "custom report builder development", "scheduled business reports", "reporting dashboard with export", "business reporting automation"],
-    price: null,
     heroDescription: "Our custom reporting system development automates the reports your team builds by hand, surfacing the right metrics on schedule with PDF/CSV export and alerts.",
     whatYouGet: ["Scheduled automated reports", "Custom metrics & calculations", "PDF / CSV / Excel export", "Threshold alerts", "Multi-source data", "Shareable report links"],
     useCases: ["Operations", "Finance teams", "Marketing", "Agencies", "Executives"],
@@ -637,7 +611,6 @@ export const servicesContent: ServiceContent[] = [
     focusKeyword: "custom CRM development",
     secondaryKeywords: ["bespoke CRM development", "custom CRM software company", "CRM with sales pipeline", "affordable custom CRM", "CRM development Morocco", "custom CRM alternative to Salesforce"],
     plan: "crm",
-    price: fromPrice("crm"),
     heroDescription: "Our custom CRM development builds a system around exactly how your business works — contacts, pipelines, automation, and reporting — instead of forcing you into a generic template.",
     whatYouGet: ["Contact & company management", "Custom sales pipelines", "Task & follow-up automation", "Email integration", "Reporting & dashboards", "Role-based access"],
     useCases: ["Agencies", "Real estate", "Travel & hospitality", "Professional services", "Sales teams"],
@@ -663,7 +636,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Lead management system development with capture, scoring, pipeline, follow-up automation, and analytics. Convert more of your leads.",
     focusKeyword: "lead management system development",
     secondaryKeywords: ["lead tracking software development", "custom lead management software", "lead capture and scoring system", "sales pipeline software development", "lead follow-up automation"],
-    price: null,
     heroDescription: "Our lead management system development captures leads from every channel, scores and qualifies them automatically, and drives timely follow-up so fewer opportunities slip away.",
     whatYouGet: ["Multi-channel lead capture", "Lead scoring & qualification", "Pipeline & stages", "Follow-up automation", "Source & conversion analytics", "Team assignment & routing"],
     useCases: ["Sales teams", "Agencies", "Real estate", "Service businesses", "B2B"],
@@ -687,7 +659,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Custom project management system development with tasks, timelines, file sharing, team roles, and client access — built around your workflow.",
     focusKeyword: "custom project management system",
     secondaryKeywords: ["custom project management software", "project tracking tool development", "task management system development", "project management tool with client access", "agency project management software"],
-    price: null,
     heroDescription: "Our custom project management system development fits the way your team actually works — tasks, timelines, files, and client access — instead of bending your process to off-the-shelf tools.",
     whatYouGet: ["Tasks & subtasks", "Timelines & milestones", "File sharing", "Team roles & permissions", "Client / guest access", "Progress dashboards"],
     useCases: ["Agencies", "Development teams", "Construction", "Event companies", "Consultancies"],
@@ -711,7 +682,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Custom inventory management system for Moroccan businesses: stock tracking, low-stock alerts, orders and supplier management in one place.",
     focusKeyword: "inventory management system development",
     secondaryKeywords: ["stock management software development", "custom inventory software", "warehouse inventory system", "inventory tracking with low-stock alerts", "multi-location inventory software"],
-    price: null,
     heroDescription: "Our inventory management system development gives you real-time stock visibility, low-stock alerts, and supplier management so you never oversell or run out unexpectedly.",
     whatYouGet: ["Real-time stock tracking", "Low-stock & reorder alerts", "Purchase orders", "Supplier management", "Multi-location support", "Reports & valuation"],
     useCases: ["Retailers", "Manufacturers", "Warehouses", "E-commerce", "Wholesalers"],
@@ -735,7 +705,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Custom HR software for small businesses: employee records, leave requests, onboarding and payroll exports. We build the software, not HR services.",
     focusKeyword: "custom HR system development",
     secondaryKeywords: ["HR management software development", "custom HRMS development", "employee management system", "leave management software", "HR software for small business"],
-    price: null,
     heroDescription: "Our custom HR system development automates HR admin and keeps your team organized with employee records, leave, onboarding, and performance tracking in one secure place.",
     whatYouGet: ["Employee records", "Leave management", "Payroll data & exports", "Onboarding workflows", "Performance reviews", "Role-based access"],
     useCases: ["Growing businesses", "HR managers", "Multi-location teams", "Agencies", "SMBs"],
@@ -761,7 +730,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Hotel booking system development with availability calendar, online payment, and confirmations. Take direct reservations and cut OTA commission.",
     focusKeyword: "hotel booking system development",
     secondaryKeywords: ["hotel reservation system development", "booking engine for hotel website", "riad booking system Morocco", "direct booking engine development", "availability calendar booking system"],
-    price: null,
     heroDescription: "Our hotel booking system development lets hotels and riads take direct reservations with an availability calendar and online payment — keeping the commission OTAs would otherwise take.",
     whatYouGet: ["Availability calendar", "Online payment & deposits", "Instant booking confirmation", "Room & rate management", "Guest details capture", "Multilingual support"],
     useCases: ["Hotels", "Riads", "Guesthouses", "Resorts", "Serviced apartments"],
@@ -786,7 +754,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Appointment booking system development with online scheduling, reminders, cancellations, payments, and calendar sync. Fill your calendar. Built in Marrakech.",
     focusKeyword: "appointment booking system development",
     secondaryKeywords: ["online appointment scheduling system", "booking system for clinics and salons", "appointment scheduling software development", "booking system with reminders", "calendar booking system development"],
-    price: null,
     heroDescription: "Our appointment booking system development fills your calendar automatically with online scheduling, automated reminders, and payments — cutting no-shows and back-and-forth.",
     whatYouGet: ["Online self-scheduling", "Automated reminders", "Cancellations & rescheduling", "Online payment / deposits", "Calendar sync", "Staff & service management"],
     useCases: ["Clinics", "Salons & spas", "Coaches", "Consultants", "Gyms & studios"],
@@ -810,7 +777,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Online tour reservation system for travel agencies and tour operators in Morocco: tour catalog, availability, booking, payments and client management.",
     focusKeyword: "tour reservation system development",
     secondaryKeywords: ["tour booking system development", "excursion booking website", "activity booking software", "tour operator booking system Morocco", "travel booking platform development"],
-    price: null,
     heroDescription: "Our tour reservation system development lets tour operators and travel agencies sell excursions online with a tour catalog, real-time availability, payments, and client management.",
     whatYouGet: ["Tour & excursion catalog", "Availability & capacity", "Online booking & payment", "Client management", "Guide / resource scheduling", "Multilingual support"],
     useCases: ["Tour operators", "DMCs", "Travel agencies", "Excursion providers", "Activity companies"],
@@ -834,7 +800,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Restaurant reservation system development with online bookings, table management, reminders, and deposits. Fill tables and reduce no-shows. Built in Marrakech.",
     focusKeyword: "restaurant reservation system development",
     secondaryKeywords: ["online table booking system", "restaurant booking software development", "table reservation system Morocco", "restaurant reservation with deposits", "table management software"],
-    price: null,
     heroDescription: "Our restaurant reservation system development fills tables with online bookings, smart table management, and automated reminders that reduce no-shows.",
     whatYouGet: ["Online table reservations", "Table & floor management", "Automated reminders", "Optional deposits", "Guest history", "Multilingual support"],
     useCases: ["Restaurants", "Cafes", "Event dining", "Catering", "Hotel restaurants"],
@@ -858,7 +823,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Event booking platform development with ticket sales, attendee management, payment, check-in, and confirmations. Sell tickets and manage events.",
     focusKeyword: "event booking platform development",
     secondaryKeywords: ["event ticketing platform development", "online ticket sales website", "event registration system development", "ticketing system with QR check-in", "event booking website design"],
-    price: null,
     heroDescription: "Our event booking platform development lets organizers sell tickets, manage attendees, and handle check-in with payments and automated confirmations in one platform.",
     whatYouGet: ["Ticket sales & tiers", "Attendee management", "Online payment", "QR check-in", "Email confirmations", "Sales dashboard"],
     useCases: ["Event organizers", "Venues", "Conference planners", "Wedding planners", "Workshops"],
@@ -884,7 +848,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "AI chatbot development for business — trained on your content, captures leads, handles FAQs, and integrates with WhatsApp and your website. Built in Marrakech.",
     focusKeyword: "AI chatbot development for business",
     secondaryKeywords: ["custom AI chatbot for website", "AI customer support chatbot", "AI chatbot with lead capture", "WhatsApp AI chatbot development", "AI assistant trained on your data"],
-    price: null,
     heroDescription: "Our AI chatbot development for business builds assistants trained on your own content that answer client questions 24/7, capture leads, and hand off to your team when needed.",
     whatYouGet: ["Trained on your content", "Lead capture & qualification", "FAQ & support handling", "WhatsApp & web integration", "Human handoff", "Conversation analytics"],
     useCases: ["Service businesses", "E-commerce", "Hospitality", "Support teams", "Agencies"],
@@ -908,7 +871,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "WhatsApp business automation with automated replies, lead follow-up, sequences, and CRM integration. Automate your primary sales channel. Built in Marrakech.",
     focusKeyword: "WhatsApp business automation",
     secondaryKeywords: ["WhatsApp Business API integration", "WhatsApp chatbot for business", "automated WhatsApp messages", "WhatsApp CRM integration", "WhatsApp marketing automation Morocco"],
-    price: null,
     heroDescription: "Our WhatsApp business automation follows up leads and closes sales on autopilot with automated replies, sequences, and CRM integration — on the channel where MENA customers actually respond.",
     whatYouGet: ["Automated replies", "Lead follow-up sequences", "Broadcast campaigns", "CRM integration", "Appointment & order updates", "Performance analytics"],
     useCases: ["Moroccan & MENA businesses", "E-commerce", "Real estate", "Travel agencies", "Clinics & salons"],
@@ -927,20 +889,19 @@ export const servicesContent: ServiceContent[] = [
     href: "/services/workflow-automation",
     label: "Workflow Automation",
     category: "AI & Automation",
-    headline: "Workflow Automation That Eliminates Repetitive Tasks and Saves Hours Every Week",
+    headline: "Workflow Automation That Takes Repetitive Tasks Off Your Team",
     subheadline: "Connect your tools and let the busywork run itself.",
     seoTitle: "Business Workflow Automation Setup | Digital Studio LF",
     seoDescription: "Business workflow automation with n8n, Zapier, and Make — CRM triggers, email and WhatsApp automation. Eliminate repetitive tasks.",
     focusKeyword: "business workflow automation",
     secondaryKeywords: ["n8n automation agency", "Zapier automation expert", "business process automation services", "Make automation consultant", "API integration and automation"],
-    price: null,
-    heroDescription: "Our business workflow automation connects your tools and eliminates repetitive tasks, saving your team hours every week with automated triggers across CRM, email, and messaging.",
+    heroDescription: "Our business workflow automation connects your tools and removes repetitive tasks with automated triggers across CRM, email, and messaging.",
     whatYouGet: ["n8n / Zapier / Make workflows", "CRM & app triggers", "Email & WhatsApp automation", "Data sync between tools", "Scheduled jobs", "Error monitoring"],
     useCases: ["Agencies", "Operations teams", "SMBs", "E-commerce", "Sales teams"],
     faq: [
       { question: "Which tools can you connect?", answer: "Most popular apps via n8n, Zapier, or Make, plus custom APIs." },
       { question: "What can be automated?", answer: "Lead routing, data entry, notifications, reporting, follow-ups, and more." },
-      { question: "How much time will it save?", answer: "It depends on your processes, but teams commonly recover several hours per week." },
+      { question: "How much time will it save?", answer: "You can estimate it before you start: minutes per task × times per week × people doing it. We do this calculation with you on the free call, and we tell you if the task is not worth automating." },
       { question: "Do you monitor for failures?", answer: "Yes — we add error handling and monitoring so automations stay reliable." },
     ],
     relatedServices: ["ai-crm", "email-automation", "admin-dashboards"],
@@ -957,7 +918,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "AI-powered CRM development with lead scoring, AI outreach, smart segmentation, and predictive pipeline. Close more deals with less manual work.",
     focusKeyword: "AI-powered CRM development",
     secondaryKeywords: ["CRM with AI lead scoring", "AI sales automation software", "intelligent CRM development", "predictive sales pipeline software", "AI CRM for sales teams"],
-    price: null,
     heroDescription: "Our AI-powered CRM development adds lead scoring, smart segmentation, and predictive pipeline insights to your CRM so your team focuses on the deals most likely to close.",
     whatYouGet: ["AI lead scoring", "Smart segmentation", "AI-assisted outreach", "Predictive pipeline", "Automated follow-ups", "Reporting & insights"],
     useCases: ["Sales teams", "Agencies", "Growth-stage businesses", "Real estate", "B2B"],
@@ -981,7 +941,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Email marketing automation setup with sequences, triggers, segmentation, templates, and CRM integration. Nurture leads and drive revenue. Built in Marrakech.",
     focusKeyword: "email marketing automation setup",
     secondaryKeywords: ["email drip campaign setup", "email sequence automation service", "abandoned cart email automation", "email marketing for ecommerce", "automated email follow-up system"],
-    price: null,
     heroDescription: "Our email marketing automation setup builds sequences, triggers, and segmentation that nurture leads and drive revenue automatically — so the right message reaches the right person at the right time.",
     whatYouGet: ["Automated sequences", "Behavior-based triggers", "List segmentation", "Branded templates", "CRM / store integration", "Performance reporting"],
     useCases: ["E-commerce", "Coaches", "Agencies", "SaaS", "Local businesses"],
@@ -1007,7 +966,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Client portal development: secure logins, dashboards, documents, history and notifications, branded to your business.",
     focusKeyword: "custom user portal development",
     secondaryKeywords: ["member portal development", "user account area development", "personalized user dashboard", "secure member area for website", "portal development services"],
-    price: null,
     heroDescription: "Our custom user portal development gives your users a personalized, branded space with accounts, dashboards, history, and file access behind a secure login.",
     whatYouGet: ["User accounts & profiles", "Personalized dashboard", "Activity & history", "File & document access", "Notifications", "Secure authentication"],
     useCases: ["SaaS", "Service businesses", "Agencies", "Subscription platforms", "Education"],
@@ -1031,7 +989,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Secure authentication system development with 2FA, SSO/OAuth, role-based access, secure sessions, and audit logs. Production-grade auth. Built in Marrakech.",
     focusKeyword: "secure authentication system development",
     secondaryKeywords: ["OAuth integration service", "SSO implementation service", "two-factor authentication development", "user authentication development", "role-based access control implementation"],
-    price: null,
     heroDescription: "Our secure authentication system development delivers production-grade auth with 2FA, SSO/OAuth, role-based access, and audit logs for any app that handles real user accounts.",
     whatYouGet: ["2FA / MFA", "SSO & OAuth providers", "Role-based access control", "Secure session management", "Audit logs", "Password & recovery flows"],
     useCases: ["SaaS", "Fintech", "Enterprise apps", "Marketplaces", "Any app with accounts"],
@@ -1057,7 +1014,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Custom CRM for travel agencies with client profiles, booking pipeline, payment tracking, automation, and reporting. Built for the travel niche.",
     focusKeyword: "CRM for travel agencies",
     secondaryKeywords: ["travel agency software", "travel CRM with booking pipeline", "tour operator CRM development", "travel agency management system", "CRM for DMCs and tour operators"],
-    price: null,
     heroDescription: "Our CRM for travel agencies manages clients, bookings, and revenue in one system built specifically for the travel niche — itineraries, payment tracking, and automation included.",
     whatYouGet: ["Client & traveler profiles", "Booking pipeline", "Payment & balance tracking", "Itinerary management", "Follow-up automation", "Revenue reporting"],
     useCases: ["Moroccan travel agencies", "European incoming operators", "Tour operators", "DMCs", "OTAs"],
@@ -1084,7 +1040,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Direct booking website for boutique hotels and riads. Cut Booking.com commission, take direct reservations, and recover your margin.",
     focusKeyword: "direct booking website for boutique hotels",
     secondaryKeywords: ["commission-free hotel booking website", "riad direct booking website", "boutique hotel booking site", "guesthouse booking website design", "hotel website without OTA commission"],
-    price: null,
     heroDescription: "Our direct booking website for boutique hotels and riads lets you take reservations commission-free and keep the commission OTAs take on every guest who books direct.",
     whatYouGet: ["Direct booking engine", "Room gallery & rates", "Availability calendar", "Online payment", "Multilingual (EN/FR/AR)", "Local + worldwide SEO"],
     useCases: ["Boutique hotels", "Riads", "B&Bs", "Guesthouses", "Small resorts"],
@@ -1110,7 +1065,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Remote web developer for startups — MVPs, landing pages, dashboards, and CRMs delivered fast and built to scale. No agency overhead.",
     focusKeyword: "remote web developer for startups",
     secondaryKeywords: ["MVP development for startups", "startup website developer", "freelance developer for startups", "affordable MVP development", "startup web development agency"],
-    price: null,
     deliveryTime: `${TIMELINE.range}`,
     heroDescription: "As a remote web developer for startups, we ship MVPs, landing pages, dashboards, and CRMs fast and built to scale — working directly with founders, with no agency overhead.",
     whatYouGet: ["MVP development", "Landing pages", "Admin dashboards", "Custom CRM", "Scalable architecture", "Fast iteration"],
@@ -1136,7 +1090,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Web design agency in Morocco — websites, CRMs, and dashboards built in Marrakech. English, French, and Arabic. Local and worldwide.",
     focusKeyword: "web design Morocco",
     secondaryKeywords: ["web design Marrakech", "site web Maroc", "web development agency Morocco", "creation site web Marrakech", "Moroccan web design company", "website designer in Morocco"],
-    price: null,
     deliveryTime: `${TIMELINE.range}`,
     heroDescription: "As a web design agency in Morocco based in Marrakech, we build websites, CRMs, and dashboards in English, French, and Arabic for local businesses and clients worldwide.",
     whatYouGet: ["Custom website design", "CRM & dashboards", "Multilingual (EN/FR/AR)", "Local SEO for Morocco", "Direct booking systems", "Ongoing support"],
@@ -1153,7 +1106,7 @@ export const servicesContent: ServiceContent[] = [
     hasCustomPage: true,
   },
 
-  // ───── ENTERPRISE (custom page; never show a price) ─────
+  // ───── ENTERPRISE (custom page) ─────
   {
     slug: "enterprise-solutions",
     href: "/services/enterprise-solutions",
@@ -1165,7 +1118,6 @@ export const servicesContent: ServiceContent[] = [
     seoDescription: "Enterprise web development for complex needs — multi-role platforms, API integrations, and scalable architecture. Contact us for a custom quote.",
     focusKeyword: "enterprise web development",
     secondaryKeywords: ["enterprise software development", "custom enterprise platform", "enterprise application development", "large-scale web application development", "enterprise system integration"],
-    price: null,
     isContactOnly: true,
     heroDescription: "Our enterprise web development delivers custom-built platforms for complex business needs — multi-role systems, deep integrations, and scalable architecture, scoped to your requirements.",
     whatYouGet: ["Multi-role platforms", "API & system integrations", "Scalable architecture", "Security & compliance", "Dedicated build team", "Ongoing partnership"],
@@ -1195,9 +1147,4 @@ export function getTemplatedSlugs(): string[] {
   return servicesContent
     .filter((s) => !s.hasCustomPage && s.href.startsWith("/services/"))
     .map((s) => s.slug);
-}
-
-export function priceLabel(s: Pick<ServiceContent, "price" | "isContactOnly">): string {
-  if (s.isContactOnly || !s.price) return "Contact us";
-  return s.price;
 }

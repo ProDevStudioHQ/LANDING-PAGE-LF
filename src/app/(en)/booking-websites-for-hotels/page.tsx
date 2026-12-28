@@ -12,7 +12,7 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
-import { madFrOf, TIMELINE, usdOf } from "@/config/pricing";
+import { TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Direct Booking Sites for Hotels & Riads",
@@ -80,7 +80,7 @@ const faqSchema = {
       name: "How much does a hotel booking website cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit for a riad or guesthouse. Hotels with several room categories and seasonal pricing start at ${usdOf("dashboard")} (${madFrOf("dashboard")}), and custom multi-property platforms at ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
+        text: "It depends on what the site has to do: show the property and receive inquiries, take direct bookings with an online deposit, or manage several room categories, seasonal rates and more than one property. We talk through your needs on a free call, then you receive a fixed price in writing before we start.",
       },
     },
     {
@@ -146,7 +146,7 @@ const features = [
 const faqs = [
   {
     q: "How much does a hotel booking website cost?",
-    a: `A custom booking website starts at ${usdOf("landing")} (${madFrOf("landing")}) for a showcase site with a gallery and inquiry form, and ${usdOf("website")} (${madFrOf("website")}) with a direct booking engine and online deposit for a riad or guesthouse. Hotels with several room categories and seasonal pricing start at ${usdOf("dashboard")} (${madFrOf("dashboard")}), and custom multi-property platforms at ${usdOf("crm")} (${madFrOf("crm")}). Prices are fixed in writing before we start.`,
+    a: "It depends on what the site has to do: show the property and receive inquiries, take direct bookings with an online deposit, or manage several room categories, seasonal rates and more than one property. We talk through your needs on a free call, then you receive a fixed price in writing before we start.",
   },
   {
     q: "Can I take direct bookings without Booking.com or Airbnb?",

@@ -4,9 +4,6 @@ import Footer from "@/components/Footer";
 import StartForm from "@/components/start/StartForm";
 import { ProofCards, TestimonialSlot } from "@/components/ProofCards";
 import type { PortfolioItem } from "@/lib/crm-content";
-import type { TierOverride } from "@/components/PricingPlansSection";
-import { offerPrice } from "@/lib/pricing-tiers";
-import { PLANS } from "@/config/pricing";
 import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER } from "@/lib/schema";
 import { TIMELINE } from "@/config/pricing";
 
@@ -18,12 +15,7 @@ const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATS
 
 type Locale = "en" | "fr";
 
-// Built-in plans, base USD price and CRM tier key — same as PricingPlansSection.
-const OFFERS = [
-  { key: "landing_page", baseUsd: PLANS.landing.fromUsd! },
-  { key: "website", baseUsd: PLANS.website.fromUsd! },
-  { key: "crm_system", baseUsd: PLANS.crm.fromUsd! },
-] as const;
+const OFFERS = [{ key: "landing_page" }, { key: "website" }, { key: "crm_system" }] as const;
 
 const COPY = {
   en: {
@@ -40,9 +32,7 @@ const COPY = {
       "Studio concept projects, built to show what we can do. The same team and the same craft go into every client build.",
     allWork: "See the full portfolio →",
     offersTitle: "What you get",
-    offersLead: "Clear starting prices. Your exact price is fixed in writing before any work starts.",
-    from: "From",
-    was: "was",
+    offersLead: "Tell us what you need. Your price is fixed in writing before any work starts.",
     quote: "Get a quote",
     offers: {
       landing_page: {
@@ -75,10 +65,10 @@ const COPY = {
     orWhatsapp: "Prefer WhatsApp?",
     orWhatsappCta: "Message us directly",
     faqTitle: "Questions",
-    faq: (p: Record<string, ReturnType<typeof offerPrice>>) => [
+    faq: [
       {
         q: "How much does it cost?",
-        a: `Landing pages start from ${p.landing_page.price} (${p.landing_page.priceMad}), business websites from ${p.website.price} (${p.website.priceMad}) and CRMs from ${p.crm_system.price} (${p.crm_system.priceMad}). You get a fixed price in writing before any work starts — no hourly billing, no surprises.`,
+        a: "It depends on the pages, languages and features you need. We talk about your project on a free call, then you get a fixed price in writing before any work starts. No hourly billing, no surprises.",
       },
       {
         q: "How long does it take?",
@@ -109,9 +99,7 @@ const COPY = {
       "Projets concepts du studio, créés pour montrer notre savoir-faire. La même équipe et le même soin pour chaque projet client.",
     allWork: "Voir tout le portfolio →",
     offersTitle: "Ce que vous obtenez",
-    offersLead: "Des prix de départ clairs. Votre prix exact est fixé par écrit avant le début du travail.",
-    from: "À partir de",
-    was: "au lieu de",
+    offersLead: "Dites-nous ce dont vous avez besoin. Votre prix est fixé par écrit avant le début du travail.",
     quote: "Demander un devis",
     offers: {
       landing_page: {
@@ -144,10 +132,10 @@ const COPY = {
     orWhatsapp: "Vous préférez WhatsApp ?",
     orWhatsappCta: "Écrivez-nous directement",
     faqTitle: "Questions fréquentes",
-    faq: (p: Record<string, ReturnType<typeof offerPrice>>) => [
+    faq: [
       {
         q: "Combien ça coûte ?",
-        a: `Une landing page démarre à ${p.landing_page.priceMad} (${p.landing_page.price}), un site vitrine à ${p.website.priceMad} (${p.website.price}) et un CRM à ${p.crm_system.priceMad} (${p.crm_system.price}). Vous recevez un prix fixe par écrit avant le début du travail — pas de facturation à l'heure, pas de surprise.`,
+        a: "Cela dépend des pages, des langues et des fonctionnalités dont vous avez besoin. Nous en parlons lors d'un appel gratuit, puis vous recevez un prix fixe par écrit avant le début du travail. Pas de facturation à l'heure, pas de surprise.",
       },
       {
         q: "Combien de temps faut-il ?",
@@ -169,16 +157,13 @@ const COPY = {
 export default function StartLanding({
   locale,
   items,
-  tiers,
 }: {
   locale: Locale;
   items: PortfolioItem[];
-  tiers: Record<string, TierOverride>;
 }) {
   const t = COPY[locale];
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waText)}`;
-  const prices = Object.fromEntries(OFFERS.map((o) => [o.key, offerPrice(o.baseUsd, tiers[o.key])]));
-  const faq = t.faq(prices);
+  const faq = t.faq;
 
   return (
     <>
@@ -248,28 +233,12 @@ export default function StartLanding({
           <div className="grid md:grid-cols-3 gap-5">
             {OFFERS.map((o) => {
               const c = t.offers[o.key];
-              const p = prices[o.key];
               return (
                 <div key={o.key} className="glass rounded-2xl border border-white/10 p-6 flex flex-col">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <h3 className="text-xl font-bold">{c.name}</h3>
-                    {p.badge && (
-                      <span className="shrink-0 px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold tracking-wide">
-                        {p.badge}
-                      </span>
-                    )}
                   </div>
                   <p className="text-white/60 text-sm mb-5">{c.desc}</p>
-                  <p className="text-sm text-white/55">{t.from}</p>
-                  <p className="mb-1">
-                    <span className="text-4xl font-extrabold">{p.price}</span>
-                    {p.was && (
-                      <span className="ml-2 text-white/60 text-sm">
-                        {t.was} <s>{p.was}</s>
-                      </span>
-                    )}
-                  </p>
-                  <p className="text-white/55 text-sm mb-5">≈ {p.priceMad}</p>
                   <ul className="space-y-2 mb-6 text-sm text-white/70">
                     {c.points.map((pt) => (
                       <li key={pt} className="flex gap-2">

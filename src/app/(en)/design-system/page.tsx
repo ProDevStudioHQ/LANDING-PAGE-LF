@@ -3,7 +3,6 @@ import { Globe, ShoppingCart, CalendarCheck, Code2, Sparkles, Check, Zap } from 
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Tag, { TagList } from "@/components/ui/Tag";
-import { planPrice } from "@/config/pricing";
 import { whatsappHref } from "@/config/site";
 
 // Living style guide for the design system (tokens + UI components).
@@ -37,7 +36,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function DesignSystemPage() {
-  const web = planPrice("website")!;
   return (
     <main id="main" className="container-site py-16 text-white">
       <p className="tag tag-primary mb-4">Internal · not indexed</p>
@@ -95,7 +93,7 @@ export default function DesignSystemPage() {
             <Globe className="w-8 h-8 text-primary-soft mb-4" aria-hidden="true" />
             <h3 className="text-xl font-bold mb-2">Websites</h3>
             <p className="text-white/70 mb-4">Fast, multilingual business sites.</p>
-            <p className="text-sm text-muted-dark">from <strong className="text-white">{web.usd}</strong> · {web.mad}</p>
+            <p className="text-sm text-muted-dark">Free quote</p>
           </Card>
           <Card highlight>
             <span className="tag tag-primary mb-4"><Sparkles aria-hidden="true" /> Most popular</span>

@@ -15,7 +15,7 @@ import {
   WHATSAPP_NUMBER,
 } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
-import { formatMadFr, formatUsd, madFrOf, PLANS, TIMELINE, usdOf } from "@/config/pricing";
+import { PLANS, TIMELINE } from "@/config/pricing";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -30,7 +30,7 @@ const PATH = "/web-design-marrakech";
 
 const TITLE = "Web Design Marrakech for Small Business | Digital Studio LF";
 const DESCRIPTION =
-  `Affordable web design in Marrakech for small businesses: custom websites in English, French & Arabic from ${formatUsd(PLANS.landing.fromUsd!)}, fixed price, delivered in ${TIMELINE.range}.`;
+  `Web design in Marrakech for small businesses: custom websites in English, French and Arabic. Fixed price in writing, delivered in ${TIMELINE.range}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     title: TITLE,
     description:
-      `Custom websites for Marrakech businesses in English, French & Arabic. From ${usdOf("landing")}, fixed price, free quote in 24h.`,
+      "Custom websites for Marrakech businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
     url: `https://digitalstudiolf.online${PATH}`,
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
   },
@@ -53,34 +53,27 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description:
-      `Custom websites for Marrakech businesses in English, French & Arabic. From ${usdOf("landing")}, fixed price, free quote in 24h.`,
+      "Custom websites for Marrakech businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
   },
 };
 
-// Prices are the site's published packages (PricingPlansSection and the FR
-// price guide) — not new numbers.
+// No prices here (owner decision, 28 Dec 2026).
 const packages = [
   {
     name: "Landing page",
-    price: formatUsd(PLANS.landing.fromUsd!),
-    mad: `≈ ${formatMadFr(PLANS.landing.fromUsd!)}`,
     time: capitalize(PLANS.landing.delivery),
     desc: "One focused page for one offer: a riad, a menu and reservations, a service or a campaign. WhatsApp button and contact form included.",
     href: "/services/landing-pages",
   },
   {
     name: "Business website",
-    price: formatUsd(PLANS.website.fromUsd!),
-    mad: `≈ ${formatMadFr(PLANS.website.fromUsd!)}`,
     time: capitalize(PLANS.website.delivery),
     desc: "A full 5–7 page site for a small business: services, about, gallery, contact, local SEO and Google Business Profile guidance.",
     href: "/services/business-websites",
   },
   {
     name: "Admin dashboard",
-    price: `from ${formatUsd(PLANS.dashboard.fromUsd!)}`,
-    mad: `≈ ${formatMadFr(PLANS.dashboard.fromUsd!)}`,
     time: capitalize(PLANS.dashboard.delivery),
     desc: "When the site has to do work behind the scenes: an admin dashboard, a client area or a link to your CRM.",
     href: "/services/admin-dashboards",
@@ -91,7 +84,7 @@ const faqs = [
   {
     question: "How much does a website cost in Marrakech?",
     answer:
-      `Our packages start at ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} (about ${madFrOf("website")}) for a full small-business website or a riad site with direct booking, and ${usdOf("dashboard")} (about ${madFrOf("dashboard")}) for an admin dashboard. The price is fixed in writing before work starts.`,
+      "It depends on the number of pages, the languages and what the site has to do, for example take bookings or payments. We talk about your project on a free call, then you receive a fixed price in writing before work starts.",
   },
   {
     question: "Are you really based in Marrakech?",
@@ -144,7 +137,6 @@ const graph = pageGraphJson(
     description:
       "Custom website design and development for small businesses in Marrakech, in English, French and Arabic.",
     path: PATH,
-    price: PLANS.landing.fromUsd != null ? String(PLANS.landing.fromUsd) : null,
     keywords: ["web design Marrakech", "website design Marrakech", "small business website Marrakech"],
     areaServed: [
       { "@type": "City", name: "Marrakech" },
@@ -180,7 +172,7 @@ export default function WebDesignMarrakechPage() {
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
               Digital Studio LF is a web design studio in Marrakech. We build custom websites for
               small businesses (riads, restaurants, spas, tour operators, clinics and shops) in English,
-              French and Arabic, from {usdOf("landing")} at a fixed price agreed before we start.
+              French and Arabic, at a fixed price agreed before we start.
             </p>
             <p className="text-white/55 text-base leading-relaxed mb-8 max-w-2xl italic">
               Prefer French?{" "}
@@ -220,8 +212,7 @@ export default function WebDesignMarrakechPage() {
             {packages.map((p) => (
               <div key={p.name} className="glass rounded-2xl p-7 border border-white/10 flex flex-col">
                 <h3 className="text-xl font-bold mb-1">{p.name}</h3>
-                <p className="text-3xl font-extrabold text-primary-soft">{p.price}</p>
-                <p className="text-white/55 text-sm mb-4">{p.mad} · {p.time}</p>
+                <p className="text-white/55 text-sm mb-4">{p.time}</p>
                 <p className="text-white/55 text-sm leading-relaxed mb-6">{p.desc}</p>
                 <Link href={p.href} className="mt-auto text-sm text-primary-soft hover:underline">
                   What&apos;s included →
@@ -230,7 +221,7 @@ export default function WebDesignMarrakechPage() {
             ))}
           </div>
           <p className="text-white/50 text-sm mt-8">
-            Full price breakdown, with what changes the price:{" "}
+            What changes the price of a website:{" "}
             <Link href="/blog/website-cost-morocco" className="text-primary-soft underline underline-offset-2 hover:text-white">
               website cost in Morocco
             </Link>

@@ -99,7 +99,7 @@ export default async function ShopPage() {
                 url: `${SITE_URL}/shop/${p.slug}`,
                 name: p.title,
                 ...(p.main_image_url ? { image: p.main_image_url } : {}),
-                brand: { "@id": `${SITE_URL}/#business` },
+                brand: { "@type": "Brand", name: "Digital Studio LF" },
               },
             })),
           },

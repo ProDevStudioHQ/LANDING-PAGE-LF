@@ -20,6 +20,6 @@ export default async function Page({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { items, tiers } = await loadStartData(searchParams);
-  return <StartLanding locale="fr" items={items} tiers={tiers} />;
+  const { items } = await loadStartData(searchParams);
+  return <StartLanding locale="fr" items={items} />;
 }

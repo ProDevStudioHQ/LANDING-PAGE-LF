@@ -5,7 +5,7 @@ import { whatsappHref } from "@/config/site";
 import { HOME_FAQ } from "@/config/home";
 
 // Section 8 — plain questions and answers, no prices (owner decision
-// 2026-12-03: prices live on /pricing, from the CRM). Native <details>
+// 2026-12-28: no service price anywhere on the site). Native <details>
 // accordion: works without JS, keyboard accessible, answers in the HTML for
 // crawlers. HOME_FAQ also feeds the FAQPage JSON-LD (page.tsx), so the visible
 // text and the schema can't drift apart.

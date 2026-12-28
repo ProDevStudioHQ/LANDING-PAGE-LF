@@ -1,6 +1,5 @@
 // Site-wide contact & booking settings. Change them here, not in components.
 import { WHATSAPP_NUMBER } from "@/lib/schema";
-import { PLANS, formatUsd } from "@/config/pricing";
 export { SITE_URL, BUSINESS_PHONE, WHATSAPP_NUMBER } from "@/lib/schema";
 
 export const CONTACT_EMAIL = "hello@digitalstudiolf.online";
@@ -23,7 +22,7 @@ export function whatsappHref(text = "Hi Digital Studio LF, I'd like a quote for 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-// ── Homepage SEO copy (built from the pricing config so it can't drift) ──
-export const HOME_DESCRIPTION = `Web design agency in Marrakech, Morocco. Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores from ${formatUsd(PLANS.ecommerce.fromUsd!)}, CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. Fixed price, free quote in 24h.`;
+// ── Homepage SEO copy ──
+export const HOME_DESCRIPTION = "Web design agency in Marrakech, Morocco. Custom websites, online stores, booking systems and CRMs in English, French and Arabic. Free quote in 24h.";
 /** Shorter variant for social cards (≤ ~125 chars). */
-export const HOME_SOCIAL_DESCRIPTION = `Websites from ${formatUsd(PLANS.landing.fromUsd!)}, online stores from ${formatUsd(PLANS.ecommerce.fromUsd!)}, CRMs from ${formatUsd(PLANS.crm.fromUsd!)}. Free quote in 24h.`;
+export const HOME_SOCIAL_DESCRIPTION = "Custom websites, online stores, booking systems and CRMs for businesses in Morocco. Free quote in 24h.";

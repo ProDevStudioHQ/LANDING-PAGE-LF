@@ -13,7 +13,7 @@ import {
   serviceNode,
   WHATSAPP_NUMBER,
 } from "@/lib/schema";
-import { formatMadFr, formatUsd, madFrOf, PLANS, TIMELINE, type PlanKey, usdOf } from "@/config/pricing";
+import { PLANS, TIMELINE, type PlanKey } from "@/config/pricing";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
 // Main page for "web design morocco" (keyword cannibalization fix, Group D).
@@ -28,9 +28,9 @@ const PATH = "/web-design-morocco";
 // The project images come from the CRM.
 export const revalidate = 300;
 
-const TITLE = `Web Design Agency in Morocco from ${usdOf("landing")} | Digital Studio LF`;
+const TITLE = "Web Design Agency in Morocco | Digital Studio LF";
 const DESCRIPTION =
-  `Website design in Morocco: custom business websites, online stores and booking systems from ${usdOf("landing")}. Fixed price in writing, free quote in 24 hours.`;
+  "Website design in Morocco: custom business websites, online stores and booking systems. Fixed price in writing, free quote in 24 hours.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
     title: TITLE,
     description:
-      `Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from ${usdOf("landing")}, free quote in 24h.`,
+      "Custom websites for Moroccan businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
     url: `https://digitalstudiolf.online${PATH}`,
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description:
-      `Custom websites for Moroccan businesses in English, French & Arabic. Fixed price from ${usdOf("landing")}, free quote in 24h.`,
+      "Custom websites for Moroccan businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
     images: ["https://digitalstudiolf.online/images/og-home.jpg"],
   },
 };
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 // Business Profile. A second node with "Marrakech" used to sit here and split
 // the entity in two.
 
-// Published package prices (PricingPlansSection, FR price guide).
+// What we build, with delivery times. No prices (owner decision, 28 Dec 2026).
 const pricing = [
   { plan: "landing", type: "Landing page", href: "/services/landing-pages" },
   { plan: "website", type: "Business website (5–7 pages)", href: "/services/business-websites" },
@@ -72,9 +72,6 @@ const pricing = [
   { plan: "crm", type: "Custom CRM", href: "/services/crm-systems" },
 ].map(({ plan, ...row }) => ({
   ...row,
-  // Price and delivery from the one pricing config (src/config/pricing.ts).
-  price: `from ${formatUsd(PLANS[plan as PlanKey].fromUsd!)}`,
-  mad: `≈ ${formatMadFr(PLANS[plan as PlanKey].fromUsd!)}`,
   time: PLANS[plan as PlanKey].delivery,
 }));
 
@@ -82,7 +79,7 @@ const faqs = [
   {
     question: "How much does a website cost in Morocco?",
     answer:
-      `Our packages start from ${usdOf("landing")} (about ${madFrOf("landing")}) for a landing page, ${usdOf("website")} for a full 5–7 page business website, ${usdOf("ecommerce")} for an online store, ${usdOf("dashboard")} for an admin dashboard and ${usdOf("crm")} for a custom CRM. We quote in MAD, EUR or USD. Every price is fixed before work starts, with no hidden fees.`,
+      "It depends on the type of site, the number of pages, the languages and features such as booking or online payment. We talk about your project on a free call, then you receive a fixed price in writing, in MAD, EUR or USD, before work starts. No hidden fees.",
   },
   {
     question: "Do you build websites in French and Arabic for Moroccan clients?",
@@ -129,7 +126,6 @@ const graph = pageGraphJson(
     description:
       "Custom website design and development for Moroccan businesses: business websites, online stores, booking systems and dashboards in English, French and Arabic.",
     path: PATH,
-    price: PLANS.landing.fromUsd != null ? String(PLANS.landing.fromUsd) : null,
     keywords: ["web design Morocco", "website design Morocco", "web design agency Morocco"],
   }),
   faqNode(faqs, PATH),
@@ -158,7 +154,7 @@ export default function WebDesignMoroccoPage() {
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
               Digital Studio LF is a web design and development agency based in Marrakech. We build
               custom websites, online stores, booking systems and dashboards for businesses across
-              Morocco — in English, French and Arabic, from {usdOf("landing")}, at a fixed price agreed before we start.
+              Morocco — in English, French and Arabic, at a fixed price agreed before we start.
             </p>
             <p className="text-white/55 text-base leading-relaxed mb-8 max-w-2xl italic">
               Prefer French?{" "}
@@ -270,16 +266,15 @@ export default function WebDesignMoroccoPage() {
 
         {/* Pricing */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-white/5">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Website prices in Morocco</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">What we build, and how long it takes</h2>
           <p className="text-white/50 text-lg mb-10 max-w-3xl leading-relaxed">
-            Fixed prices, agreed in writing before any work starts. Quotes in MAD, EUR or USD.
+            You get a fixed price in writing after a free call, before any work starts. Quotes in MAD, EUR or USD.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
                 <tr className="text-white/55 uppercase text-xs tracking-wider border-b border-white/10">
                   <th className="py-3 pr-4 font-medium">Project</th>
-                  <th className="py-3 pr-4 font-medium">Price</th>
                   <th className="py-3 font-medium">Timeline</th>
                 </tr>
               </thead>
@@ -288,9 +283,6 @@ export default function WebDesignMoroccoPage() {
                   <tr key={row.type} className="border-b border-white/5">
                     <td className="py-4 pr-4">
                       <Link href={row.href} className="text-white hover:text-primary-soft transition-colors">{row.type}</Link>
-                    </td>
-                    <td className="py-4 pr-4 text-white/70">
-                      {row.price} <span className="text-white/55">({row.mad})</span>
                     </td>
                     <td className="py-4 text-white/70">{row.time}</td>
                   </tr>
@@ -305,7 +297,7 @@ export default function WebDesignMoroccoPage() {
             </Link>{" "}
             ·{" "}
             <Link href="/fr/prix-creation-site-web-maroc" hrefLang="fr" className="text-primary-soft hover:underline">
-              website price guide<LangBadge />
+              how website quotes work<LangBadge />
             </Link>
           </p>
         </section>
@@ -321,7 +313,7 @@ export default function WebDesignMoroccoPage() {
               { t: "Launch & handover", d: "Launch, sitemap submitted to Google, Google Business Profile guidance, and every login handed over to you." },
             ].map((step, i) => (
               <li key={step.t} className="glass rounded-xl p-6 border border-white/10 flex gap-4">
-                <span className="text-primary-soft font-extrabold text-xl">{String(i + 1).padStart(2, "0")}</span>
+                <span className="shrink-0 text-primary-soft font-extrabold text-xl">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-bold mb-1">{step.t}</h3>
                   <p className="text-white/55 text-sm leading-relaxed">{step.d}</p>
@@ -362,7 +354,7 @@ export default function WebDesignMoroccoPage() {
                 { label: "Delivery", value: `${TIMELINE.range}` },
                 { label: "Studio", value: "Marrakech, MA" },
                 { label: "Clients", value: "Morocco & worldwide" },
-                { label: "Starting from", value: `${usdOf("landing")} / ${madFrOf("landing")}` },
+                { label: "Price", value: "Fixed, in writing" },
                 { label: "Response", value: "Within 24h" },
               ].map(({ label, value }) => (
                 <div key={label} className="glass rounded-xl p-5 border border-white/10 text-center">

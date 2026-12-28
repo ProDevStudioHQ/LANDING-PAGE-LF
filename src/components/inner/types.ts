@@ -66,7 +66,7 @@ export type InnerPageData = {
   packages?: {
     heading: string;
     intro?: string;
-    items: { name: string; price: string; priceSub?: string; delay: string; items: string[]; featured?: boolean; cta: Cta }[];
+    items: { name: string; delay: string; items: string[]; featured?: boolean; cta: Cta }[];
   };
   servicesIncluded?: string[];
   technologies?: string[];

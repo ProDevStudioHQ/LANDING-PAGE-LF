@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ServiceCard from "@/components/ServiceCard";
 import { serviceGroups, categoryId } from "@/config/services";
-import { getServiceContent, priceLabel, getAccent } from "@/config/services-content";
+import { getServiceContent, getAccent } from "@/config/services-content";
 import { getServiceIcon } from "@/config/service-icons";
 
 // Short pill label + one-line gray description per category (presentation copy).
@@ -105,15 +105,12 @@ export default function ServicesBrowser() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                 {group.items.map((item, i) => {
                   const content = getServiceContent(item.href.split("/").pop() ?? "");
-                  const isEnterprise = group.title === "Enterprise" || content?.isContactOnly;
-                  const price = isEnterprise ? "Contact" : content ? priceLabel(content) : "Contact us";
                   return (
                     <ServiceCard
                       key={item.href}
                       href={item.href}
                       title={item.label}
                       description={content?.subheadline}
-                      price={price}
                       accent={accent}
                       icon={getServiceIcon(item.href, group.title)}
                       index={i}

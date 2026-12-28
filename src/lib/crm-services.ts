@@ -5,9 +5,9 @@ import {
 } from "lucide-react";
 
 /* The homepage "What we build" cards, managed in the CRM (Services & Prices →
- * Services on your website) and read from /api/public/services. Each card's
- * price is the live "from" price of a CRM plan, with any active promotion
- * (sale price + badge). Returns null when the CRM is unreachable or has no
+ * Services on your website) and read from /api/public/services. The CRM
+ * also sends a plan price; it is ignored on purpose (owner decision, 28 Dec
+ * 2026: no service price on the site). Returns null when the CRM is unreachable or has no
  * cards, so the homepage falls back to its built-in six (config/home.ts). */
 
 const CRM_BASE = "https://crm.digitalstudiolf.online";
@@ -18,14 +18,6 @@ export const CRM_SERVICE_ICONS: Record<string, LucideIcon> = {
   palette: Palette, mail: Mail, chart: BarChart3, rocket: Rocket, camera: Camera, pen: PenTool, shield: ShieldCheck,
 };
 
-export type CrmServicePrice = {
-  from_usd: number;
-  sale_usd: number | null;
-  on_sale: boolean;
-  badge_text: string;
-  badge_color: string;
-};
-
 export type CrmService = {
   key: string;
   title: string;
@@ -34,7 +26,6 @@ export type CrmService = {
   description_fr: string;
   icon: string;
   href: string;
-  price: CrmServicePrice | null;
 };
 
 const SAFE_HREF = /^(\/[\w\-./#?=&%]*|https:\/\/[^\s"'<>]+)$/;
@@ -46,19 +37,6 @@ function clean(raw: unknown): CrmService | null {
   const description = typeof r.description === "string" ? r.description.trim() : "";
   if (!title || !description) return null;
   const href = typeof r.href === "string" && SAFE_HREF.test(r.href) ? r.href : "/contact";
-  const p = r.price as Record<string, unknown> | null | undefined;
-  const from = Number(p?.from_usd);
-  const sale = p?.sale_usd == null ? null : Number(p.sale_usd);
-  const price: CrmServicePrice | null =
-    p && Number.isFinite(from) && from > 0
-      ? {
-          from_usd: from,
-          sale_usd: sale != null && Number.isFinite(sale) && sale > 0 && sale < from ? sale : null,
-          on_sale: Boolean(p.on_sale) && sale != null && sale < from,
-          badge_text: typeof p.badge_text === "string" ? p.badge_text.slice(0, 40) : "",
-          badge_color: typeof p.badge_color === "string" ? p.badge_color : "",
-        }
-      : null;
   return {
     key: String(r.key || title).slice(0, 60),
     title: title.slice(0, 80),
@@ -67,7 +45,6 @@ function clean(raw: unknown): CrmService | null {
     description_fr: typeof r.description_fr === "string" ? r.description_fr.slice(0, 300) : "",
     icon: typeof r.icon === "string" && r.icon in CRM_SERVICE_ICONS ? r.icon : "globe",
     href,
-    price,
   };
 }
 

@@ -12,7 +12,6 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import RelatedArticles from "@/components/RelatedArticles";
-import { usdOf } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Remote Web Developer for Startups",
@@ -102,7 +101,7 @@ const faqSchema = {
       name: "How much does startup web development cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `A landing page starts at ${usdOf("landing")} and a dashboard with user accounts at ${usdOf("dashboard")}. The final price depends on scope and is fixed in writing before we start, not billed by the hour.`,
+        text: "It depends on scope: a landing page is a small project, while a dashboard with user accounts needs more screens and logic. After a free call you receive a fixed price in writing before we start, not hourly billing.",
       },
     },
   ],
@@ -132,7 +131,7 @@ const faqs = [
   },
   {
     q: "How much does startup web development cost?",
-    a: `A landing page starts at ${usdOf("landing")} and a dashboard with user accounts at ${usdOf("dashboard")}. The final price depends on scope and is fixed in writing before we start, not billed by the hour.`,
+    a: "It depends on scope: a landing page is a small project, while a dashboard with user accounts needs more screens and logic. After a free call you receive a fixed price in writing before we start, not hourly billing.",
   },
 ];
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { m, AnimatePresence } from "motion/react";
 import { FaCheck } from "react-icons/fa6";
 import { getKnownEmail, submitLead } from "@/lib/crm";
-import { PLANS, MAD_PER_USD, formatUsd, usdToMad, contactHref, type PlanKey } from "@/config/pricing";
+import { PLANS, contactHref, type PlanKey } from "@/config/pricing";
 import { BOOKING_URL } from "@/config/site";
 
 // Must match ContactForm's PROJECT_TYPES. "E-commerce" is checked before
@@ -33,18 +33,12 @@ import { scrollBehavior } from "@/lib/motion";
 
 type Category = "all" | "starter" | "growth" | "enterprise";
 
-/* Live pricing/badge from the CRM Promotions module (public, whitelisted). */
+/* A package from the CRM "Services & Prices" page: card copy for services added
+ * there, and the visibility switch (null = default: built-in packages show,
+ * others don't). Prices and promotions are not read (src/lib/pricing-tiers.ts). */
 export type TierOverride = {
   tier_key: string;
   is_contact_only: boolean;
-  original_price: number | null;
-  sale_price: number | null;
-  currency_label: string;
-  on_sale: boolean;
-  badge_text: string;
-  badge_color: string;
-  // CRM "Services & Prices": card copy for services added there, and the
-  // visibility switch (null = default: built-in plans show, others don't).
   label?: string;
   description?: string;
   features?: string[];
@@ -65,31 +59,8 @@ const PLAN_TIER_KEY: Record<string, string> = {
 
 const BUILT_IN_TIER_KEYS = new Set(Object.values(PLAN_TIER_KEY));
 
-const BADGE_COLOR: Record<string, string> = {
-  red: "bg-red-500/15 text-red-300 border-red-500/30",
-  green: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  gold: "bg-amber-400/15 text-amber-200 border-amber-400/30",
-  blue: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-};
-
-function fmtMoney(label: string, n: number): string {
-  const whole = Number.isInteger(n);
-  return `${label}${n.toLocaleString("en-US", {
-    minimumFractionDigits: whole ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
 type Plan = {
   name: string;
-  oldPrice: string;
-  price: string;
-  priceValue: number;
-  // Headline "starting from" price in MAD. Same figures as the FR price guide
-  // (/fr/prix-creation-site-web-maroc), the service pages and the meta
-  // descriptions ("from $250"), so every page tells the same pricing story.
-  priceMad: number | null;
-  description: string;
   icon: IconType;
   category: "starter" | "growth" | "enterprise";
   features: string[];
@@ -107,15 +78,9 @@ type Plan = {
 
 /* A card for a service added in the CRM "Services & Prices" page. */
 function planFromTier(t: TierOverride): Plan {
-  const contact = t.is_contact_only || t.original_price == null;
-  const usd = t.original_price ?? 0;
+  const contact = t.is_contact_only;
   return {
     name: t.label || t.tier_key,
-    oldPrice: "",
-    price: contact ? "Custom Quote" : fmtMoney(t.currency_label || "$", usd),
-    priceValue: usd,
-    priceMad: contact ? null : Math.round(usd * MAD_PER_USD),
-    description: contact ? "Custom Quote" : "Starting from",
     icon: contact ? HiOutlineBuildingOffice2 : HiOutlineSparkles,
     category: contact ? "enterprise" : "growth",
     features: t.features ?? [],
@@ -127,23 +92,14 @@ function planFromTier(t: TierOverride): Plan {
   };
 }
 
-/* Name + price fields of a built-in plan, read from the one pricing config. */
-function fromConfig(key: PlanKey): Pick<Plan, "name" | "oldPrice" | "price" | "priceValue" | "priceMad"> & { planKey: PlanKey } {
-  const p = PLANS[key];
-  return {
-    planKey: key,
-    name: p.name,
-    oldPrice: "",
-    price: p.fromUsd == null ? "Custom Quote" : formatUsd(p.fromUsd),
-    priceValue: p.fromUsd ?? 0,
-    priceMad: p.fromUsd == null ? null : usdToMad(p.fromUsd),
-  };
+/* Name of a built-in package, read from src/config/pricing.ts. */
+function fromConfig(key: PlanKey): { name: string; planKey: PlanKey } {
+  return { planKey: key, name: PLANS[key].name };
 }
 
 const pricingPlans: Plan[] = [
   {
     ...fromConfig("landing"),
-    description: "Starting from",
     icon: HiOutlineBolt,
     category: "starter",
     features: [
@@ -161,7 +117,6 @@ const pricingPlans: Plan[] = [
   },
   {
     ...fromConfig("website"),
-    description: "Starting from",
     icon: HiOutlineGlobeAlt,
     category: "growth",
     features: [
@@ -184,7 +139,6 @@ const pricingPlans: Plan[] = [
     // but the pricing table had no e-commerce tier, so a visitor arriving from
     // any of those found no matching plan. Price comes from the CRM like every tier.
     ...fromConfig("ecommerce"),
-    description: "Starting from",
     icon: HiOutlineShoppingCart,
     category: "growth",
     features: [
@@ -202,7 +156,6 @@ const pricingPlans: Plan[] = [
   },
   {
     ...fromConfig("dashboard"),
-    description: "Starting from",
     icon: HiOutlineChartBarSquare,
     category: "growth",
     features: [
@@ -221,7 +174,6 @@ const pricingPlans: Plan[] = [
   },
   {
     ...fromConfig("crm"),
-    description: "Starting from",
     icon: HiOutlineUserGroup,
     category: "growth",
     features: [
@@ -240,7 +192,6 @@ const pricingPlans: Plan[] = [
   },
   {
     ...fromConfig("enterprise"),
-    description: "Custom Quote",
     icon: HiOutlineBuildingOffice2,
     category: "enterprise",
     features: [
@@ -286,8 +237,6 @@ const categories: { id: Category; label: string; icon: IconType }[] = [
   },
 ];
 
-type DisplayPlan = Plan & { saleBadge?: { text: string; color: string }; onSale?: boolean };
-
 export default function PricingPlansSection({
   overrides = {},
 }: {
@@ -296,63 +245,12 @@ export default function PricingPlansSection({
   const [activeCategory, setActiveCategory] = useState<Category>("all");
 
   // Built-in plans (minus any switched off in the CRM) + services added in the CRM.
-  const basePlans: Plan[] = [
+  const effectivePlans: Plan[] = [
     ...pricingPlans.filter((p) => overrides[PLAN_TIER_KEY[p.name]]?.show_on_landing !== false),
     ...Object.values(overrides)
       .filter((t) => !BUILT_IN_TIER_KEYS.has(t.tier_key) && t.show_on_landing === true)
       .map(planFromTier),
   ];
-
-  // Prices are controlled in the CRM (owner decision, 3 Dec 2026). Built-in
-  // plans take the live CRM `original_price` (the build-time synced price in
-  // src/config/pricing.ts is the fallback); CRM sale prices and "LIMITED TIME"
-  // badges stay ignored for them (owner decision, 28 Nov 2026).
-  const effectivePlans: DisplayPlan[] = basePlans.map((plan) => {
-    if (plan.planKey) {
-      const live = overrides[PLANS[plan.planKey].tierKey]?.original_price;
-      if (live == null || !Number.isFinite(live) || live <= 0 || live === plan.priceValue) return plan;
-      return { ...plan, price: formatUsd(live), priceValue: live, priceMad: usdToMad(live) };
-    }
-    const ov = overrides[plan.tierKey ?? PLAN_TIER_KEY[plan.name]];
-    if (!ov) return plan;
-    // Enterprise stays contact-only: never change its number, badge only.
-    if (plan.category === "enterprise" || ov.is_contact_only) {
-      return ov.badge_text
-        ? { ...plan, saleBadge: { text: ov.badge_text, color: ov.badge_color } }
-        : plan;
-    }
-    const cl = ov.currency_label || "$";
-    if (ov.on_sale && ov.sale_price != null) {
-      return {
-        ...plan,
-        price: fmtMoney(cl, ov.sale_price),
-        oldPrice:
-          ov.original_price != null ? fmtMoney(cl, ov.original_price) : plan.oldPrice,
-        priceValue: ov.sale_price,
-        onSale: true,
-        saleBadge: { text: ov.badge_text || "ON SALE", color: ov.badge_color },
-      };
-    }
-    // Not on sale: the CRM price still wins (base price edits, or a custom
-    // price set at/above base). MAD headline keeps this plan's own USD→MAD ratio.
-    let priced: DisplayPlan = plan;
-    const usd = ov.original_price;
-    if (usd != null && usd !== plan.priceValue) {
-      priced = {
-        ...plan,
-        price: fmtMoney(cl, usd),
-        priceValue: usd,
-        priceMad:
-          plan.priceMad != null && plan.priceValue
-            ? Math.round((usd * plan.priceMad) / plan.priceValue)
-            : plan.priceMad,
-      };
-    }
-    // badge-only promotion: keep price, show the badge.
-    return ov.badge_text
-      ? { ...priced, saleBadge: { text: ov.badge_text, color: ov.badge_color } }
-      : priced;
-  });
 
   const handleChoosePlan = (plan: Plan) => {
     const planLabel = plan.name;
@@ -412,29 +310,28 @@ export default function PricingPlansSection({
           className="text-center mb-8"
         >
           <h2 className="section-title mx-auto max-w-3xl mb-6">
-            Clear starting prices for every{" "}
-            digital project
+            What each package includes
           </h2>
           <p className="text-white/50 max-w-3xl mx-auto text-base sm:text-lg md:text-xl leading-relaxed">
-            Every plan shows where it starts. Your final price depends on scope and is
-            fixed in writing before we begin.
+            Pick the closest one. We adapt it to your project on a free call, then send
+            you a fixed price in writing.
           </p>
           {/* Contextual links from the homepage to the local money pages
               (seo-fixes-2026-10). */}
           <p className="text-white/50 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed mt-3">
             See every option on{" "}
             <Link href="/web-design-morocco" className="text-primary-soft hover:underline">web design in Morocco</Link>
-            , small-business packages for{" "}
+            , small-business sites for{" "}
             <Link href="/web-design-marrakech" className="text-primary-soft hover:underline">web design in Marrakech</Link>
             , or the full{" "}
-            <Link href="/blog/website-cost-morocco" className="text-primary-soft hover:underline">website price guide for Morocco</Link>
+            <Link href="/blog/website-cost-morocco" className="text-primary-soft hover:underline">guide to website costs in Morocco</Link>
             .
           </p>
 
           {/* Fixed-scope, no-surprise trust signals */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             {[
-              "Fixed-scope pricing",
+              "Free 30-minute call",
               "Agreed in writing before we start",
               "No surprise invoices",
             ].map((label) => (
@@ -529,16 +426,6 @@ export default function PricingPlansSection({
                     }`}
                   >
 
-                    {/* Active-promotion badge (from CRM) */}
-                    {plan.saleBadge && (
-                      <span
-                        className={`absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border ${
-                          BADGE_COLOR[plan.saleBadge.color] || BADGE_COLOR.red
-                        }`}
-                      >
-                        {plan.saleBadge.text}
-                      </span>
-                    )}
 
                     {/* Card body */}
                     <div className="p-6 sm:p-7 lg:p-7 xl:p-6 2xl:p-7 flex flex-col flex-1">
@@ -556,26 +443,9 @@ export default function PricingPlansSection({
                         {plan.name}
                       </p>
 
-                      {/* Starting price. Enterprise stays quote-only. An active
-                          CRM promotion replaces the figure with the sale price. */}
-                      <div className="mb-6">
-                        {plan.priceMad != null && (
-                          <p className="text-sm text-white/65 mb-1">Starting from</p>
-                        )}
-                        <p
-                          className={`font-display text-4xl font-semibold leading-tight text-white`}
-                        >
-                          {plan.priceMad == null ? "Custom Quote" : plan.price}
-                        </p>
-                        {plan.priceMad != null && (
-                          <p className="text-sm text-white/65 mt-1.5">
-                            {plan.onSale && plan.oldPrice && (
-                              <span className="line-through mr-2">{plan.oldPrice}</span>
-                            )}
-                            ≈ {plan.priceMad.toLocaleString("en-US")} MAD · fixed in writing
-                          </p>
-                        )}
-                      </div>
+                      <p className="text-sm text-white/65 mb-6">
+                        {plan.planKey && plan.planKey !== "enterprise" ? `Delivered in ${PLANS[plan.planKey].delivery}` : "Timeline agreed with you"}
+                      </p>
 
                       {/* Divider */}
                       <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-6" />
@@ -684,7 +554,7 @@ export default function PricingPlansSection({
             Flexible &amp; Tailored
           </h3>
           <p className="text-white/60 max-w-3xl mx-auto mb-10 leading-relaxed text-base sm:text-base md:text-lg lg:text-lg">
-            The prices above are where each plan starts. Your final price depends on
+            Every project is different. Your price depends on
             scope, integrations, number of pages or modules, and design complexity — then
             it is fixed in writing before we start,
             so there are no surprise invoices later. Get a custom quote with a free

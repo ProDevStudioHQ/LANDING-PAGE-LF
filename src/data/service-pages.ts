@@ -4,14 +4,7 @@
 // page files, then edited: every price and delivery time now comes from
 // src/config/pricing.ts, and unverifiable claims were removed.
 // ─────────────────────────────────────────────────────────────────────────
-import { PLANS, formatUsd, type PlanKey } from "@/config/pricing";
-
-const P = {
-  landing: formatUsd(PLANS.landing.fromUsd!),
-  website: formatUsd(PLANS.website.fromUsd!),
-  dashboard: formatUsd(PLANS.dashboard.fromUsd!),
-  crm: formatUsd(PLANS.crm.fromUsd!),
-};
+import { PLANS, type PlanKey } from "@/config/pricing";
 
 export type ServicePageData = {
   slug: string;
@@ -34,7 +27,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     plan: "landing",
     category: "Websites",
     seoTitle: `Landing Page Design Service in Morocco`,
-    seoDescription: `Professional landing page design service in Morocco. SEO-ready pages delivered in ${PLANS.landing.delivery} from ${P.landing}. Based in Marrakech.`,
+    seoDescription: `Professional landing page design service in Morocco. SEO-ready pages delivered in ${PLANS.landing.delivery}. Based in Marrakech, free quote in 24h.`,
     eyebrow: `Landing Page Design Service`,
     h1: `Landing Page Design Service That Converts Visitors`,
     intro: [`High-converting, SEO-ready landing pages built from scratch in ${PLANS.landing.delivery}. Based in Marrakech — serving product launches, lead generation campaigns, and marketing funnels worldwide. Launching a new product? See how we work as a remote web developer for startups .`],
@@ -62,7 +55,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { title: `Launch`, text: `We deploy to your domain, configure analytics, and hand over the code — ready to drive conversions.` },
     ],
     faq: [
-      { question: `How much does a landing page cost in Morocco?`, answer: `Our landing page packages start at ${P.landing} — a fully custom, high-converting design delivered in ${PLANS.landing.delivery}. The price includes responsive design, SEO basics, lead capture form, and 30 days of post-launch support. No hidden fees.` },
+      { question: `How much does a landing page cost in Morocco?`, answer: `It depends on the content, the languages and what the form has to do. After a free call you receive a fixed price in writing. Every landing page is a custom design delivered in ${PLANS.landing.delivery} and includes responsive design, SEO basics, lead capture form, and 30 days of post-launch support. No hidden fees.` },
       { question: `How long does it take to build a landing page?`, answer: `Standard landing pages are delivered in ${PLANS.landing.delivery} from the moment we receive your brief and deposit. Rush delivery (3–5 days) is available for an additional fee.` },
       { question: `Do you build landing pages in French for Moroccan clients?`, answer: `Yes. We build landing pages in English, French, and Arabic — or multilingual versions that target multiple audiences with proper hreflang tags.` },
       { question: `Can I request changes after the landing page is delivered?`, answer: `Yes. The package includes 2–3 revision rounds during the build and 30 days of free adjustments post-launch. Larger scope changes are billed hourly.` },
@@ -74,10 +67,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     plan: "website",
     category: "Websites",
     seoTitle: `Business Website Development in Morocco`,
-    seoDescription: `Business website development in Morocco: custom 5–7 page sites, mobile-first and SEO-ready. From ${P.website}, delivered in ${PLANS.website.delivery}. Free quote.`,
+    seoDescription: `Business website development in Morocco: custom 5–7 page sites, mobile-first and SEO-ready, delivered in ${PLANS.website.delivery}. Free quote.`,
     eyebrow: `Business Website Development`,
     h1: `Business Website Development for Growing Businesses`,
-    intro: [`Professional 5–7 page websites that represent your brand, establish authority, and convert visitors into clients. Built in Marrakech, deployed worldwide — in ${PLANS.website.delivery} from ${P.website}.`, `This is our fixed-price 5–7 page package. For every type of project we build, see web design in Morocco .`],
+    intro: [`Professional 5–7 page websites that represent your brand, establish authority, and convert visitors into clients. Built in Marrakech, deployed worldwide — in ${PLANS.website.delivery}.`, `This is our fixed-price 5–7 page package. For every type of project we build, see web design in Morocco .`],
     blocks: [
       {
         heading: `What's Included`,
@@ -102,7 +95,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { title: `Launch`, text: `We deploy to your domain, set up analytics and Search Console, submit the sitemap, and hand over everything.` },
     ],
     faq: [
-      { question: `How much does a business website cost in Morocco?`, answer: `Our business website packages start at ${P.website} for a fully custom 5–7 page site delivered in ${PLANS.website.delivery}. This includes responsive design, SEO optimization, contact form, and 30 days of post-launch support. No hidden fees.` },
+      { question: `How much does a business website cost in Morocco?`, answer: `It depends on the number of pages, the languages and the features you need. After a free call you receive a fixed price in writing. A custom 5–7 page site is delivered in ${PLANS.website.delivery} and includes responsive design, SEO optimization, contact form, and 30 days of post-launch support. No hidden fees.` },
       { question: `How long does it take to build a business website?`, answer: `Standard business websites are delivered in ${PLANS.website.delivery}. The timeline begins after we receive your brief, content assets, and deposit payment.` },
       { question: `Do you build multilingual websites for Moroccan businesses?`, answer: `Yes. We build websites in English, French, and Arabic — and multilingual sites that serve multiple markets simultaneously with proper hreflang tags and language switching.` },
       { question: `Do you build websites for riads, hotels, and restaurants in Marrakech?`, answer: `Absolutely. We specialize in business websites for the Moroccan hospitality sector — riads, hotels, restaurants, tour operators — with multilingual content, booking request forms, and local SEO to help you rank in Marrakech search results.` },
@@ -114,10 +107,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     plan: "dashboard",
     category: "Dashboards & Portals",
     seoTitle: `Admin Dashboard Development Service`,
-    seoDescription: `Custom admin dashboard development: real-time analytics, role-based access, charts, KPIs & clean data views. From ${P.dashboard}, delivered in ${PLANS.dashboard.delivery}.`,
+    seoDescription: `Custom admin dashboard development: real-time analytics, role-based access, charts, KPIs & clean data views. Delivered in ${PLANS.dashboard.delivery}.`,
     eyebrow: `Admin Dashboard Development`,
     h1: `Custom Admin Dashboard Development for Any Business`,
-    intro: [`Real-time analytics, KPI cards, interactive charts, role-based access control, and clean data views — built to your exact specifications in ${PLANS.dashboard.delivery} from ${P.dashboard}. Every dashboard ships with secure authentication and role-based access for your team.`],
+    intro: [`Real-time analytics, KPI cards, interactive charts, role-based access control, and clean data views — built to your exact specifications in ${PLANS.dashboard.delivery}. Every dashboard ships with secure authentication and role-based access for your team.`],
     blocks: [
       {
         heading: `What's Included`,
@@ -142,7 +135,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { title: `Launch`, text: `We deploy to your infrastructure or cloud provider, configure authentication, and hand over all source code.` },
     ],
     faq: [
-      { question: `How much does a custom admin dashboard cost?`, answer: `Our admin dashboard packages start at ${P.dashboard} and are delivered in ${PLANS.dashboard.delivery}. The price includes custom UI, interactive charts, role-based access, data tables, export functionality, and 30 days of free support.` },
+      { question: `How much does a custom admin dashboard cost?`, answer: `It depends on your data sources, the number of screens and the user roles. After a free call you receive a fixed price in writing. Dashboards are delivered in ${PLANS.dashboard.delivery} and include custom UI, interactive charts, role-based access, data tables, export functionality, and 30 days of free support.` },
       { question: `What data sources can the dashboard connect to?`, answer: `We connect dashboards to PostgreSQL, MySQL, MongoDB, REST APIs, Google Sheets, Airtable, and most third-party services via API. We discuss your specific data sources during the discovery phase.` },
       { question: `Can the dashboard have different access levels for different users?`, answer: `Yes. Role-based access control (RBAC) is a standard feature — you define who sees what. Common roles include admin, manager, editor, and viewer, each with customizable permissions.` },
       { question: `Can I add more sections or features after launch?`, answer: `Yes. We build dashboards in a modular way so adding new sections, charts, or pages after launch is clean and cost-effective. Post-launch work is billed at our hourly rate.` },
@@ -154,10 +147,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     plan: "crm",
     category: "CRM & Business Systems",
     seoTitle: `Custom CRM Development for Business`,
-    seoDescription: `Custom CRM development tailored to your workflow: lead management, pipelines, automated follow-ups & reporting. From ${P.crm}, delivered in ${PLANS.crm.delivery}.`,
+    seoDescription: `Custom CRM development tailored to your workflow: lead management, pipelines, automated follow-ups & reporting, delivered in ${PLANS.crm.delivery}.`,
     eyebrow: `Custom CRM Development`,
     h1: `Custom CRM Development for Growing Businesses`,
-    intro: [`Generic CRMs force you to adapt your workflow to their system. We build the other way around — a CRM that fits exactly how your business operates, delivered in ${PLANS.crm.delivery} from ${P.crm}.`],
+    intro: [`Generic CRMs force you to adapt your workflow to their system. We build the other way around — a CRM that fits exactly how your business operates, delivered in ${PLANS.crm.delivery}.`],
     blocks: [
       {
         heading: `What's Included`,
@@ -182,7 +175,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { title: `Launch & Train`, text: `We deploy, migrate any existing data, and run a team training session so everyone is productive from day one.` },
     ],
     faq: [
-      { question: `How much does a custom CRM cost?`, answer: `Custom CRM development starts at ${P.crm} for a Growth CRM delivered in ${PLANS.crm.delivery}. This includes lead management, pipeline, client profiles, dashboard, notes & tracking, team access, and 30 days of support.` },
+      { question: `How much does a custom CRM cost?`, answer: `It depends on your sales steps, the number of users and the tools to connect. After a free call you receive a fixed price in writing. A Growth CRM is delivered in ${PLANS.crm.delivery} and includes lead management, pipeline, client profiles, dashboard, notes & tracking, team access, and 30 days of support.` },
       { question: `Can you build a CRM for travel agencies?`, answer: `Yes — and it's one of our specialities. We build CRM systems tailored for travel agencies and tour operators: booking tracking, client follow-up sequences, lead pipelines, itinerary management, and revenue reporting. See our CRM for travel agencies page for details.` },
       { question: `What integrations can the CRM connect to?`, answer: `We integrate CRMs with Gmail, Outlook, Stripe, PayPal, Mailchimp, WhatsApp, Zapier, Slack, Google Calendar, Calendly, and many other tools via API. Custom integrations are available for any service with an API.` },
       { question: `Can I replace my current CRM with your custom one?`, answer: `Yes. We can migrate your existing contacts, deals, and history from HubSpot, Salesforce, Pipedrive, Notion, or spreadsheets into your new system so you lose nothing.` },
