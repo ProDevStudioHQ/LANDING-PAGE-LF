@@ -506,6 +506,7 @@ img, video {
 
 /* Images in body — full reading width, rounded, tasteful. */
 .article-prose > img,
+.article-prose > p > img,
 .article-prose > figure > img {
   border-radius: 0.75rem;
   margin-block: 2em;

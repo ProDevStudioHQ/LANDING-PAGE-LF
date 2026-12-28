@@ -4,7 +4,7 @@
   "description": "Web design and development studio based in Marrakech, Morocco. Builds custom websites, landing pages, admin dashboards, and CRM systems for businesses worldwide. Delivery in 7–21 days.",
   "url": "https://digitalstudiolf.online",
   "contact": {
-    "url": "https://digitalstudiolf.online/#contact"
+    "url": "https://digitalstudiolf.online/contact"
   },
   "tools": [
     {
@@ -29,8 +29,8 @@
           },
           "budget": {
             "type": "string",
-            "enum": ["Under $500", "$500–$1500", "$1500–$5000", "$5000+"],
-            "description": "Approximate budget range for the project."
+            "maxLength": 60,
+            "description": "Optional. The visitor's own budget, any amount in any currency."
           },
           "message": {
             "type": "string",
@@ -64,22 +64,22 @@
     {
       "name": "services",
       "description": "Full list of web design and development services offered.",
-      "url": "https://digitalstudiolf.online/#services"
+      "url": "https://digitalstudiolf.online/services"
     },
     {
       "name": "pricing",
-      "description": "Fixed-price packages: Starter, Professional, and Enterprise.",
-      "url": "https://digitalstudiolf.online/#pricing"
+      "description": "What each package includes. Every project gets a custom quote after a conversation.",
+      "url": "https://digitalstudiolf.online/pricing"
     },
     {
       "name": "portfolio",
-      "description": "Examples of websites, dashboards, and CRM systems delivered to clients.",
+      "description": "Concept projects showing the websites, dashboards and booking systems the studio builds.",
       "url": "https://digitalstudiolf.online/portfolio"
     },
     {
       "name": "news",
       "description": "Blog articles on web design, CRM development, and digital business.",
-      "url": "https://digitalstudiolf.online/news"
+      "url": "https://digitalstudiolf.online/blog"
     },
     {
       "name": "llms_txt",

@@ -17,6 +17,7 @@ import ArticleExtra from "@/components/ArticleExtra";
 import { BLOG_EXTRAS, BLOG_RELATED, blogUpdatedAt } from "@/config/blog-extras";
 import { articleAuthor, articleByline, pageGraphJson } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
+import { repairArticleImages } from "@/lib/article-images";
 
 // ISR rather than force-dynamic. The old setting made every article render
 // per-request and ship `Cache-Control: private, no-cache, no-store` — public
@@ -308,7 +309,7 @@ export default async function BlogPostPage({
           )}
           {extra && <ArticleExtra sections={extra.sections} />}
 
-          <div className="article-prose" dangerouslySetInnerHTML={{ __html: modernizeLegacyLinks(post.content_html) }} />
+          <div className="article-prose" dangerouslySetInnerHTML={{ __html: repairArticleImages(modernizeLegacyLinks(post.content_html)) }} />
 
           {post.tags?.length > 0 && (
             <div className="mt-10 flex flex-wrap gap-2">

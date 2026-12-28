@@ -10,7 +10,7 @@ export const CONTACT_EMAIL = "hello@digitalstudiolf.online";
 export const RESPONSE_TIME = {
   working: "Replies within 2 hours during working hours",
   ceiling: "always within 24 hours",
-  hours: "Monday – Friday · 09:00 – 18:00 (GMT+1)",
+  hours: "Monday – Friday · 09:00 – 18:00 (GMT)",
 } as const;
 
 // TODO(owner): replace with your real Calendly (or Cal.com) booking link.

@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/schema";
 //
 // A route handler rather than app/robots.ts: the MetadataRoute.Robots format
 // cannot express the Cloudflare "Content-Signal" line, which is this site's
-// only "index me, do not train on me" signal. Rules are unchanged.
+// only "index me, do not train on me" signal.
 export const dynamic = "force-static";
 
 const ROBOTS = `# Content-Signal below is Cloudflare's Content Signals Policy, not a typo.
@@ -22,17 +22,18 @@ Disallow: /api/
 Disallow: /admin/
 
 # AI SEARCH / RETRIEVAL — allowed (citations in ChatGPT, Claude, Perplexity,
-# Google AI Overviews). Training still refused via Content-Signal above.
+# Google AI Overviews). A crawler that finds a group with its own name ignores
+# the * group, so the site rules and the Content-Signal are repeated here.
 User-agent: GPTBot
-Allow: /
 User-agent: OAI-SearchBot
-Allow: /
 User-agent: ClaudeBot
-Allow: /
 User-agent: PerplexityBot
-Allow: /
 User-agent: Google-Extended
+Content-Signal: search=yes,ai-train=no
 Allow: /
+Allow: /api/public/
+Disallow: /api/
+Disallow: /admin/
 
 # TRAINING-ONLY / SCRAPER BOTS — keep blocked
 User-agent: CCBot
@@ -46,8 +47,8 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
-# Site rules (path allow/disallow live in the single User-agent: * group above —
-# a second * group would be ignored by crawlers that honor only the first match).
+# Site rules: keep one User-agent: * group. A path rule changed there must be
+# changed in the AI search group too.
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;

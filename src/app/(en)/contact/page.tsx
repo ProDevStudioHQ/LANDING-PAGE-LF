@@ -264,7 +264,7 @@ export default async function ContactPage() {
                     // future GBP listing byte-for-byte — it read "Marrakech, Marrakech-Safi",
                     // mixing both spellings of one city in a single address line.
                     { label: "Office", value: "Marrakech, Marrakech-Safi, Morocco" },
-                    { label: "Hours", value: "Monday – Friday · 09:00 – 18:00 (GMT+1)" },
+                    { label: "Hours", value: "Monday – Friday · 09:00 – 18:00 (GMT)" },
                     { label: "Languages", value: "English · Français · العربية" },
                     // href makes the number tappable — the only place the phone
                     // appears, and it was plain text, so mobile visitors had to
@@ -337,7 +337,7 @@ export default async function ContactPage() {
               {
                 step: "01",
                 title: "We reply fast",
-                desc: "During working hours (Mo–Fr, 9:00–18:00 GMT+1) we reply within 2 hours. Messages sent outside those hours are answered the next working day — always within 24 hours.",
+                desc: "During working hours (Mo–Fr, 9:00–18:00 GMT) we reply within 2 hours. Messages sent outside those hours are answered the next working day — always within 24 hours.",
               },
               {
                 step: "02",
