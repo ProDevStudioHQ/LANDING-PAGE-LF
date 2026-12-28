@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeader from "@/components/home/SectionHeader";
 import { HOME_INDUSTRIES } from "@/config/home";
+import { iconTone } from "@/config/tones";
 
 // Section 5 — "Industries we know": one icon card per existing industry page.
 // Pages that exist only in French carry a visible "FR" badge and hrefLang.
@@ -15,10 +16,10 @@ export default function Industries() {
           intro="A riad and a dentist need different websites. These are the businesses we know best."
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-          {HOME_INDUSTRIES.map(({ icon: Icon, ...ind }) => (
+          {HOME_INDUSTRIES.map(({ icon: Icon, ...ind }, i) => (
             <li key={ind.href} className="flex">
-              <Link href={ind.href} hrefLang={ind.lang} className="industry-card group">
-                <span aria-hidden="true" className="tone-icon h-14 w-14 shrink-0 rounded-[18px]">
+              <Link href={ind.href} hrefLang={ind.lang} className="industry-card group" style={iconTone(i)}>
+                <span aria-hidden="true" className="icon-tile h-14 w-14 rounded-[18px]">
                   <Icon className="h-6 w-6" strokeWidth={1.75} />
                 </span>
                 <span className="flex-1">
@@ -32,7 +33,7 @@ export default function Industries() {
                   </span>
                   <span className="mt-1 block leading-snug text-white/70">{ind.text}</span>
                 </span>
-                <ArrowUpRight className="h-5 w-5 shrink-0 self-start text-white/60 transition-colors group-hover:text-primary-soft" aria-hidden="true" />
+                <ArrowUpRight className="h-5 w-5 shrink-0 self-start text-white/60 transition-colors group-hover:text-[var(--tone)]" aria-hidden="true" />
               </Link>
             </li>
           ))}

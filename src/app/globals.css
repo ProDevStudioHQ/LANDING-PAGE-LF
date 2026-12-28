@@ -18,7 +18,7 @@
 
 :root, .on-dark {
   --fg: #FFFFFF;
-  --bg: #0C0C0C;          /* = background of the hero render */
+  --bg: #0C0C0C;          /* page background */
   --surface: #151517;      /* cards */
   --surface-2: #202023;    /* card hover, card on card, icon wells */
   --deep: #101012;
@@ -824,7 +824,7 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   .tone-card { position: relative; border-radius: var(--radius-card); background: var(--surface); transition: background-color 250ms ease; }
   .tone-hover:hover, .tone-hover:focus-within { background: var(--surface-2); }
   .tone-featured { box-shadow: inset 0 0 0 2px #FF6A1F; }
-  .tone-icon { display: inline-flex; align-items: center; justify-content: center; color: #FF8A4C; background: rgba(255, 106, 31, 0.13); }
+  .tone-icon { display: inline-flex; align-items: center; justify-content: center; color: var(--cl, #FF8A4C); background: color-mix(in srgb, var(--c1, #FF6A1F) 22%, transparent); }
   .tone-label { color: var(--soft); }
   .tone-num { color: color-mix(in srgb, var(--fg) 14%, transparent); }
   .tone-bar { display: none; }
@@ -833,7 +833,7 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   .tone-dot { display: inline-block; width: 0.375rem; height: 0.375rem; border-radius: 999px; background: var(--soft); }
   .mega-item { transition: background-color 200ms ease; }
   .mega-item:hover, .mega-item:focus-visible { background: var(--surface-2); }
-  .mega-item:hover .tone-icon, .mega-item:focus-visible .tone-icon { color: #0A0A0B; background: #FF6A1F; }
+  .mega-item:hover .tone-icon, .mega-item:focus-visible .tone-icon { color: #0A0A0B; background: var(--cl, #FF6A1F); }
 }
 /* Blurred glows from the previous theme. */
 :is(.blur-3xl, .blur-2xl, [class*=" blur-["]) { display: none; }
@@ -905,17 +905,16 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   }
   .service-card:hover, .service-card:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 70%, transparent); }
   .service-card:hover::before, .service-card:focus-within::before { opacity: 1; }
-  .service-icon {
+  /* Icon tile: lit from the top left, dark glyph, coloured by --tone. */
+  .icon-tile {
     display: inline-flex;
-    height: 4rem;
-    width: 4rem;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
     color: #0A0A0B;
-    background: var(--tone);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--tone, #FF8A4C) 72%, #fff), var(--tone, #FF8A4C) 55%, color-mix(in srgb, var(--tone, #FF8A4C) 82%, #000));
+    box-shadow: 0 10px 28px -12px var(--tone, #FF8A4C);
   }
-  .service-icon svg { width: 1.875rem; height: 1.875rem; }
   .service-go { color: var(--fg); transition: color 200ms ease, transform 300ms var(--ease-out); }
   .service-card:hover .service-go { color: var(--tone); transform: translateX(4px); }
 
@@ -931,11 +930,9 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
     box-shadow: inset 0 0 0 1px var(--line);
     transition: background-color 250ms ease, box-shadow 250ms ease;
   }
-  .industry-card .tone-icon { transition: color 250ms ease, background-color 250ms ease; }
-  .industry-card:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgba(255, 106, 31, 0.6); }
-  .industry-card:hover .tone-icon { color: #0A0A0B; background: #FF6A1F; }
+  .industry-card:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent); }
   .step-card { display: flex; width: 100%; min-height: 17rem; flex-direction: column; padding: 1.75rem; border-radius: 28px; }
-  .step-card .is-solid { color: #FF8A4C; background: #0A0A0B; }
+  .step-card .is-solid { color: #FF8A4C; background: #0A0A0B; box-shadow: none; }
   .step-num {
     font-family: var(--font-display);
     font-size: 5.5rem;
@@ -947,7 +944,7 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   .why-card {
     padding: 1.75rem;
     border-radius: 28px;
-    background: linear-gradient(165deg, rgba(255, 106, 31, 0.16), transparent 48%), var(--surface);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tone, #FF6A1F) 15%, transparent), transparent 48%), var(--surface);
     box-shadow: inset 0 0 0 1px var(--line);
   }
 
@@ -965,16 +962,53 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   }
   .card-interactive:hover .card-arrow { color: #0A0A0B; background: #FF6A1F; }
 
-  .work-media {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 2.1;
-    border-radius: 24px;
-    background: var(--surface);
-  }
+  /* Selected work: the service card with the project's screenshot on top. */
+  .work-card { padding: 0; }
+  .work-media { position: relative; display: block; overflow: hidden; margin: 0.625rem 0.625rem 0; aspect-ratio: 16 / 10; border-radius: 20px; background: var(--surface-2); }
   .work-media img { transition: transform 700ms var(--ease-out); }
-  .work-media:hover img { transform: scale(1.02); }
+  .work-card:hover .work-media img { transform: scale(1.03); }
+
+  /* Hero background: brand-coloured light over a fine grid, with a glowing
+     horizon at the bottom. Everything derives from --color-primary. */
+  .hero-bg {
+    --glow: var(--color-primary);
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background:
+      radial-gradient(48rem 30rem at 82% 8%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 72%),
+      radial-gradient(38rem 26rem at 4% 0%, color-mix(in srgb, var(--glow) 13%, transparent), transparent 72%),
+      var(--bg);
+    mask-image: linear-gradient(#000 86%, transparent);
+  }
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px) 0 0 / 72px 72px,
+      linear-gradient(90deg, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px) 0 0 / 72px 72px;
+    mask-image: radial-gradient(70% 70% at 70% 20%, #000, transparent);
+  }
+  .hero-horizon {
+    position: absolute;
+    bottom: -100rem;
+    left: 50%;
+    width: 220rem;
+    height: 110rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--bg) 94%, color-mix(in srgb, var(--glow) 24%, var(--bg)));
+    box-shadow:
+      inset 0 2px 0 color-mix(in srgb, var(--glow) 75%, #fff),
+      0 -8px 40px color-mix(in srgb, var(--glow) 55%, transparent),
+      0 -40px 160px color-mix(in srgb, var(--glow) 35%, transparent);
+  }
+  .cta-panel {
+    background: radial-gradient(40rem 30rem at 88% 50%, color-mix(in srgb, var(--color-primary) 24%, transparent), transparent 75%), var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
 }
 
 

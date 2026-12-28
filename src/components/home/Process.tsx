@@ -2,6 +2,7 @@ import { FileText, MessageCircle, PenTool, PhoneCall, Rocket } from "lucide-reac
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/home/SectionHeader";
 import { PROCESS } from "@/config/home";
+import { iconTone } from "@/config/tones";
 
 // Section 6 — "How we work": five real steps in order (config/home.ts). Two
 // cards, then three; the launch step is the solid orange one. Numbered because
@@ -24,9 +25,9 @@ export default function Process() {
             const launch = i === LAUNCH;
             return (
               <Reveal as="li" key={step.title} index={i % 3} className={`flex ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-                <div className={`step-card ${launch ? "bg-primary text-white" : "bg-surface"}`}>
+                <div className={`step-card ${launch ? "bg-primary text-white" : "bg-surface"}`} style={iconTone(i + 1)}>
                   <span aria-hidden="true" className="flex items-start justify-between">
-                    <span className={`tone-icon h-14 w-14 rounded-full ${launch ? "is-solid" : ""}`}>
+                    <span className={`icon-tile h-14 w-14 rounded-[18px] ${launch ? "is-solid" : ""}`}>
                       <Icon className="h-6 w-6" strokeWidth={1.75} />
                     </span>
                     <span className="step-num">{i + 1}</span>

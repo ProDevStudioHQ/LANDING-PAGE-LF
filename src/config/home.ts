@@ -76,7 +76,7 @@ export const HOME_SERVICES: CoreService[] = [
 ];
 
 // ── 4 Selected work ─────────────────────────────────────────────────────
-/** Portfolio slugs shown on the homepage, in order (falls back to the latest).
+/** The homepage shows every portfolio project; these come first, in order.
     TODO(proof): put real client projects first, with problem → what we did →
     result (real numbers only). Concepts stay labelled "Concept". */
 export const FEATURED_WORK_SLUGS = [

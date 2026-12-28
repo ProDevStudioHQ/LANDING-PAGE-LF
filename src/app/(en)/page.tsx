@@ -48,19 +48,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return meta;
 }
 
-function pick(items: PortfolioItem[], slugs: string[], n: number): PortfolioItem[] {
-  const bySlug = new Map(items.map((i) => [i.slug, i]));
-  const chosen = slugs.map((s) => bySlug.get(s)).filter((i): i is PortfolioItem => Boolean(i));
-  for (const i of items) {
-    if (chosen.length >= n) break;
-    if (!chosen.includes(i) && (i.thumbnail_url || i.hero_image_url)) chosen.push(i);
-  }
-  return chosen.slice(0, n);
+/** Every project, with the featured ones first. */
+function featuredFirst(items: PortfolioItem[], slugs: string[]): PortfolioItem[] {
+  const first = slugs.map((s) => items.find((i) => i.slug === s)).filter((i): i is PortfolioItem => Boolean(i));
+  return [...first, ...items.filter((i) => !first.includes(i))];
 }
 
 export default async function Home() {
   const { items } = await getPortfolioList("limit=50");
-  const featured = pick(items, FEATURED_WORK_SLUGS, 3);
+  const work = featuredFirst(items, FEATURED_WORK_SLUGS);
 
   const graph = pageGraphJson(
     webPageNode({ path: "", name: HOME_TITLE, description: HOME_DESCRIPTION }),
@@ -75,7 +71,7 @@ export default async function Home() {
         <Hero />
         <TrustStrip />
         <ServicesGrid />
-        <FeaturedWork items={featured} />
+        <FeaturedWork items={work} />
         <Industries />
         <Process />
         <WhyUs />

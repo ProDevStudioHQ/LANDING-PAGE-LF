@@ -1,6 +1,7 @@
 import { BadgeCheck, Zap, Languages, LifeBuoy } from "lucide-react";
 import SectionHeader from "@/components/home/SectionHeader";
 import { WHY_US } from "@/config/home";
+import { iconTone } from "@/config/tones";
 
 // Section 7 — "Why Digital Studio LF": four plain facts, no numbers that
 // can't be checked (timeline and support days come from config/pricing.ts).
@@ -15,8 +16,10 @@ export default function WhyUs() {
           {WHY_US.map((w, i) => {
             const Icon = ICONS[i];
             return (
-              <li key={w.title} className="why-card">
-                <Icon className="h-9 w-9 text-primary-soft" strokeWidth={1.5} aria-hidden="true" />
+              <li key={w.title} className="why-card" style={iconTone(i + 5)}>
+                <span aria-hidden="true" className="icon-tile h-14 w-14 rounded-[18px]">
+                  <Icon className="h-6 w-6" strokeWidth={1.75} />
+                </span>
                 <h3 className="mt-14 font-display text-xl font-semibold">{w.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-white/70">{w.text}</p>
               </li>

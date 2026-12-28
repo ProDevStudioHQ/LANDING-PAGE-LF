@@ -1,27 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/home/SectionHeader";
-import { FEATURED_WORK_DISPLAY } from "@/config/home";
+import { FEATURED_WORK_DISPLAY, HERO } from "@/config/home";
 import { isConceptProject, portfolioCategoryLabel, type PortfolioItem } from "@/lib/crm-content";
 
-// Section 4 — "Selected work": one full-width project, then pairs. The site
-// screenshots do the talking. Only facts next to them (type, stack, live demo),
-// never result numbers: these projects are concepts (SOP rule 2).
+// Section 4 — "Selected work": every portfolio project as a card, built like
+// the "What we build" cards. Only facts (type, stack), never result numbers:
+// these projects are concepts (SOP rule 2). A last card invites the visitor.
 
-function demoHref(p: PortfolioItem): string | null {
-  const raw = p.demo_url || p.live_url;
-  if (!raw) return null;
-  return /^https?:\/\//.test(raw) ? raw : `https://${raw}`;
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
+/** "Dar Zahra — Modern Moroccan Restaurant" → "Dar Zahra". */
+function shortName(p: PortfolioItem): string {
+  return FEATURED_WORK_DISPLAY[p.slug]?.name ?? p.title.split(" — ")[0];
 }
 
 export default function FeaturedWork({ items }: { items: PortfolioItem[] }) {
@@ -35,60 +26,43 @@ export default function FeaturedWork({ items }: { items: PortfolioItem[] }) {
           intro="Designed and built by our studio. Projects marked Concept were made to show what we do, not for a client."
           link={{ label: "View all projects", href: "/portfolio" }}
         />
-        <ul className="grid gap-x-5 gap-y-12 md:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {items.map((p, i) => {
-            const name = FEATURED_WORK_DISPLAY[p.slug]?.name ?? p.title;
-            const img = p.hero_image_url || p.thumbnail_url;
-            const type = portfolioCategoryLabel(p.category) ?? "Website";
-            const demo = demoHref(p);
-            const stack = (p.tech_stack ?? []).slice(0, 2).join(", ");
-            const wide = i === 0;
-
+            const img = p.thumbnail_url || p.hero_image_url;
+            const meta = [portfolioCategoryLabel(p.category) ?? "Website", isConceptProject(p) && "Concept"].filter(Boolean).join(" · ");
             return (
-              <Reveal as="li" key={p.slug} index={i % 2} className={wide ? "md:col-span-2" : ""}>
-                <article aria-labelledby={`work-${p.slug}`} className="group">
-                  {img && (
-                    <Link href={`/portfolio/${p.slug}`} tabIndex={-1} aria-hidden="true" className="work-media">
-                      <Image
-                        src={img}
-                        alt=""
-                        fill
-                        sizes={wide ? "(max-width: 1279px) 100vw, 1232px" : "(max-width: 767px) 100vw, 610px"}
-                        className="object-cover object-top"
-                      />
-                    </Link>
-                  )}
-                  <div className={`mt-6 grid gap-4 ${wide ? "md:grid-cols-2 md:gap-5" : ""}`}>
-                    <div>
-                      <h3 id={`work-${p.slug}`} className="font-display text-2xl font-semibold sm:text-[1.75rem]">
-                        <Link href={`/portfolio/${p.slug}`} className="hover:text-primary-soft">{name}</Link>
-                      </h3>
-                      <p className="mt-1.5 text-white/70">
-                        {type}
-                        {isConceptProject(p) && " · Concept"}
-                        {stack && ` · ${stack}`}
-                      </p>
-                    </div>
-                    <div>
-                      {p.short_description && <p className="max-w-xl leading-relaxed text-white/80">{p.short_description}</p>}
-                      {demo && (
-                        <a
-                          href={demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary-soft underline-offset-4 hover:underline"
-                          aria-label={`Open the ${name} demo (${hostOf(demo)}) in a new tab`}
-                        >
-                          Visit live demo
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      )}
+              <Reveal as="li" key={p.slug} index={i % 3} className="flex">
+                <article aria-labelledby={`work-${p.slug}`} className="service-card work-card group">
+                  {/* Whole card is one link (stretched). */}
+                  <Link href={`/portfolio/${p.slug}`} aria-labelledby={`work-${p.slug}`} className="absolute inset-0 z-10 rounded-[inherit]" />
+                  <div className="work-media">
+                    {img && (
+                      <Image src={img} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" className="object-cover object-top" />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 pt-5">
+                    <h3 id={`work-${p.slug}`} className="font-display text-2xl font-semibold leading-snug">{shortName(p)}</h3>
+                    {p.short_description && <p className="mt-2 line-clamp-3 leading-relaxed text-white/70">{p.short_description}</p>}
+                    <div className="mt-auto pt-6">
+                      <div className="flex items-center justify-between gap-3 border-t border-border-dark pt-4 text-[15px] text-white/80">
+                        {meta}
+                        <span aria-hidden="true" className="service-go"><ArrowRight className="h-5 w-5" /></span>
+                      </div>
                     </div>
                   </div>
                 </article>
               </Reveal>
             );
           })}
+          <li className={`flex ${items.length % 2 === 0 ? "sm:max-lg:col-span-2" : ""}`}>
+            <Link href={HERO.primaryCta.href} data-cta="work_grid" className="flex min-h-64 w-full flex-col justify-between rounded-[28px] bg-primary p-7 text-white transition-colors hover:bg-primary-hover">
+              <ArrowRight className="h-8 w-8" aria-hidden="true" />
+              <span>
+                <span className="block font-display text-3xl font-semibold leading-tight">Your project could be next</span>
+                <span className="mt-3 block font-medium">{HERO.primaryCta.label}</span>
+              </span>
+            </Link>
+          </li>
         </ul>
       </div>
     </section>

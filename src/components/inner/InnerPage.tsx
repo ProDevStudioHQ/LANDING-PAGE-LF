@@ -97,7 +97,7 @@ function Points({ points, icon: Icon }: { points: { title?: string; text: string
   );
 }
 
-// Story cards: problem = terracotta, audience = majorelle, solution = palm.
+// Story cards: problem = rose, audience = majorelle, solution = palm.
 function FeatureCard({ title, desc, index }: { title: string; desc: string; index: number }) {
   const Icon = FEATURE_ICONS[featureIconIndex(title)];
   return (
