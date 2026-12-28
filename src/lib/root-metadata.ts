@@ -9,7 +9,7 @@ import { LOCALES, type Locale } from "@/config/i18n";
 
 const SITE_URL = "https://digitalstudiolf.online";
 // Dedicated 1.91:1 (1200x630) share image with CTA text baked in.
-const OG_IMAGE = `${SITE_URL}/images/og-home.jpg`;
+const OG_IMAGE = `${SITE_URL}/images/og-digital-studio-lf.jpg`;
 
 export function rootMetadata(locale: Locale): Metadata {
   return {

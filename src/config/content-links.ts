@@ -1,4 +1,7 @@
-// Internal linking between the French sector pages and the English blog.
+// Internal links between service pages, sector pages and the blog.
+//
+// French sector pages link to supporting articles (solutionPosts). Articles
+// link back to a service in their OWN language (postServices).
 //
 // Google Search Console reported "Aucune page d'origine détectée" (no referring
 // page) for blog posts: the only internal link to any post came from /blog
@@ -7,14 +10,9 @@
 // content either — so twelve pages about riads and hotels sat beside seven blog
 // posts about riads and hotels with nothing joining them.
 //
-// ONE map drives both directions. solutionPosts is authored; postSolutions is
-// derived from it by inversion, so a link can never exist on one side only.
-//
 // Anchor text is written here rather than reusing post titles: descriptive
 // anchors are worth more than a repeated headline, the sector pages are French
 // while the posts are English, and CRM titles can change under us.
-
-import { solutions } from "./solutions";
 
 export type PostLink = { slug: string; label: string };
 
@@ -290,38 +288,53 @@ export function postsForSolution(solutionSlug: string): PostLink[] {
   return solutionPosts[solutionSlug] ?? [];
 }
 
-// English anchor text for the reverse direction. The blog is in English, so a
-// French sector label would read as an error on an English article.
-const SOLUTION_EN_LABEL: Record<string, string> = {
-  "site-web-riad-marrakech": "Websites for riads in Marrakech",
-  "site-web-hotel-maroc": "Websites for hotels in Morocco",
-  "site-web-restaurant-marrakech": "Websites for restaurants in Marrakech",
-  "site-web-agence-voyage-maroc": "Websites for travel agencies in Morocco",
-  "site-web-spa-marrakech": "Websites for spas and hammams in Marrakech",
-  "site-web-agence-immobiliere-maroc": "Websites for real estate agencies in Morocco",
-  "site-web-location-voiture-maroc": "Websites for car rental agencies in Morocco",
-  "site-web-dentiste-maroc": "Websites for dental practices in Morocco",
-  "site-web-salle-de-sport-maroc": "Websites for gyms in Morocco",
-  "site-web-artisan-maroc": "Websites and online shops for artisans in Morocco",
-  "site-web-avocat-maroc": "Websites for law firms in Morocco",
-  "site-web-ecole-maroc": "Websites for schools in Morocco",
+// English article -> English service pages. An English reader must not land on
+// a French page, so the box under each English article links here only.
+const SERVICE = {
+  riad: { href: "/services/hotel-riad-websites", label: "Hotel and riad websites with direct booking" },
+  hotelBooking: { href: "/services/hotel-booking-systems", label: "Hotel booking systems" },
+  tours: { href: "/services/tour-reservations", label: "Tour reservation systems" },
+  travelCrm: { href: "/services/crm-for-travel-agencies", label: "CRM for travel agencies" },
+  business: { href: "/services/business-websites", label: "Business websites" },
+  landing: { href: "/services/landing-pages", label: "Landing page design" },
+  stores: { href: "/services/online-stores", label: "Online stores" },
+  crm: { href: "/services/crm-systems", label: "Custom CRM development" },
+  portal: { href: "/services/customer-portals", label: "Customer portals" },
+  auth: { href: "/services/auth-systems", label: "Secure logins and access control" },
+  law: { href: "/services/law-firm-websites", label: "Websites for law firms" },
+  restaurants: { href: "/services/restaurant-websites", label: "Restaurant websites" },
+  realEstate: { href: "/services/real-estate-websites", label: "Real estate websites" },
+  medical: { href: "/services/medical-websites", label: "Medical and dental websites" },
+  redesign: { href: "/website-redesign", label: "Website redesign" },
+  multilingual: { href: "/multilingual-website-design", label: "Multilingual website design" },
+} satisfies Record<string, SolutionLink>;
+
+const postServices: Record<string, SolutionLink[]> = {
+  "riad-booking-website-cut-ota-commissions": [SERVICE.riad, SERVICE.hotelBooking],
+  "direct-booking-landing-page-riads": [SERVICE.riad, SERVICE.landing],
+  "riad-website-cost-marrakesh": [SERVICE.riad, SERVICE.hotelBooking],
+  "multilingual-riad-website-morocco-seo": [SERVICE.riad, SERVICE.multilingual],
+  "bilingual-booking-portal-riads-marrakesh": [SERVICE.hotelBooking, SERVICE.riad],
+  "secure-client-portal-riads-marrakesh": [SERVICE.portal, SERVICE.riad],
+  "tour-booking-landing-page-morocco": [SERVICE.tours, SERVICE.landing],
+  "tour-booking-landing-page-bilingual-conversions": [SERVICE.travelCrm, SERVICE.tours],
+  "crm-systems-cost-timeline-morocco": [SERVICE.crm, SERVICE.travelCrm, SERVICE.realEstate],
+  "7-reasons-to-choose-custom-crm-vs-excel-for-growth": [SERVICE.crm],
+  "ai-document-privacy-morocco": [SERVICE.auth, SERVICE.law],
+  "landing-page-vs-website-morocco": [SERVICE.landing, SERVICE.business],
+  "landing-page-mistakes-avoid-errors": [SERVICE.landing],
+  "local-business-website-seo-7-practical-optimization-tips": [SERVICE.business, SERVICE.restaurants, SERVICE.medical],
+  "on-page-seo-beginner-morocco": [SERVICE.business, SERVICE.redesign],
+  "affordable-web-design-small-business-cost": [SERVICE.business, SERVICE.landing],
+  "website-cost-morocco": [SERVICE.business, SERVICE.stores, SERVICE.redesign],
+  "web-design-services-for-small-business": [SERVICE.business, SERVICE.redesign],
+  "custom-web-development-for-business-growth": [SERVICE.crm, SERVICE.stores],
+  "reduce-payment-failure-rate-woocommerce": [SERVICE.stores],
 };
 
 export type SolutionLink = { href: string; label: string };
 
-// Blog post -> sector pages, derived by inverting solutionPosts so the two
-// directions cannot disagree. Unknown solution slugs are dropped rather than
-// rendered as a broken link.
-export function solutionsForPost(postSlug: string): SolutionLink[] {
-  const out: SolutionLink[] = [];
-  for (const [solutionSlug, posts] of Object.entries(solutionPosts)) {
-    if (!posts.some((p) => p.slug === postSlug)) continue;
-    if (!solutions.some((s) => s.slug === solutionSlug)) continue;
-    const label = SOLUTION_EN_LABEL[solutionSlug];
-    if (!label) continue;
-    out.push({ href: `/fr/solutions/${solutionSlug}`, label });
-  }
-  // Cap at three: past that it stops being a recommendation and becomes a
-  // link dump, which dilutes rather than concentrates internal link equity.
-  return out.slice(0, 3);
+/** Service links for the box under an article (French articles have their own). */
+export function servicesForPost(postSlug: string): SolutionLink[] {
+  return postServices[postSlug] ?? [];
 }

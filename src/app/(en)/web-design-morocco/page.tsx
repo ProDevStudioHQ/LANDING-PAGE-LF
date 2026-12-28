@@ -4,6 +4,7 @@ import LangBadge from "@/components/ui/LangBadge";
 import ProjectExamples from "@/components/ProjectExamples";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import QuoteSection from "@/components/QuoteSection";
 import {
   pageGraphJson,
   webPageNode,
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: TITLE,
     description:
       "Custom websites for Moroccan businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description:
       "Custom websites for Moroccan businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
   },
 };
 
@@ -163,7 +164,7 @@ export default function WebDesignMoroccoPage() {
               </Link>
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
+              <Link href="#contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
                 Get a free quote in 24h
               </Link>
               <a
@@ -231,7 +232,7 @@ export default function WebDesignMoroccoPage() {
           </p>
           <ProjectExamples locale="en" slugs={["dar-atlas-immobilier", "dar-zahra-modern-moroccan-restaurant", "atlas-mountains-adventures"]} />
           <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
-            <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
+            <Link href="#contact" className="inline-flex items-center justify-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
               Get a quote for a site like these
             </Link>
             <Link href="/portfolio" className="text-primary-soft text-sm hover:underline">See our full web design portfolio →</Link>
@@ -396,21 +397,19 @@ export default function WebDesignMoroccoPage() {
         </section>
 
         {/* CTA + internal links */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/5 text-center">
-          <h2 className="text-3xl font-extrabold mb-4">Get a fixed quote for your website</h2>
-          <p className="text-white/55 mb-8">Tell us what you need. You get a clear price and timeline within 24 hours.</p>
-          <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-full transition duration-300">
-            Request a free quote
-          </Link>
-          <div className="flex flex-wrap gap-3 justify-center mt-12">
-            <Link href="/services/business-websites" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Business Websites</Link>
-            <Link href="/services/landing-pages" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Landing Pages</Link>
-            <Link href="/services/crm-systems" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">CRM Systems</Link>
-            <Link href="/services/crm-for-travel-agencies" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">CRM for Travel Agencies</Link>
-            <Link href="/web-design-marrakech" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Web Design Marrakech</Link>
-            <Link href="/portfolio" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Our Portfolio</Link>
-          </div>
-        </section>
+        <QuoteSection
+          className="pt-20 border-t border-white/5"
+          formId="web-design-morocco"
+          title="Get a fixed quote for your website"
+          text="Tell us what you need. You get a clear price and timeline within 24 hours."
+        >
+          <Link href="/services/business-websites" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Business Websites</Link>
+          <Link href="/services/landing-pages" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Landing Pages</Link>
+          <Link href="/services/crm-systems" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">CRM Systems</Link>
+          <Link href="/services/crm-for-travel-agencies" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">CRM for Travel Agencies</Link>
+          <Link href="/web-design-marrakech" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Web Design Marrakech</Link>
+          <Link href="/portfolio" className="px-4 py-2 rounded-full border border-white/10 text-white/60 text-sm hover:border-primary/30 hover:text-primary-soft transition-colors">Our Portfolio</Link>
+        </QuoteSection>
       </main>
       <Footer />
     </>

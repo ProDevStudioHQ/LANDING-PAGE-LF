@@ -42,11 +42,11 @@ export const metadata: Metadata = {
     description:
       "One website, three languages. Arabic RTL, French and English — with correct hreflang, lang attributes and per-language SEO.",
     url: `${SITE_URL}${PATH}`,
-    images: [`${SITE_URL}/images/og-home.jpg`],
+    images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${SITE_URL}/images/og-home.jpg`],
+    images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
   },
 };
 

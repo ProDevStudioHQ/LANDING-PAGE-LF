@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     description:
       "Redesign an outdated site without losing the rankings you already have. Fixed price and timeline agreed in writing, based in Marrakech.",
     url: `${SITE_URL}${PATH}`,
-    images: [`${SITE_URL}/images/og-home.jpg`],
+    images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${SITE_URL}/images/og-home.jpg`],
+    images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
   },
 };
 

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Booking Websites for Hotels & Riads | Digital Studio LF",
     description:
       "Custom direct booking websites for hotels and riads. Take reservations on your own site. Own your guest relationships.",

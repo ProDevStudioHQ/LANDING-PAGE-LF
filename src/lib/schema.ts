@@ -44,7 +44,7 @@ export const businessNode = {
   "@id": BUSINESS_ID,
   name: "Digital Studio LF",
   url: SITE_URL,
-  image: `${SITE_URL}/images/idea-digital.png`,
+  image: `${SITE_URL}/images/og-digital-studio-lf.jpg`,
   logo: `${SITE_URL}/icon.svg`,
   description:
     "Web design & development studio in Marrakech building custom websites, dashboards, landing pages, and CRM systems for businesses in Morocco and worldwide.",

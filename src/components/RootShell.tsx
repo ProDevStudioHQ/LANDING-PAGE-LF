@@ -5,6 +5,7 @@ import { Analytics } from "@/components/Analytics";
 import { AhrefsAnalytics } from "@/components/AhrefsAnalytics";
 import MobileMotionGate from "@/components/MobileMotionGate";
 import ChatWidget from "@/components/ChatWidget";
+import ClientOnlySections from "@/components/ClientOnlySections";
 import { baseGraphJson } from "@/lib/schema";
 import { announcementDismissScript } from "@/config/announcement";
 import { getCrmBanner } from "@/lib/crm-banner";
@@ -76,6 +77,7 @@ export default async function RootShell({
         <ClarityConsent />
         <MobileMotionGate>{children}</MobileMotionGate>
         <ChatWidget />
+        <ClientOnlySections />
       </body>
     </html>
   );

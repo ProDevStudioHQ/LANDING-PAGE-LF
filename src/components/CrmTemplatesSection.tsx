@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { contactHref } from "@/config/pricing";
 import { FaCheck } from "react-icons/fa6";
 import { HiOutlineArrowRight, HiOutlineArrowTopRightOnSquare } from "react-icons/hi2";
 import { ETSY_SHOP_URL } from "@/lib/schema";
@@ -90,7 +89,7 @@ export default function CrmTemplatesSection() {
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={contactHref("crm")}
+                href="/pricing?plan=crm#contact"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold hover:opacity-90 transition-opacity"
               >
                 Get a CRM quote

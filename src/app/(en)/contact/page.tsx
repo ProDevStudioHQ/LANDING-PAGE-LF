@@ -48,11 +48,11 @@ export const metadata: Metadata = {
     description:
       "Free 30-minute consultation. Morocco-based, serving clients worldwide. WhatsApp, phone, email or a project quote form.",
     url: `${SITE_URL}/contact`,
-    images: [{ url: `${SITE_URL}/images/idea-digital.png`, width: 1200, height: 630, alt: "Contact Digital Studio LF" }],
+    images: [{ url: `${SITE_URL}/images/og-digital-studio-lf.jpg`, width: 1200, height: 630, alt: "Contact Digital Studio LF" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${SITE_URL}/images/idea-digital.png`],
+    images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
   },
 };
 

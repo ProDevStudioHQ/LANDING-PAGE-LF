@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { getKnownEmail, submitLead } from "@/lib/crm";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER } from "@/lib/schema";
+import { isQuietPath } from "@/lib/ga";
 
 // Floating WhatsApp button — mobile only (bottom-right, above the safe area).
 // Desktop already has WhatsApp in the navbar. No animation library: CSS only.
@@ -14,8 +15,12 @@ import { WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER } from "@/lib/schema";
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER;
 
 export default function WhatsAppButton() {
-  const fr = (usePathname() || "").startsWith("/fr");
-  if (!WHATSAPP_NUMBER) return null;
+  const pathname = usePathname() || "";
+  // Rendered on every page (RootShell). /contact and /start have their own
+  // sticky bar in the same place; the unsubscribe page stays quiet.
+  const hidden = isQuietPath(pathname) || /^\/(contact|(fr\/)?start)\/?$/.test(pathname);
+  const fr = /^\/fr(\/|$)/.test(pathname) || document.documentElement.lang === "fr";
+  if (!WHATSAPP_NUMBER || hidden) return null;
 
   const text = fr
     ? "Bonjour Digital Studio LF, je souhaite un devis pour mon projet."

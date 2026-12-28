@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ClientOnlySections from "@/components/ClientOnlySections";
 import Hero from "@/components/home/Hero";
 import TrustStrip from "@/components/home/TrustStrip";
 import ServicesGrid from "@/components/home/ServicesGrid";
@@ -79,7 +78,6 @@ export default async function Home() {
         <HomeFAQ />
         <FinalCTA />
       </main>
-      <ClientOnlySections />
       <Footer />
     </>
   );

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Frequently Asked Questions — Digital Studio LF",
     description:
       "Quotes, timelines, technology, support, and multilingual websites for Morocco — answered.",

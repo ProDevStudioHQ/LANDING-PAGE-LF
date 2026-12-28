@@ -73,7 +73,9 @@ export type InnerPageData = {
   tools?: string[];
   gallery?: { src: string; alt: string }[];
   faq?: { question: string; answer: string }[];
-  cta: { title: string; text: string; primary: Cta; whatsappText?: string };
+  /** `quote`: the short quote form sits in the closing band (pages whose hero
+      shows a picture instead of the form). */
+  cta: { title: string; text: string; primary: Cta; whatsappText?: string; quote?: { need: HeroNeed; formId: string } };
   related?: { heading: string; note?: string; items: { title: string; href: string; image?: string; meta?: string }[] };
   /** "Example pages we'd build" (industry pages). */
   examplePages?: { heading: string; intro?: string; items: string[] };

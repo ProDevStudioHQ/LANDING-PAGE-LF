@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Remote Web Developer for Startups | Digital Studio LF",
     description:
       "Hire a remote web developer for your startup. MVPs, dashboards, and SaaS interfaces delivered fast, at a fixed price.",

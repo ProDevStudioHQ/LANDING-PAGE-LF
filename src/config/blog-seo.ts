@@ -97,6 +97,16 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
   "riad-booking-website-cut-ota-commissions": {
     title: "Riad Booking Website: Cut OTA Commissions, Get Direct Sales",
   },
+  // Informational angle: /fr/agence-web-marrakech owns "création site web
+  // Marrakech" as a service, and this guide links to it from the first lines.
+  "creation-site-web-marrakech-guide-complet": {
+    title: "Créer un Site Web à Marrakech : le Guide Complet",
+    heading: "Créer un site web à Marrakech : le guide complet",
+    intro: {
+      text: "Ce guide explique comment préparer votre projet, étape par étape. Vous cherchez plutôt une équipe pour le réaliser ?",
+      link: { href: "/fr/agence-web-marrakech", label: "Voir notre service de création de site web à Marrakech" },
+    },
+  },
   "reduce-payment-failure-rate-woocommerce": {
     title: "Reduce WooCommerce Payment Failures: Recover Declined Sales",
     description:

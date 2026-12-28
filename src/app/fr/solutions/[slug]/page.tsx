@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url,
       locale: "fr_MA",
       siteName: "Digital Studio LF",
-      images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+      images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     },
   };
 }

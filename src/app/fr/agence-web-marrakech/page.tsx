@@ -12,9 +12,9 @@ import { hreflangFor } from "@/config/hreflang-pairs";
 import { PLANS, TIMELINE } from "@/config/pricing";
 
 export const metadata: Metadata = {
-  title: "Agence Web & Digitale à Marrakech",
+  title: "Agence Web Marrakech : Création Site Web",
   description:
-    "Agence web et digitale à Marrakech : sites vitrines, boutiques en ligne, réservation et CRM. Prix fixe par écrit, rendez-vous sur place, devis sous 24 h.",
+    "Agence web et digitale à Marrakech : création de site web, boutique en ligne, réservation et CRM. Prix fixe écrit, rendez-vous sur place, devis en 24 h.",
   alternates: {
     // Paired with /web-design-marrakech (seo-fixes-2026-10). The city intent
     // ("agence web marrakech" / "web design marrakech") now has its own page in
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
-    title: "Agence Web Marrakech | Digital Studio LF",
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
+    title: "Agence Web Marrakech : Création de Site Web | Digital Studio LF",
     description:
       "Création de sites web à Marrakech pour riads, hôtels, restaurants et entreprises. Devis gratuit sous 24 heures.",
     url: "https://digitalstudiolf.online/fr/agence-web-marrakech",
@@ -168,11 +168,10 @@ export default function AgenceWebMarrakechPage() {
             Développeur Web — Marrakech
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
-            Agence web et digitale à{" "}
-            <span className="gradient-text">Marrakech</span>
+            Agence web à <span className="gradient-text">Marrakech</span> : création de site web
           </h1>
           <p className="text-white/70 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-4 leading-relaxed">
-            Création de sites web professionnels à Marrakech. Riads, hôtels, restaurants, agences de voyage — nous construisons des sites qui attirent des clients et génèrent des réservations.
+            Agence web et digitale basée à Marrakech. Riads, hôtels, restaurants, agences de voyage — nous construisons des sites qui attirent des clients et génèrent des réservations.
           </p>
           <p className="text-white/70 text-base max-w-xl mx-auto lg:mx-0 mb-10">
             Basés à Marrakech : rendez-vous sur place, ou en visio ailleurs. Support en français, anglais et arabe. Devis gratuit sous 24 h.
@@ -244,6 +243,10 @@ export default function AgenceWebMarrakechPage() {
           <p className="text-white/60 text-sm mt-8 text-center">
             Artisanat et produits marocains vendus au Maroc et à l&apos;étranger :{" "}
             <Link href="/fr/solutions/site-web-artisan-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">site web pour artisan</Link>.
+            Nous créons aussi des sites pour les{" "}
+            <Link href="/fr/solutions/site-web-hotel-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">hôtels</Link>{" "}
+            et les{" "}
+            <Link href="/fr/solutions/site-web-location-voiture-maroc" className="text-primary-soft underline underline-offset-2 hover:text-white">agences de location de voiture</Link>.
           </p>
         </section>
 

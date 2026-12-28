@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Blog | Digital Studio LF",
     description: "Web design, CRM, and digital strategy articles for Moroccan businesses and global clients.",
     url: "https://digitalstudiolf.online/blog",

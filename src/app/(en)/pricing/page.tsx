@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import QuoteSection from "@/components/QuoteSection";
 import PageSchema from "@/components/PageSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PricingPlansSection from "@/components/PricingPlansSection";
@@ -37,12 +38,17 @@ export default async function PricingPage() {
             writing before we begin. Most projects are delivered in {TIMELINE.range}.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button href="/#contact" size="lg">Get a free quote</Button>
+            <Button href="#contact" size="lg">Get a free quote</Button>
             <Button href={whatsappHref()} variant="whatsapp" size="lg">Ask on WhatsApp</Button>
           </div>
         </div>
         <PricingPlansSection overrides={overrides} />
         <CrmTemplatesSection />
+        <QuoteSection
+          formId="pricing"
+          title="Get your fixed quote"
+          text="Tell us which package is closest, or just describe your project. We reply within 24 hours with a price in writing."
+        />
       </main>
       <Footer />
     </>

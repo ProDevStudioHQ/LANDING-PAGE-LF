@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LOCALES, type Locale } from "@/config/i18n";
 import { hreflangFor } from "@/config/hreflang-pairs";
 
-const OG_IMAGE = "/images/og-home.jpg";
+const OG_IMAGE = "/images/og-digital-studio-lf.jpg";
 
 /**
  * Complete page metadata: title, description, canonical, hreflang (when the

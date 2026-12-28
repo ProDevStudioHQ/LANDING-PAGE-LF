@@ -563,7 +563,7 @@ export default function PricingPlansSection({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
             <Link
-              href="/#contact"
+              href="#contact"
               title="Request a quote"
               className="btn btn-primary btn-lg"
             >

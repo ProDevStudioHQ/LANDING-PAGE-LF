@@ -78,7 +78,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
             ["Same, plus seasonal rates, calendar sync or several properties", "Booking platforms to connect, number of properties, reports", PLANS.dashboard.delivery],
           ],
         },
-        links: [{ href: "/services/hotel-riad-websites", label: "What our hotel and riad websites include" }, { href: "/fr/solutions/site-web-riad-marrakech", label: "Full riad packages (page in French)" }],
+        links: [{ href: "/services/hotel-riad-websites", label: "What our hotel and riad websites include" }, { href: "/services/hotel-booking-systems", label: "How a hotel booking system works" }],
       },
       {
         heading: "When does the website pay for itself?",

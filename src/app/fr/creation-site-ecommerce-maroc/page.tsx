@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import QuoteSection from "@/components/QuoteSection";
 import ProjectExamples from "@/components/ProjectExamples";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId, serviceNode } from "@/lib/schema";
 import { CUSTOM_DELIVERY, PLANS } from "@/config/pricing";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Création Site E-commerce Maroc | Boutique en Ligne — Digital Studio LF",
     description:
       "Boutiques en ligne sur mesure pour les commerçants marocains. Paiement CMI, paiement à la livraison, livraison nationale. Devis gratuit.",
@@ -214,7 +215,7 @@ export default function CreationSiteEcommerceMarocPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/fr/contact"
+              href="#contact"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Demander un Devis Gratuit
@@ -378,31 +379,20 @@ export default function CreationSiteEcommerceMarocPage() {
         </section>
 
         {/* Closing CTA */}
-        <section className="pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-          <div className="glass rounded-2xl p-10 border border-primary/20 bg-primary/[0.03]">
-            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-              Parlons de Votre Boutique
-            </h2>
-            <p className="text-white/55 text-lg mb-8 max-w-xl mx-auto leading-relaxed">
-              Consultation gratuite de 30 minutes, sans engagement. Dites-nous ce que vous
-              vendez et à qui — nous vous dirons ce qui est réaliste, et à quel prix.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
-              >
-                Demander un Devis Gratuit
-              </Link>
-              <Link
-                href="/fr/creation-site-web-maroc"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
-              >
-                Création Site Web Maroc →
-              </Link>
-            </div>
-          </div>
-        </section>
+        <QuoteSection
+          locale="fr"
+          formId="fr-ecommerce"
+          need="ecommerce"
+          title="Parlons de Votre Boutique"
+          text="Dites-nous ce que vous vendez et à qui : nous vous dirons ce qui est réaliste, et à quel prix. Consultation gratuite de 30 minutes, sans engagement."
+        >
+          <Link
+            href="/fr/creation-site-web-maroc"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
+          >
+            Création Site Web Maroc →
+          </Link>
+        </QuoteSection>
       </main>
       <Footer locale="fr" />
     </>

@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     description:
       "Custom websites for Marrakech businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
     url: `https://digitalstudiolf.online${PATH}`,
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description:
       "Custom websites for Marrakech businesses in English, French and Arabic. Fixed price in writing, free quote in 24h.",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
   },
 };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import QuoteSection from "@/components/QuoteSection";
 import { pageGraphJson, webPageNode, breadcrumbId, faqId } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { TIMELINE } from "@/config/pricing";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "Création Site Web Maroc | Agence Web — Digital Studio LF",
     description:
       "Création de sites web professionnels au Maroc. Riads, hôtels, agences de voyage, PME. Support en français, anglais et arabe.",
@@ -147,7 +148,7 @@ export default function CreationSiteWebMarocPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/fr/contact"
+              href="#contact"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold text-base transition duration-300"
             >
               Demander un Devis Gratuit
@@ -288,28 +289,19 @@ export default function CreationSiteWebMarocPage() {
         </section>
 
         {/* CTA */}
-        <section className="pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-          <div className="glass rounded-2xl p-10 border border-primary/20 bg-primary/[0.03]">
-            <h2 className="text-3xl font-extrabold mb-4">Prêt à Lancer Votre Projet ?</h2>
-            <p className="text-white/55 mb-8 max-w-lg mx-auto">
-              Contactez-nous aujourd&apos;hui pour discuter de votre site web. Devis gratuit, réponse sous 24 heures, sans engagement.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/fr/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold transition duration-300"
-              >
-                Obtenir un Devis Gratuit
-              </Link>
-              <Link
-                href="/fr/agence-web-marrakech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
-              >
-                Agence Web Marrakech →
-              </Link>
-            </div>
-          </div>
-        </section>
+        <QuoteSection
+          locale="fr"
+          formId="fr-creation-site"
+          title="Prêt à Lancer Votre Projet ?"
+          text="Décrivez votre projet en quelques lignes : devis gratuit, réponse sous 24 heures, sans engagement."
+        >
+          <Link
+            href="/fr/agence-web-marrakech"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-surface-dark hover:bg-surface-raised text-white/90 font-semibold transition duration-300"
+          >
+            Agence Web Marrakech →
+          </Link>
+        </QuoteSection>
       </main>
       <Footer locale="fr" />
     </>

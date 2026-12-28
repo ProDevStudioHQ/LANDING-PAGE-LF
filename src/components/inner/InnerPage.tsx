@@ -8,7 +8,6 @@ import LangBadge from "@/components/ui/LangBadge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ClientOnlySections from "@/components/ClientOnlySections";
 import Button from "@/components/ui/Button";
 import Card, { CardMedia } from "@/components/ui/Card";
 import Reveal from "@/components/motion/Reveal";
@@ -138,6 +137,8 @@ function Story({ card, fallbackHeading, defaultIcon, pointIcon }: { card: StoryC
 export default function InnerPage({ data }: { data: InnerPageData }) {
   const t = INNER_LABELS[data.locale];
   const d = data;
+  // One form per page: the hero form wins over the closing one.
+  const ctaQuote = d.hero.quote ? undefined : d.cta.quote;
   const pills = (items: string[], Icon: typeof Check, offset = 0) => (
     <ul className="flex flex-wrap gap-2">
       {items.map((x, i) => (
@@ -495,17 +496,24 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
         {/* 11. CTA */}
         <section className="section-padding pt-0 md:pt-0">
           <div className="container-site">
-            <div className="rounded-[32px] bg-primary px-6 py-14 sm:p-20 text-center">
-              <div className="relative">
+            <div className={`rounded-[32px] bg-primary text-center ${ctaQuote ? "grid gap-10 items-center px-4 py-12 sm:p-14 lg:grid-cols-2 lg:text-left" : "px-6 py-14 sm:p-20"}`}>
+              <div>
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white">{d.cta.title}</h2>
-                <p className="mt-3 text-lg text-white max-w-xl mx-auto">{d.cta.text}</p>
-                <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button href={d.cta.primary.href} variant="inverse" size="lg" arrow>
-                    {d.cta.primary.label}
-                  </Button>
+                <p className={`mt-3 text-lg text-white max-w-xl mx-auto${ctaQuote ? " lg:mx-0" : ""}`}>{d.cta.text}</p>
+                <div className={`mt-8 flex flex-col sm:flex-row gap-3 justify-center ${ctaQuote ? "lg:justify-start" : ""}`}>
+                  {!ctaQuote && (
+                    <Button href={d.cta.primary.href} variant="inverse" size="lg" arrow>
+                      {d.cta.primary.label}
+                    </Button>
+                  )}
                   <Button href={whatsappHref(d.cta.whatsappText)} variant="whatsapp" size="lg">{t.whatsapp}</Button>
                 </div>
               </div>
+              {ctaQuote && (
+                <div className="mx-auto w-full max-w-[560px]">
+                  <HeroQuoteForm locale={d.locale} defaultNeed={ctaQuote.need} formId={ctaQuote.formId} />
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -537,7 +545,6 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
           </section>
         )}
       </main>
-      <ClientOnlySections />
       <Footer locale={d.locale} />
     </>
   );

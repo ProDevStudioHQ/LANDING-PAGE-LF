@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Digital Studio LF",
     type: "website",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
     title: "About Digital Studio LF | Web Agency in Marrakech",
     description:
       "A Marrakech-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "About Digital Studio LF | Web Agency in Marrakech",
     description:
       "A Marrakech-based web development studio building custom websites, dashboards, CRM systems & automation for businesses in Morocco and worldwide.",
-    images: ["https://digitalstudiolf.online/images/og-home.jpg"],
+    images: ["https://digitalstudiolf.online/images/og-digital-studio-lf.jpg"],
   },
 };
 

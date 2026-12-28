@@ -7,7 +7,7 @@ import ShareButtons from "@/components/ShareButtons";
 import ReadingProgress from "@/components/ReadingProgress";
 import ArticleTOC from "@/components/ArticleTOC";
 import ArticleCTA from "@/components/ArticleCTA";
-import { solutionsForPost } from "@/config/content-links";
+import { servicesForPost } from "@/config/content-links";
 import ArticleCover from "@/components/ArticleCover";
 import { getNewsList, getNewsPost } from "@/lib/crm-content";
 import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
@@ -170,7 +170,7 @@ export default async function BlogPostPage({
         ];
   const solutionLinks = [
     ...moneyLinks.filter((l) => l.href !== `/blog/${slug}`),
-    ...solutionsForPost(slug),
+    ...servicesForPost(slug),
   ];
 
   // One connected graph. Previously the article and the breadcrumb were two

@@ -5,6 +5,7 @@
 // Real data only: numbers come from src/config/pricing.ts, the CRM, or
 // src/data/portfolio-metrics.ts (measured). Nothing is invented here.
 
+import type { HeroNeed } from "@/components/home/HeroQuoteForm";
 import type { InnerPageData, ResultItem } from "@/components/inner/types";
 import {
   DEFAULT_PROCESS, DEFAULT_WHY, getServiceContent, type ServiceContent,
@@ -14,7 +15,7 @@ import { furtherReadingForService, postsForSolution } from "@/config/content-lin
 import { SERVICE_PAGES, type ServicePageData } from "@/data/service-pages";
 import { solutions, solutionHref, type Solution } from "@/config/solutions";
 import {
-  PLANS, TIMELINE, FREE_SUPPORT_DAYS, CUSTOM_DELIVERY, deliveryClause, contactHref, type PlanKey,
+  PLANS, TIMELINE, FREE_SUPPORT_DAYS, CUSTOM_DELIVERY, deliveryClause, type PlanKey,
 } from "@/config/pricing";
 import { isConceptProject, portfolioCategoryLabel, type PortfolioItem, type PortfolioDetail, type Testimonial } from "@/lib/crm-content";
 import { PORTFOLIO_METRICS, formatTimeline, goalLabel } from "@/data/portfolio-metrics";
@@ -113,6 +114,17 @@ function relatedProjects(items: PortfolioItem[]) {
   }));
 }
 
+/** The quote form's pre-selected need, from the service slug. The form id
+    ("service-<slug>") tells the CRM exactly which service page was used. */
+function needForService(slug: string): HeroNeed {
+  if (/store|marketplace|subscription/.test(slug)) return "ecommerce";
+  if (/booking|reservation/.test(slug)) return "booking";
+  if (/automation|chatbot/.test(slug)) return "automation";
+  if (/crm|dashboard|portal|lead-|reporting|inventory|hr-|project-management/.test(slug)) return "crm";
+  if (/auth-|enterprise/.test(slug)) return "unsure";
+  return "website";
+}
+
 // ── Services ────────────────────────────────────────────────────────────
 
 export function servicePageData(
@@ -158,7 +170,7 @@ export function servicePageData(
       image: heroProject
         ? { src: (heroProject.hero_image_url || heroProject.thumbnail_url)!, alt: `${heroProject.title}, a ${portfolioCategoryLabel(heroProject.category)?.toLowerCase() ?? "project"} built by Digital Studio LF` }
         : undefined,
-      primary: { label: "Get a free quote", href: plan ? contactHref(plan) : `/?plan=${encodeURIComponent(label)}#contact` },
+      primary: { label: "Get a free quote", href: "#contact" },
       secondary: { label: "See our work", href: "/portfolio" },
     },
     meta: [
@@ -185,7 +197,8 @@ export function servicePageData(
     cta: {
       title: "Ready to start your project?",
       text: `${label}: a fixed-price quote within 24 hours, ${deliverySentence}.`,
-      primary: { label: "Get a quote", href: plan ? contactHref(plan) : "/#contact" },
+      primary: { label: "Get a quote", href: "#contact" },
+      quote: { need: needForService(slug), formId: `service-${slug}` },
     },
     related: projects.length
       ? { heading: "Related projects", items: relatedProjects(projects.slice(heroProject ? 1 : 0).concat(heroProject ? [heroProject] : [])) }
