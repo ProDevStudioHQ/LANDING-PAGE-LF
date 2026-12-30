@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { serviceGroups } from "@/config/services";
-import { aboutPages } from "@/config/about-menu";
 import { solutions, solutionHref } from "@/config/solutions";
 import { getPortfolioList, getNewsList, getProductsList } from "@/lib/crm-content";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import { publicBlogSlug } from "@/config/blog-slugs";
+import { NOINDEX_BLOG_SLUGS } from "@/config/blog-seo";
 import { blogUpdatedAt } from "@/config/blog-extras";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import pageLastmod from "@/config/page-lastmod.json";
@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(p.published_at ? { lastModified: p.published_at } : {}),
   }));
   const crmNews: MetadataRoute.Sitemap = news
-    .filter((p) => !isRetiredBlogSlug(p.slug))
+    .filter((p) => !isRetiredBlogSlug(p.slug) && !NOINDEX_BLOG_SLUGS.has(publicBlogSlug(p.slug)))
     .map((p) => {
       const slug = publicBlogSlug(p.slug);
       const updated = blogUpdatedAt(slug, p.updated_at || p.published_at);
@@ -91,11 +91,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // artifacts crawlers read side by side.
     { url: SITE_URL, ...lastmod("/") },
     { url: `${SITE_URL}/about`, ...lastmod("/about") },
-    // About hub + one page per topic (from config)
-    ...aboutPages.map((p) => ({
-      url: `${SITE_URL}/about/${p.slug}`,
-      ...lastmod(`/about/${p.slug}`),
-    })),
     { url: `${SITE_URL}/contact`, ...lastmod("/contact") },
     { url: `${SITE_URL}/faq`, ...lastmod("/faq") },
     { url: `${SITE_URL}/pricing`, ...lastmod("/pricing") },
@@ -127,7 +122,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
 
     // Niche pages (USA/Europe)
-    { url: `${SITE_URL}/booking-websites-for-hotels`, ...lastmod("/booking-websites-for-hotels") },
     { url: `${SITE_URL}/web-developer-for-startups`, ...lastmod("/web-developer-for-startups") },
 
     // Intent pages built for queries the site already gets impressions for but

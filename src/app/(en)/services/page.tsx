@@ -170,7 +170,7 @@ export default function ServicesIndexPage() {
                   your project, with replies within 24 hours, and 30 days of free post-launch support on every package.
                 </p>
                 <p>
-                  Not sure which category fits? Most clients come to us with a goal —
+                  Not sure which category fits? You can come to us with just a goal —
                   more bookings, more leads, less manual admin — and we scope the right
                   solution together on a{" "}
                   <Link href="/contact" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">

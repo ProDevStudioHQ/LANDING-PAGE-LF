@@ -38,10 +38,6 @@ const solutionPosts: Record<string, PostLink[]> = {
       label: "Réduire les commissions OTA grâce à la réservation directe",
     },
     {
-      slug: "bilingual-booking-portal-riads-marrakesh",
-      label: "Portail de réservation bilingue, étape par étape",
-    },
-    {
       slug: "multilingual-riad-website-morocco-seo",
       label: "Site multilingue : les bonnes pratiques SEO",
     },
@@ -59,15 +55,11 @@ const solutionPosts: Record<string, PostLink[]> = {
       slug: "crm-systems-cost-timeline-morocco",
       label: "CRM sur mesure : coût et délais au Maroc",
     },
-    {
-      slug: "tour-booking-landing-page-bilingual-conversions",
-      label: "Construire une page de circuits bilingue",
-    },
   ],
   "site-web-restaurant-marrakech": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimizations concrètes",
+      label: "Référencement local : 7 conseils concrets",
     },
     {
       slug: "landing-page-vs-website-morocco",
@@ -77,7 +69,7 @@ const solutionPosts: Record<string, PostLink[]> = {
   "site-web-spa-marrakech": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimizations concrètes",
+      label: "Référencement local : 7 conseils concrets",
     },
     {
       slug: "landing-page-mistakes-avoid-errors",
@@ -105,13 +97,13 @@ const solutionPosts: Record<string, PostLink[]> = {
     },
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimizations concrètes",
+      label: "Référencement local : 7 conseils concrets",
     },
   ],
   "site-web-dentiste-maroc": [
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimizations concrètes",
+      label: "Référencement local : 7 conseils concrets",
     },
     {
       slug: "on-page-seo-beginner-morocco",
@@ -135,7 +127,7 @@ const solutionPosts: Record<string, PostLink[]> = {
     },
     {
       slug: "local-business-website-seo-7-practical-optimization-tips",
-      label: "Référencement local : 7 optimizations concrètes",
+      label: "Référencement local : 7 conseils concrets",
     },
   ],
   "site-web-artisan-maroc": [
@@ -144,8 +136,8 @@ const solutionPosts: Record<string, PostLink[]> = {
       label: "Réduire les échecs de paiement sur une boutique en ligne",
     },
     {
-      slug: "affordable-web-design-small-business-cost",
-      label: "Le vrai coût d'un site pour une petite entreprise",
+      slug: "website-cost-morocco",
+      label: "Ce qui fait varier le coût d'un site au Maroc",
     },
   ],
   "site-web-ecole-maroc": [
@@ -258,10 +250,6 @@ const serviceFurtherReading: Record<string, FurtherReadingLink[]> = {
   ],
   "tour-reservations": [
     {
-      href: "/blog/tour-booking-landing-page-bilingual-conversions",
-      label: "Building a bilingual tour booking page that converts",
-    },
-    {
       href: "/blog/tour-booking-landing-page-morocco",
       label: "Tour booking landing pages for Moroccan operators",
     },
@@ -315,13 +303,10 @@ const SERVICE = {
 
 const postServices: Record<string, SolutionLink[]> = {
   "riad-booking-website-cut-ota-commissions": [SERVICE.riad, SERVICE.hotelBooking],
-  "direct-booking-landing-page-riads": [SERVICE.riad, SERVICE.landing],
   "riad-website-cost-marrakesh": [SERVICE.riad, SERVICE.hotelBooking],
   "multilingual-riad-website-morocco-seo": [SERVICE.riad, SERVICE.multilingual],
-  "bilingual-booking-portal-riads-marrakesh": [SERVICE.hotelBooking, SERVICE.riad],
   "secure-client-portal-riads-marrakesh": [SERVICE.portal, SERVICE.riad],
-  "tour-booking-landing-page-morocco": [SERVICE.tours, SERVICE.landing],
-  "tour-booking-landing-page-bilingual-conversions": [SERVICE.travelCrm, SERVICE.tours],
+  "tour-booking-landing-page-morocco": [SERVICE.tours, SERVICE.landing, SERVICE.travelCrm],
   "crm-systems-cost-timeline-morocco": [SERVICE.crm, SERVICE.travelCrm, SERVICE.realEstate],
   "7-reasons-to-choose-custom-crm-vs-excel-for-growth": [SERVICE.crm],
   "ai-document-privacy-morocco": [SERVICE.auth, SERVICE.law],
@@ -329,9 +314,7 @@ const postServices: Record<string, SolutionLink[]> = {
   "landing-page-mistakes-avoid-errors": [SERVICE.landing],
   "local-business-website-seo-7-practical-optimization-tips": [SERVICE.business, SERVICE.restaurants, SERVICE.medical],
   "on-page-seo-beginner-morocco": [SERVICE.business, SERVICE.redesign],
-  "affordable-web-design-small-business-cost": [SERVICE.business, SERVICE.landing],
   "website-cost-morocco": [SERVICE.business, SERVICE.stores, SERVICE.redesign],
-  "web-design-services-for-small-business": [SERVICE.business, SERVICE.redesign],
   "custom-web-development-for-business-growth": [SERVICE.crm, SERVICE.stores],
   "reduce-payment-failure-rate-woocommerce": [SERVICE.stores],
 };

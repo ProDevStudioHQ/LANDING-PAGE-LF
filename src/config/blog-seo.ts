@@ -47,7 +47,7 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
     heading: "Riad Website Cost in Marrakech: What to Expect in 2026",
     intro: {
       text: "In short: the cost depends on whether the site only presents your rooms or also takes bookings, deposits and seasonal rates. We give a fixed price in writing after a free call.",
-      link: { href: "/booking-websites-for-hotels", label: "See our booking websites for hotels and riads" },
+      link: { href: "/services/hotel-riad-websites", label: "See our hotel and riad websites with direct booking" },
     },
   },
   "7-reasons-to-choose-custom-crm-vs-excel-for-growth": {
@@ -55,63 +55,65 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
     description:
       "Custom CRM or Excel for a small business? Seven concrete reasons to switch, when a spreadsheet is still enough, and how to move without losing data.",
     heading: "Custom CRM vs Excel: 7 Reasons to Switch, and When Not To",
+    intro: {
+      text: "In short: Excel is fine for one person with a short client list. A CRM is worth it when several people share clients, when follow-ups get forgotten, or when you rebuild the same report every month.",
+      link: { href: "/services/crm-systems", label: "See our custom CRM systems" },
+    },
   },
   "services-de-creation-de-sites-e-commerce-guide-complet": {
     title: "Site E-commerce : le Guide pour Préparer votre Projet",
     description:
       "Préparer un site e-commerce au Maroc : budget, paiement à la livraison ou par carte, trajet d'une commande et points à vérifier avant de signer un devis.",
     heading: "Site e-commerce : le guide complet pour préparer votre projet",
+    intro: {
+      text: "En bref : avant de demander un devis, décidez comment vos clients vont payer, qui livre les colis et qui met à jour le stock. Ces trois choix pèsent plus sur le budget que le design.",
+      link: { href: "/fr/creation-site-ecommerce-maroc", label: "Voir notre offre de création de site e-commerce" },
+    },
   },
   "on-page-seo-beginner-morocco": {
     title: "On-Page SEO Guide for Businesses in Morocco",
     description:
       "A beginner's guide to on-page SEO for businesses in Morocco: titles, meta descriptions, headings, local keywords and page speed, explained step by step.",
-  },
-  "direct-booking-landing-page-riads": {
-    title: "Direct Booking Landing Page for Riads in Marrakech",
-    heading: "Direct Booking Landing Page for Riads: Boost Marrakech Reservations",
-  },
-  "bilingual-booking-portal-riads-marrakesh": {
-    title: "Bilingual Booking Portal for Riads in Marrakech: Guide",
-    heading: "Bilingual Booking Portal for Riads in Marrakech: Step-by-Step Guide",
+    intro: {
+      text: "On-page SEO is everything you improve on your own pages so that Google and your customers understand them: titles, descriptions, headings, texts, photos and speed. You can do most of it yourself.",
+      link: { href: "/services/business-websites", label: "Or see how we build business websites" },
+    },
   },
   "multilingual-riad-website-morocco-seo": {
     title: "Multilingual Riad Website in Morocco: SEO Best Practices",
-  },
-  "tour-booking-landing-page-bilingual-conversions": {
-    title: "Tour Booking Landing Page: Build a Bilingual Site That Sells",
+    heading: "Multilingual Riad Website in Morocco: Languages, Booking and SEO",
   },
   "crm-systems-cost-timeline-morocco": {
     title: "CRM Cost in Morocco: What Changes It, and Timeline",
     description:
       "What changes the cost of a CRM in Morocco, how long it takes to build, and when a spreadsheet or a ready-made app is enough for your business.",
+    heading: "CRM Cost in Morocco: What Changes It, and How Long It Takes",
+    intro: {
+      text: "In short: the steps in your sales process, the number of users and the tools to connect decide the cost of a CRM. A simple need is often covered by a spreadsheet or a ready-made app. For a custom CRM, we give a fixed price in writing after a free call.",
+      link: { href: "/services/crm-systems", label: "See what our custom CRM includes" },
+    },
+  },
+  "tour-booking-landing-page-morocco": {
+    title: "Tour Booking Landing Page in Morocco: What Makes It Sell",
+    heading: "Tour Booking Landing Page in Morocco: What Makes It Sell",
   },
   "landing-page-mistakes-avoid-errors": {
     title: "Landing Page Mistakes Moroccan Businesses Should Avoid",
     heading: "Landing Page Mistakes: Avoid Common Errors for Moroccan Businesses",
   },
-  "web-design-services-for-small-business": {
-    title: "Web Design Services for Small Business | Digital Studio LF",
-    heading: "Web Design Services for Small Business",
-  },
   "riad-booking-website-cut-ota-commissions": {
     title: "Riad Booking Website: Cut OTA Commissions, Get Direct Sales",
-  },
-  // Informational angle: /fr/agence-web-marrakech owns "création site web
-  // Marrakech" as a service, and this guide links to it from the first lines.
-  "creation-site-web-marrakech-guide-complet": {
-    title: "Créer un Site Web à Marrakech : le Guide Complet",
-    heading: "Créer un site web à Marrakech : le guide complet",
-    intro: {
-      text: "Ce guide explique comment préparer votre projet, étape par étape. Vous cherchez plutôt une équipe pour le réaliser ?",
-      link: { href: "/fr/agence-web-marrakech", label: "Voir notre service de création de site web à Marrakech" },
-    },
+    heading: "Riad Booking Website: Cut OTA Commissions and Get Direct Bookings",
   },
   "reduce-payment-failure-rate-woocommerce": {
     title: "Reduce WooCommerce Payment Failures: Recover Declined Sales",
     description:
       "WooCommerce payments failing? Read what each order status means, fix the cause, and use a ready message to win back customers whose card was declined.",
     heading: "Reduce WooCommerce Payment Failures and Recover Declined Sales",
+    intro: {
+      text: "When card payments fail in WooCommerce, start with the order status: it tells you if the customer stopped, if the bank refused, or if the confirmation never reached your store. Then fix that cause, and write to the customer quickly.",
+      link: { href: "/services/online-stores", label: "See our online store service" },
+    },
   },
   // Retargeted from "meilleure agence web design" to the how-to-choose intent
   // (cannibalization Group B): /fr/agence-web-marrakech owns "agence web
@@ -134,10 +136,18 @@ export const BLOG_SEO: Record<string, BlogSeoOverride> = {
 export const FRENCH_BLOG_SLUGS = new Set<string>([
   "meilleure-agence-web-design-2026-choisir-le-bon-partenaire",
   "services-de-creation-de-sites-e-commerce-guide-complet",
-  "creation-site-web-marrakech-guide-complet",
   "tendances-du-marketing-digital-en-2026",
   "claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026",
   "crm-immobilier-au-maroc-comment-choisir-en-2027",
+]);
+
+// Articles kept online for readers but out of Google until they are rewritten:
+// too general, or out of date (SEO-AUDIT.md, section 3). Remove a slug here
+// after rewriting the post in the CRM.
+export const NOINDEX_BLOG_SLUGS = new Set<string>([
+  "tendances-du-marketing-digital-en-2026",
+  "secure-client-portal-riads-marrakesh",
+  "custom-web-development-for-business-growth",
 ]);
 
 export function blogHeading(slug: string, crmTitle: string): string {

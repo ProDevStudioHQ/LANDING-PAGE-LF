@@ -10,7 +10,7 @@
 //     renames — but a pure move (git rename at 100% similarity, e.g. the
 //     src/app/(en) route-group move) is NOT a content change and is skipped;
 //   - the slice of a shared content file that belongs to it (its entry in
-//     services-content.ts, service-pages.ts, solutions.ts, about-menu.ts),
+//     services-content.ts, service-pages.ts, solutions.ts),
 //     read with `git log -L`, so editing one service does not re-date all 40;
 //   - a few hand-listed content files (EXTRA_SOURCES).
 // Shared chrome (navbar, footer, design tokens) is deliberately ignored: a
@@ -138,7 +138,6 @@ const EXTRA_SOURCES = {
   "/": ["src/config/home.ts", "src/data/home-faqs.ts", "src/components/home/Hero.tsx", "src/components/home/ServicesGrid.tsx",
         "src/components/home/PricingPreview.tsx", "src/components/home/Process.tsx", "src/components/home/HomeFAQ.tsx",
         "src/components/home/FeaturedWork.tsx", "src/components/home/FinalCTA.tsx", "src/components/home/TrustStrip.tsx"],
-  "/about": ["src/components/about/AboutHero.tsx"],
   "/faq": ["src/data/faq-page.ts"],
   "/pricing": ["src/components/PricingPlansSection.tsx"],
   "/blog": ["src/components/BlogList.tsx"],
@@ -170,17 +169,6 @@ for (const [, slug] of readFileSync(SP, "utf8").matchAll(/^ {2}"([a-z0-9-]+)": \
 const SOL = "src/config/solutions.ts";
 for (const [, slug] of readFileSync(SOL, "utf8").matchAll(/^\s{4}slug: "([^"]+)",/gm)) {
   dates[`/fr/solutions/${slug}`] = rangeDate(SOL, `^    slug: "${esc(slug)}",`, "^  },");
-}
-
-// ── /about/<slug>: entry in about-menu.ts + its section component ──
-const AM = "src/config/about-menu.ts";
-const SECTION = {
-  "our-approach": "OurApproachSection", "how-we-work": "HowWeWorkSection", "our-expertise": "OurExpertiseSection",
-  "why-choose-us": "WhyChooseUsSection", "our-technologies": "OurTechnologiesSection", "global-clients": "GlobalClientsSection",
-};
-for (const [slug, comp] of Object.entries(SECTION)) {
-  const route = `/about/${slug}`;
-  dates[route] = latest(dates[route], rangeDate(AM, `^    slug: "${esc(slug)}",`, "^  },"), fileDate(`src/components/about/${comp}.tsx`));
 }
 
 const sorted = Object.fromEntries(Object.entries(dates).filter(([, d]) => d).sort(([a], [b]) => a.localeCompare(b)));

@@ -18,10 +18,6 @@
 export const BLOG_SLUG_RENAMES: Record<string, string> = {
   "secure-client-portal-for-riads-marrakesh-secure-client-porta":
     "secure-client-portal-riads-marrakesh",
-  "direct-booking-landing-page-for-riads-direct-booking-landing":
-    "direct-booking-landing-page-riads",
-  "bilingual-booking-portal-for-riads-marrakesh-bilingual-booki":
-    "bilingual-booking-portal-riads-marrakesh",
   // The English price guide (keyword cannibalization, Group A). Also the
   // destination of the old /news|/blog/how-much-does-a-website-cost-in-morocco
   // URLs in next.config.ts.
@@ -42,6 +38,16 @@ export const BLOG_MERGED: Record<string, string> = {
   // Duplicate of the stronger riad cost post (position 14.5 vs this one).
   "cost-to-build-a-riad-website-cost-build-riad-website-options":
     "/blog/riad-website-cost-marrakesh",
+  // Joined on 30 Dec 2026 (SEO-AUDIT.md, section 3). Two of them were published
+  // under a cleaner slug than the CRM's, so both addresses are listed.
+  "direct-booking-landing-page-for-riads-direct-booking-landing": "/blog/riad-booking-website-cut-ota-commissions",
+  "direct-booking-landing-page-riads": "/blog/riad-booking-website-cut-ota-commissions",
+  "bilingual-booking-portal-for-riads-marrakesh-bilingual-booki": "/blog/multilingual-riad-website-morocco-seo",
+  "bilingual-booking-portal-riads-marrakesh": "/blog/multilingual-riad-website-morocco-seo",
+  "tour-booking-landing-page-bilingual-conversions": "/blog/tour-booking-landing-page-morocco",
+  "creation-site-web-marrakech-guide-complet": "/fr/agence-web-marrakech",
+  "affordable-web-design-small-business-cost": "/blog/website-cost-morocco",
+  "web-design-services-for-small-business": "/web-design-morocco",
 };
 
 const CRM_SLUG_BY_PUBLIC = Object.fromEntries(

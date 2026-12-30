@@ -24,7 +24,7 @@
 
 ## Shop
 
-- [Shop](https://digitalstudiolf.online/shop) — Ready-made templates and productised packages, bought directly from the studio.
+- [Shop](https://digitalstudiolf.online/shop) — Ready-made Windows apps for small businesses, sold through Etsy.
 
 ## Location & Languages
 
@@ -55,9 +55,9 @@ and French-language queries about having a website built for a specific business
 ## Niche Pages
 
 - [Web Design Morocco](https://digitalstudiolf.online/web-design-morocco) — Services page for Moroccan businesses.
-- [Booking Websites for Hotels](https://digitalstudiolf.online/booking-websites-for-hotels) — Direct booking sites for riads and hotels in Marrakech.
+- [Hotel and riad websites](https://digitalstudiolf.online/services/hotel-riad-websites) — Direct booking sites for riads and hotels.
 - [Web Developer for Startups](https://digitalstudiolf.online/web-developer-for-startups) — Fast MVP websites and SaaS frontends for early-stage startups.
-- [Création site e-commerce Maroc](https://digitalstudiolf.online/fr/creation-site-ecommerce-maroc) — French-language online store page: cash on delivery, CMI/Payzone, local carriers.
+- [Création site e-commerce Maroc](https://digitalstudiolf.online/fr/creation-site-ecommerce-maroc) — French-language online store page: cash on delivery, card payment, local carriers.
 - [Création site web Maroc](https://digitalstudiolf.online/fr/creation-site-web-maroc) — French-language services page for Moroccan clients.
 - [Agence web Marrakech](https://digitalstudiolf.online/fr/agence-web-marrakech) — French-language Marrakech agency page.
 - [Prix création site web Maroc](https://digitalstudiolf.online/fr/prix-creation-site-web-maroc) — French-language pricing guide.
@@ -68,15 +68,12 @@ and French-language queries about having a website built for a specific business
 - [Riad Website Cost: What Marrakech Hotels Should Expect](https://digitalstudiolf.online/blog/riad-website-cost-marrakesh)
 - [Riad Booking Website: Cut OTA Commissions & Boost Direct Sales](https://digitalstudiolf.online/blog/riad-booking-website-cut-ota-commissions)
 - [Multilingual Riad Website Morocco: SEO Guide to More Direct Bookings](https://digitalstudiolf.online/blog/multilingual-riad-website-morocco-seo)
-- [Secure Client Portal for Riads Marrakech: Step-by-Step Guide](https://digitalstudiolf.online/blog/secure-client-portal-riads-marrakesh)
-- [Direct Booking Landing Page for Riads](https://digitalstudiolf.online/blog/direct-booking-landing-page-riads)
-- [CRM Development Cost in Morocco: Complete Pricing Guide](https://digitalstudiolf.online/blog/crm-systems-cost-timeline-morocco)
+- [CRM Cost in Morocco: What Changes It, and How Long It Takes](https://digitalstudiolf.online/blog/crm-systems-cost-timeline-morocco)
 - [7 Reasons to Choose Custom CRM vs Excel for Growth](https://digitalstudiolf.online/blog/7-reasons-to-choose-custom-crm-vs-excel-for-growth)
 - [Website Cost in Morocco: What Affects the Price](https://digitalstudiolf.online/blog/website-cost-morocco)
 - [Landing Page vs Website: Which Fits Your Business Best?](https://digitalstudiolf.online/blog/landing-page-vs-website-morocco)
 - [Landing Page Mistakes: Avoid Common Errors for Moroccan Businesses](https://digitalstudiolf.online/blog/landing-page-mistakes-avoid-errors)
 - [Tour Booking Landing Page Morocco: Convert More Clients Fast](https://digitalstudiolf.online/blog/tour-booking-landing-page-morocco)
-- [Tour Booking Landing Page: High-Converting Bilingual Website](https://digitalstudiolf.online/blog/tour-booking-landing-page-bilingual-conversions)
 - [Local Business Website SEO: 7 Practical Optimization Tips](https://digitalstudiolf.online/blog/local-business-website-seo-7-practical-optimization-tips)
 - [On-Page SEO: Beginner Guide for Morocco Businesses](https://digitalstudiolf.online/blog/on-page-seo-beginner-morocco)
 

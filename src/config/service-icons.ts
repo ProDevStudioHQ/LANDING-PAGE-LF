@@ -4,7 +4,6 @@ import {
   HiOutlineArchiveBox,
   HiOutlineBolt,
   HiOutlineBuildingLibrary,
-  HiOutlineBuildingOffice,
   HiOutlineBuildingOffice2,
   HiOutlineBuildingStorefront,
   HiOutlineCake,
@@ -19,15 +18,11 @@ import {
   HiOutlineCog6Tooth,
   HiOutlineCpuChip,
   HiOutlineCreditCard,
-  HiOutlineDocumentChartBar,
   HiOutlineEnvelope,
-  HiOutlineFunnel,
   HiOutlineGlobeAlt,
   HiOutlineHeart,
   HiOutlineHome,
   HiOutlineHomeModern,
-  HiOutlineIdentification,
-  HiOutlineKey,
   HiOutlineLockClosed,
   HiOutlineMapPin,
   HiOutlinePaperAirplane,
@@ -78,12 +73,9 @@ export const serviceIcons: Record<string, IconType> = {
   "/services/admin-dashboards": HiOutlineSquares2X2,
   "/services/analytics-dashboards": HiOutlineChartBar,
   "/services/customer-portals": HiOutlineUserCircle,
-  "/services/employee-portals": HiOutlineIdentification,
-  "/services/reporting-systems": HiOutlineDocumentChartBar,
 
   // CRM & Business Systems
   "/services/crm-systems": HiOutlineUserGroup,
-  "/services/lead-management": HiOutlineFunnel,
   "/services/project-management": HiOutlineClipboardDocumentList,
   "/services/inventory-management": HiOutlineArchiveBox,
   "/services/hr-systems": HiOutlineUsers,
@@ -104,12 +96,10 @@ export const serviceIcons: Record<string, IconType> = {
 
   // Authentication
   "/services/login-pages": HiOutlineLockClosed,
-  "/services/user-portals": HiOutlineKey,
   "/services/auth-systems": HiOutlineShieldCheck,
 
   // Niche / Special
   "/services/crm-for-travel-agencies": HiOutlinePaperAirplane,
-  "/booking-websites-for-hotels": HiOutlineBuildingOffice,
   "/web-developer-for-startups": HiOutlineBolt,
   "/web-design-morocco": HiOutlineGlobeAlt,
 

@@ -27,11 +27,12 @@ export type BlogExtra = {
 const STAY = 4000;
 const COMMISSION = 600;
 
-const UPDATED = "2026-12-28";
+/** Sections added when overlapping articles were joined (30 Dec 2026). */
+const JOINED = "2026-12-30";
 
 export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   "website-cost-morocco": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "What changes the cost, by type of website",
@@ -61,11 +62,22 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
         ],
         note: "If one quote is much lower, compare the answers to these questions before you compare the totals.",
       },
+      {
+        heading: "How a small business can spend less without a weaker site",
+        list: [
+          "Start with the pages that bring customers: home, one page per main service, contact. Add the blog and the rest later.",
+          "Write the first version of the texts yourself. Nobody knows your customers' questions better than you.",
+          "Take clear photos in daylight. A good phone is enough to begin.",
+          "Launch in one language if most of your customers share it, and plan the site so a second language can be added.",
+          "Leave out features nobody has asked for. Online payment or a client area can come when you need it.",
+        ],
+        note: "Do not save on three things: speed on a phone, a domain registered in your own name, and access to your own site.",
+      },
     ],
   },
 
   "riad-website-cost-marrakesh": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "Three kinds of riad website",
@@ -101,7 +113,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
 
   "crm-systems-cost-timeline-morocco": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "What changes the cost of a CRM",
@@ -139,7 +151,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
 
   "7-reasons-to-choose-custom-crm-vs-excel-for-growth": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "The 7 reasons, in short",
@@ -177,7 +189,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
 
   "on-page-seo-beginner-morocco": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "A worked example: before and after",
@@ -215,7 +227,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
 
   "reduce-payment-failure-rate-woocommerce": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "Start here: what the order status tells you",
@@ -233,7 +245,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
       {
         heading: "Three points specific to Morocco",
         list: [
-          "Currency: charge Moroccan customers in dirhams through a local gateway such as CMI. A payment in foreign currency can be refused when the card is not enabled for it.",
+          "Currency: charge Moroccan customers in dirhams through a payment provider licensed in Morocco. A payment in foreign currency can be refused when the card is not enabled for it.",
           "The bank code: customers usually confirm a card payment with a code sent by their bank. Tell them before they pay to keep their phone nearby.",
           "Cash on delivery: offer it next to card payment. When a card is refused, the customer can still order.",
         ],
@@ -250,7 +262,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
 
   "services-de-creation-de-sites-e-commerce-guide-complet": {
-    updated: UPDATED,
+    updated: JOINED,
     sections: [
       {
         heading: "Ce qui fait varier le budget",
@@ -269,7 +281,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
           head: ["Choix", "Avantage", "À prévoir"],
           rows: [
             ["Paiement à la livraison", "Rassure un client qui ne vous connaît pas", "Confirmer la commande par téléphone ou WhatsApp pour limiter les refus de colis"],
-            ["Carte bancaire via CMI", "Commande payée avant l'envoi", "Un contrat marchand et des frais par transaction"],
+            ["Carte bancaire", "Commande payée avant l'envoi", "Un contrat avec un établissement agréé (établissement de paiement ou banque) et des frais par transaction"],
             ["Virement", "Simple à mettre en place", "Vérifier la réception avant d'expédier"],
             ["Retrait sur place", "Aucun frais de livraison", "Des horaires clairs et un message quand la commande est prête"],
           ],
@@ -290,36 +302,145 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
       },
     ],
   },
+
+  "riad-booking-website-cut-ota-commissions": {
+    updated: JOINED,
+    sections: [
+      {
+        heading: "What a direct booking page needs",
+        text: ["A guest who already likes your riad should be able to book in a few minutes, on a phone. Check these points on your own site:"],
+        list: [
+          "The first screen says what the riad is and where it is, and has one clear booking button.",
+          "The guest sees free rooms and the total price before giving any personal detail.",
+          "The form asks only for what you need: dates, number of guests, name, email or phone.",
+          "Cancellation rules and the deposit amount are written next to the button, not in a separate document.",
+          "Photos show the real rooms, the courtyard and the terrace.",
+          "A WhatsApp button helps guests who have a question before they pay.",
+          "A confirmation arrives straight away, with your address and how to find the riad in the medina.",
+        ],
+        links: [{ href: "/services/hotel-riad-websites", label: "See what our hotel and riad websites include" }],
+      },
+      {
+        heading: "Do you have to leave Booking.com?",
+        text: ["No. The platforms bring guests who have never heard of you. Your own site is for the others: guests who come back, friends they send, and people who saw you on a platform and then search for your name on Google. Give them a simple reason to book with you, such as a free airport transfer or breakfast on the terrace, and check that your platform contract allows it."],
+      },
+    ],
+  },
+
+  "multilingual-riad-website-morocco-seo": {
+    updated: JOINED,
+    sections: [
+      {
+        heading: "Booking in two languages: what to check",
+        text: ["Many riad sites translate the home page and forget the booking steps. Go through a full booking in each language and look at these points:"],
+        list: [
+          "The language button keeps the guest on the same page, with the same dates and the same room.",
+          "Room names, cancellation rules and error messages are translated, not only the menus.",
+          "The confirmation email arrives in the language the guest used.",
+          "Prices show the currency clearly. If you show euros for information, say which currency is charged.",
+          "Dates cannot be misread: write “5 March” rather than “05/03”.",
+          "A person has read every page. Automatic translation often gets room types and food wrong.",
+        ],
+        links: [{ href: "/multilingual-website-design", label: "How we build multilingual websites" }],
+      },
+    ],
+  },
+
+  "tour-booking-landing-page-morocco": {
+    updated: JOINED,
+    sections: [
+      {
+        heading: "What travelers want to know before they book",
+        text: ["Put these answers on the tour page itself, near the booking button:"],
+        list: [
+          "Departure point, start time and total duration",
+          "What the price includes, and what is paid on the spot",
+          "Group size, or whether the tour is private",
+          "Level of difficulty and minimum age",
+          "Pick-up from the hotel or riad, and the area covered",
+          "Languages the guide speaks",
+          "Cancellation rules, including bad weather",
+        ],
+      },
+      {
+        heading: "One tour, two languages",
+        text: ["French and English visitors need the same facts, but not a word-for-word copy. Give each language its own page with its own title, keep the layout the same so your team can update both, and translate the form and the confirmation message too. Then link the two versions with hreflang tags, so Google shows the right one."],
+        links: [{ href: "/services/tour-reservations", label: "See our online tour reservation system" }],
+      },
+    ],
+  },
+
+  "local-business-website-seo-7-practical-optimization-tips": {
+    updated: JOINED,
+    sections: [
+      {
+        heading: "The 7 tips",
+        ordered: true,
+        list: [
+          "Complete your Google Business Profile: right category, opening hours, phone number, photos and a link to your site.",
+          "Write your name, address and phone number the same way on your site, on Google and on social networks.",
+          "Name your service and your city in the page title, for example “Dentist in Gueliz, Marrakech”.",
+          "Give each main service its own page. One long page for ten services is hard to find on Google.",
+          "Ask customers for a review after a good experience, and answer every review, even the bad ones. Never buy reviews.",
+          "Make the site quick on a phone with mobile data: lighter photos, a button to call and one for WhatsApp.",
+          "Get mentioned by real local partners: a supplier, an association, a neighboring hotel, the local press.",
+        ],
+        note: "Start with the first two. They cost nothing and take about an hour.",
+      },
+    ],
+  },
+
+  "ai-document-privacy-morocco": {
+    updated: JOINED,
+    sections: [
+      {
+        heading: "What Moroccan law says",
+        text: [
+          "In Morocco, personal data is covered by law 09-08, and the authority in charge is the CNDP. The law applies to client names, phone numbers, identity documents and medical or booking details, including when they sit in a file you give to an AI tool.",
+          "Two points matter most here. Processing personal data generally has to be notified to the CNDP. Sending it abroad has its own rules and can need authorization first, and many AI tools keep files on servers outside Morocco. Ask the CNDP or a lawyer about your own case before you start.",
+        ],
+        links: [{ href: "https://www.cndp.ma", label: "Official CNDP website" }],
+      },
+      {
+        heading: "Before you upload a client file to an AI tool",
+        ordered: true,
+        list: [
+          "Ask if you need the whole file. Often one paragraph is enough.",
+          "Remove names, ID numbers, phone numbers and signatures.",
+          "Read in the settings whether your files can be used to train the tool, and turn that off if you can.",
+          "Check how long files are kept and how to delete them.",
+          "Use a business account your company controls, not an employee's personal account.",
+          "Write a short rule for your team: what may be uploaded, and what may not.",
+        ],
+      },
+    ],
+  },
 };
 
 // "Keep reading" links by topic. The CRM suggests the newest posts whatever
 // the subject, so older posts got almost no internal links. Every post is
 // linked from at least two others. A post missing here uses the CRM's list.
 export const BLOG_RELATED: Record<string, string[]> = {
-  "riad-website-cost-marrakesh": ["riad-booking-website-cut-ota-commissions", "multilingual-riad-website-morocco-seo", "direct-booking-landing-page-riads", "website-cost-morocco"],
-  "riad-booking-website-cut-ota-commissions": ["riad-website-cost-marrakesh", "direct-booking-landing-page-riads", "bilingual-booking-portal-riads-marrakesh", "tour-booking-landing-page-morocco"],
-  "multilingual-riad-website-morocco-seo": ["riad-booking-website-cut-ota-commissions", "bilingual-booking-portal-riads-marrakesh", "riad-website-cost-marrakesh", "tour-booking-landing-page-bilingual-conversions"],
-  "bilingual-booking-portal-riads-marrakesh": ["riad-booking-website-cut-ota-commissions", "secure-client-portal-riads-marrakesh", "multilingual-riad-website-morocco-seo", "tour-booking-landing-page-bilingual-conversions"],
-  "secure-client-portal-riads-marrakesh": ["bilingual-booking-portal-riads-marrakesh", "ai-document-privacy-morocco", "crm-systems-cost-timeline-morocco", "riad-booking-website-cut-ota-commissions"],
-  "direct-booking-landing-page-riads": ["riad-website-cost-marrakesh", "riad-booking-website-cut-ota-commissions", "landing-page-mistakes-avoid-errors", "tour-booking-landing-page-morocco"],
-  "tour-booking-landing-page-morocco": ["tour-booking-landing-page-bilingual-conversions", "direct-booking-landing-page-riads", "landing-page-mistakes-avoid-errors", "bilingual-booking-portal-riads-marrakesh"],
-  "tour-booking-landing-page-bilingual-conversions": ["tour-booking-landing-page-morocco", "multilingual-riad-website-morocco-seo", "landing-page-mistakes-avoid-errors", "direct-booking-landing-page-riads"],
-  "website-cost-morocco": ["affordable-web-design-small-business-cost", "landing-page-vs-website-morocco", "riad-website-cost-marrakesh", "crm-systems-cost-timeline-morocco"],
-  "affordable-web-design-small-business-cost": ["website-cost-morocco", "landing-page-vs-website-morocco", "web-design-services-for-small-business", "riad-website-cost-marrakesh"],
-  "web-design-services-for-small-business": ["affordable-web-design-small-business-cost", "custom-web-development-for-business-growth", "website-cost-morocco", "local-business-website-seo-7-practical-optimization-tips"],
-  "custom-web-development-for-business-growth": ["web-design-services-for-small-business", "crm-systems-cost-timeline-morocco", "7-reasons-to-choose-custom-crm-vs-excel-for-growth", "reduce-payment-failure-rate-woocommerce"],
-  "landing-page-vs-website-morocco": ["landing-page-mistakes-avoid-errors", "website-cost-morocco", "affordable-web-design-small-business-cost", "on-page-seo-beginner-morocco"],
-  "landing-page-mistakes-avoid-errors": ["landing-page-vs-website-morocco", "direct-booking-landing-page-riads", "on-page-seo-beginner-morocco", "reduce-payment-failure-rate-woocommerce"],
+  "riad-website-cost-marrakesh": ["riad-booking-website-cut-ota-commissions", "multilingual-riad-website-morocco-seo", "website-cost-morocco", "local-business-website-seo-7-practical-optimization-tips"],
+  "riad-booking-website-cut-ota-commissions": ["riad-website-cost-marrakesh", "multilingual-riad-website-morocco-seo", "tour-booking-landing-page-morocco"],
+  "multilingual-riad-website-morocco-seo": ["riad-booking-website-cut-ota-commissions", "riad-website-cost-marrakesh", "tour-booking-landing-page-morocco"],
+  "secure-client-portal-riads-marrakesh": ["multilingual-riad-website-morocco-seo", "ai-document-privacy-morocco", "crm-systems-cost-timeline-morocco", "riad-booking-website-cut-ota-commissions"],
+  "tour-booking-landing-page-morocco": ["riad-booking-website-cut-ota-commissions", "landing-page-mistakes-avoid-errors", "multilingual-riad-website-morocco-seo"],
+  "website-cost-morocco": ["landing-page-vs-website-morocco", "riad-website-cost-marrakesh", "crm-systems-cost-timeline-morocco"],
+  "custom-web-development-for-business-growth": ["website-cost-morocco", "crm-systems-cost-timeline-morocco", "7-reasons-to-choose-custom-crm-vs-excel-for-growth", "reduce-payment-failure-rate-woocommerce"],
+  "landing-page-vs-website-morocco": ["landing-page-mistakes-avoid-errors", "website-cost-morocco", "on-page-seo-beginner-morocco"],
+  "landing-page-mistakes-avoid-errors": ["landing-page-vs-website-morocco", "riad-booking-website-cut-ota-commissions", "on-page-seo-beginner-morocco", "reduce-payment-failure-rate-woocommerce"],
   "on-page-seo-beginner-morocco": ["local-business-website-seo-7-practical-optimization-tips", "landing-page-mistakes-avoid-errors", "landing-page-vs-website-morocco", "multilingual-riad-website-morocco-seo"],
-  "local-business-website-seo-7-practical-optimization-tips": ["on-page-seo-beginner-morocco", "web-design-services-for-small-business", "landing-page-vs-website-morocco", "landing-page-mistakes-avoid-errors"],
-  "crm-systems-cost-timeline-morocco": ["7-reasons-to-choose-custom-crm-vs-excel-for-growth", "custom-web-development-for-business-growth", "website-cost-morocco", "ai-document-privacy-morocco"],
-  "7-reasons-to-choose-custom-crm-vs-excel-for-growth": ["crm-systems-cost-timeline-morocco", "custom-web-development-for-business-growth", "ai-document-privacy-morocco", "secure-client-portal-riads-marrakesh"],
-  "ai-document-privacy-morocco": ["7-reasons-to-choose-custom-crm-vs-excel-for-growth", "secure-client-portal-riads-marrakesh", "crm-systems-cost-timeline-morocco"],
-  "reduce-payment-failure-rate-woocommerce": ["landing-page-mistakes-avoid-errors", "website-cost-morocco", "custom-web-development-for-business-growth"],
-  "meilleure-agence-web-design-2026-choisir-le-bon-partenaire": ["creation-site-web-marrakech-guide-complet", "services-de-creation-de-sites-e-commerce-guide-complet", "tendances-du-marketing-digital-en-2026"],
-  "services-de-creation-de-sites-e-commerce-guide-complet": ["creation-site-web-marrakech-guide-complet", "meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "tendances-du-marketing-digital-en-2026"],
-  "creation-site-web-marrakech-guide-complet": ["meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "services-de-creation-de-sites-e-commerce-guide-complet", "tendances-du-marketing-digital-en-2026"],
-  "tendances-du-marketing-digital-en-2026": ["meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "creation-site-web-marrakech-guide-complet", "services-de-creation-de-sites-e-commerce-guide-complet"],
+  "local-business-website-seo-7-practical-optimization-tips": ["on-page-seo-beginner-morocco", "website-cost-morocco", "landing-page-vs-website-morocco", "landing-page-mistakes-avoid-errors"],
+  "crm-systems-cost-timeline-morocco": ["7-reasons-to-choose-custom-crm-vs-excel-for-growth", "website-cost-morocco", "ai-document-privacy-morocco"],
+  "7-reasons-to-choose-custom-crm-vs-excel-for-growth": ["crm-systems-cost-timeline-morocco", "ai-document-privacy-morocco", "local-business-website-seo-7-practical-optimization-tips"],
+  "ai-document-privacy-morocco": ["7-reasons-to-choose-custom-crm-vs-excel-for-growth", "crm-systems-cost-timeline-morocco", "on-page-seo-beginner-morocco"],
+  "reduce-payment-failure-rate-woocommerce": ["landing-page-mistakes-avoid-errors", "website-cost-morocco", "landing-page-vs-website-morocco"],
+  "meilleure-agence-web-design-2026-choisir-le-bon-partenaire": ["services-de-creation-de-sites-e-commerce-guide-complet", "crm-immobilier-au-maroc-comment-choisir-en-2027", "claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026"],
+  "services-de-creation-de-sites-e-commerce-guide-complet": ["meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026", "crm-immobilier-au-maroc-comment-choisir-en-2027"],
+  "tendances-du-marketing-digital-en-2026": ["meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "services-de-creation-de-sites-e-commerce-guide-complet"],
+  "crm-immobilier-au-maroc-comment-choisir-en-2027": ["claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026", "meilleure-agence-web-design-2026-choisir-le-bon-partenaire", "services-de-creation-de-sites-e-commerce-guide-complet"],
+  "claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026": ["crm-immobilier-au-maroc-comment-choisir-en-2027", "services-de-creation-de-sites-e-commerce-guide-complet", "meilleure-agence-web-design-2026-choisir-le-bon-partenaire"],
 };
 
 /** The later of the CRM date and the date this site's own sections changed. */

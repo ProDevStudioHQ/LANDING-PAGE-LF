@@ -12,6 +12,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 import { guardPublishedHtml, stripPlaceholdersFromText } from "./content-guard";
+import { fixPortfolio, fixPostHtml, fixPostSummary, fixProduct } from "./crm-fixes";
 
 const CRM_BASE = "https://crm.digitalstudiolf.online";
 const REVALIDATE = 300; // seconds — matches CRM s-maxage
@@ -232,7 +233,7 @@ function qs(params?: string): string {
 export async function getPortfolioList(params?: string): Promise<PaginatedResponse<PortfolioItem>> {
   const data = await getJson(`/api/public/portfolio${qs(params)}`);
   if (!data || !Array.isArray(data.items)) return emptyPage<PortfolioItem>();
-  const items = data.items as PortfolioItem[];
+  const items = (data.items as PortfolioItem[]).map(fixPortfolio);
   return {
     items,
     total: Number(data.total) || items.length,
@@ -244,7 +245,7 @@ export async function getPortfolioList(params?: string): Promise<PaginatedRespon
 export async function getFeaturedPortfolio(): Promise<PortfolioItem[]> {
   const data = await getJson(`/api/public/portfolio/featured`);
   if (!data || !Array.isArray(data.items)) return [];
-  return data.items as PortfolioItem[];
+  return (data.items as PortfolioItem[]).map(fixPortfolio);
 }
 
 export async function getPortfolioItem(
@@ -253,9 +254,9 @@ export async function getPortfolioItem(
   const data = await getJson(`/api/public/portfolio/${encodeURIComponent(slug)}`);
   if (!data || !data.item) return null;
   return {
-    item: data.item as PortfolioDetail,
+    item: fixPortfolio(data.item as PortfolioDetail),
     testimonials: Array.isArray(data.testimonials) ? (data.testimonials as Testimonial[]) : [],
-    related: Array.isArray(data.related) ? (data.related as PortfolioItem[]) : [],
+    related: Array.isArray(data.related) ? (data.related as PortfolioItem[]).map(fixPortfolio) : [],
   };
 }
 
@@ -268,11 +269,11 @@ export async function getPortfolioItem(
 // body check logs a server warning naming the post, so it can be fixed in the
 // CRM. `npm run check:content` lists every live occurrence.
 function guardPostSummary<T extends NewsPost>(p: T): T {
-  return {
+  return fixPostSummary({
     ...p,
     title: stripPlaceholdersFromText(p.title),
     excerpt: p.excerpt && stripPlaceholdersFromText(p.excerpt),
-  };
+  });
 }
 
 export async function getNewsList(params?: string): Promise<PaginatedResponse<NewsPost>> {
@@ -333,7 +334,7 @@ export async function getNewsPost(
   return {
     post: {
       ...guardPostSummary(post),
-      content_html: guardPublishedHtml(post.content_html ?? "", `blog post "${post.slug}"`),
+      content_html: fixPostHtml(post.slug, guardPublishedHtml(post.content_html ?? "", `blog post "${post.slug}"`)),
       seo_title: post.seo_title && stripPlaceholdersFromText(post.seo_title),
       seo_description: post.seo_description && stripPlaceholdersFromText(post.seo_description),
     },
@@ -389,7 +390,7 @@ export async function getLandingSettings(): Promise<LandingSettings> {
 export async function getProductsList(params?: string): Promise<PaginatedResponse<Product>> {
   const data = await getJson(`/api/public/products${qs(params)}`);
   if (!data || !Array.isArray(data.items)) return emptyPage<Product>(60);
-  const items = data.items as Product[];
+  const items = (data.items as Product[]).map(fixProduct);
   return {
     items,
     total: Number(data.total) || items.length,
@@ -401,7 +402,7 @@ export async function getProductsList(params?: string): Promise<PaginatedRespons
 export async function getFeaturedProducts(): Promise<Product[]> {
   const data = await getJson(`/api/public/products/featured`);
   if (!data || !Array.isArray(data.items)) return [];
-  return data.items as Product[];
+  return (data.items as Product[]).map(fixProduct);
 }
 
 export async function getProduct(
@@ -410,7 +411,7 @@ export async function getProduct(
   const data = await getJson(`/api/public/products/${encodeURIComponent(slug)}`);
   if (!data || !data.item) return null;
   return {
-    item: data.item as ProductDetail,
-    related: Array.isArray(data.related) ? (data.related as Product[]) : [],
+    item: fixProduct(data.item as ProductDetail),
+    related: Array.isArray(data.related) ? (data.related as Product[]).map(fixProduct) : [],
   };
 }

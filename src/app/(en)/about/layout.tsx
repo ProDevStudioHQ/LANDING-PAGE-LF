@@ -17,16 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-// The JSON-LD that used to live here (BreadcrumbList + an AboutPage node with a
-// hard-coded `/about#webpage` @id) has moved onto the pages themselves.
-//
-// This layout wraps every /about/* route. Once the sub-pages existed, emitting
-// that schema here would have stamped one entity id and one breadcrumb trail
-// onto all seven URLs. The hub declares its own in app/about/page.tsx; the
-// sub-pages build theirs from lib/about-schema.ts.
-//
-// The metadata above still applies as a DEFAULT — each sub-page overrides
-// title, description and canonical with its own.
+// Structured data is in page.tsx.
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

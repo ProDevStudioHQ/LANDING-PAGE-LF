@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import Process from "@/components/home/Process";
-import { aboutPages } from "@/config/about-menu";
 import { CORE_SERVICES } from "@/config/navigation";
 import { SERVICE_ICONS } from "@/config/service-icons-map";
 import { TIMELINE, FREE_SUPPORT_DAYS } from "@/config/pricing";
@@ -15,7 +14,8 @@ import { toneStyle } from "@/config/tones";
 import { whatsappHref } from "@/config/site";
 
 // /about — the studio, told like an agency: positioning, facts, mission,
-// capabilities, principles, process and the six deep-dive pages.
+// capabilities, principles, process, what the client receives, where we work
+// and the tools. The six short /about/* pages were joined here (merged-pages.ts).
 // Facts only (founding year, location, languages, response time, delivery
 // window, support): no invented client counts, revenue or awards.
 
@@ -76,6 +76,29 @@ const PRINCIPLES = [
     title: "You own everything",
     text: `Code, content, domain and data are yours. We hand over cleanly, with ${FREE_SUPPORT_DAYS} days of free support after launch.`,
   },
+];
+
+const RECEIVE = [
+  { title: "Before we start", text: "A written proposal with the price, the timeline and the list of what is included. Payment is usually 50% on approval and 50% at delivery." },
+  { title: "During the work", text: "A private preview link, so you see the site progress and can comment before anything is final." },
+  { title: "At launch", text: "Your domain, hosting and code in your name, with every login handed over to you." },
+  { title: "After launch", text: `${FREE_SUPPORT_DAYS} days of free support for fixes and small adjustments. After that, changes are quoted when you ask for them, with no subscription.` },
+];
+
+type Fact = { title: string; text: string; link?: { href: string; label: string } };
+
+const WHERE: Fact[] = [
+  { title: "In Marrakech", text: "We can meet at your riad, restaurant, shop or office for the first meeting and the main approvals.", link: { href: "/web-design-marrakech", label: "Web design in Marrakech" } },
+  { title: "Elsewhere in Morocco", text: "The same steps happen by video call and WhatsApp, from the first conversation to the launch.", link: { href: "/web-design-morocco", label: "Web design in Morocco" } },
+  { title: "Abroad", text: "We quote in MAD, EUR or USD and share a private preview link, so you can follow the work from your own time zone." },
+  { title: "In your language", text: "We work in English, French and Arabic, including Moroccan Darija. Each language of a site gets its own pages, and Arabic pages read from right to left.", link: { href: "/multilingual-website-design", label: "Multilingual website design" } },
+];
+
+const TOOLS: Fact[] = [
+  { title: "Fast pages on a phone", text: "Next.js sends finished pages to the visitor and to Google. The text can be read before any script has loaded, which matters on a mobile network." },
+  { title: "Data that stays reliable", text: "Bookings, orders and contacts are kept in PostgreSQL, a proven open-source database. You can export your data whenever you want." },
+  { title: "Code another developer can take over", text: "We use well-known, documented tools such as React, Node.js and Laravel, and you receive the source code." },
+  { title: "Not always custom", text: "Sometimes an existing platform is enough for a small shop. When that is the case, we say so before you pay for custom work.", link: { href: "/contact", label: "Ask us what fits your project" } },
 ];
 
 export default function AboutPage() {
@@ -226,27 +249,54 @@ export default function AboutPage() {
         {/* Process (same as homepage) */}
         <Process />
 
-        {/* Deep-dive pages */}
+        {/* What you receive (from the former /about/how-we-work) */}
         <section className="section-padding bg-white/[0.015]">
           <div className="container-site">
             <div className="mb-12 max-w-2xl">
-              <p className="tag tag-primary mb-4">Explore the studio</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight">Get to know us better</h2>
-              <p className="mt-4 text-lg text-white/75">How we work, what we build, and why clients choose us. Each one is a short read.</p>
+              <p className="tag tag-primary mb-4">What to expect</p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight">What you receive at each step</h2>
             </div>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {aboutPages.map((p, i) => (
-                <li key={p.slug} className="flex">
-                  <Link href={`/about/${p.slug}`} className="tone-card tone-hover relative flex w-full flex-col p-6 overflow-hidden" style={toneStyle(i)}>
-                    <span className="tone-icon h-11 w-11 rounded-xl mb-4 text-xl" aria-hidden="true">{p.emoji}</span>
-                    <span className="font-display font-bold text-lg text-white">{p.label}</span>
-                    <span className="mt-2 flex-1 text-white/75 leading-relaxed text-[15px]">{p.intro}</span>
-                    <span className="tone-label mt-4 text-sm font-semibold">Read more →</span>
-                    <span aria-hidden="true" className="tone-bar" />
-                  </Link>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {RECEIVE.map((b, i) => (
+                <li key={b.title} className="tone-card relative p-6 overflow-hidden" style={toneStyle(i)}>
+                  <h3 className="font-display font-bold text-lg">{b.title}</h3>
+                  <p className="mt-2 text-white/75 leading-relaxed">{b.text}</p>
+                  <span aria-hidden="true" className="tone-bar" />
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Where we work + tools (from the former /about/global-clients and /about/our-technologies) */}
+        <section className="section-padding">
+          <div className="container-site grid lg:grid-cols-2 gap-12">
+            {[
+              { heading: "Working with us, wherever you are", items: WHERE },
+              { heading: "The tools we use, and why", items: TOOLS },
+            ].map((col) => (
+              <div key={col.heading}>
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight">{col.heading}</h2>
+                <dl className="mt-8 space-y-6">
+                  {col.items.map((b) => (
+                    <div key={b.title}>
+                      <dt className="font-display font-bold text-lg">{b.title}</dt>
+                      <dd className="mt-1 text-white/75 leading-relaxed">
+                        {b.text}
+                        {b.link && (
+                          <>
+                            {" "}
+                            <Link href={b.link.href} className="text-primary-soft underline underline-offset-2 hover:text-white">
+                              {b.link.label}
+                            </Link>
+                          </>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </section>
 

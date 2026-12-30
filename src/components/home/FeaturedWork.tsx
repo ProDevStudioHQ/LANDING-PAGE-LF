@@ -37,7 +37,7 @@ export default function FeaturedWork({ items }: { items: PortfolioItem[] }) {
                   <Link href={`/portfolio/${p.slug}`} aria-labelledby={`work-${p.slug}`} className="absolute inset-0 z-10 rounded-[inherit]" />
                   <div className="work-media">
                     {img && (
-                      <Image src={img} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" className="object-cover object-top" />
+                      <Image src={img} alt={`Preview of the ${p.title} website`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" className="object-cover object-top" />
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-6 pt-5">

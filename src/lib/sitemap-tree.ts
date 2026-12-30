@@ -70,7 +70,6 @@ export const siteTree: SiteNode = {
       group: "local",
       children: [
         { id: "wdm", label: "Web Design Morocco", href: "/web-design-morocco", group: "local" },
-        { id: "hotels", label: "Booking Sites for Hotels", href: "/booking-websites-for-hotels", group: "local" },
         { id: "startups", label: "Web Dev for Startups", href: "/web-developer-for-startups", group: "local" },
       ],
     },

@@ -77,8 +77,6 @@ export const serviceGroups: ServiceGroup[] = [
       { label: "Admin Dashboards", href: "/services/admin-dashboards", live: true },
       { label: "Analytics Dashboards", href: "/services/analytics-dashboards", live: true },
       { label: "Customer Portals", href: "/services/customer-portals", live: true },
-      { label: "Employee Portals", href: "/services/employee-portals", live: true },
-      { label: "Reporting Systems", href: "/services/reporting-systems", live: true },
     ],
   },
   {
@@ -86,7 +84,6 @@ export const serviceGroups: ServiceGroup[] = [
     emoji: "🤝",
     items: [
       { label: "CRM Systems", href: "/services/crm-systems", live: true },
-      { label: "Lead Management", href: "/services/lead-management", live: true },
       { label: "Project Management", href: "/services/project-management", live: true },
       { label: "Inventory Management", href: "/services/inventory-management", live: true },
       { label: "HR Software", href: "/services/hr-systems", live: true },
@@ -120,7 +117,6 @@ export const serviceGroups: ServiceGroup[] = [
     // Not a top-level menu slot — still browsable from the /services hub.
     hideInNav: true,
     items: [
-      { label: "User Portals", href: "/services/user-portals", live: true },
       { label: "Secure Auth Systems", href: "/services/auth-systems", live: true },
     ],
   },
@@ -129,7 +125,6 @@ export const serviceGroups: ServiceGroup[] = [
     emoji: "🎯",
     items: [
       { label: "CRM for Travel Agencies", href: "/services/crm-for-travel-agencies", live: true },
-      { label: "Booking Sites for Riads", href: "/booking-websites-for-hotels", live: true },
       { label: "Web Dev for Startups", href: "/web-developer-for-startups", live: true },
       { label: "Web Design Morocco", href: "/web-design-morocco", live: true },
       // Intent pages (SOP Phase 2). Listed here so they inherit the sitewide

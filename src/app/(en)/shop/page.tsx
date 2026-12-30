@@ -35,9 +35,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // Kept ≤60 chars incl. the " | Digital Studio LF" template suffix (20) so it
     // doesn't truncate in SERPs. 35 + 20 = 55, leaving a safe buffer.
-    title: "Templates, Tools & Digital Products",
+    title: "CRM & Business Apps for Windows",
     description:
-      "Digital products from Digital Studio LF — website templates, tools, and downloadable resources for businesses in Morocco and worldwide. Instant download.",
+      "Ready-made Windows apps for small businesses: salons, garages, car rental, landlords, bakeries and more. Pay once and download, with no subscription.",
     alternates: { canonical: "/shop" },
     robots: hasProducts
       ? { index: true, follow: true }
@@ -46,8 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       siteName: "Digital Studio LF",
       type: "website",
-      title: "Shop | Digital Studio LF",
-      description: "Templates, tools, and downloadable digital products.",
+      title: "CRM & Business Apps for Windows | Digital Studio LF",
+      description: "Ready-made Windows apps for small businesses. Pay once, no subscription.",
       url: `${SITE_URL}/shop`,
       images: [`${SITE_URL}/images/og-digital-studio-lf.jpg`],
     },
@@ -72,9 +72,9 @@ export default async function ShopPage() {
   const collectionSchema = {
     "@type": "CollectionPage",
     "@id": `${SITE_URL}/shop#webpage`,
-    name: "Shop — Templates, Tools & Digital Products",
+    name: "CRM & Business Apps for Windows",
     description:
-      "Website templates, tools, and downloadable digital products built by Digital Studio LF.",
+      "Ready-made Windows applications for small businesses, built by Digital Studio LF.",
     url: `${SITE_URL}/shop`,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     breadcrumb: { "@id": `${SITE_URL}/shop#breadcrumb` },
@@ -150,8 +150,8 @@ export default async function ShopPage() {
                   Digital Studio LF Shop
                 </span>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mb-5">
-                  Ready-made apps &amp;{" "}
-                  <span className="gradient-text">templates</span> for small businesses
+                  Ready-made{" "}
+                  <span className="gradient-text">Windows apps</span> for small businesses
                 </h1>
                 <p className="text-white/60 text-lg leading-relaxed max-w-2xl">
                   CRMs, planners and dashboards built by our studio. Download today, run your
@@ -219,7 +219,7 @@ export default async function ShopPage() {
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Need it custom? We build it.</h2>
               <p className="text-white/55 leading-relaxed mb-6">
-                Every product here started as a custom build. If a template is close but not quite
+                If an app is close to what you need but not quite
                 right, we can adapt it or build your own version.
               </p>
               <Link

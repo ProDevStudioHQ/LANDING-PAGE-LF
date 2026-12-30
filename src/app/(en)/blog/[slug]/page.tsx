@@ -9,9 +9,10 @@ import ArticleTOC from "@/components/ArticleTOC";
 import ArticleCTA from "@/components/ArticleCTA";
 import { servicesForPost } from "@/config/content-links";
 import ArticleCover from "@/components/ArticleCover";
-import { getNewsList, getNewsPost } from "@/lib/crm-content";
+import { getAllNews, getNewsPost } from "@/lib/crm-content";
 import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
-import { BLOG_SEO, blogHeading, blogLanguage } from "@/config/blog-seo";
+import { MERGED_PAGES } from "@/config/merged-pages";
+import { BLOG_SEO, NOINDEX_BLOG_SLUGS, blogHeading, blogLanguage } from "@/config/blog-seo";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import ArticleExtra from "@/components/ArticleExtra";
 import { BLOG_EXTRAS, BLOG_RELATED, blogUpdatedAt } from "@/config/blog-extras";
@@ -74,7 +75,11 @@ export async function generateMetadata({
       // Reciprocal with the French page's own alternates.
       ...(hreflangFor(`/blog/${slug}`) ? { languages: hreflangFor(`/blog/${slug}`) } : {}),
     },
-    robots: post.noindex ? { index: false, follow: false } : undefined,
+    robots: post.noindex
+      ? { index: false, follow: false }
+      : NOINDEX_BLOG_SLUGS.has(slug)
+        ? { index: false, follow: true }
+        : undefined,
     openGraph: {
       locale: blogLanguage(slug, post.language) === "fr" ? "fr_MA" : "en_US",
       siteName: "Digital Studio LF",
@@ -115,6 +120,11 @@ const REDIRECTED_POST_LINK = new RegExp(
   "g"
 );
 
+const MERGED_PAGE_LINK = new RegExp(
+  `(href=")(?:https://digitalstudiolf\\.online)?(${Object.keys(MERGED_PAGES).join("|")})(?=["?#])`,
+  "g"
+);
+
 // /free-audit was never built; next.config.ts sends it to /contact with a
 // temporary redirect. Several CRM articles still link to it.
 function modernizeLegacyLinks(html: string): string {
@@ -122,7 +132,8 @@ function modernizeLegacyLinks(html: string): string {
     .replace(/(href=")(?:https:\/\/digitalstudiolf\.online)?\/free-audit(?=["?#])/g, "$1/contact")
     .replace(/(href=")\/news(?=["/?#])/g, "$1/blog")
     .replace(/(href=")https:\/\/digitalstudiolf\.online\/news(?=["/?#])/g, "$1/blog")
-    .replace(REDIRECTED_POST_LINK, (_m, href: string, slug: string) => href + BLOG_LINK_TARGETS[slug]);
+    .replace(REDIRECTED_POST_LINK, (_m, href: string, slug: string) => href + BLOG_LINK_TARGETS[slug])
+    .replace(MERGED_PAGE_LINK, (_m, href: string, path: string) => href + MERGED_PAGES[path]);
 }
 
 function formatDate(iso: string | null, lang: "en" | "fr") {
@@ -142,7 +153,9 @@ export default async function BlogPostPage({
   // Same-topic posts first (BLOG_RELATED); the CRM's own list is the fallback.
   // Retired posts are filtered out: the CRM keeps suggesting ones that redirect.
   const topical = BLOG_RELATED[slug];
-  const pool = topical ? (await getNewsList("limit=100")).items : [];
+  // getAllNews: the CRM returns at most 20 posts per page, so older posts were
+  // missing from "Keep reading".
+  const pool = topical ? await getAllNews() : [];
   const picked = (topical ?? [])
     .map((s) => pool.find((p) => publicBlogSlug(p.slug) === s))
     .filter((p): p is (typeof pool)[number] => Boolean(p));

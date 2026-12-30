@@ -10,6 +10,8 @@ import {
  * 2026: no service price on the site). Returns null when the CRM is unreachable or has no
  * cards, so the homepage falls back to its built-in six (config/home.ts). */
 
+import { fixServiceText } from "@/lib/crm-fixes";
+
 const CRM_BASE = "https://crm.digitalstudiolf.online";
 
 export const CRM_SERVICE_ICONS: Record<string, LucideIcon> = {
@@ -41,7 +43,7 @@ function clean(raw: unknown): CrmService | null {
     key: String(r.key || title).slice(0, 60),
     title: title.slice(0, 80),
     title_fr: typeof r.title_fr === "string" ? r.title_fr.slice(0, 80) : "",
-    description: description.slice(0, 300),
+    description: fixServiceText(description).slice(0, 300),
     description_fr: typeof r.description_fr === "string" ? r.description_fr.slice(0, 300) : "",
     icon: typeof r.icon === "string" && r.icon in CRM_SERVICE_ICONS ? r.icon : "globe",
     href,

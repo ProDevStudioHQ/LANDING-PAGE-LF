@@ -251,7 +251,7 @@ export default function WebDesignMoroccoPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: "Riads & guesthouses", href: "/services/hotel-riad-websites", desc: "Direct-booking websites that reduce Booking.com dependency. Rooms, gardens and experiences, in English, French and Arabic for international guests." },
-              { title: "Hotels & resorts", href: "/booking-websites-for-hotels", desc: "Room showcases, amenity pages, local guides and booking forms, optimized for 'hotel + city' searches." },
+              { title: "Hotels & resorts", href: "/services/hotel-booking-systems", desc: "Room pages, seasonal rates, an availability calendar and online deposits, managed by your team in one place." },
               { title: "Travel agencies & tour operators", href: "/services/tour-reservations", desc: "Tour and itinerary pages, booking requests and a CRM to follow up every lead." },
               { title: "Restaurants & cafés", href: "/services/restaurant-websites", desc: "Menus, reservations, event pages and a Google Business Profile that matches the site." },
               { title: "Real estate agencies", href: "/services/real-estate-websites", desc: "Property listings with search, filters, maps and lead capture for buyers in Morocco and abroad." },

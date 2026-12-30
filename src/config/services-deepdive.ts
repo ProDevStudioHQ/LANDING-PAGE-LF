@@ -44,11 +44,15 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "hotel-riad-websites": [
     {
       heading: "Own your bookings — and stop paying commission",
-      body: "Every reservation that comes through Booking.com or Expedia costs you a commission and hands the guest relationship to a third party. A direct-booking hotel and riad website design flips that: guests find you, book with you, and become your contacts, not the OTA's. We build fast, visual sites that capture the atmosphere of your property and guide visitors from browsing rooms to confirming a stay, with a booking flow that works as smoothly on a phone as on a laptop. The commission you save on even a handful of direct bookings a month typically pays for the site many times over.",
+      body: "Every reservation that comes through Booking.com or Expedia costs you a commission and hands the guest relationship to a third party. A direct-booking hotel and riad website design flips that: guests find you, book with you, and become your contacts, not the OTA's. We build fast, visual sites that capture the atmosphere of your property and guide visitors from browsing rooms to confirming a stay, with a booking flow that works as smoothly on a phone as on a laptop. To see what it could save you, look at last month's commission on your platform statements.",
     },
     {
       heading: "Built for riads, boutique hotels, and international guests",
       body: "Riads and boutique properties sell an experience, so the site has to feel like the place — considered photography, calm layouts, and the practical details international travelers need. We support English, French, and Arabic with proper hreflang, so a guest in Paris and a guest in London each land on the right version. Room pages, availability, rates, and policies are all structured clearly, and we can integrate the booking engine or channel manager you already use. The goal is a website that converts dreamers into confirmed reservations while giving you full ownership of your rates, your calendar, and your guest data.",
+    },
+    {
+      heading: "From the first click to a confirmed stay",
+      body: "A hotel direct booking website has one job: let a guest who likes your property book it there and then. The guest picks dates, sees the rooms that are free and the price for that season, then pays or leaves a deposit through a secure payment page. Confirmation and reminder emails go out automatically. Your team sees arrivals, departures and guest details on one screen. You also keep the guest's email address, so you can invite them back yourself. The code is yours, with no platform fee: you pay for hosting, and for changes only when you ask for them.",
     },
   ],
   "real-estate-websites": [
@@ -150,6 +154,10 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       heading: "Live, connected, and built for your metrics",
       body: "Off-the-shelf analytics tools show you generic metrics; a custom dashboard shows you yours, defined the way your business defines them. We integrate your data sources — databases, product events, third-party APIs — so the dashboard reflects real-time reality, and we build in filtering and date ranges so anyone can drill into a trend without exporting anything. Role-based views keep each team focused on their numbers. The result is a single source of truth that replaces the weekly reporting scramble and lets your team spot problems and opportunities while there's still time to act.",
     },
+    {
+      heading: "Reports that build and send themselves",
+      body: "If someone on your team spends an hour each week copying numbers into a spreadsheet, that report can build itself. We connect the data, apply your own calculations and send the report to the right people on the day you choose, as PDF, CSV or Excel. An alert can also warn you when a number passes a limit, such as low stock or a drop in bookings. Everyone reads the same figures, because they come from one automatic process.",
+    },
   ],
   "customer-portals": [
     {
@@ -160,25 +168,9 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       heading: "Secure, branded, and integrated",
       body: "Portals handle sensitive data, so we build them with secure authentication, role-based access, and careful handling of customer information. The portal carries your branding, so it feels like a natural extension of your business rather than a bolted-on tool, and it's responsive so customers can use it from any device. We integrate it with the systems you already run — your CRM, billing, or order management — so the information customers see is always current. The result is a professional self-service experience that raises satisfaction while measurably reducing your support load.",
     },
-  ],
-  "employee-portals": [
     {
-      heading: "One place for everything your team needs",
-      body: "When policies live in inboxes, forms live in shared drives, and announcements get lost in chat, employees waste time and things slip. An employee portal centralises it: documents, HR forms, company announcements, schedules, and internal tools behind a single secure login. Our employee portal development builds an intranet shaped to how your organization actually works, so staff find what they need in seconds instead of asking around — and onboarding a new hire means pointing them to one place rather than a dozen.",
-    },
-    {
-      heading: "Secure access, structured for real organizations",
-      body: "Different roles need different things, so we build role-based access that shows each employee the tools and information relevant to them, and keeps sensitive material restricted appropriately. The portal is responsive, so staff can reach it from the office, home, or the field, and it integrates with your existing HR and internal systems so records stay consistent. Whether you're a growing company formalising its internal tooling or an established firm replacing a clunky intranet, the portal is built to scale with your headcount and to make internal communication measurably smoother.",
-    },
-  ],
-  "reporting-systems": [
-    {
-      heading: "Stop building the same report by hand every week",
-      body: "Manual reporting is a quiet tax on your team: hours spent every week pulling data, pasting it into spreadsheets, and formatting the same charts. A custom reporting system automates that end to end. It connects to your data, applies your logic, and produces the reports your business runs on — scheduled, consistent, and always up to date. The time your team gets back is real, and the numbers stop drifting because there's one automated process instead of several hand-built ones.",
-    },
-    {
-      heading: "Reports that fit your business, delivered automatically",
-      body: "Generic reporting tools force your data into their templates. We build reporting around your definitions — your KPIs, your segments, your formats — and can schedule reports to generate and deliver automatically to the right people. Exports to the formats you already use, drill-downs for when someone needs detail, and role-based access so each stakeholder sees the right view. By integrating directly with your databases and tools, the system reports on live reality, eliminating the copy-paste errors that creep into manual work and giving leadership numbers they can actually trust.",
+      heading: "A private space for each client",
+      body: "Each client sees only their own records: details, documents, history and next steps. A team member sees the clients assigned to them, and an administrator sees everything. These limits are checked on the server, not only hidden on the screen. You decide what clients see first, for example an order, a project status, files to download or a renewal date, and notifications tell them when something changes.",
     },
   ],
   "crm-systems": [
@@ -190,15 +182,9 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
       heading: "One source of truth for the whole team",
       body: "The value of a CRM compounds when everyone uses it. We build clear pipeline and workflow views, team access with appropriate permissions, and communication tracking so nothing falls between people. Because it's custom, we can integrate it with your website forms, email, and the other tools you rely on, so leads flow in automatically and context follows every contact. Whether you're an agency, a service business, or a sales team, the outcome is the same: fewer dropped leads, clearer accountability, and a single trusted record of every client relationship — owned entirely by you.",
     },
-  ],
-  "lead-management": [
     {
-      heading: "Stop losing leads to the gaps",
-      body: "Leads slip away in the gaps — the inquiry that lands in an inbox no one checks, the follow-up nobody remembers, the promising contact with no clear next step. A lead management system closes those gaps by capturing every lead in one place and giving each a clear owner, status, and next action. Our lead management development wires your website forms, ads, and other sources straight into the system, so a new inquiry is logged and assigned the moment it arrives, not whenever someone happens to notice.",
-    },
-    {
-      heading: "Follow up faster, convert more",
-      body: "Speed and consistency win deals. We build in lead scoring and status tracking so your team focuses on the hottest prospects first, automated reminders so follow-ups actually happen, and a pipeline view that shows exactly where every lead stands. Reporting reveals which sources produce real customers, so you can spend your marketing budget where it pays off. Integrated with your CRM and communication tools, the system turns a chaotic stream of inquiries into an organized, measurable process — one where more of the leads you already generate turn into paying clients.",
+      heading: "Lead management: no enquiry gets lost",
+      body: "Leads get lost in small gaps: a message in an inbox nobody checks, a call nobody returned, a contact with no next step. The CRM records every enquiry in one place, whether it comes from your website form, an advert, WhatsApp or email, and gives it an owner, a status and a next action. Rules you choose can put the most promising leads first, and reminders tell your team who to call back today. Reports then show which sources bring real customers, so you know where your advertising money works.",
     },
   ],
   "project-management": [
@@ -229,6 +215,10 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     {
       heading: "Secure, self-service, and built to grow",
       body: "We build employee self-service so staff can request leave, view records, and access documents themselves, cutting the back-and-forth that clogs HR's day. Role-based access protects sensitive personnel data, and approval workflows route requests to the right managers automatically. Reporting gives leadership visibility into headcount, leave, and other people metrics without manual collation. Integrated with your payroll and internal tools and built to scale with your headcount, the system turns HR admin from a growing burden into a smooth, reliable process — freeing your team to focus on people rather than paperwork.",
+    },
+    {
+      heading: "An employee portal in the same system",
+      body: "Rules sit in old emails, forms sit in a shared folder, and announcements get lost in chat. An employee portal puts them behind one login: HR documents, leave requests, schedules and company news. A new employee is shown one place instead of ten, and managers approve requests without a chain of messages. Each person sees what their role allows, from the office or from a phone.",
     },
   ],
   "hotel-booking-systems": [
@@ -294,7 +284,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   "whatsapp-automation": [
     {
       heading: "Automate the channel your customers actually reply on",
-      body: "In Morocco and across MENA, email open rates are a rounding error next to WhatsApp. A message sent there is typically read within minutes; the same message by email is often not read at all. Our WhatsApp business automation puts your follow-up where the response actually happens: automatic replies to first contact, structured sequences that chase a quote over the following days, and order or appointment updates that go out without anyone remembering to send them. It runs on the WhatsApp Business API from your own business number, so it scales past what one person can type.",
+      body: "In Morocco, many customers write to a business on WhatsApp before they think of email. It is often the first place they look for your answer. Our WhatsApp business automation puts your follow-up where the response actually happens: automatic replies to first contact, structured sequences that chase a quote over the following days, and order or appointment updates that go out without anyone remembering to send them. It runs on the WhatsApp Business API from your own business number, so it scales past what one person can type.",
     },
     {
       heading: "Follow-up that does not depend on someone remembering",
@@ -340,17 +330,7 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
     },
     {
       heading: "Triggered by behavior, segmented by intent",
-      body: "The messages that perform are the ones tied to something the person just did. Abandoned-cart recovery, a follow-up after a pricing page visit, a check-in when a trial is about to lapse — these convert several times better than anything sent on a calendar, because the timing is the relevance. We set up behavior-based triggers across your store or CRM, segment the list so the right message reaches the right group instead of blanketing everyone, and build branded templates that render correctly in the clients your audience actually uses. Reporting shows opens, clicks, and revenue per sequence, so you can tell which ones earn their place and retire the ones that do not.",
-    },
-  ],
-  "user-portals": [
-    {
-      heading: "Give your clients a place of their own",
-      body: "When every document, invoice, and status update goes out as an email attachment, clients cannot find anything and your team spends its week re-sending files. Our custom user portal development gives each client a branded space behind a secure login where the current state of their account is simply there: their details, their history, their documents, their next steps. It removes an entire category of routine email from your team's day, and it makes the business feel considerably more substantial than a competitor operating out of an inbox.",
-    },
-    {
-      heading: "Personalized, permissioned, and built to grow",
-      body: "A portal is only useful if what each person sees is genuinely theirs. We build role and permission logic properly, so a client sees their own records, a team member sees their assigned set, and an administrator sees everything — with the boundaries enforced on the server rather than merely hidden in the interface. The dashboard is tailored to what your users need first, whether that is an order history, a project status, a set of downloadable files, or a renewal date. Notifications keep people informed without email threads. Because it is built on your own stack rather than a closed platform, the portal can grow into billing, messaging, or self-service as the business does.",
+      body: "The messages that perform are the ones tied to something the person just did. Abandoned-cart recovery, a follow-up after a pricing page visit, a check-in when a trial is about to lapse — these arrive when the person is already thinking about it, which a message sent on a fixed date cannot do. We set up behavior-based triggers across your store or CRM, segment the list so the right message reaches the right group instead of blanketing everyone, and build branded templates that render correctly in the clients your audience actually uses. Reporting shows opens, clicks, and revenue per sequence, so you can tell which ones earn their place and retire the ones that do not.",
     },
   ],
   "auth-systems": [

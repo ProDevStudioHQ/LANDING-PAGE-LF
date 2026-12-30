@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { blogSlugRedirects } from "./src/config/blog-slugs";
+import { mergedPageRedirects } from "./src/config/merged-pages";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -72,6 +73,10 @@ const nextConfig: NextConfig = {
       // (src/config/blog-slugs.ts). Above the generic /news/:slug rule so the
       // legacy /news URL reaches the clean slug in one hop, not two.
       ...blogSlugRedirects,
+
+      // Pages joined into a stronger page on the same subject
+      // (src/config/merged-pages.ts).
+      ...mergedPageRedirects,
 
       // Four posts were re-slugged or retired during the /news → /blog rename,
       // so the generic /news/:slug rule below sent them to a 404. These must
@@ -150,11 +155,6 @@ const nextConfig: NextConfig = {
       { source: "/news/:slug", destination: "/blog/:slug", permanent: true },
 
       // Consolidate duplicate niche services to their canonical (richer) root pages.
-      {
-        source: "/services/booking-websites-for-hotels",
-        destination: "/booking-websites-for-hotels",
-        permanent: true,
-      },
       {
         source: "/services/web-developer-for-startups",
         destination: "/web-developer-for-startups",

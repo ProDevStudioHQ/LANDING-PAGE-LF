@@ -10,6 +10,7 @@ import ProductGallery from "@/components/shop/ProductGallery";
 import ExpandableDescription from "@/components/shop/ExpandableDescription";
 import PriceTag from "@/components/shop/PriceTag";
 import { priceInfo, categoryLabel } from "@/lib/shop-pricing";
+import { productSeoTitle } from "@/lib/crm-fixes";
 import GaOnMount from "@/components/GaOnMount";
 import {
   HiChevronDown,
@@ -64,20 +65,21 @@ export async function generateMetadata({
     158,
   );
   const image = item.main_image_url || undefined;
+  const seoTitle = productSeoTitle(slug) ?? clamp(`${item.title} — Shop`, 60);
   return {
-    title: { absolute: clamp(`${item.title} — Shop`, 60) },
+    title: { absolute: seoTitle },
     description,
     alternates: { canonical: `/shop/${slug}` },
     openGraph: {
       locale: "en_US",
       siteName: "Digital Studio LF",
       type: "website",
-      title: { absolute: item.title },
+      title: { absolute: seoTitle },
       description,
       url: `${SITE_URL}/shop/${slug}`,
       images: image ? [image] : undefined,
     },
-    twitter: { card: "summary_large_image", title: item.title, description, images: image ? [image] : undefined },
+    twitter: { card: "summary_large_image", title: seoTitle, description, images: image ? [image] : undefined },
   };
 }
 

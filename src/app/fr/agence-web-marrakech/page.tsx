@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     q: "Travaillez-vous avec des clients touristiques (riads, hôtels, guides) ?",
-    a: "C'est l'une de nos spécialités. Nous comprenons les besoins du secteur touristique à Marrakech — sites multilingues (français, anglais, arabe), systèmes de réservation directe, galeries photo optimisées, et intégration avec les calendriers de disponibilité.",
+    a: "Oui. Pour un riad, un hôtel ou un guide, nous prévoyons un site en plusieurs langues (français, anglais, arabe), la réservation directe, des photos rapides à charger et un calendrier de disponibilité.",
   },
   {
     q: "Le nom de domaine et l'hébergement sont-ils à mon nom ?",
@@ -125,6 +125,15 @@ const services = [
   { label: "Refonte de site", desc: "Moderniser un site lent ou daté sans perdre son référencement.", href: "/website-redesign" },
   { label: "Référencement local (SEO)", desc: "Apparaître sur Google quand vos clients cherchent vos services à Marrakech.", href: "/blog/on-page-seo-beginner-morocco" },
   { label: "CRM & dashboards", desc: "Gérer prospects, réservations et clients dans un outil fait pour votre activité.", href: "/services/crm-systems" },
+];
+
+const preparation = [
+  { titre: "Choisissez un objectif principal", texte: "Des réservations, des appels, des demandes de devis ou des ventes ? Un seul objectif par page : c'est lui qui décide du bouton le plus visible." },
+  { titre: "Listez vos pages", texte: "Accueil, une page par service, réalisations, à propos et contact suffisent souvent pour commencer. Le reste peut venir plus tard." },
+  { titre: "Rassemblez textes et photos", texte: "Notez les questions que vos clients vous posent chaque semaine : les réponses font de bonnes pages. De vraies photos de votre établissement valent mieux que des images achetées." },
+  { titre: "Décidez des langues", texte: "Français, anglais, arabe : choisissez selon vos clients, pas selon l'habitude. Chaque langue demande ses propres textes." },
+  { titre: "Gardez les fonctions utiles", texte: "Bouton WhatsApp, plan d'accès, réservation, paiement en ligne : demandez-vous pour chacune qui va l'utiliser, et comment." },
+  { titre: "Testez avant la mise en ligne", texte: "Ouvrez le site sur un téléphone, avec la connexion mobile. Envoyez une demande depuis chaque formulaire et vérifiez que vous la recevez." },
 ];
 
 const checklist = [
@@ -329,12 +338,27 @@ export default function AgenceWebMarrakechPage() {
           </p>
           <p className="text-white/60 leading-relaxed">
             Nous vous aidons aussi à configurer votre fiche Google Business Profile, l&apos;outil le plus important
-            pour apparaître dans la carte Google quand un client cherche une agence près de chez lui. Pour aller plus
-            loin, lisez notre{" "}
-            <Link href="/blog/creation-site-web-marrakech-guide-complet" className="text-primary-soft underline underline-offset-2 hover:text-white">
-              guide complet de la création de site web à Marrakech
-            </Link>.
+            pour apparaître dans la carte Google quand un client cherche une agence près de chez lui.
           </p>
+        </section>
+
+        {/* Prepare the project (from the retired post creation-site-web-marrakech-guide-complet) */}
+        <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+          <h2 className="text-3xl font-extrabold mb-4">Créer un site web à Marrakech : bien préparer votre projet</h2>
+          <p className="text-white/60 leading-relaxed mb-6">
+            Quelques décisions prises avant le premier rendez-vous font gagner du temps et rendent le devis plus précis.
+          </p>
+          <ol className="space-y-5">
+            {preparation.map((e, i) => (
+              <li key={e.titre} className="flex gap-4">
+                <span className="shrink-0 whitespace-nowrap text-primary-soft font-bold" aria-hidden="true">{i + 1}.</span>
+                <div>
+                  <h3 className="font-bold mb-1">{e.titre}</h3>
+                  <p className="text-white/60 text-sm leading-relaxed">{e.texte}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* Pricing */}
@@ -380,7 +404,7 @@ export default function AgenceWebMarrakechPage() {
             { href: "/fr/creation-site-web-maroc", label: "Création Site Web Maroc" },
             { href: "/fr/prix-creation-site-web-maroc", label: "Comprendre le Prix d'un Site Web au Maroc" },
             { href: "/web-design-marrakech", label: "Web Design Marrakech (English)" },
-            { href: "/booking-websites-for-hotels", label: "Sites de Réservation pour Hôtels" },
+            { href: "/fr/solutions/site-web-riad-marrakech", label: "Site web pour riad à Marrakech" },
           ]}
         />
       </main>
