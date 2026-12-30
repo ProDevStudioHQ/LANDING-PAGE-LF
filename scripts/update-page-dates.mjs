@@ -58,7 +58,7 @@ function contentSignature(src) {
     .replace(/(^|[^:"'`])\/\/.*$/gm, "$1")
     .replace(/className=(\{`[^`]*`\}|"[^"]*"|\{[^{}]*\})/g, "")
     // Attributes that never carry visible/indexable text.
-    .replace(/\b(id|key|data-[\w-]+|rel|target|role|aria-hidden|type|viewBox|d|fill|stroke|strokeWidth|xmlns|width|height|loading|sizes|style|variant|size|tone|icon)=("[^"]*"|\{`[^`]*`\}|\{[^{}]*\})/g, "");
+    .replace(/\b(id|key|data-[\w-]+|rel|target|role|aria-hidden|type|viewBox|d|fill|stroke|strokeWidth|xmlns|width|height|loading|sizes|style|variant|size|tone|icon|locale)=("[^"]*"|\{`[^`]*`\}|\{[^{}]*\})/g, "");
   const strings = code.match(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g) ?? [];
   const jsxText = (code.match(/>[^<>{}]*[A-Za-zÀ-ÿ][^<>{}]*</g) ?? []).map((t) => t.replace(/\s+/g, " ").trim());
   return [...strings, ...jsxText].join("\n");
