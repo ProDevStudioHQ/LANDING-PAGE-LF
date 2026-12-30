@@ -170,7 +170,7 @@ export default function WebDesignMarrakechPage() {
               Web design in <span className="text-primary-soft">Marrakech</span> for small businesses
             </h1>
             <p className="text-white/60 text-xl leading-relaxed mb-4 max-w-2xl">
-              Digital Studio LF is a web design studio in Marrakech. We build custom websites for
+              Digital Studio LF is a web agency in Marrakech. We design and build custom websites for
               small businesses (riads, restaurants, spas, tour operators, clinics and shops) in English,
               French and Arabic, at a fixed price agreed before we start.
             </p>

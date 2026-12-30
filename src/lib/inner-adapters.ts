@@ -5,6 +5,7 @@
 // Real data only: numbers come from src/config/pricing.ts, the CRM, or
 // src/data/portfolio-metrics.ts (measured). Nothing is invented here.
 
+import { blogLanguage } from "@/config/blog-seo";
 import type { HeroNeed } from "@/components/home/HeroQuoteForm";
 import type { InnerPageData, ResultItem } from "@/components/inner/types";
 import {
@@ -295,7 +296,7 @@ export function solutionPageData(
     // Guides from src/config/content-links.ts. The map existed but nothing
     // rendered it, so these posts were linked from /blog only.
     links: postsForSolution(s.slug).length
-      ? { heading: "Guides utiles", items: postsForSolution(s.slug).map((p) => ({ label: p.label, href: `/blog/${p.slug}`, lang: "en" as const })) }
+      ? { heading: "Guides utiles", items: postsForSolution(s.slug).map((p) => ({ label: p.label, href: `/blog/${p.slug}`, lang: blogLanguage(p.slug, null) === "en" ? ("en" as const) : undefined })) }
       : undefined,
   });
 }

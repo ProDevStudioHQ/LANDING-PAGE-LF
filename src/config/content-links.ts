@@ -86,6 +86,10 @@ const solutionPosts: Record<string, PostLink[]> = {
   ],
   "site-web-agence-immobiliere-maroc": [
     {
+      slug: "crm-immobilier-au-maroc-comment-choisir-en-2027",
+      label: "CRM immobilier au Maroc : comment choisir",
+    },
+    {
       slug: "crm-systems-cost-timeline-morocco",
       label: "CRM sur mesure : coût et délais au Maroc",
     },
@@ -146,8 +150,8 @@ const solutionPosts: Record<string, PostLink[]> = {
   ],
   "site-web-ecole-maroc": [
     {
-      slug: "website-cost-morocco",
-      label: "Ce qui fait varier le prix d'un site web au Maroc",
+      slug: "meilleure-agence-web-design-2026-choisir-le-bon-partenaire",
+      label: "Comment choisir une agence web pour votre projet",
     },
     {
       slug: "on-page-seo-beginner-morocco",

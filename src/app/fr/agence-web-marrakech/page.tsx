@@ -165,16 +165,16 @@ export default function AgenceWebMarrakechPage() {
           <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] items-center">
           <div className="text-center lg:text-left">
           <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary-soft text-sm font-medium mb-5">
-            Développeur Web — Marrakech
+            Agence web à Marrakech, Maroc
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Agence web à <span className="gradient-text">Marrakech</span> : création de site web
           </h1>
           <p className="text-white/70 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-4 leading-relaxed">
-            Agence web et digitale basée à Marrakech. Riads, hôtels, restaurants, agences de voyage — nous construisons des sites qui attirent des clients et génèrent des réservations.
+            Digital Studio LF est une agence web à Marrakech. Nous créons des sites vitrines, des boutiques en ligne, des systèmes de réservation et des CRM pour les riads, restaurants, agences de voyage, commerces et cabinets de la ville.
           </p>
           <p className="text-white/70 text-base max-w-xl mx-auto lg:mx-0 mb-10">
-            Basés à Marrakech : rendez-vous sur place, ou en visio ailleurs. Support en français, anglais et arabe. Devis gratuit sous 24 h.
+            Un site vitrine est livré en {PLANS.website.deliveryFr}, à un prix fixé par écrit. Rendez-vous sur place à Marrakech, en français, anglais ou arabe. Devis gratuit sous 24 h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link
@@ -201,16 +201,16 @@ export default function AgenceWebMarrakechPage() {
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
-              Une agence web basée à Marrakech
+              Comment nous travaillons avec les entreprises de Marrakech
             </h2>
             <p className="text-white/60 leading-relaxed mb-4">
-              Marrakech est une ville où le numérique compte énormément. Les touristes cherchent des riads sur Google, les restaurants sur TripAdvisor, les guides sur Instagram. Les entreprises locales qui n&apos;ont pas de présence en ligne solide laissent des clients — et des revenus — sur la table.
+              À Marrakech, une même entreprise parle souvent à deux publics : les habitants, qui cherchent en français ou en arabe, et les voyageurs, qui cherchent en anglais, en français ou en espagnol, souvent sur leur téléphone. Un riad veut des réservations directes, un restaurant des tables remplies, un cabinet des rendez-vous. Le site ne se construit pas de la même façon.
             </p>
             <p className="text-white/60 leading-relaxed mb-4">
-              Digital Studio LF est une agence web et digitale basée à Marrakech. Nous créons des sites web rapides et optimisés pour le référencement local, pensés pour être trouvés sur les recherches en français, en anglais et en arabe, et pour transformer les visites en réservations et en demandes de devis.
+              Nous commençons donc par votre objectif, puis nous choisissons les pages, les langues et les fonctions utiles : bouton WhatsApp, formulaire de devis, calendrier de réservation ou paiement en ligne. Vous validez la maquette avant le développement et vous suivez l&apos;avancement sur un lien privé.
             </p>
             <p className="text-white/60 leading-relaxed">
-              Chaque projet est développé sur mesure. Pas de templates. Pas de plateformes limitantes. Vous obtenez un site que vous possédez entièrement, hébergeable où vous voulez, modifiable sans dépendance.
+              Chaque site est développé sur mesure. À la livraison, le code, le nom de domaine et l&apos;hébergement sont à votre nom, et les corrections sont gratuites pendant 30 jours.
             </p>
           </div>
         </section>
@@ -254,10 +254,10 @@ export default function AgenceWebMarrakechPage() {
 
         {/* Differentiators */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-extrabold text-center mb-12">Ce qui Nous Distingue</h2>
+          <h2 className="text-3xl font-extrabold text-center mb-12">Ce qui nous distingue</h2>
           <div className="space-y-4">
             {[
-              { title: "Connaissance du marché local", desc: "Nous sommes à Marrakech. Nous connaissons les habitudes de recherche de vos clients — en français, en anglais, et en arabe. Votre site sera référencé pour les vraies requêtes de votre marché." },
+              { title: "Connaissance du marché local", desc: "Nous sommes à Marrakech. Nous connaissons les habitudes de recherche de vos clients — en français, en anglais, et en arabe. Les titres et les textes du site partent de ces recherches." },
               { title: "Livraison rapide", desc: `Une landing page livrée en ${PLANS.landing.deliveryFr}, un site vitrine en ${PLANS.website.deliveryFr}. Pas de mois d'attente. Vous avez une visibilité en ligne rapidement.` },
               { title: "Code sur mesure, vous en êtes propriétaire", desc: "Pas de Wix, pas de WordPress sur-pluginé. Votre site est développé proprement avec les technologies modernes. Vous en êtes propriétaire — pas verrouillé dans un abonnement." },
               { title: "Multilingue natif", desc: "Français, anglais, arabe — ou les trois en même temps. Pour Marrakech, le multilinguisme n'est pas une option, c'est une nécessité." },
@@ -278,7 +278,7 @@ export default function AgenceWebMarrakechPage() {
         {/* Services */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-4">
-            Nos Services d&apos;Agence Web à Marrakech
+            Nos services d&apos;agence web à Marrakech
           </h2>
           <p className="text-white/50 text-center max-w-2xl mx-auto mb-12">
             Pas besoin d&apos;acheter tous les services. Nous commençons par identifier ce qui sera réellement utile à votre activité.
@@ -295,7 +295,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* How to choose */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-extrabold mb-4">Comment Choisir une Agence Web à Marrakech ?</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Comment choisir une agence web à Marrakech ?</h2>
           <p className="text-white/60 leading-relaxed mb-6">
             La bonne agence ne promet pas simplement « un beau site ». Elle pose des questions sur vos offres, vos
             clients, vos concurrents et vos objectifs, puis relie le site à un résultat concret : des réservations,
@@ -321,7 +321,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* Local SEO */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-extrabold mb-4">Création de Site à Marrakech et Référencement Local</h2>
+          <h2 className="text-3xl font-extrabold mb-4">Création de site à Marrakech et référencement local</h2>
           <p className="text-white/60 leading-relaxed mb-4">
             Un site qui n&apos;apparaît pas sur Google ne rapporte rien. C&apos;est pourquoi le référencement est
             prévu dès la conception : une page par service, des titres et descriptions ciblés sur Marrakech, un
@@ -340,7 +340,7 @@ export default function AgenceWebMarrakechPage() {
         {/* Pricing */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
           <div className="glass rounded-2xl p-8 sm:p-10 border border-white/10">
-            <h2 className="text-3xl font-extrabold mb-4">Combien Coûte un Site Web à Marrakech ?</h2>
+            <h2 className="text-3xl font-extrabold mb-4">Combien coûte un site web à Marrakech ?</h2>
             <p className="text-white/60 leading-relaxed mb-4">
               Chaque projet est différent : nous vous écoutons d&apos;abord, puis nous vous envoyons un prix fixe. Il dépend de :
             </p>
@@ -361,7 +361,7 @@ export default function AgenceWebMarrakechPage() {
 
         {/* FAQ */}
         <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Questions Fréquentes</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-12">Questions fréquentes</h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <div key={item.q} className="glass rounded-xl p-6 border border-white/10">

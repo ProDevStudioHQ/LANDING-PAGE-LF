@@ -233,8 +233,8 @@ export const serviceDeepDive: Record<string, DeepDiveSection[]> = {
   ],
   "hotel-booking-systems": [
     {
-      heading: "Take direct bookings and keep the commission",
-      body: "A hotel booking system built into your own website lets guests check availability, choose a room, and confirm a stay directly with you — no OTA commission, no lost guest relationship. Our hotel booking system development builds real-time availability, rate management, and a smooth reservation flow that works as well on a phone as on a desktop. Every direct booking is one you don't pay an OTA commission on.",
+      heading: "What the guest sees, and what your team sees",
+      body: "The guest chooses dates, sees the rooms that are really free, reads the price for that season and pays a deposit or the full amount, on a phone or a computer. On your side, the reservation appears in the calendar with the guest's name, room, arrival time and balance due. The room is closed for those dates at once, so two people cannot book it. The same system can take a booking made by phone or at reception, so your team works from one calendar.",
     },
     {
       heading: "Manage rates, availability, and guests in one place",
