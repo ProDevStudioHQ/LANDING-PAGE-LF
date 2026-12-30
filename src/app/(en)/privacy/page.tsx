@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicy() {
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="min-h-screen bg-ink">
         <PageSchema path="/privacy" type="WebPage" name={metadata.title} description={metadata.description} />
         {/* Header */}

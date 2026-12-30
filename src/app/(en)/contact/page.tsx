@@ -92,7 +92,7 @@ export default async function ContactPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pageGraphJson(contactPageSchema, breadcrumbSchema) }} />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero — conversion-first: WhatsApp is the primary action, then call,
             email and the project-quote form. All four sit above the fold on

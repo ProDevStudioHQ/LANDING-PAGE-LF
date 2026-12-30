@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function GDPR() {
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="min-h-screen bg-ink">
         <PageSchema path="/gdpr" type="WebPage" name={metadata.title} description={metadata.description} />
         {/* Header */}

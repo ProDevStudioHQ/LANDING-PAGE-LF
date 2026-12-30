@@ -3,7 +3,7 @@ import { Tracker } from "@/components/Tracker";
 import { ClarityConsent } from "@/components/ClarityConsent";
 import { Analytics } from "@/components/Analytics";
 import { AhrefsAnalytics } from "@/components/AhrefsAnalytics";
-import MobileMotionGate from "@/components/MobileMotionGate";
+import RevealObserver from "@/components/motion/RevealObserver";
 import ChatWidget from "@/components/ChatWidget";
 import ClientOnlySections from "@/components/ClientOnlySections";
 import { baseGraphJson } from "@/lib/schema";
@@ -75,7 +75,8 @@ export default async function RootShell({
         <Analytics />
         <Tracker />
         <ClarityConsent />
-        <MobileMotionGate>{children}</MobileMotionGate>
+        {children}
+        <RevealObserver />
         <ChatWidget />
         <ClientOnlySections />
       </body>

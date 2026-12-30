@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/repeated-icons";
 import type { ReactNode } from "react";
 
 // Shared section heading: H2, optional intro + "see all" link.

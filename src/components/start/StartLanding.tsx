@@ -167,7 +167,7 @@ export default function StartLanding({
 
   return (
     <>
-      <Navbar />
+      <Navbar locale={locale} />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="relative pt-36 sm:pt-44 pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">

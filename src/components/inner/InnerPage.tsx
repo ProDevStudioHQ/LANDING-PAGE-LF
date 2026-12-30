@@ -1,8 +1,6 @@
 import Image from "next/image";
-import {
-  Tag as TagIcon, Clock, BadgeDollarSign, CircleCheck, CalendarDays, Languages, LifeBuoy, Building2,
-  AlertTriangle, Lightbulb, Check, ExternalLink, Layers, Wrench, Users, ArrowRight,
-} from "lucide-react";
+import { Tag as TagIcon, Clock, BadgeDollarSign, CircleCheck, CalendarDays, Languages, LifeBuoy, Building2, AlertTriangle, Lightbulb, ExternalLink, Layers, Wrench, Users } from "lucide-react";
+import { Check, ArrowRight } from "@/components/ui/repeated-icons";
 import Link from "next/link";
 import LangBadge from "@/components/ui/LangBadge";
 import Navbar from "@/components/Navbar";
@@ -155,7 +153,7 @@ export default function InnerPage({ data }: { data: InnerPageData }) {
   return (
     <>
       {d.jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: d.jsonLd }} />}
-      <Navbar />
+      <Navbar locale={d.locale} />
       <main id="main" className="relative text-white">
         {/* 1–2. Breadcrumb + hero */}
         <section className="relative overflow-hidden pt-36 pb-12 md:pt-44 md:pb-16">

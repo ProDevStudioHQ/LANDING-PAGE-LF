@@ -1,3 +1,7 @@
+"use client";
+
+// Client file on purpose: used from server components, each copy is then a short
+// reference in the page data instead of the full logo drawing.
 // Brand icons that lucide-react does not ship (it has no brand logos).
 type IconProps = { className?: string };
 

@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function TermsOfService() {
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="min-h-screen bg-ink">
         <PageSchema path="/terms" type="WebPage" name={metadata.title} description={metadata.description} />
         {/* Header */}

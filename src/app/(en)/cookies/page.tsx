@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function CookiePolicy() {
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="min-h-screen bg-ink">
         <PageSchema path="/cookies" type="WebPage" name={metadata.title} description={metadata.description} />
         {/* Header */}

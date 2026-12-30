@@ -142,7 +142,7 @@ export default function StartupDeveloperPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, serviceSchema, breadcrumbSchema, faqSchema) }}
       />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">

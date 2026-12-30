@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail, Phone, ChevronDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, ChevronDown, ArrowUp } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/repeated-icons";
 import NewsletterForm from "@/components/NewsletterForm";
 import LangBadge from "@/components/ui/LangBadge";
 import { WhatsAppIcon } from "@/components/ui/icons";

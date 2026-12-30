@@ -829,6 +829,22 @@ h1 { letter-spacing: -0.035em; word-spacing: 0.08em; }
   .marquee-track > [aria-hidden="true"] { display: none; }
 }
 
+/* Scroll reveal (src/components/motion/Reveal.tsx) and the soft fade between
+   pages (template.tsx). */
+[data-reveal="wait"] { opacity: 0; transform: translateY(16px); }
+[data-reveal="in"] {
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 80ms);
+}
+@media (max-width: 768px) {
+  [data-reveal="wait"] { transform: none; }
+}
+@keyframes route-fade { from { opacity: 0; } }
+.route-fade { animation: route-fade 250ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .route-fade { animation: none; }
+}
+
 /* Reduced motion: motion-driven elements jump to their final state (motion's
    own reduced mode still fades opacity; the spec asks for no motion at all). */
 @media (prefers-reduced-motion: reduce) {

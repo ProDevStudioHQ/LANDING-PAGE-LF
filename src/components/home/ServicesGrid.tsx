@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/repeated-icons";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/home/SectionHeader";
 import ServiceIcon, { serviceColor } from "@/components/home/ServiceIcon";

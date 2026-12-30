@@ -82,7 +82,7 @@ export default function ServicesIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         <div className="mx-auto max-w-[1240px] px-6 lg:px-12">
           {/* Hero */}

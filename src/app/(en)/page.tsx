@@ -65,7 +65,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative z-10">
         <Hero />
         <TrustStrip />

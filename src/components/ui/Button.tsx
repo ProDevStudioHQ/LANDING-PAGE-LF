@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/repeated-icons";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 // One button for the whole site. Server Component: all hover effects (lift,

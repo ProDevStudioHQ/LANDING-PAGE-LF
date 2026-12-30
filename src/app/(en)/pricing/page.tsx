@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import QuoteSection from "@/components/QuoteSection";
 import PageSchema from "@/components/PageSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import MobileMotionGate from "@/components/MobileMotionGate";
 import PricingPlansSection from "@/components/PricingPlansSection";
 import CrmTemplatesSection from "@/components/CrmTemplatesSection";
 import Button from "@/components/ui/Button";
@@ -25,7 +26,7 @@ export default async function PricingPage() {
   const overrides = await getTierOverrides();
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative pt-36 sm:pt-44">
         <PageSchema path="/pricing" type="WebPage" name={metadata.title} description={metadata.description} />
         <div className="container-site">
@@ -42,7 +43,10 @@ export default async function PricingPage() {
             <Button href={whatsappHref()} variant="whatsapp" size="lg">Ask on WhatsApp</Button>
           </div>
         </div>
-        <PricingPlansSection overrides={overrides} />
+        {/* The only page that still needs the animation library. */}
+        <MobileMotionGate>
+          <PricingPlansSection overrides={overrides} />
+        </MobileMotionGate>
         <CrmTemplatesSection />
         <QuoteSection
           formId="pricing"

@@ -150,7 +150,7 @@ export default function WebDesignMarrakechPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         {/* Hero */}
         <section className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">

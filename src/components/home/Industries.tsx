@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/repeated-icons";
 import SectionHeader from "@/components/home/SectionHeader";
 import { HOME_INDUSTRIES } from "@/config/home";
 import { iconTone } from "@/config/tones";

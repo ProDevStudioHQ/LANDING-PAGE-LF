@@ -105,7 +105,7 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutHubSchema) }} />
-      <Navbar />
+      <Navbar locale="en" />
 
       <main id="main" className="text-white">
         {/* Hero */}

@@ -12,7 +12,7 @@ import type { NavLinkItem, NavModel } from "@/config/navigation";
 import { SERVICE_ICONS } from "@/config/service-icons-map";
 import type { CrmBanner } from "@/lib/crm-banner";
 import { toneStyle } from "@/config/tones";
-import { FRENCH_ARTICLES_HREF, LOCALES, PUBLISHED_LOCALES, localeOf, type Locale } from "@/config/i18n";
+import { FRENCH_ARTICLES_HREF, LOCALES, PUBLISHED_LOCALES, type Locale } from "@/config/i18n";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { ANNOUNCEMENT, isAnnouncementActive } from "@/config/announcement";
 import { whatsappHref } from "@/config/site";
@@ -51,10 +51,8 @@ function LinkLabel({ item }: { item: NavLinkItem }) {
   );
 }
 
-export default function NavbarClient({ models, promo = null, locale: pageLocale }: { models: Record<"en" | "fr", NavModel>; promo?: CrmBanner | null; locale?: "en" | "fr" }) {
+export default function NavbarClient({ nav, promo = null, locale }: { nav: NavModel; promo?: CrmBanner | null; locale: "en" | "fr" }) {
   const pathname = usePathname() || "/";
-  const locale = pageLocale ?? localeOf(pathname);
-  const nav = models[locale === "fr" ? "fr" : "en"];
   const copy = nav.copy;
   const hasBar = Boolean(promo) || isAnnouncementActive(ANNOUNCEMENT);
 

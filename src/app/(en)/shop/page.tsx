@@ -132,7 +132,7 @@ export default async function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: pageGraphJson(collectionSchema, breadcrumbSchema) }}
       />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen blog-surface text-white overflow-x-hidden">
         {/* Hero */}
         <section className="relative pt-36 sm:pt-40 pb-12 px-4 sm:px-6 lg:px-8">

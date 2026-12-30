@@ -54,7 +54,7 @@ export default function SolutionsHubPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: pageGraphJson(webPage, breadcrumbSchema) }}
       />
-      <Navbar />
+      <Navbar locale="fr" />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
           <nav aria-label="Fil d'Ariane" className="text-sm text-white/60 mb-8 flex justify-center gap-2">

@@ -242,7 +242,7 @@ export default async function ProductDetailPage({
           ],
         }}
       />
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="relative min-h-screen blog-surface text-white">
         <div className="pt-32 sm:pt-40 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <nav className="text-sm text-white/60 mb-6 flex gap-2 flex-wrap items-center" aria-label="Breadcrumb">

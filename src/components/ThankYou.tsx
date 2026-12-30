@@ -50,7 +50,7 @@ export default function ThankYou({ locale }: { locale: "en" | "fr" }) {
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waText)}`;
   return (
     <>
-      <Navbar />
+      <Navbar locale={locale} />
       <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="relative pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
           <div

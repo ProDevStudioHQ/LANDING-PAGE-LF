@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Video, MessageCircle } from "lucide-react";
+import { MapPin, Video, MessageCircle } from "lucide-react";
+import { ArrowRight } from "@/components/ui/repeated-icons";
 import { INDUSTRIES } from "@/config/industries";
 
 // Shared blocks for the city pages (SOP Phase 4: Marrakech only).

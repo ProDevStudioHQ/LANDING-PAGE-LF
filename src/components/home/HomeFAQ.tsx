@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "@/components/ui/repeated-icons";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { whatsappHref } from "@/config/site";
 import { HOME_FAQ } from "@/config/home";

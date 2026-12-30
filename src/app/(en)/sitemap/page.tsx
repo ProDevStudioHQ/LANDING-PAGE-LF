@@ -23,7 +23,7 @@ function topGroups(): SiteNode[] {
 export default function SitemapPage() {
   return (
     <>
-      <Navbar />
+      <Navbar locale="en" />
       <main id="main" className="min-h-screen bg-ink">
         <PageSchema path="/sitemap" type="CollectionPage" name={metadata.title} description={metadata.description} />
         <section className="relative overflow-hidden pt-24 pb-6">
