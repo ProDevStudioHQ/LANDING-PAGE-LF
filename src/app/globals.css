@@ -441,7 +441,7 @@ img, video {
   .article-table tbody tr { padding: 0.85rem 1rem; }
   .article-table tbody tr:first-child { border-top: 0; }
   .article-table :is(tbody th, td) { padding: 0.2rem 0; }
-  .article-table td::before { content: attr(data-label) ": "; color: var(--color-primary-soft); font-size: 0.875rem; font-weight: 600; }
+  .article-table td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--color-primary-soft); font-size: 0.875rem; font-weight: 600; }
 }
 
 .article-prose > ul,

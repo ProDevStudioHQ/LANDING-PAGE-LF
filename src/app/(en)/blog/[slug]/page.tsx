@@ -18,6 +18,7 @@ import { BLOG_EXTRAS, BLOG_RELATED, blogUpdatedAt } from "@/config/blog-extras";
 import { articleAuthor, articleByline, pageGraphJson } from "@/lib/schema";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { repairArticleImages } from "@/lib/article-images";
+import { wrapArticleTables } from "@/lib/article-tables";
 
 // ISR rather than force-dynamic. The old setting made every article render
 // per-request and ship `Cache-Control: private, no-cache, no-store` — public
@@ -224,7 +225,7 @@ export default async function BlogPostPage({
     "@type": "BreadcrumbList",
     "@id": `${POST_URL}#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: lang === "fr" ? "Accueil" : "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
       { "@type": "ListItem", position: 3, name: heading, item: POST_URL },
     ],
@@ -238,7 +239,7 @@ export default async function BlogPostPage({
           __html: pageGraphJson(webPageSchema, articleSchema, blogSchema, breadcrumbSchema),
         }}
       />
-      <Navbar />
+      <Navbar locale={lang} />
       <ReadingProgress />
       <ArticleTOC />
       <main id="main" className="relative min-h-screen blog-surface text-white">
@@ -309,7 +310,7 @@ export default async function BlogPostPage({
           )}
           {extra && <ArticleExtra sections={extra.sections} />}
 
-          <div className="article-prose" dangerouslySetInnerHTML={{ __html: repairArticleImages(modernizeLegacyLinks(post.content_html)) }} />
+          <div className="article-prose" dangerouslySetInnerHTML={{ __html: wrapArticleTables(repairArticleImages(modernizeLegacyLinks(post.content_html)), lang) }} />
 
           {post.tags?.length > 0 && (
             <div className="mt-10 flex flex-wrap gap-2">

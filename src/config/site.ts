@@ -11,11 +11,13 @@ export const RESPONSE_TIME = {
   working: "Replies within 2 hours during working hours",
   ceiling: "always within 24 hours",
   hours: "Monday – Friday · 09:00 – 18:00 (GMT)",
+  hoursFr: "Lundi – vendredi · 9 h – 18 h (GMT)",
 } as const;
 
-// TODO(owner): replace with your real Calendly (or Cal.com) booking link.
+// The old Calendly link answered 404 (audit, 30 Dec 2026), so this opens the
+// contact page. TODO(owner): put a real booking link here if you have one.
 // Used by the Enterprise "Book a Strategy Call" button and any "Book a call" CTA.
-export const BOOKING_URL = "https://calendly.com/digitalstudiolf/strategy-call";
+export const BOOKING_URL = "/contact";
 
 /** Pre-filled WhatsApp chat link. */
 export function whatsappHref(text = "Hi Digital Studio LF, I'd like a quote for my project."): string {

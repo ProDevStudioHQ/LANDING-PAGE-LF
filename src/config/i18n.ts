@@ -27,6 +27,10 @@ export const LOCALES: Record<Locale, LocaleConfig> = {
   ar: { code: "ar", label: "AR", nativeName: "العربية", dir: "rtl", ogLocale: "ar_MA", prefix: "/ar", home: "/ar", published: false },
 };
 
+/** French section of the blog index: where the FR button goes from any blog page. */
+export const FRENCH_ARTICLES_ID = "articles-francais";
+export const FRENCH_ARTICLES_HREF = `/blog#${FRENCH_ARTICLES_ID}`;
+
 export const DEFAULT_LOCALE: Locale = "en";
 
 export const PUBLISHED_LOCALES = Object.values(LOCALES).filter((l) => l.published);

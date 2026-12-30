@@ -89,6 +89,7 @@ export function deliveryFor(plan?: PlanKey | null, locale: "en" | "fr" = "en"): 
 
 /** "delivered in about 14 days" / "with the timeline set in your written proposal". */
 export function deliveryClause(plan?: PlanKey | null): string {
+  if (plan === "enterprise") return CUSTOM_DELIVERY.clauseEn;
   return plan ? `delivered in ${PLANS[plan].delivery}` : CUSTOM_DELIVERY.clauseEn;
 }
 

@@ -6,6 +6,7 @@ import Image from "next/image";
 import type { IconType } from "react-icons";
 import { FiLayout, FiDatabase, FiMapPin, FiBookOpen, FiArrowRight } from "react-icons/fi";
 import { TIMELINE } from "@/config/pricing";
+import { FRENCH_ARTICLES_ID } from "@/config/i18n";
 
 export type Post = {
   slug: string;
@@ -17,6 +18,7 @@ export type Post = {
   featured?: boolean;
   image?: string | null;
   imageAlt?: string | null;
+  lang: "en" | "fr";
 };
 
 // Per-category cover treatment — a vibrant gradient + icon stands in for a
@@ -30,8 +32,8 @@ const CATEGORY_META: Record<string, { grad: string; Icon: IconType }> = {
 };
 const FALLBACK = { grad: "from-zinc-600 via-zinc-700 to-zinc-800", Icon: FiBookOpen };
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+function formatDate(iso: string, lang: "en" | "fr") {
+  return new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { year: "numeric", month: "short", day: "numeric" });
 }
 
 function PostCard({ post }: { post: Post }) {
@@ -87,7 +89,7 @@ function PostCard({ post }: { post: Post }) {
           <div className="text-xs text-white/55 leading-tight">
             <p className="text-white/70 font-medium">Digital Studio LF</p>
             <p>
-              <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.read} read
+              <time dateTime={post.date}>{formatDate(post.date, post.lang)}</time> · {post.read} {post.lang === "fr" ? "de lecture" : "read"}
             </p>
           </div>
         </div>
@@ -127,7 +129,11 @@ function PromoBand() {
   );
 }
 
-export default function BlogList({ posts }: { posts: Post[] }) {
+export default function BlogList({ posts: allPosts }: { posts: Post[] }) {
+  // One index for both languages: English articles in the grid, French ones in
+  // their own section below.
+  const posts = useMemo(() => allPosts.filter((p) => p.lang === "en"), [allPosts]);
+  const french = useMemo(() => allPosts.filter((p) => p.lang === "fr"), [allPosts]);
   // Drop blank categories. A CRM post with an empty/whitespace category rendered
   // a filter button with no text, which is a button with no accessible name —
   // Lighthouse scored /blog at 90 for it, under the 95 floor.
@@ -181,6 +187,20 @@ export default function BlogList({ posts }: { posts: Post[] }) {
         </>
       ) : (
         <p className="text-white/55 text-center py-16">More articles coming soon.</p>
+      )}
+
+      {french.length > 0 && (
+        <section id={FRENCH_ARTICLES_ID} lang="fr" className="mt-16 scroll-mt-32" aria-labelledby="fr-articles-title">
+          <h2 id="fr-articles-title" className="text-2xl sm:text-3xl font-extrabold mb-2">Articles en français</h2>
+          <p className="text-white/55 mb-8 max-w-2xl">
+            Sites web, e-commerce et CRM : nos guides pour les entreprises au Maroc.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {french.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </section>
       )}
     </>
   );

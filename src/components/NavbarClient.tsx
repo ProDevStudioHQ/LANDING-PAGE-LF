@@ -12,7 +12,7 @@ import type { NavLinkItem, NavModel } from "@/config/navigation";
 import { SERVICE_ICONS } from "@/config/service-icons-map";
 import type { CrmBanner } from "@/lib/crm-banner";
 import { toneStyle } from "@/config/tones";
-import { LOCALES, PUBLISHED_LOCALES, localeOf, type Locale } from "@/config/i18n";
+import { FRENCH_ARTICLES_HREF, LOCALES, PUBLISHED_LOCALES, localeOf, type Locale } from "@/config/i18n";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import { ANNOUNCEMENT, isAnnouncementActive } from "@/config/announcement";
 import { whatsappHref } from "@/config/site";
@@ -36,7 +36,10 @@ function isActive(pathname: string, href: string): boolean {
 /** Same page in another language when a translation exists, else that language's home. */
 function switchHref(pathname: string, target: Locale): string {
   const alt = hreflangFor(pathname);
-  return alt?.[target] ?? LOCALES[target].home;
+  if (alt?.[target]) return alt[target];
+  // The blog has one index for both languages, with a French section.
+  if (pathname === "/blog" || pathname.startsWith("/blog/")) return target === "fr" ? FRENCH_ARTICLES_HREF : "/blog";
+  return LOCALES[target].home;
 }
 
 function LinkLabel({ item }: { item: NavLinkItem }) {
@@ -48,9 +51,9 @@ function LinkLabel({ item }: { item: NavLinkItem }) {
   );
 }
 
-export default function NavbarClient({ models, promo = null }: { models: Record<"en" | "fr", NavModel>; promo?: CrmBanner | null }) {
+export default function NavbarClient({ models, promo = null, locale: pageLocale }: { models: Record<"en" | "fr", NavModel>; promo?: CrmBanner | null; locale?: "en" | "fr" }) {
   const pathname = usePathname() || "/";
-  const locale = localeOf(pathname);
+  const locale = pageLocale ?? localeOf(pathname);
   const nav = models[locale === "fr" ? "fr" : "en"];
   const copy = nav.copy;
   const hasBar = Boolean(promo) || isAnnouncementActive(ANNOUNCEMENT);

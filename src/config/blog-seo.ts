@@ -136,6 +136,8 @@ export const FRENCH_BLOG_SLUGS = new Set<string>([
   "services-de-creation-de-sites-e-commerce-guide-complet",
   "creation-site-web-marrakech-guide-complet",
   "tendances-du-marketing-digital-en-2026",
+  "claude-ai-au-maroc-nouveautes-prix-et-usages-en-2026",
+  "crm-immobilier-au-maroc-comment-choisir-en-2027",
 ]);
 
 export function blogHeading(slug: string, crmTitle: string): string {

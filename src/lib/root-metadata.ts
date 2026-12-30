@@ -47,10 +47,10 @@ export function rootMetadata(locale: Locale): Metadata {
       ],
     },
     twitter: {
+      // No title, description or image here: Next.js then copies each page's own
+      // Open Graph values. Setting them gave every page that had no Twitter text
+      // of its own the homepage's English preview.
       card: "summary_large_image",
-      title: "Digital Studio LF | Web Design Agency in Marrakech",
-      description: HOME_SOCIAL_DESCRIPTION,
-      images: [OG_IMAGE],
     },
     robots: {
       index: true,

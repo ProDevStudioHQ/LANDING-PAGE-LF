@@ -8,7 +8,7 @@ import NewsletterCTA from "@/components/NewsletterCTA";
 import { getAllNews } from "@/lib/crm-content";
 import { isRetiredBlogSlug } from "@/config/retired-content";
 import { publicBlogSlug } from "@/config/blog-slugs";
-import { blogHeading } from "@/config/blog-seo";
+import { blogHeading, blogLanguage } from "@/config/blog-seo";
 
 // ISR — refresh from the CRM every 5 minutes (matches the CRM cache TTL).
 export const revalidate = 300;
@@ -61,6 +61,7 @@ export default async function BlogIndexPage() {
       featured: p.is_featured,
       image: p.cover_image_url,
       imageAlt: p.cover_image_alt,
+      lang: blogLanguage(publicBlogSlug(p.slug), p.language),
     }));
 
   const DESCRIPTION =
@@ -84,6 +85,7 @@ export default async function BlogIndexPage() {
       "@id": `${SITE_URL}/blog/${a.slug}#article`,
       headline: a.title,
       url: `${SITE_URL}/blog/${a.slug}`,
+      inLanguage: a.lang,
       ...(a.date ? { datePublished: a.date } : {}),
       ...(a.image ? { image: a.image } : {}),
       publisher: { "@id": `${SITE_URL}/#business` },

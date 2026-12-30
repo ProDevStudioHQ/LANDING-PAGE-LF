@@ -33,7 +33,8 @@ export default function OurApproachSection() {
               <p>
                 We work direct — no project managers, no account executives, no one between you
                 and the people building your product. You get transparent fixed pricing, a clear
-                timeline, and delivery in {TIMELINE.range} depending on scope. That&apos;s the studio we
+                timeline, and delivery in {TIMELINE.range}{" "}
+                depending on scope. That&apos;s the studio we
                 set out to build: senior-level work, delivered fast, without the agency overhead.
               </p>
             </div>

@@ -569,15 +569,13 @@ export default function PricingPlansSection({
             >
               Request a Quote
             </Link>
-            <a
+            <Link
               href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               title="Book a free consultation"
               className="btn btn-secondary btn-lg"
             >
               Free Consultation
-            </a>
+            </Link>
           </div>
         </m.div>
       </div>

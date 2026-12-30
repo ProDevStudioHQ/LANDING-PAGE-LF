@@ -172,7 +172,7 @@ export default function Footer({ locale = "en" }: { locale?: FooterLocale } = {}
               ))}
             </ul>
             <p className="sr-only">
-              {fr ? "Marrakech, Maroc" : "Marrakech, Morocco"}. {RESPONSE_TIME.hours}
+              {fr ? "Marrakech, Maroc" : "Marrakech, Morocco"}. {fr ? RESPONSE_TIME.hoursFr : RESPONSE_TIME.hours}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3">

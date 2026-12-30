@@ -150,7 +150,7 @@ export function servicePageData(
   // Every figure comes from src/config/pricing.ts: the plan's delivery, an
   // explicit config value on the service, or the custom-quote wording.
   const delivery = plan ? PLANS[plan].delivery : svc?.deliveryTime ?? CUSTOM_DELIVERY.en;
-  const deliverySentence = plan || svc?.deliveryTime ? `delivered in ${delivery}` : deliveryClause(null);
+  const deliverySentence = plan === "enterprise" ? deliveryClause(plan) : plan || svc?.deliveryTime ? `delivered in ${delivery}` : deliveryClause(null);
   const why = svc?.differentiator ? [svc.differentiator, ...DEFAULT_WHY] : DEFAULT_WHY;
 
   return withIndustry({
