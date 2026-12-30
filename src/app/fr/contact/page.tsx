@@ -126,7 +126,7 @@ export default function ContactFrPage() {
         </section>
 
         <section className="pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5">
             {channels.map((c) => {
               const inner = (
                 <>

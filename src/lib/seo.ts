@@ -28,7 +28,8 @@ export function pageMetadata({
   image?: string;
   noindex?: boolean;
 }): Metadata {
-  const fullTitle = `${title} | Digital Studio LF`;
+  // Service titles in the config already end with the studio name.
+  const fullTitle = title.includes("Digital Studio LF") ? title : `${title} | Digital Studio LF`;
   return {
     title,
     description,
