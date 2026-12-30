@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm, { CONTACT_FORM_FR } from "@/components/ContactForm";
+import { BUSINESS_PHONE, RESPONSE_TIME } from "@/config/site";
 import { hreflangFor } from "@/config/hreflang-pairs";
 import {
   WHATSAPP_NUMBER as DEFAULT_WHATSAPP_NUMBER,
@@ -79,11 +80,18 @@ const channels = [
     note: "Le plus rapide pendant les heures ouvrables.",
   },
   {
+    icon: "📞",
+    label: "Téléphone",
+    value: (BUSINESS_PHONE ?? "").replace(/^\+212(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, "+212 $1 $2 $3 $4 $5"),
+    href: `tel:${BUSINESS_PHONE}`,
+    note: RESPONSE_TIME.hoursFr,
+  },
+  {
     icon: "📍",
     label: "Bureau",
     value: "Marrakech, Marrakech-Safi, Maroc",
     href: null,
-    note: "Projets réalisés à distance, partout au Maroc et à l'international.",
+    note: "Rendez-vous sur place à Marrakech, en visio partout ailleurs.",
   },
 ];
 
@@ -98,8 +106,8 @@ export default function ContactFrPage() {
       <main id="main" className="relative min-h-screen bg-ink text-white">
         <section className="pt-40 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
           <nav aria-label="Fil d'Ariane" className="text-sm text-white/60 mb-8 flex justify-center gap-2">
-            <Link href="/fr/solutions" className="hover:text-white transition-colors">
-              Solutions
+            <Link href="/" className="hover:text-white transition-colors">
+              Accueil
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-white/70">Contact</span>
@@ -118,7 +126,7 @@ export default function ContactFrPage() {
         </section>
 
         <section className="pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <div className="grid sm:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {channels.map((c) => {
               const inner = (
                 <>

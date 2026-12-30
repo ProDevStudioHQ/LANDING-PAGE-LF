@@ -30,7 +30,7 @@ export const faqs = [
   {
     question: "Can I request changes after the project is delivered?",
     answer:
-      "Absolutely. Each package includes 2–3 rounds of revisions during the build, plus 30 days of post-launch tweaks. Larger changes after that are billed hourly or as a new mini-project.",
+      "Absolutely. Each package includes 2–3 rounds of revisions during the build, plus 30 days of post-launch tweaks. Larger changes after that are quoted as a small fixed-price job, and you approve the price first.",
   },
   {
     question: "What technologies do you use?",

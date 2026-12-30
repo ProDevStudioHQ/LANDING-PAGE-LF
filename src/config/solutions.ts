@@ -283,7 +283,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Comment accepter les paiements en ligne au Maroc ?",
-        a: "Par une passerelle marocaine comme CMI ou Payzone, qui permet d'encaisser en dirhams sur un compte bancaire marocain. Le contrat monétique s'ouvre auprès de votre banque ; nous prenons en charge l'intégration technique une fois ce contrat obtenu. Là où ce n'est pas encore en place, nous mettons en place l'acompte par virement.",
+        a: "Par une passerelle marocaine comme CMI ou Payzone, qui permet d'encaisser en dirhams sur un compte bancaire marocain. Le contrat commerçant se signe avec un établissement agréé pour le paiement par carte (établissement de paiement ou banque). Les acteurs et les conditions changent : comparez les offres avant de signer. Nous prenons en charge l'intégration technique une fois ce contrat obtenu. Là où ce n'est pas encore en place, nous mettons en place l'acompte par virement.",
       },
       {
         q: "Combien de temps pour créer le site ?",

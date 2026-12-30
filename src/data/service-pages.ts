@@ -58,8 +58,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { question: `How much does a landing page cost in Morocco?`, answer: `It depends on the content, the languages and what the form has to do. After a free call you receive a fixed price in writing. Every landing page is a custom design delivered in ${PLANS.landing.delivery} and includes responsive design, SEO basics, lead capture form, and 30 days of post-launch support. No hidden fees.` },
       { question: `How long does it take to build a landing page?`, answer: `Standard landing pages are delivered in ${PLANS.landing.delivery} from the moment we receive your brief and deposit. Rush delivery (3–5 days) is available for an additional fee.` },
       { question: `Do you build landing pages in French for Moroccan clients?`, answer: `Yes. We build landing pages in English, French, and Arabic — or multilingual versions that target multiple audiences with proper hreflang tags.` },
-      { question: `Can I request changes after the landing page is delivered?`, answer: `Yes. The package includes 2–3 revision rounds during the build and 30 days of free adjustments post-launch. Larger scope changes are billed hourly.` },
-      { question: `Do you build landing pages for riads and hospitality businesses in Morocco?`, answer: `Absolutely. We have experience building high-converting pages for riads, hotels, tour operators, and travel agencies in Marrakech and across Morocco — including multilingual pages in English, French, and Arabic.` },
+      { question: `Can I request changes after the landing page is delivered?`, answer: `Yes. The package includes 2–3 revision rounds during the build and 30 days of free adjustments post-launch. Larger changes are quoted as a small fixed-price job, and you approve the price first.` },
+      { question: `Do you build landing pages for riads and hospitality businesses in Morocco?`, answer: `Yes. We build pages for riads, hotels, tour operators, and travel agencies in Marrakech and across Morocco — including multilingual pages in English, French, and Arabic.` },
     ],
   },
   "business-websites": {
@@ -99,7 +99,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { question: `How long does it take to build a business website?`, answer: `Standard business websites are delivered in ${PLANS.website.delivery}. The timeline begins after we receive your brief, content assets, and deposit payment.` },
       { question: `Do you build multilingual websites for Moroccan businesses?`, answer: `Yes. We build websites in English, French, and Arabic — and multilingual sites that serve multiple markets simultaneously with proper hreflang tags and language switching.` },
       { question: `Do you build websites for riads, hotels, and restaurants in Marrakech?`, answer: `Absolutely. We specialize in business websites for the Moroccan hospitality sector — riads, hotels, restaurants, tour operators — with multilingual content, booking request forms, and local SEO to help you rank in Marrakech search results.` },
-      { question: `Can I add pages later?`, answer: `Yes. We build with scalability in mind. Adding new pages, blog sections, or features after launch is straightforward and billed at our hourly rate.` },
+      { question: `Can I add pages later?`, answer: `Yes. We build with scalability in mind. Adding new pages, blog sections, or features after launch is straightforward. Each addition is quoted as a small fixed-price job.` },
     ],
   },
   "admin-dashboards": {
@@ -138,7 +138,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { question: `How much does a custom admin dashboard cost?`, answer: `It depends on your data sources, the number of screens and the user roles. After a free call you receive a fixed price in writing. Dashboards are delivered in ${PLANS.dashboard.delivery} and include custom UI, interactive charts, role-based access, data tables, export functionality, and 30 days of free support.` },
       { question: `What data sources can the dashboard connect to?`, answer: `We connect dashboards to PostgreSQL, MySQL, MongoDB, REST APIs, Google Sheets, Airtable, and most third-party services via API. We discuss your specific data sources during the discovery phase.` },
       { question: `Can the dashboard have different access levels for different users?`, answer: `Yes. Role-based access control (RBAC) is a standard feature — you define who sees what. Common roles include admin, manager, editor, and viewer, each with customizable permissions.` },
-      { question: `Can I add more sections or features after launch?`, answer: `Yes. We build dashboards in a modular way so adding new sections, charts, or pages after launch is clean and cost-effective. Post-launch work is billed at our hourly rate.` },
+      { question: `Can I add more sections or features after launch?`, answer: `Yes. We build dashboards in a modular way so adding new sections, charts, or pages after launch is clean and cost-effective. Each addition is quoted as a small fixed-price job.` },
       { question: `Do you build booking management dashboards for hotels and riads in Morocco?`, answer: `Yes. We build booking management dashboards for hospitality businesses — showing reservations, availability calendars, guest profiles, revenue charts, and channel breakdowns.` },
     ],
   },
@@ -227,7 +227,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     faq: [
       { question: `What makes a travel agency CRM different from a generic CRM?`, answer: `Generic CRMs are built around abstract 'deals' and 'contacts'. A travel agency CRM is built around your actual workflow: inquiry → itinerary proposal → deposit → final payment → departure → post-trip review. It tracks booking status, tour dates, destination details, supplier payments, and client preferences — not just a pipeline stage.` },
       { question: `Can the CRM reduce our dependency on Booking.com?`, answer: `Yes. The CRM paired with a direct-booking website helps you capture and nurture direct inquiries. You can track where leads come from, follow up automatically, and convert more direct bookings — reducing the commission you pay to OTAs like Booking.com or Expedia.` },
-      { question: `How long does it take to build a custom travel agency CRM?`, answer: `Standard travel agency CRMs are delivered in ${PLANS.crm.delivery}. More complex systems (multi-branch, supplier management, custom itinerary builder) take 21–30 days. We scope exactly in the discovery call.` },
+      { question: `How long does it take to build a custom travel agency CRM?`, answer: `Standard travel agency CRMs are delivered in ${PLANS.crm.delivery}. More complex systems (multi-branch, supplier management, custom itinerary builder) take longer. The exact timeline is set in your written proposal.` },
       { question: `Can you migrate our existing data from spreadsheets or another CRM?`, answer: `Yes. We migrate contacts, booking history, and client data from Excel, Google Sheets, HubSpot, Pipedrive, or any other system so you lose nothing when you switch.` },
       { question: `Do you also build the direct booking website?`, answer: `Yes. We offer combined CRM + website packages: a direct-booking landing page or full website that feeds inquiries directly into your CRM, with automated acknowledgement emails and follow-up sequences.` },
     ],

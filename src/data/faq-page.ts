@@ -51,7 +51,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Can I request changes after the project is delivered?",
         answer:
-          "Absolutely. Each package includes 2–3 rounds of revisions during the build, plus 30 days of post-launch tweaks for minor adjustments. Larger changes after that are billed hourly or scoped as a new mini-project.",
+          "Absolutely. Each package includes 2–3 rounds of revisions during the build, plus 30 days of post-launch tweaks for minor adjustments. Larger changes after that are quoted as a small fixed-price job, and you approve the price first.",
       },
     ],
   },
@@ -91,7 +91,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Do you only work with clients in Marrakech?",
         answer:
-          "No — we're based in Marrakech but work remotely with clients across all of Morocco and internationally. The entire process (discovery call, build, revisions, launch) runs over WhatsApp, email, and video, so your location makes no difference to the result.",
+          "No. In Marrakech we can meet at your business. Everywhere else in Morocco and abroad, the same steps (first call, build, revisions, launch) run over WhatsApp, email and video.",
       },
     ],
   },

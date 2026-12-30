@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: "Comment accepter les paiements par carte au Maroc ?",
-    a: "Par une passerelle marocaine comme CMI ou Payzone, qui permet d'encaisser en dirhams sur un compte bancaire marocain. L'ouverture d'un contrat monétique se fait auprès de votre banque ; nous nous occupons de l'intégration technique une fois le contrat obtenu.",
+    a: "Par une passerelle marocaine comme CMI ou Payzone, qui permet d'encaisser en dirhams sur un compte bancaire marocain. Le contrat commerçant se signe avec un établissement agréé pour le paiement par carte (établissement de paiement ou banque). Les acteurs et les conditions changent : comparez les offres avant de signer. Nous nous occupons de l'intégration technique une fois le contrat obtenu.",
   },
   {
     q: "Shopify, WooCommerce ou sur mesure ?",
@@ -171,7 +171,7 @@ const packages = [
     name: "Plateforme Sur Mesure",
     delay: CUSTOM_DELIVERY.fr,
     items: [
-      "Tout la boutique complète, plus :",
+      "Toute la boutique complète, plus :",
       "Multi-vendeurs ou multi-boutiques",
       "Abonnements et paiements récurrents",
       "Tarification par client ou par volume",
@@ -211,7 +211,7 @@ export default function CreationSiteEcommerceMarocPage() {
             transporteurs que vous utilisez déjà.
           </p>
           <p className="text-white/55 text-base max-w-xl mx-auto mb-10">
-            Studio basé à Marrakech : rendez-vous sur place, ou en visio partout au Maroc. Prix fixes en MAD.
+            Studio basé à Marrakech : rendez-vous sur place, ou en visio partout au Maroc. Prix fixé par écrit avant de commencer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -240,7 +240,7 @@ export default function CreationSiteEcommerceMarocPage() {
               le monde paie par carte et où la livraison est standardisée. Au Maroc, la
               réalité est différente : une part importante des acheteurs veut payer en
               espèces à la réception, l&apos;encaissement par carte passe par un contrat
-              monétique auprès de votre banque, et la livraison dépend souvent de
+              commerçant avec un établissement agréé, et la livraison dépend souvent de
               transporteurs locaux.
             </p>
             <p className="text-white/60 leading-relaxed mb-4">

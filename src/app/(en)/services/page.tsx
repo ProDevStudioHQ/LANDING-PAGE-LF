@@ -161,8 +161,7 @@ export default function ServicesIndexPage() {
                 <p>
                   <strong className="font-semibold text-white/80">Built in Marrakech, delivered worldwide.</strong>{" "}
                   We serve businesses across Morocco — riads, hotels, restaurants, travel
-                  agencies, real estate — and startups and agencies in Europe and North
-                  America. Full project delivery in English, French, or Arabic, with
+                  agencies, real estate — and work remotely with companies abroad. Full project delivery in English, French, or Arabic, with
                   multilingual builds a standard part of our work.
                 </p>
                 <p>

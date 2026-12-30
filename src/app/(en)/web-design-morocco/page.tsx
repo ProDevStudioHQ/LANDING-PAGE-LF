@@ -354,7 +354,7 @@ export default function WebDesignMoroccoPage() {
                 { label: "Languages", value: "EN · FR · AR" },
                 { label: "Delivery", value: `${TIMELINE.range}` },
                 { label: "Studio", value: "Marrakech, MA" },
-                { label: "Clients", value: "Morocco & worldwide" },
+                { label: "Where we work", value: "Morocco & abroad" },
                 { label: "Price", value: "Fixed, in writing" },
                 { label: "Response", value: "Within 24h" },
               ].map(({ label, value }) => (
@@ -374,8 +374,7 @@ export default function WebDesignMoroccoPage() {
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Prefer to read in French?</h2>
             <p className="text-white/60 leading-relaxed">
-              Everything on this page is also available in French, including prices in MAD, for
-              businesses that work in French.{" "}
+              This page also exists in French, for businesses that work in French.{" "}
               <Link href="/fr/creation-site-web-maroc" hrefLang="fr" className="text-primary-soft hover:underline">
                 Read the French version<LangBadge /> →
               </Link>

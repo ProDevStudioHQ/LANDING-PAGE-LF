@@ -24,8 +24,8 @@ export default function OurApproachSection() {
                 digital presence — work that&apos;s engineered to <em className="text-white/70 not-italic font-medium">perform</em>, not just to look good.
               </p>
               <p>
-                Our clients range from local Moroccan businesses making their first move online
-                to startups and agencies across Europe and North America. Whether it&apos;s a
+                We work with businesses in Marrakech and across Morocco, and remotely with
+                companies abroad. Whether it&apos;s a
                 high-converting landing page, a direct-booking website for a riad, or a custom
                 CRM, every project is built with modern, scalable technology and a relentless
                 focus on speed, SEO, and conversion.

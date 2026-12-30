@@ -64,7 +64,7 @@ const faqs = [
   {
     question: "How many languages can one site have?",
     answer:
-      "There is no hard limit. Most Moroccan businesses we build for use two or three — typically French and English, with Arabic added when the audience is domestic. Each additional language adds content and translation work rather than technical complexity.",
+      "There is no hard limit. For a business in Morocco, two or three is usual: French and English, with Arabic added when the audience is domestic. Each additional language adds content and translation work rather than technical complexity.",
   },
   {
     question: "Do I need to supply the translations?",

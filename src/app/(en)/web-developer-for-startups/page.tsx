@@ -188,7 +188,7 @@ export default function StartupDeveloperPage() {
               We work async-first, which means no time-zone friction. You get updates daily, review in your own time, and give feedback whenever it suits you. Progress doesn&apos;t stop because our hours don&apos;t match yours.
             </p>
             <p className="text-white/60 leading-relaxed">
-              Founders who&apos;ve worked with large agencies tell us the same thing: they paid for account managers and project coordinators, not code. We cut that overhead. You work directly with the developer building your product.
+              With a large agency, part of the budget pays for account managers and project coordinators. We cut that overhead. You work directly with the developer building your product.
             </p>
           </div>
         </section>

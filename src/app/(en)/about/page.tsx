@@ -100,7 +100,7 @@ export default function AboutPage() {
             <p className="mt-6 text-lg sm:text-xl text-white/80 max-w-2xl leading-relaxed">
               Digital Studio LF is a web design and development agency based in Marrakech. We create websites,
               online stores, booking systems and CRMs for companies in Morocco and around the world, with a
-              fixed price, a clear timeline and senior people on every project.
+              fixed price, a clear timeline and direct contact with the person who builds your project.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button href="/#contact" size="lg">Start a project</Button>

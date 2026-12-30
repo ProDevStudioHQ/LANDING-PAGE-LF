@@ -75,7 +75,7 @@ const faqSchema = {
       name: "Êtes-vous basés à Marrakech ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Oui, notre agence est basée à Marrakech. Nous travaillons avec des entreprises de toute la région Marrakech-Safi, mais aussi avec des clients à Casablanca, Rabat, Agadir, et à l'international. Nos projets sont réalisés entièrement à distance avec une communication fluide.",
+        text: "Oui, notre agence est basée à Marrakech. Nous travaillons avec des entreprises de toute la région Marrakech-Safi, ailleurs au Maroc et à l'étranger. À Marrakech, on peut se rencontrer sur place ; ailleurs, les échanges se font en visio et sur WhatsApp.",
       },
     },
     {
@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: "Êtes-vous basés à Marrakech ?",
-    a: "Oui, notre agence est basée à Marrakech. Nous travaillons avec des entreprises de toute la région Marrakech-Safi, mais aussi avec des clients à Casablanca, Rabat, Agadir, et à l'international.",
+    a: "Oui, notre agence est basée à Marrakech. Nous travaillons avec des entreprises de toute la région Marrakech-Safi, ailleurs au Maroc et à l'étranger. À Marrakech, on peut se rencontrer sur place ; ailleurs, les échanges se font en visio et sur WhatsApp.",
   },
   {
     q: "Quel est le délai pour créer un site web ?",
@@ -207,7 +207,7 @@ export default function CreationSiteWebMarocPage() {
           <div className="space-y-4">
             {[
               { step: "01", title: "Brief et Devis", desc: "Vous nous décrivez votre projet — secteur, objectifs, budget, délai. Nous répondons avec un devis détaillé sous 24 heures. Pas de frais cachés." },
-              { step: "02", title: "Design et Validation", desc: "Nous créons une maquette de votre site et attendons votre validation avant de coder. Modifications illimitées à cette étape." },
+              { step: "02", title: "Design et Validation", desc: "Nous créons une maquette de votre site et attendons votre validation avant de coder. Deux à trois séries de retouches sont incluses." },
               { step: "03", title: "Développement", desc: "Nous développons votre site avec les dernières technologies (Next.js, Tailwind CSS). Code propre, performant, et maintenable." },
               { step: "04", title: "Tests et Mise en Ligne", desc: "Tests complets sur tous les appareils et navigateurs. Mise en ligne sur votre hébergement avec configuration complète." },
               { step: "05", title: "Support Continu", desc: "Nous restons disponibles après la livraison pour les modifications, les mises à jour de contenu, et le support technique." },

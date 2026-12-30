@@ -397,10 +397,9 @@ export default async function ContactPage() {
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">Who We Work With</h2>
               <p className="text-white/55 leading-relaxed mb-5">
-                We&apos;re a Marrakech-based web design and development studio serving clients both
-                locally in Morocco and internationally across Europe and North America. Whether
-                you&apos;re a local business making your first move online or a startup scaling fast,
-                we&apos;ve likely built something similar:
+                We&apos;re a Marrakech-based web design and development studio. We work on site in Marrakech, and
+                remotely with businesses across Morocco and abroad. These are the businesses our
+                services are made for:
               </p>
               <div className="grid grid-cols-2 gap-3">
                 {[

@@ -121,7 +121,7 @@ export const WHY_US = [
   { title: "Fixed price", text: "The price in your written proposal is the price you pay. Extra work is only ever quoted and approved first." },
   { title: "Fast delivery", text: `Most projects go live in ${TIMELINE.range}, and you get your quote within 24 hours.` },
   { title: "Local, in 3 languages", text: "Based in Marrakech. We build and talk with you in English, French or Arabic." },
-  { title: "Support after launch", text: `${FREE_SUPPORT_DAYS} days of free fixes and small changes, then optional maintenance. Same people, same WhatsApp.` },
+  { title: "Support after launch", text: `${FREE_SUPPORT_DAYS} days of free fixes and small changes, then each change is quoted when you need it. Same people, same WhatsApp.` },
 ];
 
 // ── 8 FAQ (also emitted as FAQPage schema on the homepage) ──────────────

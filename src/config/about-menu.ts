@@ -91,7 +91,7 @@ export const aboutPages: AboutPage[] = [
       "English, French, or Arabic — including Moroccan Darija. From the first call to launch, you work with a team that understands your market.",
     seoTitle: "Global Clients — English, French & Arabic Web Design",
     seoDescription:
-      "Serving clients in Morocco, Europe and North America in English, French and Arabic, including Moroccan Darija. No communication friction. Get in touch.",
+      "Work with a Marrakech web studio in English, French or Arabic, including Moroccan Darija: on site in Marrakech, by video and WhatsApp everywhere else.",
   },
 ];
 
