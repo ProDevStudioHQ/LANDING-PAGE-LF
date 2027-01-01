@@ -24,9 +24,6 @@ export function rootMetadata(locale: Locale): Metadata {
     creator: "Digital Studio LF",
     publisher: "Digital Studio LF",
     alternates: { canonical: "/" },
-    icons: {
-      apple: [{ url: "/apple-icon.svg", type: "image/svg+xml", sizes: "180x180" }],
-    },
     openGraph: {
       type: "website",
       // French pages that don't set their own openGraph now inherit fr_MA
