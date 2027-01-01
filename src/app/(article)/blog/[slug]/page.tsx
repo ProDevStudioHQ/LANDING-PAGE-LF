@@ -26,7 +26,7 @@ import { wrapArticleTables } from "@/lib/article-tables";
 // per-request and ship `Cache-Control: private, no-cache, no-store` — public
 // marketing content opted out of caching at every layer, and cf-cache-status
 // was DYNAMIC on 100% of these pages. It bought nothing in freshness either:
-// the underlying CRM fetch is already cached for 300s, so force-dynamic only
+// the underlying CRM fetch is already cached (NEWS_REVALIDATE), so force-dynamic only
 // skipped the page cache, not the data cache.
 //
 // generateStaticParams is exported empty rather than omitted: with no such
@@ -34,8 +34,8 @@ import { wrapArticleTables } from "@/lib/article-tables";
 // page cache entirely, so `revalidate` on its own changed nothing. Exporting
 // it (dynamicParams defaults to true) marks the route as ISR with zero
 // prebuilt paths — slugs created after the last deploy still render on
-// demand, but the result is cached and revalidated on the same 300s cycle.
-export const revalidate = 300;
+// demand, but the result is cached and revalidated every minute.
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return [];

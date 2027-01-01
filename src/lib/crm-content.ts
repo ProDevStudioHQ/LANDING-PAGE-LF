@@ -8,7 +8,8 @@
 //  - Every function wraps fetch in try/catch and returns a SAFE fallback
 //    (empty array / null / zeroed pagination) — never throws, never crashes
 //    the build or a request, even if the CRM is down or empty.
-//  - next: { revalidate: 300 } on every fetch (matches the CRM's 5-min TTL).
+//  - next: { revalidate: 300 } on every fetch (matches the CRM's 5-min TTL),
+//    60 for news, so a published article shows soon.
 // ─────────────────────────────────────────────────────────────────────────
 
 import { guardPublishedHtml, stripPlaceholdersFromText } from "./content-guard";
@@ -16,6 +17,7 @@ import { fixPortfolio, fixPostHtml, fixPostSummary, fixProduct } from "./crm-fix
 
 const CRM_BASE = "https://crm.digitalstudiolf.online";
 const REVALIDATE = 300; // seconds — matches CRM s-maxage
+const NEWS_REVALIDATE = 60; // a new article shows after about a minute
 
 // ── Types (real field names from the API contract) ──────────────────────
 
@@ -213,7 +215,7 @@ function emptyPage<T>(limit = 12): PaginatedResponse<T> {
 
 async function getJson(path: string): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetch(`${CRM_BASE}${path}`, { next: { revalidate: REVALIDATE } });
+    const res = await fetch(`${CRM_BASE}${path}`, { next: { revalidate: path.startsWith("/api/public/news") ? NEWS_REVALIDATE : REVALIDATE } });
     if (!res.ok) return null;
     return (await res.json()) as Record<string, unknown>;
   } catch {

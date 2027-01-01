@@ -10,8 +10,8 @@ import { isRetiredBlogSlug } from "@/config/retired-content";
 import { publicBlogSlug } from "@/config/blog-slugs";
 import { blogHeading, blogLanguage } from "@/config/blog-seo";
 
-// ISR — refresh from the CRM every 5 minutes (matches the CRM cache TTL).
-export const revalidate = 300;
+// ISR — refresh from the CRM every minute, so a new article shows soon.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Blog — Web Design & Morocco Insights",
