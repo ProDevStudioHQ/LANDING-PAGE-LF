@@ -5,7 +5,7 @@
 //   [YOUR EXPERIENCE: add your real example, client story, screenshot, or project result here]
 // and six published posts went live with them still in the body (SEO audit,
 // 29 Nov 2026). This module is the ONE list of placeholder patterns, used by:
-//   - the blog renderer (src/app/(en)/blog/[slug]/page.tsx): strips them from
+//   - the blog renderer (src/app/(article)/blog/[slug]/page.tsx): strips them from
 //     the HTML before it is served and logs a warning;
 //   - the CRM revalidate webhook (src/app/api/revalidate/route.ts): returns a
 //     warning to the CRM when a just-published post contains one;

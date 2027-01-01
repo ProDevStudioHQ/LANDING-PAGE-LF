@@ -9,8 +9,9 @@ import ArticleTOC from "@/components/ArticleTOC";
 import ArticleCTA from "@/components/ArticleCTA";
 import { servicesForPost } from "@/config/content-links";
 import ArticleCover from "@/components/ArticleCover";
-import { getAllNews, getNewsPost } from "@/lib/crm-content";
-import { BLOG_LINK_TARGETS, crmBlogSlug, publicBlogSlug } from "@/config/blog-slugs";
+import { getBlogPost } from "@/lib/blog-post";
+import { getAllNews } from "@/lib/crm-content";
+import { BLOG_LINK_TARGETS, publicBlogSlug } from "@/config/blog-slugs";
 import { MERGED_PAGES } from "@/config/merged-pages";
 import { BLOG_SEO, NOINDEX_BLOG_SLUGS, blogHeading, blogLanguage } from "@/config/blog-seo";
 import { isRetiredBlogSlug } from "@/config/retired-content";
@@ -42,21 +43,13 @@ export function generateStaticParams() {
 
 const SITE_URL = "https://digitalstudiolf.online";
 
-// `slug` is the public slug. Renamed posts are still stored under their old
-// CRM slug (src/config/blog-slugs.ts); fall back to the public slug in case
-// the CRM has since been renamed to match.
-async function getPost(slug: string) {
-  const crmSlug = crmBlogSlug(slug);
-  return (await getNewsPost(crmSlug)) ?? (crmSlug !== slug ? getNewsPost(slug) : null);
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const data = await getPost(slug);
+  const data = await getBlogPost(slug);
   if (!data) return { title: "Article not found" };
   const { post } = data;
 
@@ -147,7 +140,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const data = await getPost(slug);
+  const data = await getBlogPost(slug);
   if (!data) notFound();
   const { post } = data;
   // Same-topic posts first (BLOG_RELATED); the CRM's own list is the fallback.

@@ -6,6 +6,8 @@
 // live in the CRM; an image that is not listed below keeps its own alt text.
 
 const MEDIA = "https://crm.digitalstudiolf.online/api/portfolio/media/";
+// The CRM's second image address. Both are allowed in next.config.ts.
+const HOSTED = "https://crm.digitalstudiolf.online/i/";
 
 type Known = { w: number; h: number; alt: string };
 
@@ -45,15 +47,19 @@ function renderImage(tag: string): string {
   const src = attr(tag, "src") ?? "";
   // Template placeholders such as "URL-DE-VOTRE-IMAGE" were never replaced.
   if (!/^(https?:\/\/|\/|data:)/i.test(src)) return "";
-  if (!src.startsWith(MEDIA)) return tag;
+  const base = [MEDIA, HOSTED].find((b) => src.startsWith(b));
+  if (!base) return /\sloading\s*=/i.test(tag) ? tag : tag.replace(/\s*\/?>$/, ' loading="lazy" decoding="async" />');
 
-  const id = src.slice(MEDIA.length).replace(/\.\w+$/, "");
+  const id = src.slice(base.length).replace(/\.\w+$/, "");
   if (MISSING.has(id)) return "";
 
   const known = KNOWN[id];
   const written = attr(tag, "alt") ?? "";
   const alt = known?.alt ?? (/^image$/i.test(written.trim()) ? "" : written);
-  const size = known ? ` width="${known.w}" height="${known.h}"` : "";
+  // The CRM sends the size of its own uploads with the tag.
+  const w = known?.w ?? Number(attr(tag, "width"));
+  const h = known?.h ?? Number(attr(tag, "height"));
+  const size = w > 0 && h > 0 ? ` width="${w}" height="${h}"` : "";
   const srcset = WIDTHS.map((w) => `${optimized(src, w)} ${w}w`).join(", ");
   return `<img src="${optimized(src, 1200)}" srcset="${srcset}" sizes="${SIZES}"${size} alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />`;
 }

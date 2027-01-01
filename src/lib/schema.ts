@@ -303,7 +303,8 @@ export function articleAuthor(crmAuthor?: string | null): Record<string, unknown
 export function articleByline(crmAuthor?: string | null): { name: string; href?: string } | null {
   if (isRealPersonName(crmAuthor)) return { name: crmAuthor };
   if (founderIsPublished()) return { name: FOUNDER.name!, href: "/about" };
-  return crmAuthor ? { name: crmAuthor } : null;
+  // The studio signs the article: the name leads to the page about the studio.
+  return crmAuthor ? { name: crmAuthor, href: "/about" } : null;
 }
 
 // Page-specific nodes only (breadcrumb, service, article, faq, webpage). These

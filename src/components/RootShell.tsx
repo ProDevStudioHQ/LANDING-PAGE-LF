@@ -18,6 +18,7 @@ import { LOCALES, type Locale } from "@/config/i18n";
 //   src/app/(en)/layout.tsx → <html lang="en">  (every English URL; the route
 //                                                group adds nothing to URLs)
 //   src/app/fr/layout.tsx   → <html lang="fr">  (/fr/*)
+//   src/app/(article)/blog/[slug]/layout.tsx → the language of the article
 //   src/app/global-not-found.tsx → unmatched URLs (404)
 // Each passes its locale here, so `lang`/`dir` are in the server HTML that
 // crawlers, validators and screen readers read — no client-side script needed.

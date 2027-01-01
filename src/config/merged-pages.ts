@@ -1,7 +1,7 @@
 // Pages (not blog posts) folded into a stronger page on the same subject: old
 // path -> the page that now carries their useful text. next.config.ts 301s
 // them, and links to them inside CRM articles are rewritten to the destination
-// (src/app/(en)/blog/[slug]/page.tsx). Blog posts are in blog-slugs.ts.
+// (src/app/(article)/blog/[slug]/page.tsx). Blog posts are in blog-slugs.ts.
 //
 // No imports: next.config.ts reads this file too.
 export const MERGED_PAGES: Record<string, string> = {
